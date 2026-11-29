@@ -1,6 +1,6 @@
 # Guardrails — work intake, recurring work and repeat mistakes
 
-<!-- shared-core:v1 · Sections 1–4 are word-for-word the same in 4ElementsPainting,
+<!-- shared-core:v2 · Sections 1–4 are word-for-word the same in 4ElementsPainting,
      elite-touch-revonations and manawatu-car-removal. Change them in all three repos in the same
      session, or not at all. Section 5 belongs to this repo only. -->
 
@@ -108,6 +108,9 @@ you followed it.
 | A rule added in one repo never reached the other two | When you add a guardrail, check the other two repos in the same session. Add it there, or record why not | Sections 1–4 of this file are identical in all three repos |
 | An instruction file grew past what agents load, so the rules at its end were never read | Keep `CLAUDE.md` under 65,536 bytes and `AGENTS.md` under 32,768. New rules go into a linked workflow file like this one | The byte count was checked before and after the edit |
 | A finished-batch cleanup could delete the permanent recurring milestone | Delete only milestones whose title starts with `Batch:` | The delete command filters on the title |
+| One search was claimed by several pages. The 4EP keyword map gave "painters in Newcastle" to the homepage but "house painters" and "Newcastle painters" to the hub, and four ETR pages were titled for "bathroom renovations Sydney". Google rotated them and often showed the weaker page, at positions 27–59 (4EP #637, ETR #129) | One owner page per search cluster. Word order, singular and plural, and "in <place>" forms count as one search. Decide the owner from a query × page pull, then keep its head term out of every other page's title and H1 | A crawl, or `audit:head-terms` / `check:head-terms` where it exists, finds the head term in no other page's title or H1 |
+| The property's average position was read as "our ranking". It mixed guides, national searches and desktop impressions, and fell from about 11 to 17 while the 4EP homepage held its place (2026-11-29) | Judge a ranking per money search: the owner URL, on mobile, in the home country. The property average is context only | Every position quoted in a report or issue names its URL, device and country |
+| One business showed three locations. The 4EP Business Profile, its directory listings, the ABN register and the site schema disagreed (4EP #640) | Name, address, phone and website are one record. Change them on the site, the Business Profile and the citation tracker in the same task | The site schema, the profile and the citation tracker show the same values |
 
 Two more are written out in every repo already, so follow them where they live: one writer per issue,
 no parallel helper agents and a review before closing (the `## Execution` block rules in `CLAUDE.md`
