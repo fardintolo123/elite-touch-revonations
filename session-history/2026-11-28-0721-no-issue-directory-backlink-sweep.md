@@ -86,3 +86,15 @@ Lesson for the tracker: a silent form reset on a small directory usually means *
 - **F65 — not a directory any more.** `f65.com` now redirects to `f65navi.com`, a Brazilian online-gambling affiliate landing page with deposit-bonus banners. The old company profile is gone. This is no longer an accuracy problem but a **toxic-link risk**: check Search Console for a residual link from `f65.com` and disavow if one remains. Status: `DISQUALIFIED - DOMAIN REPURPOSED TO GAMBLING`.
 - **Square booking page (`elite-touch-renovations.square.site`) is now behind a Cloudflare bot check**, so the Ermington address and the 8:00 pm hours could not be re-read or corrected. This remains an open NAP conflict and needs the owner in the Square dashboard; it is a first-party property, not a directory, so it is not tracked as a row.
 - No further directory opportunities were pursued: the remaining candidates are all account-, proof-, CAPTCHA- or domain-mailbox-gated.
+
+## Follow-up 2026-11-29 — discovery sweep, browser unavailable
+
+Chrome's extension reported itself offline for this pass, so nothing could be verified or submitted in a browser. Work was limited to read-only web research, which produced three reviewed domains and no new qualified backlink:
+
+- **servicepilot.com.au** — `SAVED LATER - NO WEBSITE LINK/ACCOUNT`. Free listing that stays free after a 14-day trial, but the public page describes only photos, business types, area, licence and a customer-revealed phone number. No website field is advertised. Needs a free account plus ABN and licence verification.
+- **blueprintcollective.com.au** — `SKIPPED WRONG AUDIENCE/MANUAL`. Provider list is architects, interior designers, landscape architects and engineers; no self-serve signup, just a contact form.
+- **buildies.io** — `UNVERIFIED - NEEDS BROWSER`. Client-rendered page; free-join claims cannot be checked without a browser.
+
+Tracker state on entry to this pass was **142 rows**, not the 138 from the previous pass — another session had pushed four additional rows (`findabusiness.net.au` and `ausindex.com.au`, both submitted in review). The append on 2026-11-29 is additive on top of that and was verified to touch only the three new rows. Earlier corrections (ProvenExpert corrected, SeeBuilds blocked, F65 disqualified) are intact.
+
+Continuing conclusion: the campaign is at its ceiling for autonomous work. Every remaining lever is owner-side — the Google profile claim, a mailbox on the business domain, the Best Rated approval, or the Square dashboard.
