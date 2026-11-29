@@ -1,7 +1,7 @@
 # Bathroom Renovations — Site Structure Plan
 **Business:** Elite Touch Renovations
 **Service:** Bathroom renovations (Sydney, NSW)
-**Last updated:** November 28, 2026 (Hornsby / Artarmon / Pymble test closed: date-verified Search Console pull + Keyword Planner volumes, all three stay on the hub)
+**Last updated:** November 29, 2026 (Granville-area volume test, D-197: Parramatta passes the volume bar, pending the owner's service-area confirmation; the rest stay off). Previous: November 28 (Hornsby / Artarmon / Pymble stay on the hub)
 
 ## How this was built
 
@@ -109,6 +109,20 @@ Balmain already carries the D-188 hold verdict, and neither was part of this tes
 is built. The evidence is D-193 (Search Console half) and **D-195** (volume + verdict). Re-test only
 with new volume evidence — a Keyword Planner bracket above 100, or a different 12-month window that
 shows a stable step up.
+
+## Granville-area volume test — 2026-11-29 (D-197)
+
+| Suburb | Keyword Planner | Second source (Distribb) | Verdict |
+|---|---|---|---|
+| Parramatta | **100 – 1K** (+900% three-month change) | **140/mo** (Ryde 70, Castle Hill 210) | **Passes the D-10 volume bar.** Building waits for the owner to confirm the service area and a region placement (D-76) |
+| Westmead | 10 – 100 | unknown | Keep: no page |
+| Granville | 10 – 100 | — | Keep: no page (the homepage and profile cover it) |
+| Merrylands | 10 – 100 | 10/mo | Keep: no page |
+| Harris Park | 10 – 100 | — | Keep: no page |
+| Oatlands | 10 – 100 | — | Keep: no page |
+| Pendle Hill | no data | — | Keep: no page |
+
+Data: `plans/gsc-exports/2026-11-29/granville-area-volume.md`. The strong Search Console showing around Granville comes from the public, unclaimed Granville profile (local pack), not from site pages. Claiming that profile (`fea17b0`) is the bigger lever for this area than any new page.
 
 ## Recommended URL / route structure
 
