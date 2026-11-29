@@ -1,0 +1,168 @@
+# Guardrails — work intake, recurring work and repeat mistakes
+
+<!-- shared-core:v1 · Sections 1–4 are word-for-word the same in 4ElementsPainting,
+     elite-touch-revonations and manawatu-car-removal. Change them in all three repos in the same
+     session, or not at all. Section 5 belongs to this repo only. -->
+
+Read this file once at every `sunrise`. Read §1 and §2 again before you create an issue, a batch, a
+decision row, a plan file or a triage of outside material. Every rule here is mandatory. Each one
+links to the doc that owns the detail; if this file and `CLAUDE.md` disagree, `CLAUDE.md` wins and
+this file gets fixed.
+
+## 1. Classify the work before you file it
+
+Give every request, finding or piece of outside material exactly one type. The type decides where
+it lives. Decide it before you write anything down.
+
+| Type | How to recognise it | Where it lives | Never |
+|---|---|---|---|
+| **One-time** | It has a finish line that someone else can verify | One issue in a `Batch:` milestone | Reopen it every month, or bolt new scope onto it |
+| **Gated one-time** | One-time, but it cannot start before a date or before data exists (28 days of clean GA4, a re-test date) | One issue with `(due YYYY-MM-DD)` in the title and a `Not before:` line in the body | Leave it open with no date, or turn it into a recurring row |
+| **Event-triggered** | It happens whenever something else happens: a deploy, a new page or photo, a DNS change, new outside material | A step in the workflow or checklist that the event already runs (§5 lists them) | A scheduled issue, or a reminder that fires when nothing happened |
+| **Recurring, mechanical** | It repeats on a clock, and a script can decide pass or fail without judgement | The robot (`.github/workflows/health-checks.yml`); it speaks only on failure | AI tokens, a POST, or a test lead written by a robot |
+| **Recurring, judgement** | It repeats on a clock, and someone has to read numbers or decide | One row in `docs/recurring-tasks.md` plus one line in the matching cycle template | Its own never-closing issue, or a `Batch:` milestone |
+| **Owner-only recurring** | It needs the owner's accounts, phone or customers (Business Profile posts, review asks) | The owner's calendar; the monthly cycle issue asks for the counts | An agent issue |
+| **Inbox** | An owner one-liner such as "check this pdf" or "fix it" | Triage it in the session that sees it: rewrite it as one of the types above, or close it with the verdict | Leave it open and vague |
+
+**Batches are always one-time.** A `Batch:` milestone holds 3–5 one-time issues and is deleted when
+they have all closed. Recurring work lives only in the permanent milestone **"Recurring: maintenance
+cycles"**. Never delete that milestone, even when it shows 0 open issues: the robot files every cycle
+issue into it by name and fails without it. When you clean up finished milestones, delete only those
+whose title starts with `Batch:`.
+
+### Is it really recurring?
+
+Make work recurring only when at least one of these is true. Otherwise it is one-time; write down the
+event that would bring it back.
+
+1. **It runs on a clock.** Data matures (28 days for GA4, about 90 for Search Console), something
+   expires (a snapshot date, a key, a renewal), or demand changes with the season.
+2. **It can break silently and cost leads or data,** and an incident has already shown it (a CSP
+   blocking GA4, a consent banner that never loaded, a zero AI balance, a challenge page on the contact
+   form).
+3. **It has been needed twice.** The second time a one-time check or fix is needed, it becomes a row.
+
+"Occasionally" and "from time to time" are not cadences. Turn them into an event trigger or a
+quarterly line, or drop them.
+
+### Picking the cadence
+
+Use the slowest cadence that still catches the problem before it costs more than the check does.
+
+| Cadence | Use it for | Lane |
+|---|---|---|
+| Daily | Faults that lose leads the same day: sitemap URLs down, the lead form gone, a challenge page, the assistant balance | Robot only |
+| Weekly | Silent configuration drift: the tag manager and CSP, the review-snapshot age, the AI and agent files | Robot; the owner's calendar for Business Profile work |
+| Monthly | Anything that needs about 28 days of data: leads per 100 users, the page-two sweep, dependency and database advisors, the `session-history/` count | Monthly cycle issue |
+| Quarterly | Anything that needs about 90 days, and the sweeps: competitor baseline, citable-page refresh, keyword map against live routes, link targets | Quarterly cycle issue |
+| Yearly, or a fixed date | Security re-audit, renewals, keys that expire | A runbook row with the next due date; that month's cycle issue carries it |
+
+- Never check judgement work more often than its data changes. A weekly rank check is noise.
+- Robots never spend AI tokens, never POST, and stay silent when everything passes.
+- Every runbook row names the cadence, who does it, how (a link, never copied steps) and where the
+  result is written. It also says when it retires: if three runs in a row found nothing and another
+  check would catch the same failure, slow it down or delete the row.
+- A cycle issue still open after its period is a **missed cycle**. Link it from the next cycle issue,
+  carry over what is unfinished, and close it. Do not keep it open "until done".
+
+## 2. Before you create anything: the duplicate check
+
+Run this before every new issue, batch, decision row, plan file or triage. Work that already exists
+gets a comment, not a twin.
+
+1. **Issues, open and closed:** `gh issue list --state all --search "<two or three key words>"
+   --limit 50`. A closed issue still counts. *Completed* means done; *not planned* means rejected or
+   cancelled. Read its last comment before you raise the idea again.
+2. **Decisions:** search `DECISIONS.md` for the topic, not only the ID. A rejected idea comes back only
+   with new evidence, and the new issue names that evidence.
+3. **Earlier triage:** check whether this exact material was triaged before, in the intake records
+   listed in §5. Outside material (PDFs, videos, prompt lists, screenshots, mentor notes) has been
+   re-triaged up to nine times because nobody found the earlier verdict.
+4. **The other two repos:** if the idea is not specific to this site, run step 1 in the other two repos
+   as well. Open one issue in each repo that really needs the work and link them to each other
+   (`owner/repo#N`). Do not copy an issue into a repo that does not need it.
+5. **Batches:** add the issue to an open batch with the same theme and room for it (3–5 members) before
+   opening a new batch. Check that it does not touch files another open issue owns (`## Parallelization`).
+
+Record every triage verdict where step 3 will find it next time. Accepted items become issues.
+Rejected items become a decision row or a line in the intake record, with the source and the date.
+
+## 3. Repeat-mistake register
+
+Each row has already happened in one of these repos. The rule is mandatory. The check is how you show
+you followed it.
+
+| What went wrong | Rule | Check before you finish |
+|---|---|---|
+| A session copied whole files from an old branch onto `main` (4EP `1428bc5`). Deploys failed for three days and a stale image component went live | Port a change as a diff against current `origin/main`. Never copy a file from another branch, worktree or old checkout | `git diff origin/main -- <path>` shows only your change |
+| A folder's name was trusted as its state. The main 4EP folder has sat on another branch, dozens of commits behind `main` | Before editing, record the branch, `HEAD` and the ahead/behind count. Work meant for `main` happens in a checkout of current `origin/main` | `git rev-list --left-right --count origin/main...HEAD` is `0 0`, or the difference is explained |
+| Another session's files were swept into a commit, or yours into theirs | Commit with an explicit pathspec, never `git add -A`, and re-read `git status` right before staging | `git show --stat HEAD` lists only your files |
+| Two sessions wrote the same decision number, or opposite decisions on one topic (4EP #624; D-99 against D-103) | Look up the highest ID again right before you write the row. Search the topic, and mark the older row SUPERSEDED in the same commit | One row per ID, and one live row per topic |
+| "It is in the code" was taken to mean "it works". A consent tag that 404'd blocked analytics for six weeks, a heatmap stored zero rows, a CSP blocked GA4 for about 90 days, and leads never reached the owner | For forms, email, CSP, consent, tags, heatmaps and chat, check the result where it lands | A GA4 hit reaching `collect`, a database row, an email in the inbox, or the health check passing |
+| Two builds ran against the same build folder at once and failed with errors that looked like code faults (at least six times in 4EP) | One build at a time per checkout. Rebuild alone before you believe a strange failure | No other `next build` or `next start` holds the folder |
+| A background task's exit code reported a failed build as passing | Read the captured output, not the wrapper's status | The last lines of the log show the real result |
+| Tests from the agent machine were read as the customer's experience. The machine connects from outside Australia and New Zealand, and Cloudflare applies country rules | Treat results from this machine as overseas traffic. Before calling a page blocked or slow, check `/cdn-cgi/trace` and any country rule | The `loc=` value is noted next to the finding |
+| A zero AI-provider balance looked like broken chat code, and a Search Console quota ran out mid-task | When a live AI or API feature fails with a generic message, check the balance, the quota and any open `[Health]` issue before touching code | The balance or quota is noted in the issue |
+| A live API key sat in committed report files | Never commit generated output (Lighthouse JSON, HAR files, traces, exports) without scanning it | `git diff --cached` contains none of `AIza`, `sk-`, `re_`, `eyJ` or `service_role` |
+| A schedule written into a plan never ran. Monthly and quarterly local-SEO reviews were due from 2026-09, and none happened | A recurring task exists only as a runbook row with a lane (§1) | The row is in `docs/recurring-tasks.md`, or, before a runbook exists, in the issue that will build it |
+| A rule added in one repo never reached the other two | When you add a guardrail, check the other two repos in the same session. Add it there, or record why not | Sections 1–4 of this file are identical in all three repos |
+| An instruction file grew past what agents load, so the rules at its end were never read | Keep `CLAUDE.md` under 65,536 bytes and `AGENTS.md` under 32,768. New rules go into a linked workflow file like this one | The byte count was checked before and after the edit |
+| A finished-batch cleanup could delete the permanent recurring milestone | Delete only milestones whose title starts with `Batch:` | The delete command filters on the title |
+
+Two more are written out in every repo already, so follow them where they live: one writer per issue,
+no parallel helper agents and a review before closing (the `## Execution` block rules in `CLAUDE.md`
+or the issues guide), and live data gathered before hand-off (batch mode in `session-management.md`).
+
+## 4. Adding a lesson
+
+- **When:** the same mistake happens a second time, or once with real damage (lost leads, a broken
+  deploy, a leaked secret, wrong facts shown to customers).
+- **Where:** a codebase mechanic goes in the repo's mechanics doc, a verdict in `DECISIONS.md`, and a
+  process rule in this file. A rule that lives only in a code comment, a plan or a session checkpoint
+  is not read again.
+- **How:** add one row to §3, or to §5 if it applies only to this repo: what went wrong (with the issue
+  or commit), the rule, and the check. If a script could run the check, propose a robot check (§1)
+  instead of relying on memory.
+- **Everywhere:** a change to §1–§4 is made in all three repos in the same session.
+
+## 5. This repo: elite-touch-revonations
+
+**Where each type lives here**
+
+| Type | Here |
+|---|---|
+| One-time | A `Batch: <theme>` milestone with a tracker (`CLAUDE.md` → Session batching) |
+| Gated one-time | Stays in its theme batch with a `Not before:` line. Example: #111 and #109 wait for 28 days of clean GA4 after the 2026-11-26 CSP fix, so not before 2026-12-24 |
+| Recurring | [docs/recurring-tasks.md](../../docs/recurring-tasks.md) · robot `health-checks.yml` + `recurring-issues.yml` · templates in `.github/ISSUE_TEMPLATE/recurring-*.md`. The quarterly sweep opens on the 20th of Mar/Jun/Sep/Dec |
+| Owner calendar | Business Profile posts, review asks and replies (runbook rows marked Owner) |
+
+**Event triggers, and the step each one runs**
+
+| Event | Step |
+|---|---|
+| A copy or route change | `npm run check:readability`, then diff its route inventory against `.next/server/app/**.html` (`CLAUDE.md` → Testing Workflow) |
+| A visual or design change | `npm run check:design` and the distinctive design gate (`docs/DISTINCTIVE_DESIGN_CHECKLIST.md` §7) |
+| A local build | `npm run build --ignore-scripts`, unless the IndexNow `postbuild` hook is what you are testing |
+| An edit to `CLAUDE.md` or `AGENTS.md` | `npm run check:instructions` before and after. `CLAUDE.md` had about 3.4 KB of headroom on 2026-11-29 |
+| A meaningful pattern added, changed or removed | [project-knowledge.md](project-knowledge.md) → `winning-features.md` |
+| The owner pastes a key or secret | `CLAUDE.md` → Git Workflow, secret handling |
+
+**Intake records (§2 step 3)**
+
+- Third-party SEO tool reports: `docs/SEO_CONTENT_GUIDE.md` → Report intake.
+- Owner videos and reels: the `docs/reel-*.md` reviews.
+- Owner-supplied copy, package sources and PDFs: `docs/source-copy/`.
+- Owner tips, mentor notes and pasted playbooks: [tips.md](../../tips.md). Verdicts: `DECISIONS.md`
+  (for example D-183).
+
+**Repeat mistakes specific to this repo**
+
+| What went wrong | Rule | Check |
+|---|---|---|
+| **This repository is public.** Everything committed, including `session-history/` and evidence files, is readable by anyone | Commit nothing that is not fit for a public web page: no customer names, phone numbers, emails or enquiry contents, no secrets or account IDs. Analytics and Search Console data go in as aggregated figures, and only when the owner has agreed | The staged diff was read for personal data and keys before committing |
+| The Supabase project also holds another app's tables, so deny-all RLS is the only thing keeping them apart | Confirm the project ref before any database change. Never add a permissive policy without the owner | The project ref is written in the issue |
+| Next 16's Turbopack rejected a `node_modules` junction pointing outside the worktree | In a new worktree, run `npm ci` instead of linking `node_modules` | The build ran from the worktree's own `node_modules` |
+| A directory sign-up form cleared itself silently, and it was read as automation being blocked | A silent reset usually means the email is already registered; check the inbox for a welcome mail first | The inbox was checked before the listing was marked blocked |
+
+**This machine:** C: keeps filling up, so put worktrees, build copies and scratch checkouts under
+`D:\tmp\`.

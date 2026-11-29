@@ -7,6 +7,8 @@ reporting, and session handoff.
 
 Also read `docs/SPECIALIST_AGENTS.md` when a task may benefit from specialist review.
 
+Read `.agents/workflows/guardrails.md` at the start of every session, and its §1–§2 before you create any issue, batch, decision row or triage: one-time vs recurring work, the duplicate check, and the repeat-mistake register. Its rules are mandatory.
+
 For WebMCP work, use the project skill at `.claude/skills/webmcp/SKILL.md`. Claude Code and GitHub Copilot can discover the project skill from that location; Codex should read it when the task matches.
 
 ## Memory & code graph

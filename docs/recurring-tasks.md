@@ -94,6 +94,8 @@ exists" to the run summary and exits clean.
 
 ## Adding or retiring a task
 
+First decide whether it is recurring at all, and at what cadence: [guardrails.md §1](../.agents/workflows/guardrails.md#1-classify-the-work-before-you-file-it).
+
 Add a row when a task becomes recurring, and put its instructions in the file the row links to — never
 copy the steps into the table. Delete the row when the task stops being needed, and delete the
 instructions it pointed at if nothing else uses them. A task that only one person remembers is not

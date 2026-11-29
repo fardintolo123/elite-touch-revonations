@@ -8,6 +8,7 @@ Follow [session-management.md](session-management.md) and the repository operati
    `git rev-parse --show-toplevel`. Read the project entrypoints. Record `git branch --show-current`,
    `git rev-parse HEAD` and `git status --short`; a blank branch can mean detached HEAD. Do not alter
    Git state. Identify existing edits and shared-file claims before planning new edits.
+   Read [guardrails.md](guardrails.md) once per session before planning.
 2. **Recover the requested scope.** State review/implement/verify mode and the supplied issue. If it
    is a batch tracker, or the owner typed `sunrise batch` or `sunrise batch <name>`, use
    [batch mode](session-management.md#batch-mode). With no selected issue, restore the open queue and

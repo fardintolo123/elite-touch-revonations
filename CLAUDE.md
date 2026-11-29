@@ -14,6 +14,8 @@ Read the linked docs; do not assume their contents.
 > flag, **verify it still exists in the code before relying on it** — docs go stale faster than anyone
 > expects.
 
+> **Guardrails (mandatory):** read [.agents/workflows/guardrails.md](.agents/workflows/guardrails.md) at every `sunrise`, and its §1–§2 again before you create any issue, batch, decision row, plan or triage. It sorts work into one-time, gated, event-triggered or recurring, runs the duplicate check, and lists the mistakes these three repos have already made.
+
 > ⚠️ **This file was seeded from a sibling project (4 Elements Painting) that had been through nine
 > performance repairs, three SEO-invisibility bugs and one fabricated-content purge. The rules below
 > are what that cost.** The workflow rules were adapted for this repository, and the business facts
@@ -69,7 +71,7 @@ as each one closes; open that single issue to see the whole batch's state at a g
 - When `sunrise` runs without a number and no issue is already in progress, pick the next unstarted batch (or its tracker issue) rather than one issue in isolation — working a whole related batch in one session is what keeps the backlog from fragmenting into one session per issue.
 - Stay inside one batch per session. If the usage window runs out mid-batch, checkpoint per the sunset workflow above and resume the same batch next session.
 - Keep batches at 3–5 issues as the backlog changes — split an oversized milestone, fold small single-issue ones into a themed batch.
-- **Delete a batch milestone once it is finished** — every issue in it closed, tracker included. A finished batch must not stay in the milestone filter: it makes the real backlog look bigger than it is. List finished batches with `gh api 'repos/:owner/:repo/milestones?state=all' -q '.[] | select(.open_issues==0) | "\(.number): \(.title)"'`, then delete each with `gh api -X DELETE repos/:owner/:repo/milestones/<number>`. The closed issues and the tracker are the permanent record, so the milestone adds nothing. Never delete a batch that still holds an open issue — move that issue to the right batch first.
+- **Delete a batch milestone once it is finished** — every issue in it closed, tracker included. A finished batch must not stay in the milestone filter: it makes the real backlog look bigger than it is. List finished batches with `gh api 'repos/:owner/:repo/milestones?state=all&per_page=100' -q '.[] | select(.open_issues==0 and (.title|startswith("Batch:"))) | "\(.number): \(.title)"'`, then delete each with `gh api -X DELETE repos/:owner/:repo/milestones/<number>`. The closed issues and the tracker are the permanent record, so the milestone adds nothing. Never delete a batch that still holds an open issue — move that issue to the right batch first. **Never delete "Recurring: maintenance cycles"**: it is permanent, and the robot files every cycle issue into it by name.
 
 **Recurring maintenance is separate from batching.** Robots open dated cycle issues and health alerts
 by themselves, and the runbook is [docs/recurring-tasks.md](docs/recurring-tasks.md). An open cycle
