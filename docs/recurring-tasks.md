@@ -40,6 +40,7 @@ This file is the runbook (#116). The mechanical checks it names are built in #11
 | `npm audit --omit=dev`, recording the high and critical count | Monthly | Agent | Same | A new issue for each new finding |
 | Count the files in `session-history/` | Monthly | Agent | Same; the rule is 20 or fewer | The cycle issue |
 | Write the monthly summary | Monthly | Agent | `plans/recurring/YYYY-MM-monthly.md` | That file, then close the cycle issue |
+| AI-answer check: rerun the 12 questions from #128 signed out (ChatGPT, Gemini, Google AI Mode, Perplexity if a person ticks its check); skip a quarter that falls under 60 days after the last run | Quarterly | Agent (Claude in the app browser, not DeepSeek) | [2026-11-baseline.md](../plans/ai-answers/2026-11-baseline.md) method | A new dated file in `plans/ai-answers/` |
 | Quarterly SEO freshness review | Quarterly | Agent | [plans/seo-quarterly-review.md](../plans/seo-quarterly-review.md) | A dated section in that plan, then close the cycle issue |
 | Re-check what the last quarter changed against fresh Search Console data | Quarterly | Agent | Same | A keep-or-iterate comment on each closed issue |
 | Consolidate `session-history/` when it passes 20 files | When the monthly count says so | Agent | [session-management.md](../.agents/workflows/session-management.md) | #120 |

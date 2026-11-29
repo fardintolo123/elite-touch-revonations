@@ -17,6 +17,7 @@ The robot opens this on the 20th of March, June, September and December, and the
 - [ ] **Change a visible date only where the content genuinely changed** (D-119). A page that was reviewed and needed no change keeps its date.
 - [ ] Package prices are owner facts. Ask the owner whether the published prices still hold before changing the "current as of" month.
 - [ ] Re-check the guides and suburb routes changed since the last quarter against fresh Search Console data. Comment keep or iterate on each closed issue.
+- [ ] **AI-answer check** (Claude in the app browser, signed out), unless the last run was under 60 days ago: rerun the 12 questions in `plans/ai-answers/2026-11-baseline.md` and save a new dated file next to it.
 - [ ] Record what was reviewed and what changed in a dated section at the end of `plans/seo-quarterly-review.md`, then close this issue.
 
 ## Execution

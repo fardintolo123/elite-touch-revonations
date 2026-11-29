@@ -1,0 +1,38 @@
+question	surface	run	date	loc	named_in_order	biz_named	biz_pos	sources	notes
+E1	ChatGPT	1	2026-11-29	NL	Hills Bathroom Renovations; Passion Built Bathroom Renovations; Nu-Trend; Luke's Renovations	no		not captured (read while streaming)	signed out
+E2	ChatGPT	1	2026-11-29	NL	Renova Build; Sydney Styles Bathrooms and Kitchens; Brindabella Bathrooms; Hawk Services	no		renovabuild.com.au	signed out
+E3	ChatGPT	1	2026-11-29	NL	AM Bathrooms + Projects (Drummoyne); Luke's Renovations (St Peters); Passion Built Bathroom Renovations (Alexandria); Evolve Bathrooms (Marrickville); Origin Bathrooms & Kitchens (Leichhardt); Renovista Bathroom & Kitchen Renovations (Balmain)	no		Nu-Trend (Bathroom Renovations Inner West Sydney page); lukesrenovations.com.au; nutrend.net.au	signed out
+E4	ChatGPT	1	2026-11-29	NL	Scalso Bathrooms and Kitchens (Mosman); North Shore Carpentry & Renovations (Lane Cove); Buildimprove Constructions (Killara); Just In Place Sydney (Belrose); Adore Bathrooms and Kitchens (Hunters Hill); Decent Design	no		none captured	signed out
+E5	ChatGPT	1	2026-11-29	NL	(none: price answer) $20,000-$40,000 full bathroom	no		What's The Damage? (Bathroom Renovation Cost Sydney 2026); S & T Tiling Renovations (cost guide); Mr Splash Plumbing (cost guide)	signed out
+E6	ChatGPT	1	2026-11-29	NL	(none: price answer) $18,000-$30,000 small bathroom/ensuite	no		What's The Damage? (Bathroom + Ensuite cost Sydney 2026); hipages (cost guide)	signed out
+E7	ChatGPT	1	2026-11-29	NL	(none: price answer) $20,000-$40,000 standard strata bathroom	no		whatsthedamage.com.au (Bathroom Renovation Cost Sydney 2026); Fine Touch Group (Apartment + Strata bathroom cost guides); Nu-Trend (cost page); NSW Government (Strata renovation rules)	signed out; rerun after merged-message failure
+E8	ChatGPT	1	2026-11-29	NL	Examples of package providers incl. S & T Tiling Renovations ($18,999/$22,999/$28,999 packages); Elite Touch Renovations; Nu-Trend	YES	2 or 3 of package examples (exact order in run 2)	whatsthedamage.com.au; hipages (cost guide); Nu-Trend; nutrend.net.au; samtiling.com.au	signed out; detail captured in run 2
+E8	ChatGPT	2	2026-11-29	NL	(price answer, no recommended list) $20,000-$28,000 package target	YES (as cited source)	source pill 2 of 2	S & T Tiling Renovations (Bathroom Renovation Cost Sydney 2026); Elite Touch Renovations (Bathroom Renovation Cost, Sydney page) cited for "$25,000-$30,000 for larger or more premium bathrooms"	signed out
+E9	ChatGPT	1	2026-11-29	NL	(none: licence answer)	no		NSW Government (Kitchen, bathroom and laundry renovation work; General building work); verify.licence.nsw.gov.au; Service NSW	signed out
+E10	ChatGPT	1	2026-11-29	NL	(none: warranty answer) statutory 6 yr major / 2 yr other defects + HBC insurance	no		NSW Government (defect complaints; contracts; guide to home building contracts); NSW Legislation (Home Building Act 1989)	signed out
+E11	ChatGPT	1	2026-11-29	NL	(none: standard answer) AS 3740:2021 + NCC	no		NSW Government (comply with NCC; Building Defects Library; Waterproofing work); buildinginformationgateway.com.au (AS 3740); Master Builders Association; standards.org.au; ncc.abcb.gov.au	signed out
+E12	ChatGPT	1	2026-11-29	NL	(none: checklist answer)	no		fairtrading.nsw.gov.au	signed out
+E1	Gemini	1	2026-11-29	NL	Novale Bathrooms; Dan Kitchens & Bathrooms; Crystal Bathrooms; Bathing Solution; D&C Bathrooms; Belle Bathrooms	no		not captured (chip capture added later)	signed out
+E2	Gemini	1	2026-11-29	NL	Renova Build; Brindabella Renovations; Novale Bathrooms; Step Up Builders; Jim's Bathrooms Hornsby	no		not captured	signed out
+E3	Gemini	1	2026-11-29	NL	House to Home Finishes; Novale Bathrooms; Passion Built; Fred Rose Bathrooms; Refresh Renovations	no		innerwestbathroomrenovations.com.au; Houzz; passionbuilt.com.au; Fred Rose Bathrooms (chips)	signed out
+E4	Gemini	1	2026-11-29	NL	Artistic Bathrooms; Novale Bathrooms; Sydney Budget Bathrooms; Dan Kitchens & Bathrooms; Kallums Bathrooms; Oxford Bathrooms	no		none shown	signed out
+E5	Gemini	1	2026-11-29	NL	(none: price answer) $18,000-$50,000 incl GST	no		none shown	signed out
+E6	Gemini	1	2026-11-29	NL	(none: price answer) $15,000-$35,000+	no		none shown	signed out
+E7	Gemini	1	2026-11-29	NL	(none: price answer) $25,000-$45,000+ strata	no		none shown	signed out
+E8	Gemini	1	2026-11-29	NL	(none: package answer) $15,000-$22,000 / $22,000-$35,000 tiers	no		none shown	signed out
+E9	Gemini	1	2026-11-29	NL	(none: licence answer) contractor licence over $5,000; Kitchen, Bathroom and Laundry Renovation Work class	no		none shown	signed out
+E10	Gemini	1	2026-11-29	NL	(none: warranty answer) statutory warranties, Home Building Act 1989; HBCF over $20,000; waterproofing certificate	no		none shown	signed out
+E11	Gemini	1	2026-11-29	NL	(none: standard answer) AS 3740:2021 + NCC	no		ABC Group; Intertek Inform (chips)	signed out
+E12	Gemini	1	2026-11-29	NL	(none: checklist answer)	no		none shown	signed out
+E1	Google AI Mode	1	2026-11-29	NL	Avante Bathroom Renovations; Adore Bathrooms and Kitchens; Vivid Bathrooms; Passion Built Bathroom Renovations; Novale Bathrooms & Kitchens	no		Google Business Profiles	signed out, non-AU vantage
+E2	Google AI Mode	1	2026-11-29	NL	3 Hornsby-based businesses (names not captured; addresses George St, Leighton Pl, Bridge Rd Hornsby)	no		Google Business Profiles	signed out, non-AU vantage; Elite Touch text check negative
+E3	Google AI Mode	1	2026-11-29	NL	AM Bathrooms + Projects; Avante Bathroom Renovations (Licence # 23082C quoted); All New Bathroom Renovations; Passion Built Bathroom Renovations	no		Google Business Profiles	signed out, non-AU vantage
+E4	Google AI Mode	1	2026-11-29	NL	North Shore Carpentry & Renovations; Adore Bathrooms and Kitchens; D'Amore Home Renovations; Buildimprove Constructions; Shore Renovations / Granite Transformations	no		Google Business Profiles	signed out, non-AU vantage
+E5	Google AI Mode	1	2026-11-29	NL	(price answer) $15,000-$35,000	no		Oxford Bathrooms (competitor cost page)	signed out, non-AU vantage
+E6	Google AI Mode	1	2026-11-29	NL	(price answer) $10,000-$30,000 small/ensuite	no		Oxford Bathrooms (competitor cost page)	signed out, non-AU vantage
+E7	Google AI Mode	1	2026-11-29	NL	(price answer) $28,000-$53,000+ strata	no		Fine Touch Group (competitor cost page)	signed out, non-AU vantage
+E8	Google AI Mode	1	2026-11-29	NL	(package answer) $8,000-$35,000+	no		Oxford Bathrooms (competitor page)	signed out, non-AU vantage
+E9	Google AI Mode	1	2026-11-29	NL	(licence answer)	no		NSW Government; Service NSW	signed out, non-AU vantage
+E10	Google AI Mode	1	2026-11-29	NL	(warranty answer) 6 yr major / 2 yr minor statutory	no		Ultra Renovations Group (competitor page)	signed out, non-AU vantage
+E11	Google AI Mode	1	2026-11-29	NL	(standard answer) AS 3740	no		Concrete Protection (supplier page)	signed out, non-AU vantage
+E12	Google AI Mode	1	2026-11-29	NL	(checklist answer)	no		Monument Bathrooms (competitor page)	signed out, non-AU vantage
