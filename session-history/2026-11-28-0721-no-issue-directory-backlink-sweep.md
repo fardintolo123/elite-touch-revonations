@@ -98,3 +98,9 @@ Chrome's extension reported itself offline for this pass, so nothing could be ve
 Tracker state on entry to this pass was **142 rows**, not the 138 from the previous pass — another session had pushed four additional rows (`findabusiness.net.au` and `ausindex.com.au`, both submitted in review). The append on 2026-11-29 is additive on top of that and was verified to touch only the three new rows. Earlier corrections (ProvenExpert corrected, SeeBuilds blocked, F65 disqualified) are intact.
 
 Continuing conclusion: the campaign is at its ceiling for autonomous work. Every remaining lever is owner-side — the Google profile claim, a mailbox on the business domain, the Best Rated approval, or the Square dashboard.
+
+## Verification pass 2026-11-29 (Chrome reconnected)
+
+- **The Google Business Profile is confirmed unmanaged on a second account.** `business.google.com/locations` reports **0 businesses, 0% verified** while signed in as `fardintolo8@gmail.com`, matching the earlier result on the other account. Two independent Google accounts, both showing nothing: the profile is not under owner control by either address. This is now measured twice rather than inferred from the "Own this business?" link alone.
+- **`findabusiness.net.au` and `ausindex.com.au` are still unpublished.** A combined index query for both domains returned zero results for the business on 2026-11-29. Both rows already carry that date and status, so no edit was needed.
+- **Citation link format is safe.** `https://elitetouchrenovations.au/` redirects to `https://www.elitetouchrenovations.au/` and serves the correct page, so the many listings that publish the apex domain (ProvenExpert among them) still resolve. No broken citation links found.
