@@ -104,3 +104,21 @@ Continuing conclusion: the campaign is at its ceiling for autonomous work. Every
 - **The Google Business Profile is confirmed unmanaged on a second account.** `business.google.com/locations` reports **0 businesses, 0% verified** while signed in as `fardintolo8@gmail.com`, matching the earlier result on the other account. Two independent Google accounts, both showing nothing: the profile is not under owner control by either address. This is now measured twice rather than inferred from the "Own this business?" link alone.
 - **`findabusiness.net.au` and `ausindex.com.au` are still unpublished.** A combined index query for both domains returned zero results for the business on 2026-11-29. Both rows already carry that date and status, so no edit was needed.
 - **Citation link format is safe.** `https://elitetouchrenovations.au/` redirects to `https://www.elitetouchrenovations.au/` and serves the correct page, so the many listings that publish the apex domain (ProvenExpert among them) still resolve. No broken citation links found.
+
+## MAJOR FINDING 2026-11-29 — the owner account controls a DUPLICATE profile
+
+The owner supplied the address that created the Google profile: **`info@elitetouchrenovations.au`**. It is signed into the same Chrome profile, and selecting it exposes everything the two Gmail accounts could not see.
+
+- That account owns **1 business**: *Elite Touch Renovations Pty Ltd*, listed as a **service-area business** covering **Sydney, Manly NSW 2095 and 17 other areas**, with status **Verification required** and the banner *"Verification not successful. To get verified, submit another recording."*
+- Its **Reviews page returns "You have no reviews for this location group"** — so the **20 reviews and 5.0 rating shown publicly belong to a different profile**, the one displaying **86 Elizabeth St, Granville NSW 2142**, which still offers *"Own this business?"* to visitors.
+- Two independent Gmail accounts previously reported 0 businesses, which is exactly what made the owner account invisible: the profile was created under the domain mailbox, not a Gmail.
+
+Working hypothesis, stated as hypothesis rather than fact: the repeated **video-verification failures are caused by the duplicate** — Google rejects or stalls verification for a location that duplicates an existing profile.
+
+Correct sequence from here:
+
+1. **Claim the review-bearing Granville profile** using the `info@` account (a domain email is a strong ownership signal), not the duplicate.
+2. **Then merge or retire the duplicate** through Business Profile support so the review history is not stranded, since reviews cannot simply be moved between profiles.
+3. **Stop spending effort verifying the duplicate** — that is the loop that has already failed more than once.
+
+This also settles the earlier open question. The profile was never "unclaimed by everyone"; it is claimed in one place and the reviews live in another. It also means the `info@` mailbox is live and usable, which unblocks SeeBuilds-style domain-mailbox verification.
