@@ -1,6 +1,7 @@
 ---
 milestone: "Batch: Head-term ownership & rank tracking"
-status: Active — issues created 2026-11-29; owner decision recorded below
+status: Active — #129 and #130 implemented 2026-11-30 (D-200, `ee8784e`, `8d76b5c`, awaiting independent review);
+  #131 complete except its 2026-12-12 re-check; #132 blocked on 4EP #637/#605/#638/#639, all still open
 author: Claude (Opus 5.5), 2026-11-29
 data: the owner's Search Console UI export (28 days, 2026-10-31 → 2026-11-27) plus UI pulls made the same day. Raw
   files are kept off this public repo; the figures the issues need are quoted below.
@@ -56,8 +57,8 @@ directory work in `docs/`.
 
 ## Checklist
 - [x] 1. Homepage owns "bathroom renovations Sydney" + `sameAs` — #129 (implemented 2026-11-30, D-200)
-- [ ] 2. Tier-1 suburb page links — #130
-- [ ] 3. Granville-area volume test — #131
+- [x] 2. Tier-1 suburb page links — #130 (implemented 2026-11-30: 9–11 inlinks, was 2–4)
+- [x] 3. Granville-area volume test — #131 (D-197; the 2026-12-12 apex re-check stays open)
 - [ ] 4. Monthly report + build guard, ported from 4EP — #132
 - [x] Guardrails §3 rows (shared-core:v2) — done 2026-11-29
 - Tracker: #133
