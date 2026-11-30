@@ -1,6 +1,10 @@
 import Link from 'next/link'
 import type { Region, Suburb } from '@/lib/locations'
-import { listableSuburbs, publishedRegions } from '@/lib/locations'
+import {
+  listableSuburbs,
+  publishedRegions,
+  publishedSuburbs,
+} from '@/lib/locations'
 
 const FEATURED_SUBURB_SLUGS: Record<string, string[]> = {
   'hills-district': [
@@ -52,12 +56,60 @@ function featuredSuburbs(region: Region): Suburb[] {
   return preferred.length > 0 ? preferred : suburbs.slice(0, 6)
 }
 
-function listNames(suburbs: Suburb[]): string {
-  const names = suburbs.map((suburb) => suburb.name)
+/**
+ * The "Includes Castle Hill, Baulkham Hills, Kellyville…" line.
+ *
+ * Issue #130 (D-200 batch): a featured suburb that HAS a published Tier-1 page
+ * becomes a link to it; a suburb with no page stays plain text. Before this the
+ * line was plain text everywhere, which is why the six Tier-1 suburb pages sat
+ * on 2–4 in-content inlinks while the gallery projects in the same suburbs had
+ * 12–32 — so Google ranked the gallery page for the suburb search.
+ *
+ * Publication comes from `publishedSuburbs()` (i.e. `service-areas.json`
+ * `pagePublished`), never from this component's own list: Hornsby, Artarmon and
+ * Pymble are featured names with no page (D-195) and must stay unlinked.
+ *
+ * The anchor text is the suburb name; `aria-label` gives the link an
+ * unambiguous accessible name ("Bathroom renovations in Castle Hill") and still
+ * contains the visible text, so WCAG 2.5.3 Label in Name holds.
+ */
+function FeaturedSuburbList({ region }: { region: Region }) {
+  const featured = featuredSuburbs(region)
+  const byPublishedSlug = new Map(
+    publishedSuburbs(region).map((suburb) => [suburb.slug, suburb]),
+  )
 
-  if (names.length <= 1) return names.join('')
+  return (
+    <>
+      {featured.map((suburb, index) => {
+        const published = byPublishedSlug.get(suburb.slug)
+        // Same list punctuation the previous plain-text helper produced.
+        const separator =
+          index === featured.length - 1
+            ? ''
+            : index === featured.length - 2
+              ? ' and '
+              : ', '
 
-  return `${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}`
+        return (
+          <span key={suburb.slug}>
+            {published?.url ? (
+              <Link
+                href={`${published.url}/`}
+                className="et-link"
+                aria-label={`Bathroom renovations in ${suburb.name}`}
+              >
+                {suburb.name}
+              </Link>
+            ) : (
+              suburb.name
+            )}
+            {separator}
+          </span>
+        )
+      })}
+    </>
+  )
 }
 
 export function AreasServedLinks({
@@ -97,7 +149,7 @@ export function AreasServedLinks({
                   {listableSuburbs(region).length} suburbs served
                 </p>
                 <p className="et-body-sm">
-                  Includes {listNames(featuredSuburbs(region))}.
+                  Includes <FeaturedSuburbList region={region} />.
                 </p>
               </div>
             </li>
