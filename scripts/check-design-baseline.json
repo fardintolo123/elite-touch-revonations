@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "reason": "#138 adds the on-photo token (--et-on-photo: #ffffff), the one new literal white, because --et-text-inverse flips to near-black in dark mode over a photo scrim",
+  "reason": "tighten hard-coded-hex to the exact current count, so one new raw hex fails instead of disappearing into stale headroom (#139 acceptance)",
   "patterns": {
     "decorative-gradient": {
       "app/globals.css": 4,
