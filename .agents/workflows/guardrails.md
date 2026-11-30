@@ -1,6 +1,6 @@
 # Guardrails — work intake, recurring work and repeat mistakes
 
-<!-- shared-core:v2 · Sections 1–4 are word-for-word the same in 4ElementsPainting,
+<!-- shared-core:v3 · Sections 1–4 are word-for-word the same in 4ElementsPainting,
      elite-touch-revonations and manawatu-car-removal. Change them in all three repos in the same
      session, or not at all. Section 5 belongs to this repo only. -->
 
@@ -111,6 +111,9 @@ you followed it.
 | One search was claimed by several pages. The 4EP keyword map gave "painters in Newcastle" to the homepage but "house painters" and "Newcastle painters" to the hub, and four ETR pages were titled for "bathroom renovations Sydney". Google rotated them and often showed the weaker page, at positions 27–59 (4EP #637, ETR #129) | One owner page per search cluster. Word order, singular and plural, and "in <place>" forms count as one search. Decide the owner from a query × page pull, then keep its head term out of every other page's title and H1 | A crawl, or `audit:head-terms` / `check:head-terms` where it exists, finds the head term in no other page's title or H1 |
 | The property's average position was read as "our ranking". It mixed guides, national searches and desktop impressions, and fell from about 11 to 17 while the 4EP homepage held its place (2026-11-29) | Judge a ranking per money search: the owner URL, on mobile, in the home country. The property average is context only | Every position quoted in a report or issue names its URL, device and country |
 | One business showed three locations. The 4EP Business Profile, its directory listings, the ABN register and the site schema disagreed (4EP #640) | Name, address, phone and website are one record. Change them on the site, the Business Profile and the citation tracker in the same task | The site schema, the profile and the citation tracker show the same values |
+| A design system existed only in documents. 4EP's `design/tokens.css` was imported nowhere (3 `var(--4ep-` uses in `src/`), so one page carried 10 button and 12 heading styles; Manawatū had two token files until D-53 | A token or component rule counts only when the code reads it and a check fails on a violation | The check fails on a seeded violation |
+| Design issues closed on the builder's own score while the owner still saw weak heroes, footers and text walls (4EP #542–#545 and #612–#615; ETR #73 and #100) | A UI issue closes only on the owner's "approved" reply to a before/after contact sheet, after the rendered-page visual gate passes (`audit:visual` or `check:visual`, 4EP #652) | The approval comment is on the issue, with the gate output |
+| WhatsApp-compressed photos (1,600px at most) were used full-bleed, so heroes looked soft (ETR's 1,125px hero shown 1,440px wide) | A hero or full-bleed photo needs a source at least twice its displayed width (2,400px or more for a 1,440px hero). Otherwise use a framed layout | The visual gate's upscale budget passes |
 
 Two more are written out in every repo already, so follow them where they live: one writer per issue,
 no parallel helper agents and a review before closing (the `## Execution` block rules in `CLAUDE.md`
