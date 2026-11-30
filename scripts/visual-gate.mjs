@@ -97,6 +97,14 @@ function routeKind(route, budgets) {
 /** Scroll the whole page so lazy images and reveal blocks finish before measuring. */
 async function settle(page, height) {
   await page.waitForTimeout(2500)
+  // The site sets `scroll-behavior: smooth`, so a programmatic scroll-to-bottom animates: measuring
+  // while it is still travelling puts mid-page sections inside the "first screen" (#139 found this
+  // counting the enquiry form's buttons as hero actions). Force instant scrolling for the measurement
+  // and restore the page's own behaviour afterwards.
+  await page.evaluate(() => {
+    document.documentElement.dataset.visualGateScroll = '1'
+    document.documentElement.style.scrollBehavior = 'auto'
+  })
   const total = await page.evaluate(() => document.documentElement.scrollHeight)
   for (let y = 0; y < total; y += Math.round(height * 0.7)) {
     await page.evaluate((yy) => window.scrollTo(0, yy), y)
@@ -105,7 +113,10 @@ async function settle(page, height) {
   await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight))
   await page.waitForTimeout(1200)
   await page.evaluate(() => window.scrollTo(0, 0))
-  await page.waitForTimeout(800)
+  await page.waitForTimeout(300)
+  // Wait until the viewport really is at the top before anything is measured or captured.
+  await page.waitForFunction(() => window.scrollY === 0, null, { timeout: 5000 }).catch(() => {})
+  await page.waitForTimeout(500)
 }
 
 /**
@@ -556,6 +567,12 @@ async function main() {
           await page.goto(args.baseUrl.replace(/\/$/, '') + route, { waitUntil: 'domcontentloaded', timeout: 60000 })
           await settle(page, vp.height)
           await page.screenshot({ path: `${base}__fold.jpg`, type: 'jpeg', quality: 72 })
+          // Measure BEFORE the full-page and footer captures: those scroll the page to take their
+          // shot, and measuring afterwards recorded the footer as if it were the first screen.
+          await page.evaluate(() => window.scrollTo(0, 0))
+          await page.waitForFunction(() => window.scrollY === 0, null, { timeout: 5000 }).catch(() => {})
+          await page.waitForTimeout(250)
+          const metrics = await page.evaluate(measurePage)
           if (args.full && vp.id !== '768') await page.screenshot({ path: `${base}__full.jpg`, fullPage: true, type: 'jpeg', quality: 55 })
           const footer = await page.$('footer')
           if (footer && vp.id !== '768') {
@@ -565,7 +582,6 @@ async function main() {
               /* a footer taller than the max texture size is not worth failing the run over */
             }
           }
-          const metrics = await page.evaluate(measurePage)
           results.push({ route, viewport: vp.id, metrics })
           const found = evaluateBudgets(route, vp.id, metrics, budgets)
           failures.push(...found)
