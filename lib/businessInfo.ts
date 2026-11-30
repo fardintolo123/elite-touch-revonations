@@ -322,24 +322,34 @@ export const businessInfo = {
   googleBusinessProfile: {
     url: 'https://share.google/PLJDhhWBCrWAq6GVH',
     /**
-     * Issue #129 / D-200 (2026-11-30): the `sameAs` value for the business
-     * node — the Google ENTITY the short link points at, not the redirector.
+     * Issue #129 / D-200 (2026-11-30): the canonical Google Maps listing, used
+     * as the business node's `sameAs` value instead of the `share.google`
+     * redirector.
      *
-     * Verified 2026-11-30 by following `url` with curl (two redirects, 200).
-     * It lands on a Google Search URL carrying
-     * `kgmid=/g/11w1wjf1yw&q=Elite+Touch+Renovations+Pty+Ltd`, i.e. Google's
-     * Knowledge Graph entity for the business. That id is the stable
-     * identifier, and it is the listing D-197 identified as the public,
-     * unclaimed Granville profile.
+     * How it was verified, 2026-11-30, end to end in a real browser:
+     * 1. Following `url` (curl, 2 redirects, 200) lands on a Google Search URL
+     *    carrying `kgmid=/g/11w1wjf1yw` — Google's Knowledge Graph entity id.
+     * 2. That entity was resolved to its Maps place page in a headless Chrome
+     *    session (Google consent accepted; this machine is served `gl=NL`, so
+     *    the server HTML carries no place data — the browser is required).
+     *    The place URL was
+     *    `https://www.google.com/maps/place/Elite+Touch+Renovations+Pty+Ltd/@-33.8375262,151.0033848,17z/data=!…!1s0x4a61f75db14fb24f:0x5d9448cf39ae7271…16s%2Fg%2F11w1wjf1yw`,
+     *    H1 "Elite Touch Renovations Pty Ltd", address 86 Elizabeth St,
+     *    Granville NSW 2142 — the public, unclaimed Granville listing D-197
+     *    identified, and the same entity the short link points at.
+     * 3. A Maps place URL's `?cid=` is the decimal form of the second hex in
+     *    `!1s0x4a61f75db14fb24f:0x5d9448cf39ae7271`: 0x5d9448cf39ae7271 =
+     *    6743094596943639153.
+     * 4. `https://maps.google.com/?cid=6743094596943639153` was then re-opened
+     *    in the same browser and returned the same place page, same kgmid
+     *    (`16s%2Fg%2F11w1wjf1yw`) and same hex pair.
      *
-     * ⚠️ The `https://maps.google.com/?cid=<CID>` form the issue asked for was
-     * tried first and is NOT used: the redirect exposes no numeric CID, and
-     * Maps' place page is client-rendered (no `cid=` or `0x…:0x…` pair in the
-     * server HTML from this machine). Do not swap in a CID that has not been
-     * read off the live listing — an invented or stale CID would point
-     * `sameAs` at a different business, which is worse than a redirector.
+     * ⚠️ Do not "tidy" this CID, and do not swap in a different listing's. A
+     * wrong CID points `sameAs` at another business. A plain server-side fetch
+     * of the cid URL 302s through Google's consent page; identity needs the
+     * browser check above, not a status code.
      */
-    entityUrl: 'https://www.google.com/search?kgmid=/g/11w1wjf1yw',
+    mapsListingUrl: 'https://maps.google.com/?cid=6743094596943639153',
     /**
      * Issue #45 review-generation prompt. This deliberately uses the known
      * profile URL until the owner supplies a dedicated short review URL.

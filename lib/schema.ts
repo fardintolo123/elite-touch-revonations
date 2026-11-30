@@ -230,8 +230,10 @@ export function buildBusinessNode(): SchemaNode {
       { '@type': 'PropertyValue', name: 'ACN', value: businessInfo.acn },
     ],
     sameAs: [
-      // Issue #129 / D-200: the entity URL, not the `share.google` redirector.
-      businessInfo.googleBusinessProfile.entityUrl,
+      // Issue #129 / D-200: the canonical Maps listing, not the `share.google`
+      // redirector. The CID and how it was verified are documented in
+      // `lib/businessInfo.ts`.
+      businessInfo.googleBusinessProfile.mapsListingUrl,
       ...Object.values(businessInfo.socialProfiles),
     ],
   }

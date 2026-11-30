@@ -64,7 +64,9 @@ export async function generateMetadata({
     path: `/services/${service.slug}/`,
     // `metaTitle` overrides `h1` only where the full "service + Sydney" H1
     // would push the templated `<title>` past 60 chars (issue #21 / M-5) —
-    // currently just laundry-renovations. The H1 itself is unaffected.
+    // currently laundry-renovations and, since D-200, bathroom-renovations
+    // (whose H1 is longer now that the homepage owns the head term). The H1
+    // itself is unaffected.
     title: 'metaTitle' in service ? service.metaTitle : service.h1,
     description: service.summary,
   })
