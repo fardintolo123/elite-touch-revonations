@@ -51,7 +51,19 @@ import { blogPosts } from '@/lib/blog'
 const LAST_CONTENT_PASS = '2026-08-31'
 const SEARCH_GAP_CONTENT_PASS = '2026-09-14'
 const ISSUE_64_CONTENT_PASS = '2026-09-20'
-const AI_PAGE_UPDATED = '2026-11-09'
+/**
+ * Pages whose rendered content genuinely changed on 2026-11-30:
+ *  - `/services/` and `/ai/` — new `<title>`, H1 and (for `/services/`) the
+ *    WebPage schema name, so the head term sits only on the homepage (#129,
+ *    D-200);
+ *  - `/`, `/services/` and `/gallery/` — the shared areas section now links the
+ *    six published Tier-1 suburb pages instead of printing them as text (#130);
+ *  - `/` also received the 2026-11-30 hero change (#138).
+ * Their old dates (2026-09-20 / 2026-11-09) told Google those pages had not
+ * moved, which is exactly the wrong hint for a change that needs a recrawl.
+ * `/contact-us/` is unchanged and keeps its own date.
+ */
+const HEAD_TERM_CONTENT_PASS = '2026-11-30'
 
 const absolute = (path: string) => `${businessInfo.siteUrl}${path}`
 
@@ -69,19 +81,19 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const staticRoutes: MetadataRoute.Sitemap = [
     {
       url: `${base}/`,
-      lastModified: ISSUE_64_CONTENT_PASS,
+      lastModified: HEAD_TERM_CONTENT_PASS,
       changeFrequency: 'monthly',
       priority: 1,
     },
     {
       url: `${base}/ai/`,
-      lastModified: AI_PAGE_UPDATED,
+      lastModified: HEAD_TERM_CONTENT_PASS,
       changeFrequency: 'monthly',
       priority: 0.7,
     },
     {
       url: `${base}/services/`,
-      lastModified: ISSUE_64_CONTENT_PASS,
+      lastModified: HEAD_TERM_CONTENT_PASS,
       changeFrequency: 'monthly',
       priority: 0.9,
     },
@@ -93,7 +105,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${base}/gallery/`,
-      lastModified: ISSUE_64_CONTENT_PASS,
+      lastModified: HEAD_TERM_CONTENT_PASS,
       changeFrequency: 'monthly',
       priority: 0.8,
     },
