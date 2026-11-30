@@ -48,8 +48,11 @@ Two P2s kept as judgement calls, recorded on #129: pre-existing qualified titles
 
 #129 and #130 are **closed as completed**; the tracker body ticks both. The deferred 28-day measurement is carried on the plan, so closing does not drop it.
 
-## Open items and exact next actions
+## Sitemap follow-up (18:30, `330b9cf`)
 
+The owner submitted `sitemap.xml` in Search Console after the deployment. Checking it also found that `/services/` and `/ai/` still advertised 2026-09-20 and 2026-11-09 there, and that `/` and `/gallery/` had not moved either — so the sitemap was telling Google nothing had changed. One dated constant (`2026-11-30`) now covers exactly the five pages whose rendered content changed (home, `/services/`, `/ai/`, `/gallery/`, bathroom hub); every other lastmod is untouched, because inflating dates spends the sitemap's credibility (#23 / M-2). Live values verified after deploy.
+
+## Open items and exact next actions
 1. `sunrise #132` once 4EP #637, #605, #638 and #639 are closed; remember the Search Console "Generative AI features" column (D-198) and the API-vs-TSV owner question.
 2. `sunrise #131` on/after **2026-12-12** for the apex-URL re-pull; the owner's Parramatta service-area answer is still outstanding.
 3. On/after **2026-12-24**, run the two 28-day measurements carried on `plans/head-term-ownership-2026-11.md` (head query, five suburb queries).
