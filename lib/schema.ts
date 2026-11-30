@@ -230,7 +230,8 @@ export function buildBusinessNode(): SchemaNode {
       { '@type': 'PropertyValue', name: 'ACN', value: businessInfo.acn },
     ],
     sameAs: [
-      businessInfo.googleBusinessProfile.url,
+      // Issue #129 / D-200: the entity URL, not the `share.google` redirector.
+      businessInfo.googleBusinessProfile.entityUrl,
       ...Object.values(businessInfo.socialProfiles),
     ],
   }

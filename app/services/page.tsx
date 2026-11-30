@@ -20,12 +20,18 @@ import { NavIcon, serviceIcon } from '@/components/layout/NavIcon'
 
 export const metadata: Metadata = buildMetadata({
   path: '/services/',
-  // Renders as "Bathroom Renovations Across Sydney | Elite Touch Renovations"
-  // via the root layout's title template — 60 chars, carries the service +
-  // "Sydney" that "Our Services" lacked (issue #38 / page-audit P-2). "Across"
-  // keeps it distinct from the /services/bathroom-renovations/ hub title
-  // ("Bathroom Renovations Sydney").
-  title: 'Bathroom Renovations Across Sydney',
+  // D-200 / issue #129 (2026-11-30): this index is NAVIGATIONAL. Until then its
+  // title read "Bathroom Renovations Across Sydney" — a deliberate variant of
+  // the hub title (issue #38 / page-audit P-2) that Google treated as the same
+  // search anyway: it showed this 495-word index at position 55.3 for
+  // "bathroom renovations sydney" while the homepage, the page that owns the
+  // term (owner decision 2026-11-29), did not appear at all.
+  //
+  // The homepage now owns "bathroom renovations Sydney" and its variants. This
+  // page names what it is (an index of four services) and must never carry the
+  // head phrase in its `<title>` or H1 again.
+  // Renders as "Our four renovation services | Elite Touch Renovations" (55).
+  title: 'Our four renovation services',
   description:
     'Bathroom, ensuite, bathroom and laundry, and powder room renovations across Sydney. Fixed-scope written quotes and waterproofing to AS 3740.',
 })
@@ -53,13 +59,13 @@ export default function ServicesPage() {
     <>
       <SchemaGraph
         path="/services/"
-        name="Bathroom Renovations Across Sydney"
+        name="Our four renovation services"
         description="Bathroom, ensuite, bathroom and laundry, and powder room renovations across Sydney. Fixed-scope written quotes and waterproofing to AS 3740."
         breadcrumbs={breadcrumbs}
       />
       <PageHero
         breadcrumbs={breadcrumbs}
-        title="Bathroom renovation services across Sydney."
+        title="Bathroom, ensuite, laundry and powder room renovations."
         leads={[
           'Pick the room that needs work. We plan the layout and scope around it, then put it in writing before work starts.',
         ]}

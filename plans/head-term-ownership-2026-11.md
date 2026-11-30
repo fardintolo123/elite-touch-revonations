@@ -55,7 +55,7 @@ one average. Everything else is already tracked: #128 AI answers, #67 local phot
 directory work in `docs/`.
 
 ## Checklist
-- [ ] 1. Homepage owns "bathroom renovations Sydney" + `sameAs` — #129
+- [x] 1. Homepage owns "bathroom renovations Sydney" + `sameAs` — #129 (implemented 2026-11-30, D-200)
 - [ ] 2. Tier-1 suburb page links — #130
 - [ ] 3. Granville-area volume test — #131
 - [ ] 4. Monthly report + build guard, ported from 4EP — #132

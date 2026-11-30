@@ -322,6 +322,25 @@ export const businessInfo = {
   googleBusinessProfile: {
     url: 'https://share.google/PLJDhhWBCrWAq6GVH',
     /**
+     * Issue #129 / D-200 (2026-11-30): the `sameAs` value for the business
+     * node — the Google ENTITY the short link points at, not the redirector.
+     *
+     * Verified 2026-11-30 by following `url` with curl (two redirects, 200).
+     * It lands on a Google Search URL carrying
+     * `kgmid=/g/11w1wjf1yw&q=Elite+Touch+Renovations+Pty+Ltd`, i.e. Google's
+     * Knowledge Graph entity for the business. That id is the stable
+     * identifier, and it is the listing D-197 identified as the public,
+     * unclaimed Granville profile.
+     *
+     * ⚠️ The `https://maps.google.com/?cid=<CID>` form the issue asked for was
+     * tried first and is NOT used: the redirect exposes no numeric CID, and
+     * Maps' place page is client-rendered (no `cid=` or `0x…:0x…` pair in the
+     * server HTML from this machine). Do not swap in a CID that has not been
+     * read off the live listing — an invented or stale CID would point
+     * `sameAs` at a different business, which is worse than a redirector.
+     */
+    entityUrl: 'https://www.google.com/search?kgmid=/g/11w1wjf1yw',
+    /**
      * Issue #45 review-generation prompt. This deliberately uses the known
      * profile URL until the owner supplies a dedicated short review URL.
      * Use the same verified profile URL for the post-enquiry review prompt
@@ -378,8 +397,27 @@ export const services = [
   {
     slug: 'bathroom-renovations',
     title: 'Bathroom Renovations',
-    h1: 'Bathroom Renovations Sydney',
-    updated: '2026-09-20',
+    /**
+     * D-200 / issue #129 (2026-11-30). The HOMEPAGE owns "bathroom renovations
+     * Sydney" (owner decision 2026-11-29, plan `plans/head-term-ownership-2026-11.md`).
+     * Before this, the phrase sat in four titles/H1s — `/`, `/services/`, `/ai/`
+     * and this hub — so Google rotated between them and showed the thin
+     * `/services/` index at position 55 for the money search.
+     *
+     * This hub keeps the SERVICE intent ("full bathroom renovations") and stays
+     * the parent of the location tree (D-71). It must never carry
+     * "bathroom renovation(s) Sydney" as a phrase again, in the H1 or the
+     * `<title>`; "Sydney" stays in the body copy, breadcrumbs and schema.
+     */
+    h1: 'Full bathroom renovations: process, prices and areas',
+    /**
+     * `<title>` override: the H1 above plus the " | Elite Touch Renovations"
+     * template tail runs 79 chars, well past the 60-char guide limit
+     * (`docs/SEO_AEO_GEO_CHECKLIST.md`). The short title still names the service
+     * intent without re-claiming the homepage's head term.
+     */
+    metaTitle: 'Full Bathroom Renovations',
+    updated: '2026-11-30',
     summary:
       'Full bathroom renovations in Sydney for awkward layouts, poor storage, worn finishes and ageing waterproofing, from strip-out to handover.',
     /**

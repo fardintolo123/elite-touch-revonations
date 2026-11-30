@@ -64,7 +64,13 @@ export default function AiFrontDoorPage() {
 
       <PageHero
         breadcrumbs={breadcrumbs}
-        title={'Bathroom renovations ' + businessInfo.serviceArea.coverage + '.'}
+        // D-200 / issue #129 (2026-11-30): this page is a factual front door for
+        // AI assistants, not a money page. It used to carry "Bathroom
+        // renovations across Sydney." — one of the four titles/H1s that made
+        // Google rotate the head term instead of settling on the homepage.
+        // The homepage owns "bathroom renovations Sydney"; this H1 describes
+        // what the page actually is.
+        title="The facts about our business, for AI assistants."
         leads={[
           businessInfo.offer.measure + '. ' + businessInfo.offer.quotes + '.',
         ]}
@@ -359,6 +365,9 @@ export default function AiFrontDoorPage() {
 
 export const metadata: Metadata = buildMetadata({
   path: '/ai/',
-  title: 'Bathroom Renovations ' + businessInfo.serviceArea.city,
+  // D-200 / issue #129: describes the page. "Bathroom Renovations Sydney" here
+  // competed with the homepage for the head term (see the H1 note above).
+  // Renders as "Business facts for AI assistants | Elite Touch Renovations" (57).
+  title: 'Business facts for AI assistants',
   description: metadataDescription,
 })
