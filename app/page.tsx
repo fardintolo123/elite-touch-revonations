@@ -8,6 +8,7 @@ import { ContactSection } from '@/components/ContactSection'
 import { WorkStrip } from '@/components/WorkStrip'
 import { projects } from '@/lib/projects'
 import { AreasServedLinks } from '@/components/AreasServedLinks'
+import { ProjectPhotoBand } from '@/components/ProjectPhotoBand'
 import { SchemaGraph } from '@/components/SchemaGraph'
 import { GoogleRating } from '@/components/GoogleRating'
 import { HomeEnquiryStarter } from '@/components/EnquiryForm'
@@ -637,6 +638,8 @@ export default function HomePage() {
         intro="We work across Sydney and offer a free on-site measure throughout the metro area. See our work and bathroom renovation details for your area."
         band="canvas"
       />
+
+      <ProjectPhotoBand band="surface" caption="Recent work" />
 
       {/* ---------------- FAQ ---------------- */}
       <section className="et-section et-section--tight et-band-surface">

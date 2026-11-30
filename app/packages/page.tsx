@@ -6,6 +6,7 @@ import { businessInfo } from '@/lib/businessInfo'
 import { buildMetadata } from '@/lib/metadata'
 import { ContactSection } from '@/components/ContactSection'
 import { WorkStrip } from '@/components/WorkStrip'
+import { ProjectPhotoBand } from '@/components/ProjectPhotoBand'
 import { SchemaGraph } from '@/components/SchemaGraph'
 import { projects } from '@/lib/projects'
 import { formatMonthYear } from '@/lib/dateLabels'
@@ -323,6 +324,8 @@ export default function PackagesPage() {
         </div>
       </section>
 
+      <ProjectPhotoBand band="canvas" caption="Recent work" />
+
       <section className="et-section et-band-surface">
         <div className="et-container">
           <div className="et-stack">
@@ -516,6 +519,8 @@ export default function PackagesPage() {
           </p>
         </div>
       </section>
+
+      <ProjectPhotoBand band="surface" caption="Recent work" />
 
       <section className="et-section et-band-surface">
         <div className="et-container">

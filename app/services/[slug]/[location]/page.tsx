@@ -8,6 +8,7 @@ import { hubContentFor } from '@/lib/hubContent'
 import { projects } from '@/lib/projects'
 import { formatReviewBody, reviewByAuthor } from '@/lib/reviews'
 import { ContactSection } from '@/components/ContactSection'
+import { ProjectPhotoBand } from '@/components/ProjectPhotoBand'
 import { SchemaGraph } from '@/components/SchemaGraph'
 import { ExternalLink } from '@/components/ExternalLink'
 import { GoogleRating } from '@/components/GoogleRating'
@@ -581,6 +582,8 @@ export default async function LocationHubPage({
 
       {/* ---- Testimonial. Verbatim from lib/reviews.ts, NOT attributed to the
              region (local-audit §3: no review names a suburb; D-06). ---- */}
+      <ProjectPhotoBand band="canvas" caption="Recent work" />
+
       {testimonial && (
         <section className="et-section et-band-ink">
           <div className="et-container et-stack">
@@ -597,6 +600,8 @@ export default async function LocationHubPage({
           </div>
         </section>
       )}
+
+      <ProjectPhotoBand band="surface" caption="Recent work" />
 
       {/* ---- Suburb list ---- */}
       <section className="et-section et-band-surface">
@@ -631,6 +636,8 @@ export default async function LocationHubPage({
           </ul>
         </div>
       </section>
+
+      <ProjectPhotoBand band="canvas" caption="Recent work" />
 
       <section className="et-section et-band-canvas">
         <div className="et-container et-stack">
@@ -706,7 +713,9 @@ export default async function LocationHubPage({
         </section>
       )}
 
-      {/* ---- What every job includes ---- */}
+      {/* ---- What every job includes ---- */}      <ProjectPhotoBand band="canvas" caption="Recent work" />
+
+
       <section className="et-section et-band-ink">
         <div className="et-container et-stack">
           <h2 className="et-h2 et-measure-tight">

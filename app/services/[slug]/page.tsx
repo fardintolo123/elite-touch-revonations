@@ -8,6 +8,7 @@ import { buildMetadata } from '@/lib/metadata'
 import { featuredReviews, formatReviewBody } from '@/lib/reviews'
 import { ContactSection } from '@/components/ContactSection'
 import { WorkStrip } from '@/components/WorkStrip'
+import { ProjectPhotoBand } from '@/components/ProjectPhotoBand'
 import { PageHero } from '@/components/PageHero'
 import { SchemaGraph } from '@/components/SchemaGraph'
 import { ExternalLink } from '@/components/ExternalLink'
@@ -292,6 +293,8 @@ const workStripFirst = true
       </section>
       )}
 
+      <ProjectPhotoBand band="surface" caption="Recent work" />
+
       {/* #140: the ink band used to hold one two-line quote and nothing else. It now carries a real
           photograph of the project the quote's page is about, so the middle of a service page has a
           room in it and the band is not a black gap. */}
@@ -363,6 +366,8 @@ const workStripFirst = true
           </ul>
         </div>
       </section>
+
+      <ProjectPhotoBand band="canvas" caption="Recent work" />
 
       {faqs && faqs.length > 0 && (
         <section className="et-section et-section--tight et-band-surface">
