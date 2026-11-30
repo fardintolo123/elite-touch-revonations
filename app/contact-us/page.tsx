@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { EnquiryForm } from '@/components/EnquiryForm'
+import { ProjectPhotoBand } from '@/components/ProjectPhotoBand'
 import { businessInfo } from '@/lib/businessInfo'
 import { buildMetadata } from '@/lib/metadata'
 import { SchemaGraph } from '@/components/SchemaGraph'
@@ -83,6 +84,8 @@ export default function ContactPage() {
           <div className="et-grid et-grid-2">
             {/* ---- Contact routes that work today ---- */}
             <div className="et-stack">
+      <ProjectPhotoBand band="surface" caption="Recent work" />
+
               <h2 className="et-h2 et-measure-tight">Call or text us.</h2>
               <p className="et-body et-measure">
                 Our customers often mention quick replies by phone and SMS. If

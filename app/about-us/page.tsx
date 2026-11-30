@@ -5,6 +5,7 @@ import { businessInfo } from '@/lib/businessInfo'
 import { buildMetadata } from '@/lib/metadata'
 import { formatReviewBody, reviewByAuthor, reviews } from '@/lib/reviews'
 import { ContactSection } from '@/components/ContactSection'
+import { ProjectPhotoBand } from '@/components/ProjectPhotoBand'
 import { WorkStrip } from '@/components/WorkStrip'
 import { SchemaGraph } from '@/components/SchemaGraph'
 import { ExternalLink } from '@/components/ExternalLink'
@@ -113,6 +114,8 @@ export default function AboutPage() {
       {/* ---------------- The family ---------------- */}
       <section className="et-section et-band-canvas">
         <div className="et-container et-stack">
+      <ProjectPhotoBand band="surface" caption="Recent work" />
+
           <h2 className="et-h2 et-measure-tight">The Dawood family</h2>
           <p className="et-lead et-measure">
             Customers name us in reviews. The people you meet run your job.
@@ -303,6 +306,8 @@ export default function AboutPage() {
           D-19) and is a CONTRACTUAL claim — state it as written, never
           embellish it, never extend it to third-party fittings.
       */}
+      <ProjectPhotoBand band="surface" caption="Recent work" />
+
       <section className="et-section et-band-canvas">
         <div className="et-container et-stack">
           <h2 className="et-h2 et-measure-tight">

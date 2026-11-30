@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { businessInfo, services } from '@/lib/businessInfo'
 import { buildMetadata } from '@/lib/metadata'
 import { ContactSection } from '@/components/ContactSection'
+import { ProjectPhotoBand } from '@/components/ProjectPhotoBand'
 import { WorkStrip } from '@/components/WorkStrip'
 import { PageHero } from '@/components/PageHero'
 import { SchemaGraph } from '@/components/SchemaGraph'
@@ -76,6 +77,8 @@ export default function ServicesPage() {
 
       <section className="et-section et-band-canvas">
         <div className="et-container">
+      <ProjectPhotoBand band="surface" caption="Recent work" />
+
           <div className="et-grid et-grid-2">
             {services.map((service) => (
               <Link

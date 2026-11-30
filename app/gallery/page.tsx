@@ -5,6 +5,7 @@ import { businessInfo } from '@/lib/businessInfo'
 import { buildMetadata } from '@/lib/metadata'
 import { projects, projectCover } from '@/lib/projects'
 import { ContactSection } from '@/components/ContactSection'
+import { ProjectPhotoBand } from '@/components/ProjectPhotoBand'
 import { SchemaGraph } from '@/components/SchemaGraph'
 import { AreasServedLinks } from '@/components/AreasServedLinks'
 import { Breadcrumbs } from '@/components/Breadcrumbs'
@@ -122,6 +123,8 @@ export default function GalleryPage() {
         </div>
       </section>
 
+      <ProjectPhotoBand band="surface" caption="Recent work" />
+
       <section className="et-section et-band-canvas">
         <div className="et-container et-stack">
           <h2 className="et-h2 et-measure-tight">
@@ -180,6 +183,8 @@ export default function GalleryPage() {
           </div>
         </div>
       </section>
+
+      <ProjectPhotoBand band="canvas" caption="Recent work" />
 
       <AreasServedLinks
         title="Looking for bathroom renovation work near you?"
