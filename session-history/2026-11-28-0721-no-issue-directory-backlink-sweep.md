@@ -122,3 +122,14 @@ Correct sequence from here:
 3. **Stop spending effort verifying the duplicate** — that is the loop that has already failed more than once.
 
 This also settles the earlier open question. The profile was never "unclaimed by everyone"; it is claimed in one place and the reviews live in another. It also means the `info@` mailbox is live and usable, which unblocks SeeBuilds-style domain-mailbox verification.
+
+## Owner instruction 2026-11-30 — skip the Google Business Profile
+
+The owner has explicitly told this campaign to **stop working on the GBP**. Recorded so no later session re-opens it: do not claim, merge, verify or edit the Google profile, and do not raise it again as a next action. The duplicate-profile finding above stands as a record only. Directory and citation work continues independently of it.
+
+Also closed on 2026-11-30, finishing the last two unverified rows:
+
+- **hldirectory.com** — `SKIPPED LOW TRUST/MIXED GEOGRAPHY`. Brands itself "Sydney Local" but its feed mixes Pasadena, Vancouver, Toronto and Dallas listings, uses stock imagery and pushes paid Premium placement.
+- **aussiehvacdirectory.com** — `SKIPPED DUPLICATE ALIAS`. Cross-origin redirect to `aussiebuildersdirectory.com`, which is already tracked with a submission pending.
+
+With those two closed, **all 147 tracked domains have a disposition.** The only remaining autonomous work is re-checking submissions that other sites are sitting on; everything else needs the owner.
