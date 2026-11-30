@@ -1,0 +1,18 @@
+{
+  "note": "One route per page class, plus every route a visual issue touched. This is the 13-route set the 2026-11-29 live audit measured (issue #137). Add a route when a page class appears; do not shrink the list to make the gate pass.",
+  "routes": [
+    "/",
+    "/services/",
+    "/services/bathroom-renovations/",
+    "/services/laundry-renovations/",
+    "/services/bathroom-renovations/inner-west/",
+    "/services/bathroom-renovations/castle-hill/",
+    "/gallery/",
+    "/gallery/randwick-bathroom/",
+    "/packages/",
+    "/about-us/",
+    "/contact-us/",
+    "/blog/",
+    "/blog/bathroom-renovation-cost-sydney/"
+  ]
+}

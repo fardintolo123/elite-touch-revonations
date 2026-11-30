@@ -116,6 +116,13 @@ preferences.
 ## 7. What proves it is right (evidence beyond the agent's opinion)
 
 Required before a design change or audit issue is "done":
+- [ ] **The rendered-page visual gate passes:** `npm run check:visual -- http://localhost:<port>` on a fresh
+      production build measures the affected page classes against `design/visual-budgets.json` and
+      writes `report.json` plus `contact-sheet.html`. Every remaining failure must already be in
+      `design/visual-baseline.json` with the issue that owns it; a new failure is a stop.
+- [ ] **The owner has replied "approved"** to the contact sheet posted on the issue. A builder's own
+      score does not close a UI issue (owner, 2026-11-29 — D-199). The comment carries the first
+      screen at 390 and 1440, the changed sections full-page, and 768 as well for heroes and footers.
 - [ ] **Before and after screenshots** at 390 and 1440, attached to the issue or PR.
 - [ ] **The pattern scan** (§3 signals) finds no counts above the committed baseline:
       `npm run check:design`. To deliberately raise the baseline, use

@@ -793,7 +793,9 @@ what's wrong, what to decide, and exactly what to do next.
 - [ ] **No invented facts** — reviews, prices, locations, project details, credentials.
 - [ ] `DESIGN.md` honoured; no second design system introduced.
 - [ ] **UI work: the rendered page passes `docs/DISTINCTIVE_DESIGN_CHECKLIST.md`.** Section test
-      run, 390 + 1440 screenshots before and after, independent critique with no P0/P1 left.
+      run, 390 + 1440 screenshots before and after, independent critique with no P0/P1 left,
+      `npm run check:visual` green or in the recorded baseline, and the owner's "approved" reply to
+      the posted contact sheet before the issue closes (D-199).
 - [ ] SEO copy present in the served HTML.
 - [ ] **No performance regression** — budgets in `docs/PERFORMANCE_BUDGET.md` met; no new dependency,
       third-party script or `'use client'` added without justification.

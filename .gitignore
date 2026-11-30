@@ -49,3 +49,6 @@ entities.json
 
 # Per-session agent scratch - never track (prevents large-blob history, e.g. a 561MB .tmp zip)
 .tmp/
+
+# Rendered-page visual gate output (report.json, contact sheet, screenshots) - regenerated, never tracked
+/visual-report/

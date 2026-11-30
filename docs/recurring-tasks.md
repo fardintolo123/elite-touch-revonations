@@ -43,6 +43,7 @@ This file is the runbook (#116). The mechanical checks it names are built in #11
 | AI-answer check: rerun the 12 questions from #128 signed out (ChatGPT, Gemini, Google AI Mode, Perplexity if a person ticks its check); skip a quarter that falls under 60 days after the last run | Quarterly | Agent (Claude in the app browser, not DeepSeek) | [2026-11-baseline.md](../plans/ai-answers/2026-11-baseline.md) method | A new dated file in `plans/ai-answers/` |
 | Quarterly SEO freshness review | Quarterly | Agent | [plans/seo-quarterly-review.md](../plans/seo-quarterly-review.md) | A dated section in that plan, then close the cycle issue |
 | Re-check what the last quarter changed against fresh Search Console data | Quarterly | Agent | Same | A keep-or-iterate comment on each closed issue |
+| Rendered-page visual review: `npm run check:visual` across every page class in `design/visual-routes.json`, on a fresh production build | Quarterly | Agent, then Owner | [DISTINCTIVE_DESIGN_CHECKLIST.md](DISTINCTIVE_DESIGN_CHECKLIST.md) §7 and [design/visual-budgets.json](../design/visual-budgets.json) | The contact sheet goes on the quarter's cycle issue; the owner marks anything weak and those findings become one batch |
 | Consolidate `session-history/` when it passes 20 files | When the monthly count says so | Agent | [session-management.md](../.agents/workflows/session-management.md) | #120 |
 
 **Instruction files are capped.** The harness truncates `CLAUDE.md` past 65,536 bytes and Codex caps

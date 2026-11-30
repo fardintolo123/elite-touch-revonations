@@ -148,6 +148,7 @@ or the issues guide), and live data gathered before hand-off (batch mode in `ses
 |---|---|
 | A copy or route change | `npm run check:readability`, then diff its route inventory against `.next/server/app/**.html` (`CLAUDE.md` → Testing Workflow) |
 | A visual or design change | `npm run check:design` and the distinctive design gate (`docs/DISTINCTIVE_DESIGN_CHECKLIST.md` §7) |
+| A new page, template, shared component or photo swap | `npm run check:visual` on the affected page classes, then the owner's "approved" reply to the posted contact sheet (§3 shared-core v3 row; D-199) |
 | A local build | `npm run build --ignore-scripts`, unless the IndexNow `postbuild` hook is what you are testing |
 | An edit to `CLAUDE.md` or `AGENTS.md` | `npm run check:instructions` before and after. `CLAUDE.md` had about 3.4 KB of headroom on 2026-11-29 |
 | A meaningful pattern added, changed or removed | [project-knowledge.md](project-knowledge.md) → `winning-features.md` |
