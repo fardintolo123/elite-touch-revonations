@@ -76,7 +76,7 @@ export default function BlogIndexPage() {
                               {post.title}
                             </Link>
                           </h3>
-                          <p className={`et-body-sm ${styles.articleDescription}`}>{post.description}</p>
+                          <p className={`et-body ${styles.articleDescription}`}>{post.description}</p>
                         </article>
                       </li>
                     ))}

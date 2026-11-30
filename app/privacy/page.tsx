@@ -76,7 +76,7 @@ export default function PrivacyPage() {
       <section className="et-section et-band-canvas">
         <div className="et-container et-container-narrow et-stack">
           <h2 className="et-h2 et-measure-tight">What we collect</h2>
-          <p className="et-body-sm et-measure">
+          <p className="et-body et-measure">
             When you fill in the enquiry form, we ask for:
           </p>
           <ul className="et-checklist">
@@ -95,11 +95,11 @@ export default function PrivacyPage() {
               up to 2 photos of the room, if you choose to attach them
             </li>
           </ul>
-          <p className="et-body-sm et-measure">
+          <p className="et-body et-measure">
             We do not ask for anything else. We do not take payment details on
             this website.
           </p>
-          <p className="et-body-sm et-measure">
+          <p className="et-body et-measure">
             If you email or call us instead, we hold whatever you send us in that
             message or tell us on that call.
           </p>
@@ -109,14 +109,14 @@ export default function PrivacyPage() {
       <section className="et-section et-band-surface">
         <div className="et-container et-container-narrow et-stack">
           <h2 className="et-h2 et-measure-tight">Why we collect it</h2>
-          <p className="et-body-sm et-measure">
+          <p className="et-body et-measure">
             We use your details for one thing: to reply to your enquiry and
             arrange your free on-site measure. Your phone number and email are
             how we reach you. Your suburb tells us where the job is. Your room
             choice and preferred start help us understand what you need. Your
             message and any photos help us come prepared.
           </p>
-          <p className="et-body-sm et-measure">
+          <p className="et-body et-measure">
             We do not use your details for marketing. We do not sell them or rent
             them to anyone.
           </p>
@@ -126,7 +126,7 @@ export default function PrivacyPage() {
       <section className="et-section et-band-canvas">
         <div className="et-container et-container-narrow et-stack">
           <h2 className="et-h2 et-measure-tight">Who else handles it</h2>
-          <p className="et-body-sm et-measure">
+          <p className="et-body et-measure">
             To run the enquiry form we use two other companies. They only handle
             the details you put in the form, and only to do the job we ask them
             to do.
@@ -148,7 +148,7 @@ export default function PrivacyPage() {
               our office can access.
             </li>
           </ul>
-          <p className="et-body-sm et-measure">
+          <p className="et-body et-measure">
             Our website is hosted by{' '}
             <strong>
               <ExternalLink href="https://vercel.com">Vercel</ExternalLink>
@@ -156,7 +156,7 @@ export default function PrivacyPage() {
             , which keeps standard server logs, such as the pages requested and
             the browser type.
           </p>
-          <p className="et-body-sm et-measure">
+          <p className="et-body et-measure">
             We will also share your details if the law requires it.
           </p>
         </div>
@@ -165,13 +165,13 @@ export default function PrivacyPage() {
       <section className="et-section et-band-surface">
         <div className="et-container et-container-narrow et-stack">
           <h2 className="et-h2 et-measure-tight">Analytics and cookies</h2>
-          <p className="et-body-sm et-measure">
+          <p className="et-body et-measure">
             This website uses Google Analytics, loaded through Google Tag
             Manager, to count visits and see which pages people use. It sets
             cookies in your browser and records things like the pages you view,
             roughly where you are, and the type of device you use.
           </p>
-          <p className="et-body-sm et-measure">
+          <p className="et-body et-measure">
             We use this to make the site better. We do not use it to work out who
             you are by name. Your browser settings let you block or delete
             cookies at any time.
@@ -182,7 +182,7 @@ export default function PrivacyPage() {
       <section className="et-section et-band-canvas">
         <div className="et-container et-container-narrow et-stack">
           <h2 className="et-h2 et-measure-tight">How long we keep it</h2>
-          <p className="et-body-sm et-measure">
+          <p className="et-body et-measure">
             We keep enquiry records for as long as we may need them for the job
             and for our normal business records. When we no longer need them, we
             delete them.
@@ -193,7 +193,7 @@ export default function PrivacyPage() {
       <section className="et-section et-band-surface">
         <div className="et-container et-container-narrow et-stack">
           <h2 className="et-h2 et-measure-tight">Your choices</h2>
-          <p className="et-body-sm et-measure">
+          <p className="et-body et-measure">
             You can ask us what details we hold about you. You can ask us to
             correct them, or to delete them. Email{' '}
             <a
@@ -208,7 +208,7 @@ export default function PrivacyPage() {
             </a>{' '}
             and we will sort it out.
           </p>
-          <p className="et-body-sm et-measure">
+          <p className="et-body et-measure">
             You do not have to use the form. You can call or email us instead.
           </p>
         </div>
@@ -217,7 +217,7 @@ export default function PrivacyPage() {
       <section className="et-section et-band-canvas">
         <div className="et-container et-container-narrow et-stack">
           <h2 className="et-h2 et-measure-tight">Changes to this policy</h2>
-          <p className="et-body-sm et-measure">
+          <p className="et-body et-measure">
             If we change how we handle your details, we will update this page and
             change the date at the top.
           </p>
@@ -227,7 +227,7 @@ export default function PrivacyPage() {
       <section className="et-section et-band-surface">
         <div className="et-container et-container-narrow et-stack">
           <h2 className="et-h2 et-measure-tight">Contact us</h2>
-          <p className="et-body-sm et-measure">
+          <p className="et-body et-measure">
             If you have a question about your privacy, or a complaint about how we
             have handled your details, contact us:
           </p>
@@ -254,7 +254,7 @@ export default function PrivacyPage() {
               {businessInfo.address.state} ({businessInfo.address.note})
             </li>
           </ul>
-          <p className="et-body-sm et-measure">
+          <p className="et-body et-measure">
             See also our{' '}
             <Link className="et-link" href="/terms/">
               website terms of use

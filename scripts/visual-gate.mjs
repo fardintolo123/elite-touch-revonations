@@ -44,7 +44,7 @@ const VIEWPORTS = [
 ]
 
 function parseArgs(argv) {
-  const args = { routes: null, out: DEFAULT_OUT, baseline: null, label: 'after', recordBaseline: false, reason: null, viewports: null }
+  const args = { routes: null, out: DEFAULT_OUT, baseline: null, label: 'after', recordBaseline: false, reason: null, viewports: null, full: true }
   const rest = []
   for (let i = 0; i < argv.length; i += 1) {
     const a = argv[i]
@@ -53,6 +53,7 @@ function parseArgs(argv) {
     else if (a === '--baseline') args.baseline = path.resolve(argv[++i])
     else if (a === '--label') args.label = argv[++i]
     else if (a === '--viewports') args.viewports = argv[++i].split(',').map((v) => v.trim()).filter(Boolean)
+    else if (a === '--no-full') args.full = false
     else if (a === '--record-baseline') args.recordBaseline = true
     else if (a === '--reason') args.reason = argv[++i]
     else if (a.startsWith('--')) throw new Error(`Unknown option: ${a}`)
@@ -297,10 +298,32 @@ async function measurePage() {
 
   const footer = document.querySelector('footer')
 
+  // Prose sizes (#139): paragraphs in the page body carry the reading text, so they are what the
+  // 16px floor is measured on. List items are dense UI and are reported through `.et-body-sm`.
+  const proseSizes = {}
+  let proseCount = 0
+  for (const p of document.querySelectorAll('main p')) {
+    if (!visible(p)) continue
+    const text = (p.innerText || '').trim()
+    if (text.length < 80) continue
+    const size = parseFloat(getComputedStyle(p).fontSize)
+    if (!Number.isFinite(size)) continue
+    proseSizes[size] = (proseSizes[size] || 0) + 1
+    proseCount += 1
+  }
+  const proseSizeList = Object.entries(proseSizes).sort((a, b) => Number(a[0]) - Number(b[0]))
+  const proseMin = proseSizeList.length ? Number(proseSizeList[0][0]) : null
+  const proseMode = proseSizeList.length
+    ? Number(proseSizeList.reduce((best, entry) => (entry[1] > best[1] ? entry : best), proseSizeList[0])[0])
+    : null
+
   return {
     title: document.title,
     vw,
     vh,
+    proseMin,
+    proseMode,
+    proseCount,
     pageScreens: +(document.documentElement.scrollHeight / vh).toFixed(2),
     pageWords: words(document.body),
     headerHeight: header ? Math.round(header.getBoundingClientRect().height) : 0,
@@ -368,6 +391,29 @@ function evaluateBudgets(route, viewport, metrics, budgets) {
   const noImageLimit = budgets.noImageRun?.[kind] ?? budgets.noImageRun?.default
   if (viewport === '390' && noImageLimit != null) {
     add('noImageRun', metrics.longestNoImageRun, noImageLimit, 'longest run of screens without an image')
+  }
+
+  // #139: most reading paragraphs must be 16px or larger, and nothing in prose may fall below the
+  // secondary-text floor, so "prose at 16px" is measured rather than assumed.
+  if (budgets.proseMin != null && metrics.proseMode != null && metrics.proseMode < budgets.proseMin) {
+    failures.push({
+      route,
+      viewport,
+      budget: 'proseMin',
+      value: metrics.proseMode,
+      limit: budgets.proseMin,
+      detail: `most common prose size ${metrics.proseMode}px across ${metrics.proseCount} paragraphs (smallest ${metrics.proseMin}px)`,
+    })
+  }
+  if (budgets.proseFloor != null && metrics.proseMin != null && metrics.proseMin < budgets.proseFloor) {
+    failures.push({
+      route,
+      viewport,
+      budget: 'proseFloor',
+      value: metrics.proseMin,
+      limit: budgets.proseFloor,
+      detail: `smallest prose size ${metrics.proseMin}px is below the secondary-text floor`,
+    })
   }
 
   const footerLimit = budgets.footerScreens?.[viewport]
@@ -510,7 +556,7 @@ async function main() {
           await page.goto(args.baseUrl.replace(/\/$/, '') + route, { waitUntil: 'domcontentloaded', timeout: 60000 })
           await settle(page, vp.height)
           await page.screenshot({ path: `${base}__fold.jpg`, type: 'jpeg', quality: 72 })
-          if (vp.id !== '768') await page.screenshot({ path: `${base}__full.jpg`, fullPage: true, type: 'jpeg', quality: 55 })
+          if (args.full && vp.id !== '768') await page.screenshot({ path: `${base}__full.jpg`, fullPage: true, type: 'jpeg', quality: 55 })
           const footer = await page.$('footer')
           if (footer && vp.id !== '768') {
             try {
@@ -524,7 +570,7 @@ async function main() {
           const found = evaluateBudgets(route, vp.id, metrics, budgets)
           failures.push(...found)
           const state = found.length ? `${found.length} over budget` : 'ok'
-          console.log(`${route} @${vp.id}: ${metrics.pageScreens} screens · hero ${metrics.heroScreens} · h1 ${metrics.h1Top} · ${state}`)
+          console.log(`${route} @${vp.id}: ${metrics.pageScreens} screens · hero ${metrics.heroScreens} · h1 ${metrics.h1Top} · prose ${metrics.proseMin}-${metrics.proseMode}px · ${state}`)
         } catch (error) {
           console.error(`${route} @${vp.id}: FAILED TO MEASURE — ${String(error).slice(0, 300)}`)
           failures.push({ route, viewport: vp.id, budget: 'measure', value: 0, limit: 0, detail: String(error).slice(0, 300) })

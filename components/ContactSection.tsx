@@ -1,7 +1,9 @@
 import Link from 'next/link'
+import Image from 'next/image'
 import { EnquiryForm } from '@/components/EnquiryForm'
 import { GoogleRating } from '@/components/GoogleRating'
 import { businessInfo } from '@/lib/businessInfo'
+import { projects } from '@/lib/projects'
 
 /**
  * The enquiry block that appears at the bottom of EVERY page.
@@ -32,11 +34,36 @@ export function ContactSection({
   intro?: string
   showReviewProof?: boolean
 }) {
+  /* One documented project, named with its real suburb in the caption (#140). */
+  const contactProject = projects[0]
+
   return (
     <section className="et-section et-band-canvas" id="enquire">
       <div className="et-container">
         <div className="et-grid et-grid-2 et-grid-align-center">
           <div className="et-stack">
+            {/* #140: this band ends every page and used to be text-only, which left the last two
+                phone screens of the site without a single room in them. It is a documented project
+                photo, captioned with its real suburb — never a stock room standing in for the page. */}
+            <figure style={{ margin: 0 }}>
+              <div className="et-photo-frame">
+                <Image
+                  src={contactProject.images[0].src}
+                  alt={contactProject.images[0].alt}
+                  width={contactProject.images[0].width}
+                  height={contactProject.images[0].height}
+                  sizes="(min-width: 1024px) 520px, 100vw"
+                  loading="lazy"
+                />
+              </div>
+              <figcaption className="et-caption">
+                {contactProject.name} ·{' '}
+                <Link href={`/gallery/${contactProject.slug}/`} className="et-link">
+                  See this project
+                </Link>
+              </figcaption>
+            </figure>
+
             <h2 className="et-h2 et-measure-tight">{title}</h2>
             <p className="et-lead et-measure">
               {intro} It will list what is included, what is not, and the price.
@@ -66,7 +93,7 @@ export function ContactSection({
             </ul>
 
             <p
-              className="et-body-sm"
+              className="et-body"
               style={{ color: 'var(--et-text-secondary)' }}
             >
               Or email{' '}
@@ -82,7 +109,7 @@ export function ContactSection({
           <div className="et-card">
             <h3 className="et-h3" id="enquiry-form" tabIndex={-1}>Tell us about the room</h3>
             <p
-              className="et-body-sm"
+              className="et-body"
               style={{
                 marginTop: 'var(--et-space-3)',
                 marginBottom: 'var(--et-space-8)',
@@ -106,7 +133,7 @@ export function ContactSection({
                 the served HTML on every page, and so the form leaf stays
                 minimal (PROJECT_CONTEXT.md §4.14). */}
             <p
-              className="et-body-sm"
+              className="et-body"
               style={{
                 marginTop: 'var(--et-space-5)',
                 color: 'var(--et-text-secondary)',

@@ -23,7 +23,7 @@ export function PriceStrip() {
           </div>
         ))}
       </dl>
-      <p className="et-body-sm et-price-strip-note">
+      <p className="et-body et-price-strip-note">
         Starting prices, each for the approximate room size shown. Your price is firm after the
         free on-site measure.
       </p>

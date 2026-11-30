@@ -88,7 +88,7 @@ export default function ServicesPage() {
                   {service.title}
                 </h2>
                 <p
-                  className="et-body-sm"
+                  className="et-body"
                   style={{
                     marginTop: 'var(--et-space-3)',
                     color: 'var(--et-text-secondary)',
@@ -97,7 +97,7 @@ export default function ServicesPage() {
                   {CARD_LINES[service.slug] ?? service.summary}
                 </p>
                 <p
-                  className="et-body-sm"
+                  className="et-body"
                   style={{
                     marginTop: 'var(--et-space-5)',
                     color: 'var(--et-text-accent)',

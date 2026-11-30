@@ -87,7 +87,7 @@ export function LocationHero({
         {rating}
 
         {(caption || project) && (
-          <p className="et-body-sm et-location-hero-credit">
+          <p className="et-body et-location-hero-credit">
             {caption}
             {caption && project ? ' · ' : null}
             {project && (

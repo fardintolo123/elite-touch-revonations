@@ -82,7 +82,7 @@ export default function AboutPage() {
                 See the {heroProject.name}
               </Link>
             </div>
-            <div className="et-stack">
+            <div className="et-stack et-hero-copy">
               <h1 className="et-h1 et-measure-tight">
                 A Sydney family business that only renovates wet areas.
               </h1>
@@ -117,7 +117,7 @@ export default function AboutPage() {
           <p className="et-lead et-measure">
             Customers name us in reviews. The people you meet run your job.
           </p>
-          <p className="et-body-sm et-measure">
+          <p className="et-body et-measure">
             We work on homes and commercial projects. Most of our work is
             family homes.
           </p>
@@ -137,7 +137,7 @@ export default function AboutPage() {
                   style={{ marginInlineStart: 0, marginTop: 'var(--et-space-2)' }}
                 >
                   <p className="et-caption">{person.role}</p>
-                  <p className="et-body-sm et-measure">{person.detail}</p>
+                  <p className="et-body et-measure">{person.detail}</p>
                 </dd>
               </div>
             ))}
@@ -208,7 +208,7 @@ export default function AboutPage() {
               <h3 className="et-h3 et-measure-tight">
                 Licences, insurance and protections
               </h3>
-              <p className="et-body-sm et-measure">
+              <p className="et-body et-measure">
                 The law and the{' '}
                 <ExternalLink href={businessInfo.authorities.nccWetAreas}>
                   National Construction Code
@@ -289,7 +289,7 @@ export default function AboutPage() {
                       standard.code
                     )}
                   </h4>
-                  <p className="et-body-sm et-measure">{standard.what}</p>
+                  <p className="et-body et-measure">{standard.what}</p>
                 </li>
               ))}
             </ul>

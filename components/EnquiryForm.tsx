@@ -328,7 +328,7 @@ export function EnquiryForm() {
       <div className={styles.progress} hidden={!enhanced}>
         <div className={styles.progressHead}>
           <p className="et-label">Step {step} of {TOTAL_STEPS}</p>
-          <p className="et-body-sm" style={{ color: 'var(--et-text-secondary)' }}>
+          <p className="et-body" style={{ color: 'var(--et-text-secondary)' }}>
             Name, phone and email only
           </p>
         </div>
@@ -400,7 +400,7 @@ export function EnquiryForm() {
         {state.errors?.name && (
           <p
             id="name-error"
-            className="et-body-sm"
+            className="et-body"
             style={{
               color: 'var(--et-danger)',
               marginTop: 'var(--et-space-2)',
@@ -429,7 +429,7 @@ export function EnquiryForm() {
         {state.errors?.phone && (
           <p
             id="phone-error"
-            className="et-body-sm"
+            className="et-body"
             style={{
               color: 'var(--et-danger)',
               marginTop: 'var(--et-space-2)',
@@ -465,7 +465,7 @@ export function EnquiryForm() {
         {state.errors?.email && (
           <p
             id="email-error"
-            className="et-body-sm"
+            className="et-body"
             style={{
               color: 'var(--et-danger)',
               marginTop: 'var(--et-space-2)',
@@ -551,7 +551,7 @@ export function EnquiryForm() {
             />
             {photoNotice && (
               <p
-                className="et-body-sm"
+                className="et-body"
                 style={{
                   marginTop: 'var(--et-space-2)',
                   color: 'var(--et-text-secondary)',

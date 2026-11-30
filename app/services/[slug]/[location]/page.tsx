@@ -144,7 +144,7 @@ function SuburbLocationPage({
               (project ? [project.story ?? project.blurb] : [description])
             }
           />
-          <p className="et-body-sm">
+          <p className="et-body">
             <Link href="/packages/" className="et-link">
               Compare the Basic, Standard and Premium packages
             </Link>
@@ -201,13 +201,13 @@ function SuburbLocationPage({
                   />
                 ))}
                 {proofProject && (
-                  <p className="et-body-sm">
+                  <p className="et-body">
                     <Link href={`/gallery/${proofProject.slug}/`} className="et-link">
                       View the {proofProject.suburb} bathroom project
                     </Link>
                   </p>
                 )}
-                <p className="et-body-sm">
+                <p className="et-body">
                   <Link href={`${region.hubUrl}/`} className="et-link">
                     See bathroom renovation coverage across the {region.name}
                   </Link>
@@ -238,7 +238,7 @@ function SuburbLocationPage({
               NSW Builder Licence {businessInfo.builderLicence}
             </li>
           </ul>
-          <p className="et-body-sm">
+          <p className="et-body">
             <Link href={`${region.hubUrl}/`} className="et-link">
               See bathroom renovation work across the {region.name}
             </Link>
@@ -267,7 +267,7 @@ function SuburbLocationPage({
                     {item.question}
                   </summary>
                   <p
-                    className="et-body-sm"
+                    className="et-body"
                     style={{
                       marginTop: 'var(--et-space-4)',
                       color: 'var(--et-text-secondary)',
@@ -479,10 +479,10 @@ export default async function LocationHubPage({
               What a bathroom renovation in {regionAreaLabel(publishedRegion)} costs and involves
             </h2>
             <AnswerBlock html prices paragraphs={hub.answer} />
-            <p className="et-body-sm" style={{ color: 'var(--et-text-secondary)' }}>
+            <p className="et-body" style={{ color: 'var(--et-text-secondary)' }}>
               Reviewed {reviewedMonth}
             </p>
-            <p className="et-body-sm">
+            <p className="et-body">
               <Link href="/packages/" className="et-link">
                 See what the Basic, Standard and Premium packages include
               </Link>
@@ -519,7 +519,7 @@ export default async function LocationHubPage({
                 </Link>
                 <figcaption className="et-stack">
                   <span className="et-badge-suburb">{featureProject.suburb}</span>
-                  <p className="et-body-sm">
+                  <p className="et-body">
                     <Link href={`/gallery/${featureProject.slug}/`} className="et-link">
                       {featureProject.name}
                     </Link>
@@ -567,7 +567,7 @@ export default async function LocationHubPage({
                       <h3 className="et-h4" style={{ marginTop: 'var(--et-space-3)' }}>
                         {project.name}
                       </h3>
-                      <p className="et-body-sm" style={{ marginTop: 'var(--et-space-3)', color: 'var(--et-text-secondary)' }}>
+                      <p className="et-body" style={{ marginTop: 'var(--et-space-3)', color: 'var(--et-text-secondary)' }}>
                         {project.blurb}
                       </p>
                     </Link>
@@ -691,7 +691,7 @@ export default async function LocationHubPage({
                     {item.question}
                   </summary>
                   <p
-                    className="et-body-sm"
+                    className="et-body"
                     style={{
                       marginTop: 'var(--et-space-4)',
                       color: 'var(--et-text-secondary)',

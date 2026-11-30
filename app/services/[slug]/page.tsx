@@ -1,5 +1,6 @@
 import { AnswerBlock } from '@/components/AnswerBlock'
 import type { Metadata } from 'next'
+import Image from 'next/image'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { businessInfo, services } from '@/lib/businessInfo'
@@ -144,7 +145,9 @@ export default async function ServicePage({
      evidenced hero photo (bathroom, ensuite) the work strip now follows the opening
      answer. Laundry and powder-room have no photographed jobs of their own (D-83/D-06),
      so they keep the strip at the end rather than imply proof of that work up top. */
-  const workStripFirst = Boolean(heroProject)
+  /* #140: the photo row always follows the opening band, so the middle of a service page is never
+   four phone screens of text. */
+const workStripFirst = true
   const workStrip = (
     <WorkStrip
       title="Bathrooms we have finished"
@@ -191,7 +194,7 @@ export default async function ServicePage({
       />
 
       {about && (
-        <section className="et-section et-band-surface">
+        <section className="et-section et-section--feature et-band-surface">
           <div className="et-container et-stack">
             <h2 className="et-h2 et-measure-tight">{about.heading}</h2>
             {/* The price strip is only for the two services whose copy already quotes
@@ -220,7 +223,7 @@ export default async function ServicePage({
                 tile coverage change by tier; the sequence and written
                 responsibility for the work do not.
               </p>
-              <p className="et-body-sm">
+              <p className="et-body">
                 <Link href="/packages/" className="et-link">
                   See how the packages differ
                 </Link>
@@ -252,7 +255,7 @@ export default async function ServicePage({
           shorten them to sound more competitive. Hidden when the service
           record carries its own non-single-bathroom timeline. */}
       {showBuildDurations && (
-      <section className="et-section et-band-surface">
+      <section className="et-section et-section--tight et-band-surface">
         <div className="et-container et-stack">
           <h2 className="et-h2 et-measure-tight">
             How long you will have us in the house.
@@ -289,16 +292,42 @@ export default async function ServicePage({
       </section>
       )}
 
-      <section className="et-section et-band-ink">
-        <div className="et-container et-stack">
-          <figure style={{ margin: 0 }}>
-            <blockquote className="et-quote">
-              <p>{formatReviewBody(review.body)}</p>
-            </blockquote>
-            <figcaption className="et-quote-author">
-              By {review.author}
-            </figcaption>
-          </figure>
+      {/* #140: the ink band used to hold one two-line quote and nothing else. It now carries a real
+          photograph of the project the quote's page is about, so the middle of a service page has a
+          room in it and the band is not a black gap. */}
+      <section className="et-section et-section--feature et-band-ink">
+        <div className="et-container">
+          <div className="et-grid et-grid-2 et-grid-align-center">
+            <figure style={{ margin: 0 }}>
+              <blockquote className="et-quote">
+                <p>{formatReviewBody(review.body)}</p>
+              </blockquote>
+              <figcaption className="et-quote-author">
+                By {review.author}
+              </figcaption>
+            </figure>
+
+            {heroProject && heroProject.images[1] && (
+              <figure style={{ margin: 0 }}>
+                <div className="et-photo-frame">
+                  <Image
+                    src={heroProject.images[1].src}
+                    alt={heroProject.images[1].alt}
+                    width={heroProject.images[1].width}
+                    height={heroProject.images[1].height}
+                    sizes="(min-width: 1024px) 520px, 100vw"
+                    loading="lazy"
+                  />
+                </div>
+                <figcaption className="et-caption">
+                  {heroProject.name} ·{' '}
+                  <Link href={`/gallery/${heroProject.slug}/`} className="et-link">
+                    See this project
+                  </Link>
+                </figcaption>
+              </figure>
+            )}
+          </div>
         </div>
       </section>
 
@@ -321,7 +350,7 @@ export default async function ServicePage({
                   {item.title}
                 </Link>
                 <p
-                  className="et-body-sm"
+                  className="et-body"
                   style={{
                     marginTop: 'var(--et-space-2)',
                     color: 'var(--et-text-secondary)',
@@ -336,7 +365,7 @@ export default async function ServicePage({
       </section>
 
       {faqs && faqs.length > 0 && (
-        <section className="et-section et-band-surface">
+        <section className="et-section et-section--tight et-band-surface">
           <div className="et-container">
             <div className="et-stack">
               <h2 className="et-h2 et-measure-tight">

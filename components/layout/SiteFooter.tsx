@@ -36,14 +36,14 @@ export function SiteFooter() {
               height={320}
               loading="lazy"
             />
-            <p className="et-body-sm" style={{ color: 'var(--et-text-inverse)' }}>
+            <p className="et-body" style={{ color: 'var(--et-text-inverse)' }}>
               Family-run bathroom renovations across Sydney since{' '}
               {businessInfo.foundedYear}. Fixed-scope written quotes, a free
               on-site measure, and a{' '}
               {businessInfo.workmanshipWarrantyYears}-year workmanship warranty.
             </p>
             <p
-              className="et-body-sm"
+              className="et-body"
               style={{ color: '#e6edf7', marginTop: 'var(--et-space-4)' }}
             >
               We plant one tree for every project we complete, through{' '}

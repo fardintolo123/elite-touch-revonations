@@ -69,7 +69,7 @@ export function WorkStrip({
           ))}
         </div>
 
-        <p className="et-body-sm" style={{ marginTop: 'var(--et-space-6)' }}>
+        <p className="et-body" style={{ marginTop: 'var(--et-space-6)' }}>
           <Link href="/gallery/" className="et-link">
             See all our projects
           </Link>

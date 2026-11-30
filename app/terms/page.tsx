@@ -66,7 +66,7 @@ export default function TermsPage() {
       <section className="et-section et-band-canvas">
         <div className="et-container et-container-narrow et-stack">
           <h2 className="et-h2 et-measure-tight">Using this site</h2>
-          <p className="et-body-sm et-measure">
+          <p className="et-body et-measure">
             You are welcome to read this site and to share links to it. The text,
             photos and page designs on it belong to{' '}
             {businessInfo.legalName}, or are used with permission. Please do not
@@ -78,13 +78,13 @@ export default function TermsPage() {
       <section className="et-section et-band-surface">
         <div className="et-container et-container-narrow et-stack">
           <h2 className="et-h2 et-measure-tight">Prices and information</h2>
-          <p className="et-body-sm et-measure">
+          <p className="et-body et-measure">
             The package prices on this site are starting prices. Each one is tied
             to a bathroom of a stated size. They are a guide, not a quote and not
             an offer. Your price is fixed in writing after a free on-site
             measure, in the building contract.
           </p>
-          <p className="et-body-sm et-measure">
+          <p className="et-body et-measure">
             We work to keep the site accurate, but we cannot promise that every
             page is complete and current at all times. If a detail matters to
             your decision, check it with us first. See our{' '}
@@ -99,7 +99,7 @@ export default function TermsPage() {
       <section className="et-section et-band-canvas">
         <div className="et-container et-container-narrow et-stack">
           <h2 className="et-h2 et-measure-tight">Our project photos</h2>
-          <p className="et-body-sm et-measure">
+          <p className="et-body et-measure">
             The photos of finished bathrooms are our own projects, shown with the
             customer&rsquo;s consent. They show work we have done. They are not a
             promise that your bathroom will look the same - every job is quoted
@@ -111,7 +111,7 @@ export default function TermsPage() {
       <section className="et-section et-band-surface">
         <div className="et-container et-container-narrow et-stack">
           <h2 className="et-h2 et-measure-tight">Links to other sites</h2>
-          <p className="et-body-sm et-measure">
+          <p className="et-body et-measure">
             Some pages link to other websites, such as NSW Fair Trading or the
             National Construction Code. We link them because they are useful and
             let you check our claims. We do not control those sites and we are
@@ -123,7 +123,7 @@ export default function TermsPage() {
       <section className="et-section et-band-canvas">
         <div className="et-container et-container-narrow et-stack">
           <h2 className="et-h2 et-measure-tight">Which law applies</h2>
-          <p className="et-body-sm et-measure">
+          <p className="et-body et-measure">
             This site is run from New South Wales, Australia. These terms are
             governed by the laws of New South Wales.
           </p>
@@ -155,7 +155,7 @@ export default function TermsPage() {
               </a>
             </li>
           </ul>
-          <p className="et-body-sm et-measure">
+          <p className="et-body et-measure">
             See also our{' '}
             <Link className="et-link" href="/privacy/">
               privacy policy

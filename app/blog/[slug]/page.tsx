@@ -112,7 +112,7 @@ export default async function BlogPostPage({
                         </tbody>
                       </table>
                     </div>
-                    <p className="et-body-sm">{post.quickAnswer.note}</p>
+                    <p className="et-body">{post.quickAnswer.note}</p>
                     <p>
                       <Link href={post.quickAnswer.cta.href} className="et-btn et-btn-primary et-btn-md">
                         {post.quickAnswer.cta.label}
@@ -147,13 +147,13 @@ export default async function BlogPostPage({
                 */}
                 <section className={styles.postByline} aria-labelledby="post-publisher">
                   <h2 id="post-publisher" className="et-h4">Who writes these guides</h2>
-                  <p className="et-body-sm">
+                  <p className="et-body">
                     {`${businessInfo.name} is a family business in Sydney. Four of the Dawood family run it: Omar, Adam, Farah and Mohammed. We only work on bathrooms, ensuites, powder rooms and laundries.`}
                   </p>
-                  <p className="et-body-sm">
+                  <p className="et-body">
                     {`Omar holds NSW Builder Licence ${businessInfo.builderLicence}. Adam is a licensed tiler with more than 25 years on site. Farah plans the layout and the finishes. Mohammed helps run the job.`}
                   </p>
-                  <p className="et-body-sm">
+                  <p className="et-body">
                     {`We write these guides from the work we do. First published ${formatDayMonthYear(post.published)}.${post.updated ? ` Last revised ${formatDayMonthYear(post.updated)}.` : ''} `}
                     <Link href="/about-us/" className="et-link">Meet the team</Link>
                     {' or call us on '}

@@ -151,8 +151,8 @@ The reference collapses H1/H2/H3 to 50/50/46, which gives no hierarchy. Rebuilt 
 | `h3` | 22 → 28px | 600 | 1.3 | -0.005em | Sub-section, card title |
 | `h4` | 18 → 22px | 600 | 1.35 | 0 | Small card title, list heading |
 | `lead` | 17 → 20px | 400 | 1.55 | 0 | Section intro paragraph |
-| `body` | 16px | 400 | 1.5 | 0 | Default |
-| `body-sm` | 14px | 400 | 1.55 | 0 | Dense UI, captions |
+| `body` | 16px | 400 | 1.6 | 0 | Default, and the floor for reading prose (#139) |
+| `body-sm` | 15px | 400 | 1.55 | 0 | Dense UI, secondary text — never a paragraph people read |
 | `caption` | 13px | 500 | 1.4 | 0.01em | Metadata, labels |
 | `eyebrow` | 12px | 600 | 1.2 | 0.12em, uppercase | Section kicker chips |
 | `button` | 15 → 16px | 600 | 1 | 0.01em | Button label |
@@ -192,6 +192,15 @@ The reference stops at 40; steps above are our extension for section rhythm. Bel
 | `space-30` | 120px | Section padding (desktop) |
 | `space-40` | 160px | Hero and major band padding (desktop) |
 
+**Section rhythm by role (#139).** One gap for every section is what makes a page read as a template.
+Pick a role per section and let neighbouring sections differ:
+
+| Role | Class | Desktop | Tablet | Mobile | Use |
+|---|---|---|---|---|---|
+| Feature | `.et-section--feature` | 120px | 96px | 80px | The band that carries the page's main proof or photo |
+| Body | `.et-section` (default) | 96px | 80px | 64px | Ordinary content bands |
+| Tight | `.et-section--tight` | 56px | 56px | 48px | A closing strip, a link row, an FAQ block that ends the page |
+
 ### 4.2 Container & grid
 
 | Token | Value |
@@ -224,7 +233,7 @@ The page is composed from these bands, alternated:
 
 | Band | Background | Content pattern |
 |---|---|---|
-| **Hero** | Full-bleed image + ink scrim | Display headline (left, bottom-aligned), supporting line, primary pill CTA, floating white info card overhanging the image edge |
+| **Hero** | Full-bleed image + ink scrim | Display headline (left, **top-aligned** so the H1 starts within 220px of the viewport top — #139), supporting line, primary pill CTA, floating white info card overhanging the image edge |
 | **Trust strip** | `canvas` | `eyebrow` label centered + row of grayscale logos, `space-16` vertical |
 | **Accent band** | `magenta-50` / `surface-accent` | One restrained blush band to distinguish a high-value section; use sparingly and keep text at the standard ink contrast |
 | **Split feature** | `surface` | 50/50 — copy + checklist on one side, rounded image on the other, alternating side each instance |

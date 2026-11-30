@@ -321,7 +321,7 @@ export function XRayLens({ pair }: { pair: BeforeAfterPair }) {
         >
           {showBefore ? 'Show the finished bathroom' : 'Show the whole before photo'}
         </button>
-        <p className="et-body-sm" aria-live="polite" style={{ color: 'var(--et-text-secondary)' }}>
+        <p className="et-body" aria-live="polite" style={{ color: 'var(--et-text-secondary)' }}>
           {showBefore
             ? 'The whole before photo, as supplied.'
             : 'Move the circle, or use the button, to see the window as we found it.'}

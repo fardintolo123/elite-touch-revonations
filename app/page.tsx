@@ -234,6 +234,14 @@ const theRocks = projectBySlug('the-rocks-bathroom')!
 const servicesProject = projectBySlug('hornsby-ensuite')!
 const servicesImage = servicesProject.images[0]
 
+/* #140: a third documented project for the "three questions" panel. Castle Hill is a real,
+   suburb-attributed renovation in lib/projects.ts; nothing here implies a project we cannot show. */
+const concernsProject = projectBySlug('castle-hill-bathroom')!
+
+/* #140: a fourth documented project for the proof band. */
+const proofProject = projectBySlug('randwick-bathroom')!
+const concernsImage = concernsProject.images[0]
+
 export default function HomePage() {
   /* The hero no longer carries a review card (D-174); the first featured review
      is skipped so the section below keeps showing the same one as before. */
@@ -328,7 +336,7 @@ export default function HomePage() {
       {/* ---------------- Then / now ----------------
           The one genuine before/after pair whose window wall lines up (D-160).
           The copy and facts are server HTML; only the lens is a client island. */}
-      <section className="et-section et-band-canvas" aria-labelledby="then-now-heading">
+      <section className="et-section et-section--feature et-band-canvas" aria-labelledby="then-now-heading">
         <div className="et-container">
           <div className={styles.thenNow}>
             <div className={`et-stack ${styles.thenNowCopy}`}>
@@ -371,13 +379,13 @@ export default function HomePage() {
                 </div>
               </dl>
               {theRocks.priceRange && (
-                <p className="et-body-sm et-measure" style={{ color: 'var(--et-text-secondary)' }}>
+                <p className="et-body et-measure" style={{ color: 'var(--et-text-secondary)' }}>
                   This was the budget for this completed project. Your price is
                   firm after a free on-site measure and is set out in a
                   fixed-scope written quote.
                 </p>
               )}
-              <p className="et-body-sm">
+              <p className="et-body">
                 <Link href={`/gallery/${theRocks.slug}/`} className="et-link">
                   See all photos of this bathroom
                 </Link>
@@ -387,32 +395,57 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ---------------- Top concerns ---------------- */}
+      {/* ---------------- Top concerns ----------------
+          #140: this was a full-width pink band holding three columns of small text. It is now a
+          two-column panel with a documented project photo, so the band carries proof instead of
+          empty colour and the page never runs a long stretch without a room in it. */}
       <section className="et-section et-band-accent">
-        <div className="et-container et-stack">
-          <h2 className="et-h2 et-measure-tight">
-            The three questions we put in writing.
-          </h2>
-          <p className="et-lead et-measure">
-            Scope, waterproofing and timing should be clear before the bathroom
-            comes out, not explained after the job begins.
-          </p>
+        <div className="et-container">
+          <div className={styles.concerns}>
+            <div className="et-stack">
+              <h2 className="et-h2 et-measure-tight">
+                The three questions we put in writing.
+              </h2>
+              <p className="et-lead et-measure">
+                Scope, waterproofing and timing should be clear before the bathroom
+                comes out, not explained after the job begins.
+              </p>
 
-          <dl className="et-assurance-list">
-            {TOP_CONCERNS.map((concern) => (
-              <div key={concern.question} className="et-assurance-item">
-                <dt className="et-h4">{concern.question}</dt>
-                <dd className="et-body-sm">{concern.answer}</dd>
+              <dl className="et-assurance-list">
+                {TOP_CONCERNS.map((concern) => (
+                  <div key={concern.question} className="et-assurance-item">
+                    <dt className="et-h4">{concern.question}</dt>
+                    <dd className="et-body-sm">{concern.answer}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+
+            <figure className={styles.concernsPhoto}>
+              <div className="et-image-fade" data-fade="left">
+                <Image
+                  src={concernsImage.src}
+                  alt={concernsImage.alt}
+                  width={concernsImage.width}
+                  height={concernsImage.height}
+                  sizes="(min-width: 1280px) 520px, (min-width: 1024px) 42vw, 100vw"
+                />
               </div>
-            ))}
-          </dl>
+              <figcaption className={styles.caption}>
+                {concernsProject.name} ·{' '}
+                <Link href={`/gallery/${concernsProject.slug}/`} className="et-link">
+                  See this project
+                </Link>
+              </figcaption>
+            </figure>
+          </div>
         </div>
       </section>
 
       {/* ---------------- Services ----------------
           A real photo beside a ruled list: the services are links, so each row
           is clickable, but they are rows, not four look-alike cards (F6). */}
-      <section className="et-section et-band-surface">
+      <section className="et-section et-section--feature et-band-surface">
         <div className="et-container">
           <div className={styles.services}>
             <figure className={styles.servicesPhoto}>
@@ -450,7 +483,7 @@ export default function HomePage() {
                   <li key={service.slug}>
                     <Link href={`/services/${service.slug}/`} className={styles.serviceRow}>
                       <h3 className="et-h4">{service.title}</h3>
-                      <p className="et-body-sm">{service.summary}</p>
+                      <p className="et-body">{service.summary}</p>
                       <span className={styles.serviceArrow} aria-hidden="true">
                         →
                       </span>
@@ -487,7 +520,7 @@ export default function HomePage() {
                   <div>
                     <h3 className="et-h4">{item.title}</h3>
                     <p
-                      className="et-body-sm et-measure"
+                      className="et-body et-measure"
                       style={{
                         marginTop: 'var(--et-space-2)',
                         color: 'var(--et-text-secondary)',
@@ -526,16 +559,39 @@ export default function HomePage() {
       />
 
       {/* ---------------- Proof ---------------- */}
-      <section className="et-section et-band-ink">
+      <section className="et-section et-section--feature et-band-ink">
         <div className="et-container et-stack">
-          <h2 className="et-h2 et-measure-tight">
-            What customers notice while we are in the house.
-          </h2>
-          <p className="et-lead et-measure">
-            Customers often mention clear updates, care in the home and
-            attention to detail. They are the parts of the job you actually
-            live through.
-          </p>
+          <div className="et-grid et-grid-2 et-grid-align-center">
+            <div className="et-stack">
+            <h2 className="et-h2 et-measure-tight">
+              What customers notice while we are in the house.
+            </h2>
+            <p className="et-lead et-measure">
+              Customers often mention clear updates, care in the home and
+              attention to detail. They are the parts of the job you actually
+              live through.
+            </p>
+
+            </div>
+            <figure style={{ margin: 0 }}>
+              <div className="et-photo-frame">
+                <Image
+                  src={proofProject.images[0].src}
+                  alt={proofProject.images[0].alt}
+                  width={proofProject.images[0].width}
+                  height={proofProject.images[0].height}
+                  sizes="(min-width: 1024px) 520px, 100vw"
+                  loading="lazy"
+                />
+              </div>
+              <figcaption className="et-caption">
+                {proofProject.name} ·{" "}
+                <Link href={`/gallery/${proofProject.slug}/`} className="et-link">
+                  See this project
+                </Link>
+              </figcaption>
+            </figure>
+          </div>
 
           <div
             className="et-grid et-grid-2"
@@ -583,7 +639,7 @@ export default function HomePage() {
       />
 
       {/* ---------------- FAQ ---------------- */}
-      <section className="et-section et-band-surface">
+      <section className="et-section et-section--tight et-band-surface">
         <div className="et-container">
           <h2 className="et-h2 et-measure-tight">
             Frequently asked questions about bathroom renovations in Sydney
@@ -597,7 +653,7 @@ export default function HomePage() {
                   {item.question}
                 </summary>
                 <p
-                  className="et-body-sm"
+                  className="et-body"
                   style={{
                     marginTop: 'var(--et-space-4)',
                     color: 'var(--et-text-secondary)',
@@ -607,7 +663,7 @@ export default function HomePage() {
                 </p>
                 {item.link && (
                   <p
-                    className="et-body-sm"
+                    className="et-body"
                     style={{ marginTop: 'var(--et-space-3)' }}
                   >
                     <Link href={item.link.href} className="et-link">

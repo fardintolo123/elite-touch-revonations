@@ -117,11 +117,14 @@ export function AreasServedLinks({
   intro = 'These area pages show where we have real photographed work and a page worth publishing.',
   band = 'canvas',
   excludeSlug,
+  tight = false,
 }: {
   title?: string
   intro?: string
   band?: 'canvas' | 'surface'
   excludeSlug?: string
+  /** #140: a closing link list, not a full band. */
+  tight?: boolean
 }) {
   const regions = publishedRegions().filter(
     (region) => region.slug !== excludeSlug,
@@ -130,7 +133,7 @@ export function AreasServedLinks({
   if (regions.length === 0) return null
 
   return (
-    <section className={`et-section et-band-${band}`}>
+    <section className={`et-section${tight ? ' et-section--tight' : ''} et-band-${band}`}>
       <div className="et-container et-stack">
         <h2 className="et-h2 et-measure-tight">{title}</h2>
         <p className="et-lead et-measure">{intro}</p>
@@ -145,10 +148,10 @@ export function AreasServedLinks({
                 {region.name}
               </Link>
               <div className="et-area-list-detail">
-                <p className="et-body-sm">
+                <p className="et-body">
                   {listableSuburbs(region).length} suburbs served
                 </p>
-                <p className="et-body-sm">
+                <p className="et-body">
                   Includes <FeaturedSuburbList region={region} />.
                 </p>
               </div>

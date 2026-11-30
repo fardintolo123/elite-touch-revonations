@@ -73,7 +73,7 @@ export function PageHero({
   breadcrumbs?: readonly SchemaCrumb[]
 }) {
   const copy = (
-    <div className="et-stack">
+    <div className="et-stack et-hero-copy">
       {breadcrumbs && <Breadcrumbs items={breadcrumbs} />}
       {eyebrow && <span className="et-eyebrow">{eyebrow}</span>}
       <h1 className="et-h1 et-measure-tight">{title}</h1>
@@ -137,7 +137,7 @@ export function PageHero({
         <div className="et-hero-backdrop-scrim" aria-hidden="true" />
         <div className="et-container et-hero-backdrop-content">
           {copy}
-          <p className="et-body-sm et-hero-backdrop-credit">
+          <p className="et-body et-hero-backdrop-credit">
             <Link href={`/gallery/${image.project.slug}/`} className="et-link">
               See the {image.project.name}
             </Link>

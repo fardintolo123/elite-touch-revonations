@@ -70,7 +70,7 @@ export default function ContactPage() {
             </a>
           </div>
           <GoogleRating compact />
-          <p className="et-body-sm">
+          <p className="et-body">
             <a href="#send-details" className="et-link">
               Or send us your details
             </a>
@@ -84,7 +84,7 @@ export default function ContactPage() {
             {/* ---- Contact routes that work today ---- */}
             <div className="et-stack">
               <h2 className="et-h2 et-measure-tight">Call or text us.</h2>
-              <p className="et-body-sm et-measure">
+              <p className="et-body et-measure">
                 Our customers often mention quick replies by phone and SMS. If
                 you want to explain the room or ask whether your plans fit the
                 service, calling is the simplest place to start.
@@ -133,7 +133,7 @@ export default function ContactPage() {
             <div className="et-card" style={{ alignSelf: 'start' }}>
               <h2 className="et-h3">Send us your details</h2>
               <p
-                className="et-body-sm"
+                className="et-body"
                 style={{
                   marginTop: 'var(--et-space-3)',
                   marginBottom: 'var(--et-space-8)',
@@ -152,7 +152,7 @@ export default function ContactPage() {
               {/* Privacy notice — issue #37 / content audit C-1. Server-rendered
                   copy, kept out of the 'use client' form leaf. */}
               <p
-                className="et-body-sm"
+                className="et-body"
                 style={{
                   marginTop: 'var(--et-space-5)',
                   color: 'var(--et-text-secondary)',

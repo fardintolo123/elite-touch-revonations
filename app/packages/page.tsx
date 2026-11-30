@@ -289,7 +289,7 @@ export default function PackagesPage() {
                 See the {heroProject.name}
               </Link>
             </div>
-            <div className="et-stack">
+            <div className="et-stack et-hero-copy">
               <h1 className="et-h1 et-measure-tight">
                 Bathroom renovation packages in Sydney.
               </h1>
@@ -347,7 +347,7 @@ export default function PackagesPage() {
             <details className="et-more">
               <summary>Is a package fixed? Is $30,000 the minimum?</summary>
               <div className="et-stack">
-                <p className="et-body-sm et-measure">
+                <p className="et-body et-measure">
                   With Elite Touch, a bathroom renovation starts from $18,000
                   for a small bathroom around 1.5 × 1.8 × 2.4 m (Basic), from
                   $25,000 for a mid-size bathroom around 1.8 × 2.4 × 2.4 m
@@ -356,7 +356,7 @@ export default function PackagesPage() {
                   breakdown below.
                 </p>
                 <h2 className="et-h4">Is a package a fixed price?</h2>
-                <p className="et-body-sm et-measure">
+                <p className="et-body et-measure">
                   No. The package is a starting scope based on a stated
                   bathroom size, not a fixed final price. We set the final
                   number in writing after the free on-site measure, when the
@@ -367,7 +367,7 @@ export default function PackagesPage() {
                 <h3 className="et-h4">
                   Is $30,000 really the minimum for a bathroom renovation?
                 </h3>
-                <p className="et-body-sm et-measure">
+                <p className="et-body et-measure">
                   No. $30,000 is where our Premium package starts for a
                   bathroom around 2.4 × 2.4 × 2.4 m - it isn&rsquo;t a floor
                   under every renovation. Our Basic package starts from
@@ -378,7 +378,7 @@ export default function PackagesPage() {
                 <h3 className="et-h4">
                   What about a $10,000 bathroom renovation?
                 </h3>
-                <p className="et-body-sm et-measure">
+                <p className="et-body et-measure">
                   You&rsquo;ll sometimes see &ldquo;$10,000 bathroom
                   renovation&rdquo; searched online. In our experience that
                   figure covers cosmetic work - new tapware, a repaint,
@@ -504,7 +504,7 @@ export default function PackagesPage() {
           </div>
 
           <p
-            className="et-body-sm et-measure"
+            className="et-body et-measure"
             style={{
               marginTop: 'var(--et-space-10)',
               color: 'var(--et-text-secondary)',
@@ -529,7 +529,7 @@ export default function PackagesPage() {
                 fittings schedule. The work itself does not change - including
                 the waterproofing, which is where a bathroom is won or lost.
               </p>
-              <p className="et-body-sm et-measure">
+              <p className="et-body et-measure">
                 Every renovation is backed by our{' '}
                 <strong>
                   {businessInfo.workmanshipWarrantyYears}-year workmanship
@@ -537,7 +537,7 @@ export default function PackagesPage() {
                 </strong>
                 .
               </p>
-              <p className="et-body-sm et-measure">
+              <p className="et-body et-measure">
                 The {businessInfo.offer.paymentSchedule} starts with the{' '}
                 <strong>{businessInfo.offer.deposit}</strong>.
               </p>

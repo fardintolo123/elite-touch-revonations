@@ -223,7 +223,7 @@ export default async function ProjectPage({
                 />
               </div>
             )}
-            <div className="et-stack">
+            <div className="et-stack et-hero-copy">
               {/* The "← All projects" link that used to sit here is now the
                   "Our Work" step of the breadcrumb trail above (D-180). Two
                   ways back to the same index is the duplication D-174 forbids,
@@ -242,7 +242,7 @@ export default async function ProjectPage({
                   </ul>
                   {project.priceRange ? (
                     <p
-                      className="et-body-sm et-measure"
+                      className="et-body et-measure"
                       style={{ color: 'var(--et-text-secondary)' }}
                     >
                       This was the budget for this completed project. Your
@@ -325,7 +325,7 @@ export default async function ProjectPage({
               <strong>NSW Builder Licence</strong> {businessInfo.builderLicence}
             </li>
           </ul>
-          <p className="et-body-sm">
+          <p className="et-body">
             <Link href="/packages/" className="et-link">
               See the packages and what each one includes
             </Link>
@@ -353,7 +353,7 @@ export default async function ProjectPage({
                   : 'Bathroom renovations'}
               </Link>
               <p
-                className="et-body-sm"
+                className="et-body"
                 style={{
                   marginTop: 'var(--et-space-2)',
                   color: 'var(--et-text-secondary)',
@@ -369,7 +369,7 @@ export default async function ProjectPage({
                 Packages and pricing
               </Link>
               <p
-                className="et-body-sm"
+                className="et-body"
                 style={{
                   marginTop: 'var(--et-space-2)',
                   color: 'var(--et-text-secondary)',
@@ -385,7 +385,7 @@ export default async function ProjectPage({
                   {projectRegion.name}
                 </Link>
                 <p
-                  className="et-body-sm"
+                  className="et-body"
                   style={{
                     marginTop: 'var(--et-space-2)',
                     color: 'var(--et-text-secondary)',

@@ -84,7 +84,7 @@ export default function GalleryPage() {
                 priority
               />
             </Link>
-            <div className="et-stack">
+            <div className="et-stack et-hero-copy">
               <h1 className="et-h1 et-measure-tight">
                 Bathroom renovations we have completed across Sydney.
               </h1>
@@ -156,7 +156,7 @@ export default function GalleryPage() {
                   </h3>
                   {/* Two lines on screen; the whole sentence stays in the HTML. */}
                   <p
-                    className="et-body-sm et-tile-blurb"
+                    className="et-body et-tile-blurb"
                     style={{
                       marginTop: 'var(--et-space-3)',
                       color: 'var(--et-text-secondary)',
@@ -165,7 +165,7 @@ export default function GalleryPage() {
                     {project.blurb}
                   </p>
                   <p
-                    className="et-body-sm"
+                    className="et-body"
                     style={{
                       marginTop: 'var(--et-space-4)',
                       color: 'var(--et-text-accent)',

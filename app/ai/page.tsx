@@ -134,7 +134,7 @@ export default function AiFrontDoorPage() {
                     {service.title}
                   </Link>
                 </h3>
-                <p className="et-body-sm">{service.summary}</p>
+                <p className="et-body">{service.summary}</p>
               </li>
             ))}
           </ul>
@@ -162,7 +162,7 @@ export default function AiFrontDoorPage() {
                     </Link>
                   </h3>
                   {tierOneSuburbs.length > 0 && (
-                    <p className="et-body-sm">
+                    <p className="et-body">
                       Tier 1 suburbs:{' '}
                       {tierOneSuburbs.map((suburb, index) => (
                         <span key={suburb.slug}>
@@ -207,7 +207,7 @@ export default function AiFrontDoorPage() {
           <p className="et-lead">
             {businessInfo.offer.measure}. {businessInfo.offer.quotes}.
           </p>
-          <p className="et-body-sm">
+          <p className="et-body">
             Package prices are starting points; the written quote sets out the
             agreed work.
           </p>
@@ -257,7 +257,7 @@ export default function AiFrontDoorPage() {
                   {businessInfo.insurance.memberships.join(', ')}
                 </li>
               </ul>
-              <p className="et-body-sm">
+              <p className="et-body">
                 Google profile figures were last checked{' '}
                 <time dateTime={googleRatingCheckedAt}>
                   {googleRatingCheckedLabel}
@@ -350,7 +350,7 @@ export default function AiFrontDoorPage() {
               </Link>
             </li>
           </ul>
-          <p className="et-body-sm">
+          <p className="et-body">
             Facts last verified{' '}
             <time dateTime={LAST_VERIFIED.dateTime}>
               {LAST_VERIFIED.label}
