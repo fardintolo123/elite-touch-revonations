@@ -11,6 +11,7 @@ import { AreasServedLinks } from '@/components/AreasServedLinks'
 import { SchemaGraph } from '@/components/SchemaGraph'
 import { GoogleRating } from '@/components/GoogleRating'
 import { HomeEnquiryStarter } from '@/components/EnquiryForm'
+import { NavIcon } from '@/components/layout/NavIcon'
 import { XRayLens } from '@/components/XRayLens'
 import { THE_ROCKS_WINDOW } from '@/lib/beforeAfterPairs'
 import { projectBySlug } from '@/lib/projects'
@@ -214,12 +215,14 @@ const HOME_FAQS = [
   },
 ] as const
 
-/* The hero photograph (D-174: bigger, and a whole room rather than two basins).
-   Hornsby's shower and bath with the corner window onto the paddock and the
-   lit niche is the most distinctive full-room frame we have, and it is our
-   work. images[1] is `shower-bath-lit-niche`; the alt text comes from the data. */
-const heroProject = projects.find((p) => p.slug === 'hornsby-bathroom')!
-const heroImage = heroProject.images[1]
+/* The hero photograph (#138). Every ETR project photo arrived as a WhatsApp copy; the largest
+   landscape frames are ~1,350px, so a full-bleed hero at 1440px upscales a 1,125px photo by 1.28×
+   and it reads soft. `design/visual-budgets.json` allows 1.15×. Until the owner's originals arrive
+   (#141), the hero uses the sharpest whole-room frame we have — Artarmon's full room, 1348×995,
+   which is 1.07× at 1440 and still shows a whole bathroom rather than one fixture (D-174). D-175's
+   Hornsby frame comes back when #141 supplies it at 2,400px or wider. */
+const heroProject = projects.find((p) => p.slug === 'artarmon-bathroom')!
+const heroImage = heroProject.images[0]
 
 /* Then / now: The Rocks is the one pair whose window wall lines up between
    the before and after photos (D-160). Facts come from lib/projects.ts. */
@@ -297,11 +300,11 @@ export default function HomePage() {
               <HomeEnquiryStarter services={services.map((service) => service.title)} />
 
               <div className="et-hero-cta">
-                {/* Real tel: anchor — never a JS handler (D-33) */}
-                <a
-                  href={businessInfo.phone.href}
-                  className="et-btn et-btn-lg et-btn-secondary et-btn-block-mobile"
-                >
+                {/* A real tel: anchor, never a JS handler (D-33). #138: the call is a text link with
+                    a phone icon rather than a sixth outlined pill, so the room group above it is the
+                    one primary action in the first screen. */}
+                <a href={businessInfo.phone.href} className={styles.heroCall}>
+                  <NavIcon name="phone" />
                   Call {businessInfo.phone.display}
                 </a>
               </div>

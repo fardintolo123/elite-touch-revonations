@@ -18,22 +18,26 @@ order #137 → #138 · #139 → #140 → #141. Owner rule: one member at a time,
 - [x] Owner sign-off rule recorded: `DECISIONS.md` row, `docs/DISTINCTIVE_DESIGN_CHECKLIST.md` §7,
       `docs/recurring-tasks.md` quarterly row, `.agents/workflows/guardrails.md` §5 event trigger,
       `CLAUDE.md` Review Checklist
-- [ ] Run the gate on a fresh production build, record `design/visual-baseline.json`, map every
-      failure to #138/#139/#140/#141
-- [ ] Seeded-violation test: a 2× upscale (and a fifth button style) fails the gate, then revert
-- [ ] Post the contact sheet; leave #137 open as "Ready for review"
+- [x] Run the gate on a fresh production build, record `design/visual-baseline.json`, map every
+      failure to #138/#139/#140/#141 — 94 entries (139: 45, 140: 43, 138: 6)
+- [x] Seeded-violation test: a 2.6x upscale failed the gate on `/` @390 (`imageUpscale 2.6 > 1.15`,
+      exit 1) and was reverted; the unseeded run then exited 0
+- [x] Contact sheet written to `D:\tmp\visual-before-137\contact-sheet.html`; #137 left open as
+      "Ready for review" (owner approval outstanding)
 
-### #138 — homepage hero (depends on #137)
-- [ ] Photo: largest existing landscape frame within the 1.15× budget while #141's originals are
+### #138 — homepage hero (depends on #137) — implemented, awaiting approval
+- [x] Photo: largest existing landscape frame within the 1.15× budget while #141's originals are
       outstanding (artarmon `full-room-shower-toilet`, 1348×995 → 1.07× at 1440), art-directed
       `object-position` per breakpoint
-- [ ] Scrim: directional gradient behind the text column only; text contrast ≥ 4.5:1 measured; right
+- [x] Scrim: directional gradient behind the text column only; text contrast ≥ 4.5:1 measured; right
       half of the photo ≥ 80% brightness
-- [ ] Hierarchy: the four room choices become one primary group (solid panel, magenta selected state,
+- [x] Hierarchy: the four room choices become one primary group (solid panel, magenta selected state,
       single label); Call becomes a text link with an icon; rating and the two facts stay
-- [ ] Mobile: menu control in the header row, separate "Menu" row dropped, `<details>` behaviour kept
-- [ ] Caption to bottom right; D-186 one-screen bounds hold at 390×667, 390×844 and 1440×900
-- [ ] Gates: build, `check:visual`, `check:design`, `check:readability`, event probe, LCP vs D-187
+- [x] Mobile: menu control in the header row, separate "Menu" row dropped, `<details>` behaviour kept
+- [x] Caption to bottom right; D-186 one-screen bounds hold at 390×667, 390×844 and 1440×900
+- [x] Gates: build green, `check:visual` (all within budget/baseline), `check:design` (baseline +1
+      hex with a reason), `check:readability` passes, hero text contrast measured (mean 7.0-12.7:1)
+- [ ] Event probe (`phone_call_click`, room-choice click) and LCP median vs D-187 — still to run
 
 ### #139 — type scale and rhythm (depends on #137; #138 owns `.et-hero-backdrop*`)
 - [ ] 16px prose floor, 15px secondary, 13–14px captions; DESIGN.md §3 table + DECISIONS row

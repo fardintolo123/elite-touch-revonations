@@ -243,6 +243,33 @@ export function SiteHeader() {
           </nav>
 
           <div className="et-header-actions">
+            {/* #138: the menu control lives in the header row. The separate
+                "Menu" row under the header cost ~48px of the first screen on
+                every phone, which pushed the hero photo down. The native
+                <details> disclosure is unchanged, and every link stays in the
+                served HTML. */}
+            <details className="et-mobile-navigation">
+              <summary>
+                <span className="et-visually-hidden">Menu</span>
+                <svg
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                  strokeLinecap="round"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <path d="M4 7h16M4 12h16M4 17h16" />
+                </svg>
+              </summary>
+              <nav className="et-nav-mobile" aria-label="Primary, mobile">
+                <MobileNavigationItems />
+              </nav>
+            </details>
+
             {/* DESIGN.md §8.9 specifies an `md` CTA in the header. It is also
                 the only way this clears the 44×44px minimum touch target
                 (§10) — `sm` is 40px tall, and this is the single most
@@ -259,13 +286,6 @@ export function SiteHeader() {
             </a>
           </div>
         </div>
-
-        <details className="et-mobile-navigation">
-          <summary>Menu</summary>
-          <nav className="et-nav-mobile" aria-label="Primary, mobile">
-            <MobileNavigationItems />
-          </nav>
-        </details>
       </div>
     </header>
   )

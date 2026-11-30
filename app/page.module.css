@@ -19,7 +19,16 @@
 }
 .heroImage {
   object-fit: cover;
-  object-position: 58% 50%;
+  /* #138: the Artarmon full room reads left-to-right (window, shelves, shower
+     screen, vanity). Desktop keeps the shower and shelving; phones crop to a
+     third of the photo, so they aim right of centre to show the shower and the
+     mirror rather than a run of plain wall. */
+  object-position: 62% 50%;
+}
+@media (max-width: 767px) {
+  .heroImage {
+    object-position: 78% 45%;
+  }
 }
 .heroScrim {
   z-index: -1;
@@ -54,7 +63,7 @@
 .heroCaption {
   position: absolute;
   z-index: 1;
-  top: 12px;
+  bottom: 12px;
   right: max(20px, calc((100vw - 1280px) / 2));
   margin: 0;
   padding-inline: var(--et-space-3);
@@ -69,11 +78,32 @@
   color: white;
   text-decoration-color: rgba(255, 255, 255, 0.65);
 }
-.heroAct :global(.et-room-choices .et-btn) {
+.heroAct :global(.et-room-choices .et-btn-secondary) {
   border-width: 1.5px;
   border-color: rgba(255, 255, 255, 0.72);
-  color: white;
+  color: var(--et-on-photo);
   font-weight: 600;
+}
+/* #138: the call is a text link with a phone icon, not a sixth outlined pill —
+   the room group above it is the one primary action in the first screen. White
+   on the scrim, 44px target (DESIGN.md §10), underline as the affordance. */
+.heroCall {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--et-space-2);
+  min-height: 44px;
+  color: var(--et-on-photo);
+  font-size: var(--et-text-sm);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: rgba(255, 255, 255, 0.5);
+  text-underline-offset: 4px;
+}
+.heroCall:hover {
+  text-decoration-color: var(--et-on-photo);
+}
+.heroCall :global(.et-nav-icon) {
+  color: var(--et-on-photo);
 }
 @media (max-width: 1023px) {
   .heroContainer {
@@ -114,12 +144,25 @@
   padding: var(--et-space-1) var(--et-space-3);
   letter-spacing: 0.1em;
 }
+@media (max-width: 1023px) and (min-width: 640px) {
+  /* Tablets: the copy spans the width and the photo is bright beige, so the
+     composited background needs a little more than the phone veil gives it. */
+  .heroScrim::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(20, 20, 22, 0.22);
+    pointer-events: none;
+  }
+}
 @media (max-width: 767px) {
   .heroScrim::after {
     content: '';
     position: absolute;
     inset: 0;
-    background: rgba(20, 20, 22, 0.42);
+    /* The copy spans the full width on phones, so the lighter directional scrim
+       is topped up here rather than left to the asset's brightness. */
+    background: rgba(20, 20, 22, 0.45);
     pointer-events: none;
   }
   .heroCaption {

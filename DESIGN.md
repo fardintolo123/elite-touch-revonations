@@ -537,6 +537,9 @@ The reference ships a `0px` focus ring. **We do not.** This is the one place we 
   --et-accent-hover:   var(--et-magenta-600);
   --et-accent-active:  var(--et-magenta-700);
   --et-on-accent:      #FFFFFF;
+  /* Literal white in both schemes: text and controls on a photo sit behind an ink scrim, so they
+     must not flip with dark mode the way `--et-text-inverse` does (D-171, #138). */
+  --et-on-photo:       #FFFFFF;
 
   /* ---- Borders ---- */
   --et-border:        var(--et-ink-100);

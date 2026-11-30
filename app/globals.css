@@ -55,6 +55,10 @@
   --et-accent-hover: var(--et-magenta-600);
   --et-accent-active: var(--et-magenta-700);
   --et-on-accent: #ffffff;
+  /* Text and controls that sit on a photo behind an ink scrim. Literal white in BOTH schemes:
+     `--et-text-inverse` flips to near-black in dark mode, and a photo behind a scrim is dark
+     either way, so the token would put dark text on a dark hero (D-171). */
+  --et-on-photo: #ffffff;
 
   /* ---- Borders ---- */
   --et-border: var(--et-ink-100);
@@ -1009,8 +1013,10 @@ svg {
    ========================================================================== */
 
 :root {
-  /* Header flow height used by full-bleed heroes to fill the remaining viewport. */
-  --et-header-flow-height: calc(var(--et-space-16) + var(--et-space-12) + 1px);
+  /* Header flow height used by full-bleed heroes to fill the remaining viewport.
+     #138: the mobile menu control moved into the header row, so the phone header
+     is one 64px row again instead of 64 + a 48px "Menu" row. */
+  --et-header-flow-height: calc(var(--et-space-16) + 1px);
 }
 @media (min-width: 1024px) {
   :root {
@@ -1576,35 +1582,40 @@ svg {
 }
 
 /* Native details keeps every mobile link in the served HTML while preventing
-   the sticky header from occupying nearly half the viewport. */
+   the sticky header from occupying nearly half the viewport. #138: the control
+   is a 48px icon button inside the header row, and its panel drops over the
+   page from the header's bottom edge. */
 .et-mobile-navigation {
-  border-top: 1px solid var(--et-border);
+  border-top: 0;
 }
 .et-mobile-navigation > summary {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: center;
+  min-width: 48px;
   min-height: 48px;
-  color: var(--et-text-secondary);
-  font-size: var(--et-text-sm);
-  font-weight: 600;
+  margin-inline: calc(-1 * var(--et-space-1));
+  padding: 0;
+  color: var(--et-text);
   cursor: pointer;
   list-style: none;
 }
 .et-mobile-navigation > summary::-webkit-details-marker {
   display: none;
 }
-.et-mobile-navigation > summary::after {
-  width: 8px;
-  height: 8px;
-  border-right: 1px solid currentColor;
-  border-bottom: 1px solid currentColor;
-  content: '';
-  transform: rotate(45deg) translateY(-2px);
-  transition: transform var(--et-duration-fast) var(--et-ease-standard);
-}
-.et-mobile-navigation[open] > summary::after {
-  transform: rotate(225deg) translateY(-1px);
+.et-mobile-navigation[open] .et-nav-mobile {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  z-index: var(--et-z-header);
+  max-height: min(70vh, 520px);
+  overflow-y: auto;
+  padding: var(--et-space-4) var(--et-gutter) var(--et-space-5);
+  border-top: 1px solid var(--et-border);
+  border-bottom: 1px solid var(--et-border);
+  background: var(--et-surface);
+  box-shadow: var(--et-shadow-float);
 }
 @media (min-width: 1024px) {
   .et-mobile-navigation {
@@ -1789,13 +1800,17 @@ svg {
   position: absolute;
   z-index: -1;
   inset: 0;
-  /* Same recipe as `.et-location-hero-media::after` (D-178). */
+  /* #138: directional only behind the text column. The 2026-11-29 audit found the old 95/90/72%
+     wash blacked out the left half and hid the bathroom the page is using as evidence, so the
+     gradient now clears to 5% on the right and the photo reads at full brightness there. The copy
+     side is still dark enough for white text at 4.5:1 or better, measured against this asset. */
   background: linear-gradient(
     90deg,
-    rgba(20, 20, 22, 0.95) 0%,
-    rgba(20, 20, 22, 0.9) 50%,
-    rgba(20, 20, 22, 0.72) 72%,
-    rgba(20, 20, 22, 0.25) 100%
+    rgba(20, 20, 22, 0.88) 0%,
+    rgba(20, 20, 22, 0.78) 34%,
+    rgba(20, 20, 22, 0.55) 52%,
+    rgba(20, 20, 22, 0.22) 70%,
+    rgba(20, 20, 22, 0.05) 100%
   );
 }
 .et-hero-backdrop-content {
@@ -1853,6 +1868,12 @@ svg {
 .et-room-starter {
   display: grid;
   gap: var(--et-space-3);
+  /* #138: one solid panel, so the room choice reads as a group with a single
+     primary action instead of six equal outlined pills. */
+  padding: var(--et-space-4);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: var(--et-radius-lg);
+  background: rgba(20, 20, 22, 0.6);
 }
 .et-room-choices {
   display: grid;
@@ -2693,3 +2714,5 @@ form [role='status'] {
     transform: scale(1.025);
   }
 }
+
+

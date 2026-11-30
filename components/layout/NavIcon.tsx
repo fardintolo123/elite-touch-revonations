@@ -28,6 +28,8 @@ const ICONS = {
   people: 'M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM3 20a6 6 0 0 1 12 0M16 5.2a3 3 0 0 1 0 5.6M17.5 14.5A5.5 5.5 0 0 1 21 20',
   lock: 'M7 11h10a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-6a2 2 0 0 1 2-2zM8 11V8a4 4 0 0 1 8 0v3',
   scales: 'M12 3v18M7 21h10M5 7h14M5 7l-3 7a3 3 0 0 0 6 0zM19 7l-3 7a3 3 0 0 0 6 0z',
+  phone:
+    'M8.6 3.5H6A2 2 0 0 0 4 5.6c.4 7 6.4 13 13.4 13.4a2 2 0 0 0 2.1-2v-2.6l-4.2-1.7-1.6 2.3a15 15 0 0 1-5.7-5.7l2.3-1.6z',
 } as const
 
 export type NavIconName = keyof typeof ICONS
