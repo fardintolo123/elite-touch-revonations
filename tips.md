@@ -90,3 +90,24 @@ Settings were checked against the account's model list: there is no Medium effor
 `deepseek-flash` reads images and `deepseek-v4-pro` is text-only. Use High for code or design work.
 The 90.6 Terminal-Bench figure is DeepSeek's own, reached at high effort. Teamwork stays off. Keep
 coding keys separate from site keys.
+
+## Design — three UI skills the owner suggested: better-ui, apple-design, interaction-design (2026-12-01)
+
+**The tip:** use the installed `better-ui`, `apple-design` and `interaction-design` skills to improve the three sites.
+
+**Verdict:**
+- **better-ui: adopted for two touch rules.** Hover styles only on hover-capable pointers (on a phone a tap leaves the
+  hover look stuck on), and `overscroll-behavior: contain` on menus, drawers and chat panels. ETR: 41 plain-CSS `:hover` rules with only 3 hover media queries, and the two mobile navigation panels (`.et-nav-panel`, `.et-nav-mobile`) scroll the page behind them. Filed as
+  #146 (Visual system batch, after #143); sister sites: fardintolo123/4ElementsPainting#669. Its other rules (nested radius maths, shadows instead of decorative borders, 1px image
+  outlines, icon stroke matching text weight) are judged per component inside the open design issues, not as new work.
+- **apple-design: mostly not applicable.** It is about drag, flick, sheets and spring physics, which these pages do not
+  have. The parts that transfer are press feedback, reduced-motion handling (already present) and size-specific heading
+  tracking (part of the type-scale work in the design batches). Inline form validation stays out until a conversion
+  measurement window allows a form change.
+- **interaction-design: rejected as a source.** It builds on Framer Motion and suggests ripples, card hover lifts and page
+  transitions: extra JavaScript weight against the performance budget and more motion than the calmer direction the
+  owner chose. Its timing and reduced-motion advice is already followed.
+
+**Application/status:** issues filed 2026-12-01; no code changed yet.
+
+---
