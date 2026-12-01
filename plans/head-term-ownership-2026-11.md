@@ -63,4 +63,4 @@ directory work in `docs/`.
 - [ ] 4. Monthly report + build guard, ported from 4EP — #132
 - [x] Guardrails §3 rows (shared-core:v2) — done 2026-11-29
 - Tracker: #133
-- [ ] Re-measure 28 days after item 1 deploys (**2026-12-24**): query × page for "bathroom renovations sydney" — the homepage should hold it and `/services/` fall away (#129) — and the suburb page's share of impressions should rise for the five suburb queries (#130). Both issues close on review; these measurements are carried here.
+- [ ] Re-measure 28 days after item 1 deploys (**2026-12-24**): query × page for "bathroom renovations sydney" — the homepage should hold it and `/services/` fall away (#129) — and the suburb page's share of impressions should rise for the five suburb queries (#130). Both issues close on review; these measurements are carried here. Search Console state on 2026-12-01: sitemap Success, 119 discovered, last read 2026-11-28; "Request indexing" queued for `/`, `/services/`, `/ai/` and the hub (recorded on #129).
