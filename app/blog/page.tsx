@@ -14,16 +14,9 @@ export const metadata: Metadata = buildMetadata({
 })
 
 export default function BlogIndexPage() {
-  /* One array, two consumers: the visible trail and the BreadcrumbList (D-180). */
-  const breadcrumbs = [
-    { name: 'Home', url: '/' },
-    { name: 'Blogs', url: '/blog/' },
-  ] as const
-
   return (
     <>
       <PageHero
-        breadcrumbs={breadcrumbs}
         title="Bathroom renovation guides for Sydney homeowners"
         leads={[
           'Start with the decision in front of you: price, scope, timing, layout, finishes or strata approval.',
@@ -97,7 +90,6 @@ export default function BlogIndexPage() {
         name="Bathroom renovation guides for Sydney homeowners"
         description="Practical bathroom renovation advice for Sydney homeowners, from Elite Touch Renovations."
         pageType="CollectionPage"
-        breadcrumbs={breadcrumbs}
       />
     </>
   )

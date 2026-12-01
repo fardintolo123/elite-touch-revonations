@@ -7,7 +7,6 @@ import { buildMetadata } from '@/lib/metadata'
 import { projects, projectBySlug, projectMetaDescription } from '@/lib/projects'
 import { ContactSection } from '@/components/ContactSection'
 import { SchemaGraph } from '@/components/SchemaGraph'
-import { Breadcrumbs } from '@/components/Breadcrumbs'
 import { GoogleRating } from '@/components/GoogleRating'
 import {
   LOCATION_PARENT_SLUG,
@@ -153,28 +152,16 @@ export default async function ProjectPage({
       : []),
   ]
 
-  /* One array, two consumers: the visible trail and the BreadcrumbList (D-180). */
-  const breadcrumbs = [
-    { name: 'Home', url: `${businessInfo.siteUrl}/` },
-    { name: 'Our Work', url: `${businessInfo.siteUrl}/gallery/` },
-    {
-      name: project.name,
-      url: `${businessInfo.siteUrl}/gallery/${project.slug}/`,
-    },
-  ] as const
-
   return (
     <>
       <SchemaGraph
         path={`/gallery/${project.slug}/`}
         name={project.name}
         description={projectMetaDescription(project)}
-        breadcrumbs={breadcrumbs}
         project={project}
       />
       <section className="et-hero">
         <div className="et-container">
-          <Breadcrumbs items={breadcrumbs} />
           <div className="et-hero-grid">
             {beforeImage ? (
               <div

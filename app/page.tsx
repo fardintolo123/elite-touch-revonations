@@ -290,9 +290,6 @@ export default function HomePage() {
         <div className={`et-container ${styles.heroContainer}`}>
           <div className={styles.hero}>
             <div className={`et-stack ${styles.heroIntro}`}>
-              {/* "Sydney" is already in the H1, so the pill carries only the fact. */}
-              <span className={`et-eyebrow ${styles.heroEyebrow}`}>Family-run since 2022</span>
-
               <h1 className="et-display et-measure-tight">
                 Bathroom renovations near you in Sydney.
               </h1>
@@ -328,6 +325,10 @@ export default function HomePage() {
                   <strong>{businessInfo.workmanshipWarrantyYears}-year</strong>{' '}
                   workmanship warranty
                 </li>
+                {/* The hero's label pill carried this fact; it is plain text now (D-202). */}
+                <li className="et-fact">
+                  <strong>Family-run</strong> since {businessInfo.foundedYear}
+                </li>
               </ul>
             </div>
           </div>
@@ -341,9 +342,9 @@ export default function HomePage() {
         <div className="et-container">
           <div className={styles.thenNow}>
             <div className={`et-stack ${styles.thenNowCopy}`}>
-              <span className="et-eyebrow">
+              <p className="et-caption">
                 {theRocks.suburb} · {theRocks.service}
-              </span>
+              </p>
               <h2 id="then-now-heading" className="et-h2 et-measure-tight">
                 The same leadlight window, before and after.
               </h2>
@@ -400,7 +401,7 @@ export default function HomePage() {
           #140: this was a full-width pink band holding three columns of small text. It is now a
           two-column panel with a documented project photo, so the band carries proof instead of
           empty colour and the page never runs a long stretch without a room in it. */}
-      <section className="et-section et-band-accent">
+      <section className="et-section et-band-surface">
         <div className="et-container">
           <div className={styles.concerns}>
             <div className="et-stack">

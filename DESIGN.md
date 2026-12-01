@@ -120,7 +120,7 @@ In dark mode the ink sections invert too — a "dark band" becomes a *lighter* b
 
 **Do**
 - Use `magenta-500` for exactly one action per view.
-- Use `magenta-50`/`100` for tinted panels, badges, and eyebrow chips — this is how the accent appears at scale without shouting.
+- Use `magenta-50`/`100` for tinted panels and badges — this is how the accent appears at scale without shouting. **No label pills above headings** (D-202).
 - Desaturate photography-adjacent UI: over images, use white/ink overlays, not magenta.
 - Put trust content (awards, press logos, certifications) in grayscale. Color there reads as advertising.
 
@@ -129,6 +129,23 @@ In dark mode the ink sections invert too — a "dark band" becomes a *lighter* b
 - Use `magenta-500` for body text, small text, or icon-only affordances at small sizes.
 - Use `danger` and `magenta` in the same component — pick one.
 - Reach for a shadow when a tone step or a border would do.
+- Put a tinted colour behind a whole section. See §2.7.
+
+### 2.7 The background set (D-202)
+
+A page uses **three surfaces and no more**:
+
+| Surface | Value | Where |
+|---|---|---|
+| Light | `--et-surface` (#FFFFFF) | The default section background |
+| Soft | `--et-canvas` (#FAFAFA) | A step where the topic changes; about 2% darker than white |
+| Dark | `--et-ink-900` (#141416) | At most one band per page outside the hero |
+
+Outside the set: the hero and any photo band, because a photograph is not a surface colour.
+
+**Not allowed:** a tinted band behind a whole section (the old pink accent band — the reason this rule exists), decorative gradients, fades between sections, and tinted boxes sitting on a different section colour. Pink stays for actions and small accents, never as a full-width background.
+
+**No sections-in-a-row rule.** Two neighbouring sections may share a surface. The old `sameBackgroundRun` budget punished that and pushed every section towards a new look; it is gone. The gate enforces the set instead: `offSetSurfaces` (0), `surfaceStyles` (3 or fewer) and `labelPills` (0), and `--self-test` proves each one catches a seeded violation.
 
 ---
 
@@ -154,7 +171,7 @@ The reference collapses H1/H2/H3 to 50/50/46, which gives no hierarchy. Rebuilt 
 | `body` | 16px | 400 | 1.6 | 0 | Default, and the floor for reading prose (#139) |
 | `body-sm` | 15px | 400 | 1.55 | 0 | Dense UI, secondary text — never a paragraph people read |
 | `caption` | 13px | 500 | 1.4 | 0.01em | Metadata, labels |
-| `eyebrow` | 12px | 600 | 1.2 | 0.12em, uppercase | Section kicker chips |
+| `eyebrow` | 12px | 600 | 1.2 | 0.12em, uppercase | Small uppercase caption text (suburb under a project card). Not a pill (D-202) |
 | `button` | 15 → 16px | 600 | 1 | 0.01em | Button label |
 
 ```css
@@ -169,7 +186,7 @@ The reference collapses H1/H2/H3 to 50/50/46, which gives no hierarchy. Rebuilt 
 - **Headings never go above 700 weight.** Jost at 500–600 at large sizes is the signature; 700 at 50px reads heavy and cheap.
 - **Measure:** 60–75ch for body prose, 20–28ch for display headings. Long headlines must wrap in 2–3 lines, never 1 wide line.
 - **Negative tracking scales with size.** Anything ≥34px gets `-0.015em`; body gets `0`. Never track out body text.
-- **Uppercase only for `eyebrow` and `caption` labels**, always with ≥0.1em tracking.
+- **Uppercase only for small caption labels** (the `eyebrow` size and `caption`), always with ≥0.1em tracking.
 - **One heading level per section.** Don't stack `h2` + `h3` as a title/subtitle pair — use `h2` + `lead`.
 
 ---
@@ -234,11 +251,11 @@ The page is composed from these bands, alternated:
 | Band | Background | Content pattern |
 |---|---|---|
 | **Hero** | Full-bleed image + ink scrim | Display headline (left, **top-aligned** so the H1 starts within 220px of the viewport top — #139), supporting line, primary pill CTA, floating white info card overhanging the image edge |
-| **Trust strip** | `canvas` | `eyebrow` label centered + row of grayscale logos, `space-16` vertical |
+| **Trust strip** | `canvas` | Centered caption line + row of grayscale logos, `space-16` vertical |
 | **Accent band** | `magenta-50` / `surface-accent` | One restrained blush band to distinguish a high-value section; use sparingly and keep text at the standard ink contrast |
 | **Split feature** | `surface` | 50/50 — copy + checklist on one side, rounded image on the other, alternating side each instance |
 | **Image band** | Full-bleed image | Centered heading over scrim + a floating white card of badges/logos crossing the band's lower edge |
-| **Process** | `canvas` | `eyebrow` → `h2` → numbered rows, each: icon tile + `h4` + one line of `body-sm` |
+| **Process** | `canvas` | `h2` → numbered rows, each: icon tile + `h4` + one line of `body-sm` |
 | **Gallery** | `ink-900` | Filter chips + asymmetric image grid, white text |
 | **Testimonials** | `canvas` w/ `magenta-50` accent cards | Quote cards + avatar/name row + carousel arrows |
 | **Insights** | `surface` | 3-up card grid: image, category badge, `h4`, meta |
@@ -405,9 +422,9 @@ Variants:
 - **Tinted card** — `magenta-50` bg, `magenta-200` border, for testimonials and highlight callouts.
 - **Dark card** — `ink-800` on ink bands, white text, `1px rgba(255,255,255,0.08)` border.
 
-### 8.5 Eyebrow chip
+### 8.5 Small uppercase label (the eyebrow chip is gone)
 
-The section-kicker signature. Pill, `magenta-50` bg, `magenta-700` text, `eyebrow` type, 8px 16px padding, optional 6px `magenta-500` dot or icon leading. One per section, above the `h2`.
+**Removed 2026-12-01 (D-202).** The owner called the label pills "ai slop and should be deleted". There is no pill style above a heading any more: a fact that used to sit in one is plain text — `caption` size, uppercase only where it is a small label such as the suburb under a project card. `check:visual` fails on any new pill-shaped label (`labelPills`, budget 0) and `--self-test` proves it catches one.
 
 ### 8.6 Badge
 

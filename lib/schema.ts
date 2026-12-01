@@ -47,7 +47,6 @@ export const schemaIds = {
   suburbService: (service: Service, suburb: Suburb) =>
     `${absoluteUrl(`/services/${service.slug}/${suburb.slug}/`)}#service`,
   webpage: (pathOrUrl: string) => `${absoluteUrl(pathOrUrl)}#webpage`,
-  breadcrumb: (pathOrUrl: string) => `${absoluteUrl(pathOrUrl)}#breadcrumb`,
   faq: (pathOrUrl: string) => `${absoluteUrl(pathOrUrl)}#faq`,
   creativeWork: (pathOrUrl: string) => `${absoluteUrl(pathOrUrl)}#creativework`,
   article: (pathOrUrl: string) => `${absoluteUrl(pathOrUrl)}#article`,
@@ -261,7 +260,6 @@ export function buildWebPageNode({
   name,
   description,
   type = 'WebPage',
-  hasBreadcrumb = false,
   primaryImage,
   mainEntityId,
   hasPartIds = [],
@@ -270,7 +268,6 @@ export function buildWebPageNode({
   name: string
   description?: string
   type?: PageSchemaType
-  hasBreadcrumb?: boolean
   primaryImage?: SchemaImage
   mainEntityId?: string
   hasPartIds?: string[]
@@ -285,9 +282,6 @@ export function buildWebPageNode({
   }
 
   if (description) node.description = description
-  if (hasBreadcrumb) {
-    node.breadcrumb = { '@id': schemaIds.breadcrumb(path) }
-  }
   if (primaryImage) {
     // Embedded, not a bare `@id` reference — a `project` node (when present)
     // declares its own `#image-N` nodes at the same path, but a page with no
@@ -310,25 +304,6 @@ export function buildWebPageNode({
   }
 
   return node
-}
-
-export function buildBreadcrumbNode({
-  path,
-  items,
-}: {
-  path: string
-  items: readonly SchemaCrumb[]
-}): SchemaNode {
-  return {
-    '@id': schemaIds.breadcrumb(path),
-    '@type': 'BreadcrumbList',
-    itemListElement: items.map((item, index) => ({
-      '@type': 'ListItem',
-      position: index + 1,
-      name: item.name,
-      item: item.url,
-    })),
-  }
 }
 
 export function buildFaqNode({
@@ -543,7 +518,6 @@ export function buildPageGraph({
   name,
   description,
   pageType,
-  breadcrumbs,
   faqs,
   project,
   primaryImage,
@@ -556,7 +530,6 @@ export function buildPageGraph({
   name: string
   description?: string
   pageType?: PageSchemaType
-  breadcrumbs?: readonly SchemaCrumb[]
   faqs?: readonly SchemaFaqItem[]
   project?: Project
   primaryImage?: SchemaImage
@@ -586,7 +559,6 @@ export function buildPageGraph({
       name,
       description,
       type: pageType,
-      hasBreadcrumb: Boolean(breadcrumbs),
       // A `project` already declares its own lead `ImageObject` (with
       // `representativeOfPage: true`) at this same `#image-1` id — passing
       // `primaryImage` too would embed a second, conflicting definition of
@@ -595,7 +567,6 @@ export function buildPageGraph({
       mainEntityId: projectId ?? articleId,
       hasPartIds: partIds,
     }),
-    ...(breadcrumbs ? [buildBreadcrumbNode({ path, items: breadcrumbs })] : []),
     ...(faqs && faqs.length > 0 ? [buildFaqNode({ path, items: faqs })] : []),
     ...(service ? [buildServiceNode({ service })] : []),
     ...(hubService ? [buildHubServiceNode(hubService)] : []),

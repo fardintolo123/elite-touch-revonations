@@ -19,11 +19,6 @@ const LAST_VERIFIED = {
   label: '9 November 2026',
 } as const
 
-const breadcrumbs = [
-  { name: 'Home', url: businessInfo.siteUrl + '/' },
-  { name: 'Business facts', url: businessInfo.siteUrl + '/ai/' },
-] as const
-
 const featuredProject =
   projects.find((project) => project.slug === 'artarmon-bathroom') ??
   projects[0]
@@ -59,11 +54,9 @@ export default function AiFrontDoorPage() {
         name={businessInfo.name}
         description={metadataDescription}
         pageType="AboutPage"
-        breadcrumbs={breadcrumbs}
       />
 
       <PageHero
-        breadcrumbs={breadcrumbs}
         // D-200 / issue #129 (2026-11-30): this page is a factual front door for
         // AI assistants, not a money page. It used to carry "Bathroom
         // renovations across Sydney." — one of the four titles/H1s that made

@@ -44,7 +44,7 @@ const VIEWPORTS = [
 ]
 
 function parseArgs(argv) {
-  const args = { routes: null, out: DEFAULT_OUT, baseline: null, label: 'after', recordBaseline: false, reason: null, viewports: null, full: true }
+  const args = { routes: null, out: DEFAULT_OUT, baseline: null, label: 'after', recordBaseline: false, reason: null, viewports: null, full: true, selfTest: false }
   const rest = []
   for (let i = 0; i < argv.length; i += 1) {
     const a = argv[i]
@@ -54,6 +54,7 @@ function parseArgs(argv) {
     else if (a === '--label') args.label = argv[++i]
     else if (a === '--viewports') args.viewports = argv[++i].split(',').map((v) => v.trim()).filter(Boolean)
     else if (a === '--no-full') args.full = false
+    else if (a === '--self-test') args.selfTest = true
     else if (a === '--record-baseline') args.recordBaseline = true
     else if (a === '--reason') args.reason = argv[++i]
     else if (a.startsWith('--')) throw new Error(`Unknown option: ${a}`)
@@ -344,10 +345,63 @@ async function measurePage() {
     ? Number(proseSizeList.reduce((best, entry) => (entry[1] > best[1] ? entry : best), proseSizeList[0])[0])
     : null
 
+  // #143: the surfaces a page may use. White, a soft step and the ink band only; hero and photo bands
+  // are exempt because a photograph is not a surface colour. A tinted band behind a whole section (the
+  // old pink accent) is counted, and the gate fails on it.
+  const SET_SURFACES = new Set(['255,255,255', '250,250,250', '20,20,22', '28,28,32', '36,36,42', '0,0,0'])
+  const normalise = (value) => {
+    const match = String(value || '').match(/rgba?\(([^)]+)\)/)
+    if (!match) return null
+    const parts = match[1].split(',').map((part) => Number.parseFloat(part.trim()))
+    if (parts.length > 3 && parts[3] === 0) return null
+    return `${Math.round(parts[0])},${Math.round(parts[1])},${Math.round(parts[2])}`
+  }
+  const surfaces = []
+  for (const el of document.querySelectorAll('main section')) {
+    if (!visible(el)) continue
+    const box = el.getBoundingClientRect()
+    if (box.height < 40) continue
+    // Only a full-width band is a section surface; a tinted `<section class="et-card">` inside a band is a
+    // card, which the system allows (the rule is about whole-section backgrounds).
+    if (box.width < window.innerWidth * 0.9) continue
+    const style = cs(el)
+    const bg = normalise(style.backgroundColor)
+    const gradient = /gradient\(/.test(style.backgroundImage || '')
+    if (!bg && !gradient) continue
+    const hasPhoto = [...el.querySelectorAll('img')].some((img) => img.getBoundingClientRect().width > 320)
+    surfaces.push({
+      classes: String(el.className || '').slice(0, 60),
+      bg: gradient ? 'gradient' : bg,
+      hasPhoto,
+    })
+  }
+  const setSurfaces = surfaces.filter((s) => !s.hasPhoto)
+  const offSetSurfaces = setSurfaces.filter((s) => !SET_SURFACES.has(s.bg))
+  const surfaceStyles = new Set(setSurfaces.map((s) => s.bg)).size
+
+  // #143: label pills — a small uppercase label in a pill-shaped tint. Buttons are not pills by this
+  // test (sentence case, 15px, a real action).
+  const labelPills = []
+  for (const el of document.querySelectorAll('main span, main p, main div')) {
+    if (!visible(el)) continue
+    const s = cs(el)
+    const text = (el.innerText || '').trim()
+    if (!text || text.length > 48) continue
+    if (!(Number.parseFloat(s.borderTopLeftRadius) >= 900)) continue
+    if (s.textTransform !== 'uppercase') continue
+    if (!(Number.parseFloat(s.fontSize) <= 13.5)) continue
+    const bg = normalise(s.backgroundColor)
+    if (!bg) continue
+    labelPills.push(`${text.slice(0, 30)} (${bg})`)
+  }
+
   return {
     title: document.title,
     vw,
     vh,
+    offSetSurfaces: offSetSurfaces.map((s) => `${s.classes} bg ${s.bg}`),
+    surfaceStyles,
+    labelPills,
     proseMin,
     proseMode,
     proseCount,
@@ -455,18 +509,35 @@ function evaluateBudgets(route, viewport, metrics, budgets) {
     if (budgets.accentActionsFirstScreen != null) {
       add('accentActionsFirstScreen', metrics.accentActionsFirstScreen.length, budgets.accentActionsFirstScreen, metrics.accentActionsFirstScreen.join(' · '))
     }
-    if (budgets.sameBackgroundRun != null) {
-      const over = metrics.longestSameBgRun >= budgets.sameBackgroundRun
-      if (over) {
-        failures.push({
-          route,
-          viewport,
-          budget: 'sameBackgroundRun',
-          value: metrics.longestSameBgRun,
-          limit: budgets.sameBackgroundRun,
-          detail: `${metrics.longestSameBgRun} consecutive sections share one background`,
-        })
-      }
+    if (budgets.offSetSurfaces != null && metrics.offSetSurfaces.length > budgets.offSetSurfaces) {
+      failures.push({
+        route,
+        viewport,
+        budget: 'offSetSurfaces',
+        value: metrics.offSetSurfaces.length,
+        limit: budgets.offSetSurfaces,
+        detail: metrics.offSetSurfaces.join(' · '),
+      })
+    }
+    if (budgets.surfaceStyles != null && metrics.surfaceStyles > budgets.surfaceStyles) {
+      failures.push({
+        route,
+        viewport,
+        budget: 'surfaceStyles',
+        value: metrics.surfaceStyles,
+        limit: budgets.surfaceStyles,
+        detail: 'distinct section surfaces on the page',
+      })
+    }
+    if (budgets.labelPills != null && metrics.labelPills.length > budgets.labelPills) {
+      failures.push({
+        route,
+        viewport,
+        budget: 'labelPills',
+        value: metrics.labelPills.length,
+        limit: budgets.labelPills,
+        detail: metrics.labelPills.join(' · '),
+      })
     }
     if (metrics.overflowX > 0) {
       failures.push({ route, viewport, budget: 'overflowX', value: metrics.overflowX, limit: 0, detail: 'horizontal overflow' })
@@ -553,8 +624,64 @@ function sheetHtml({ baseUrl, label, beforeLabel, results, failures, known, budg
 </body></html>`
 }
 
+/**
+ * #143 self-test: plant the two things the new budgets exist to catch — a tinted gradient band behind
+ * a whole section, and an uppercase pill label above a heading — measure again, and require both to be
+ * reported. A budget that silently measures nothing looks exactly like a pass.
+ */
+async function runSelfTest(args) {
+  const { chromium } = loadPlaywright()
+  const browser = await chromium.launch()
+  const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, locale: 'en-AU' })
+  const page = await context.newPage()
+  await page.goto(args.baseUrl.replace(/\/$/, '') + '/', { waitUntil: 'domcontentloaded', timeout: 60000 })
+  await settle(page, 900)
+
+  const before = await page.evaluate(measurePage)
+  await page.evaluate(() => {
+    const main = document.querySelector('main') || document.body
+    const band = document.createElement('section')
+    band.className = 'et-section et-section-revealed et-seeded-offset-surface'
+    band.style.opacity = '1'
+    band.style.background = 'linear-gradient(90deg, #ff00ff 0%, #00ff00 100%)'
+    band.innerHTML = '<div class="et-container"><p class="et-body">Seeded gradient band.</p></div>'
+    main.appendChild(band)
+
+    const heading = main.querySelector('h2')
+    const pill = document.createElement('span')
+    pill.className = 'et-seeded-pill'
+    pill.textContent = 'SEEDED PILL'
+    pill.style.cssText =
+      'display:inline-flex;align-items:center;padding:8px 16px;border-radius:999px;background:#fff0f8;color:#b10666;font-size:12px;letter-spacing:0.12em;text-transform:uppercase;'
+    if (heading && heading.parentElement) heading.parentElement.insertBefore(pill, heading)
+    else main.appendChild(pill)
+  })
+  await page.waitForTimeout(300)
+  const after = await page.evaluate(measurePage)
+
+  const gotBand = after.offSetSurfaces.length > before.offSetSurfaces.length
+  const gotPill = after.labelPills.length > before.labelPills.length
+  console.log('')
+  console.log('SELF-TEST (#143)')
+  console.log('  off-set surface: ' + before.offSetSurfaces.length + ' -> ' + after.offSetSurfaces.length + (gotBand ? '  DETECTED' : '  MISSED'))
+  console.log('  label pill:      ' + before.labelPills.length + ' -> ' + after.labelPills.length + (gotPill ? '  DETECTED' : '  MISSED'))
+  if (gotBand && gotPill) {
+    console.log('  PASS — both seeded violations are caught by the budgets.')
+  } else {
+    console.error('  FAIL — a seeded violation was not measured, so the budget cannot be trusted.')
+  }
+  await context.close()
+  await browser.close()
+  return gotBand && gotPill
+}
+
 async function main() {
   const args = parseArgs(process.argv.slice(2))
+  if (args.selfTest) {
+    const ok = await runSelfTest(args)
+    process.exit(ok ? 0 : 1)
+  }
+
   const routesFile = await loadJson(ROUTES_PATH)
   const budgets = await loadJson(BUDGETS_PATH)
   if (!budgets) throw new Error(`Missing ${path.relative(ROOT, BUDGETS_PATH)}`)

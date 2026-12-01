@@ -1,15 +1,15 @@
 {
   "note": "Rendered-page budgets for scripts/visual-gate.mjs (issue #137, ported from 4ElementsPainting#652). Two budgets are Elite Touch settings: the homepage hero is exactly one screen including the header (D-186), so its limit is 1.0 rather than 0.92; and the podcast/blog/legal-style routes in longRunRoutes are allowed a longer run without an image because they are prose by design.",
   "heroScreens": {
-    "1440": 1.0,
+    "390": 1.15,
     "768": 1.15,
-    "390": 1.15
+    "1440": 1
   },
   "heroNote": "D-186: header plus hero must not exceed one viewport at 1440x900. Measured as the first section inside <main>; the header height is recorded in report.json.",
   "h1Top": {
-    "1440": 220,
+    "390": 200,
     "768": 220,
-    "390": 200
+    "1440": 220
   },
   "imageUpscale": 1.15,
   "cropRatio": [
@@ -27,14 +27,13 @@
     "/contact-us/"
   ],
   "footerScreens": {
-    "1440": 0.8,
-    "390": 1.4
+    "390": 1.4,
+    "1440": 0.8
   },
   "buttonStyles": 4,
   "headingStyles": 7,
   "cardStyles": 3,
   "accentActionsFirstScreen": 2,
-  "sameBackgroundRun": 3,
   "proseMin": 16,
   "proseFloor": 15,
   "baselineIssueByBudget": {
@@ -45,12 +44,14 @@
     "buttonStyles": 139,
     "headingStyles": 139,
     "cardStyles": 139,
-    "sameBackgroundRun": 139,
     "noImageRun": 140,
     "footerScreens": 140,
     "cropRatio": 140,
     "overflowX": 140,
-    "proseMin": 139
+    "proseMin": 139,
+    "offSetSurfaces": 143,
+    "surfaceStyles": 143,
+    "labelPills": 143
   },
   "baselineIssueByRoute": {
     "/": {
@@ -60,5 +61,8 @@
       "buttonStyles": 138,
       "cardStyles": 138
     }
-  }
+  },
+  "offSetSurfaces": 0,
+  "surfaceStyles": 3,
+  "labelPills": 0
 }

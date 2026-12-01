@@ -3,7 +3,6 @@ import {
   jsonLd,
   type PageSchemaType,
   type SchemaArticle,
-  type SchemaCrumb,
   type SchemaFaqItem,
   type SchemaImage,
 } from '@/lib/schema'
@@ -16,7 +15,6 @@ export function SchemaGraph({
   name,
   description,
   pageType,
-  breadcrumbs,
   faqs,
   project,
   primaryImage,
@@ -29,7 +27,6 @@ export function SchemaGraph({
   name: string
   description?: string
   pageType?: PageSchemaType
-  breadcrumbs?: readonly SchemaCrumb[]
   faqs?: readonly SchemaFaqItem[]
   project?: Project
   primaryImage?: SchemaImage
@@ -43,7 +40,6 @@ export function SchemaGraph({
     name,
     description,
     pageType,
-    breadcrumbs,
     faqs,
     project,
     primaryImage,

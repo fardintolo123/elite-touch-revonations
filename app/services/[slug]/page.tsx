@@ -157,28 +157,16 @@ const workStripFirst = true
     />
   )
 
-  /* One array, two consumers: the visible trail and the BreadcrumbList (D-180). */
-  const breadcrumbs = [
-    { name: 'Home', url: `${businessInfo.siteUrl}/` },
-    { name: 'Services', url: `${businessInfo.siteUrl}/services/` },
-    {
-      name: service.title,
-      url: `${businessInfo.siteUrl}/services/${service.slug}/`,
-    },
-  ] as const
-
   return (
     <>
       <SchemaGraph
         path={`/services/${service.slug}/`}
         name={service.h1}
         description={service.summary}
-        breadcrumbs={breadcrumbs}
         faqs={faqs}
         service={service}
       />
       <PageHero
-        breadcrumbs={breadcrumbs}
         title={service.h1}
         leads={[service.summary]}
         /* The rating sits in the hero (D-177) instead of alone in its own band. */

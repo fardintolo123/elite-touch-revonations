@@ -33,8 +33,7 @@ export const metadata: Metadata = {
 export default function NotFound() {
   return (
     <section className="et-section et-band-canvas">
-      <div className="et-container et-container-narrow et-stack">
-        <span className="et-eyebrow">404</span>
+      <div className="et-container et-container-narrow et-stack">
         <h1 className="et-h1">We could not find that page.</h1>
         <p className="et-lead">
           The link may be out of date, or the page may have moved when we

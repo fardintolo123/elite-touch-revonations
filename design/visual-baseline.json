@@ -388,17 +388,6 @@
     },
     {
       "route": "/about-us/",
-      "viewport": "1440",
-      "budget": "sameBackgroundRun",
-      "value": 4,
-      "limit": 3,
-      "detail": "4 consecutive sections share one background",
-      "issue": 139,
-      "reason": "first recording of the 2026-11-29 audit failures, each mapped to its owning issue in Batch: Visual system",
-      "recordedAt": "2026-11-30"
-    },
-    {
-      "route": "/about-us/",
       "viewport": "768",
       "budget": "imageUpscale",
       "value": 1.73,
@@ -416,17 +405,6 @@
       "limit": 1.4,
       "detail": "footer height in screens",
       "issue": 140,
-      "reason": "first recording of the 2026-11-29 audit failures, each mapped to its owning issue in Batch: Visual system",
-      "recordedAt": "2026-11-30"
-    },
-    {
-      "route": "/about-us/",
-      "viewport": "390",
-      "budget": "sameBackgroundRun",
-      "value": 4,
-      "limit": 3,
-      "detail": "4 consecutive sections share one background",
-      "issue": 139,
       "reason": "first recording of the 2026-11-29 audit failures, each mapped to its owning issue in Batch: Visual system",
       "recordedAt": "2026-11-30"
     },

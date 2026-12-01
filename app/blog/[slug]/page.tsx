@@ -46,18 +46,10 @@ export default async function BlogPostPage({
     ? projectBySlug(post.heroProject.slug)
     : undefined
 
-  /* One array, two consumers: the visible trail and the BreadcrumbList (D-180). */
-  const breadcrumbs = [
-    { name: 'Home', url: '/' },
-    { name: 'Blogs', url: '/blog/' },
-    { name: post.title, url: `/blog/${post.slug}/` },
-  ] as const
-
   return (
     <>
       <div className={heroProject ? styles.projectImageFirst : undefined}>
         <PageHero
-          breadcrumbs={breadcrumbs}
           title={post.title}
           leads={[post.description]}
           facts={[
@@ -173,7 +165,6 @@ export default async function BlogPostPage({
         name={post.title}
         description={post.description}
         pageType="WebPage"
-        breadcrumbs={breadcrumbs}
         faqs={post.faq}
         primaryImage={
           heroProject

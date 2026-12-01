@@ -91,32 +91,18 @@ function SuburbLocationPage({
   const locationPosition = publishedLocationSlugs().indexOf(suburb.slug)
   const proofImageOnRight = locationPosition >= 0 && locationPosition % 2 === 1
 
-  /* One array, two consumers: the visible trail and the BreadcrumbList (D-180). */
-  const breadcrumbs = [
-    { name: 'Home', url: `${businessInfo.siteUrl}/` },
-    { name: 'Services', url: `${businessInfo.siteUrl}/services/` },
-    {
-      name: parentService.title,
-      url: `${businessInfo.siteUrl}/services/${LOCATION_PARENT_SLUG}/`,
-    },
-    { name: region.name, url: `${businessInfo.siteUrl}${region.hubUrl}/` },
-    { name: suburb.name, url: `${businessInfo.siteUrl}${path}` },
-  ] as const
-
   return (
     <>
       <SchemaGraph
         path={path}
         name={`${suburb.name} bathroom renovation`}
         description={description}
-        breadcrumbs={breadcrumbs}
         project={project}
         suburbService={{ service: parentService, suburb }}
         faqs={content?.faqs}
       />
 
       <LocationHero
-        breadcrumbs={breadcrumbs}
         title={`Bathroom renovations in ${suburb.name}`}
         /* One short line (D-177). The fuller description is the first paragraph of the
            "In short" section directly below, so the hero no longer repeats it. */
@@ -433,32 +419,16 @@ export default async function LocationHubPage({
   const hub = hubContentFor(region.slug)
   const testimonial = hub ? reviewByAuthor(hub.testimonialAuthor) : undefined
 
-  /* One array, two consumers: the visible trail and the BreadcrumbList (D-180). */
-  const hubBreadcrumbs = [
-    { name: 'Home', url: `${businessInfo.siteUrl}/` },
-    { name: 'Services', url: `${businessInfo.siteUrl}/services/` },
-    {
-      name: parentService.title,
-      url: `${businessInfo.siteUrl}/services/${LOCATION_PARENT_SLUG}/`,
-    },
-    {
-      name: region.name,
-      url: `${businessInfo.siteUrl}/services/${LOCATION_PARENT_SLUG}/${region.slug}/`,
-    },
-  ] as const
-
   return (
     <>
       <SchemaGraph
         path={`/services/${LOCATION_PARENT_SLUG}/${region.slug}/`}
         name={`Bathroom Renovations ${region.name}`}
         description={`Bathroom renovations across ${regionLocationLabel(region)} by Elite Touch Renovations. Free on-site measure, fixed-scope written quotes, waterproofing to AS 3740 and a ${businessInfo.workmanshipWarrantyYears}-year workmanship warranty.`}
-        breadcrumbs={hubBreadcrumbs}
         hubService={{ service: parentService, region }}
         faqs={hub?.faqs}
       />
       <LocationHero
-        breadcrumbs={hubBreadcrumbs}
         title={`Bathroom renovations across ${regionLocationLabel(region)}`}
         lead={`Strip-out to handover across ${regionAreaLabel(region)}, with the scope and price in writing first.`}
         project={localProjects[0]}

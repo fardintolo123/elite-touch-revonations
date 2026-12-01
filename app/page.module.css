@@ -141,11 +141,7 @@
     gap: 0 var(--et-space-2);
   }
 }
-/* The pill is a quiet label, not a headline (D-174): less padding, same tokens. */
-.heroEyebrow:global(.et-eyebrow) {
-  padding: var(--et-space-1) var(--et-space-3);
-  letter-spacing: 0.1em;
-}
+/* The hero's label pill was removed on 2026-12-01 (D-202). */
 @media (max-width: 1023px) and (min-width: 640px) {
   /* Tablets: the copy spans the width and the photo is bright beige, so the
      composited background needs a little more than the phone veil gives it. */

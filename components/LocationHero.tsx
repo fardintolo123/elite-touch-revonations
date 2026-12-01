@@ -3,8 +3,6 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { businessInfo } from '@/lib/businessInfo'
 import type { Project } from '@/lib/projects'
-import { Breadcrumbs } from '@/components/Breadcrumbs'
-import type { SchemaCrumb } from '@/lib/schema'
 
 /**
  * Full-bleed hero for location pages.
@@ -18,18 +16,13 @@ import type { SchemaCrumb } from '@/lib/schema'
  * the H1, the three fact chips and the "featured project" pill that used to
  * stack here were each restating something the page says lower down (licence,
  * warranty and AS 3740 sit in the trust band and the footer; the suburb is in
- * the H1). The page keeps exactly one hierarchy cue.
+ * the H1).
  *
- * D-180: that cue is now the full breadcrumb trail rather than a single "back"
- * link. This does not reverse D-177 — there is still one quiet cue above the
- * H1, and rendering both would be the duplication D-174 forbids — it just
- * shows the whole path instead of one step of it. It also drops a scored <p>
- * from every location page: the back link lived in one, and
- * `scripts/check-readability.mjs` counted "← Bathroom renovations in the Hills
- * District." as a sentence of prose.
+ * D-202 (owner, 2026-12-01): the trail that D-180 added here is gone, and so is the
+ * pill D-177 kept. The hero now opens with the H1 itself — one hierarchy cue,
+ * nothing above it.
  */
 export function LocationHero({
-  breadcrumbs,
   caption,
   title,
   lead,
@@ -37,8 +30,6 @@ export function LocationHero({
   projectLabel,
   rating,
 }: {
-  /** The SAME array the page passes to `<SchemaGraph breadcrumbs={...}>` (D-180). */
-  breadcrumbs: readonly SchemaCrumb[]
   /** Quiet text before the project link, e.g. "Reviewed September 2026". */
   caption?: string
   title: string
@@ -65,7 +56,6 @@ export function LocationHero({
       )}
 
       <div className="et-container et-location-hero-content">
-        <Breadcrumbs items={breadcrumbs} />
         <h1 className="et-h1 et-measure-tight">{title}</h1>
         <p className="et-lead et-measure et-location-hero-lead">{lead}</p>
 

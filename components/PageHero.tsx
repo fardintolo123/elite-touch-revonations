@@ -3,8 +3,6 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { businessInfo } from '@/lib/businessInfo'
 import type { Project } from '@/lib/projects'
-import { Breadcrumbs } from '@/components/Breadcrumbs'
-import type { SchemaCrumb } from '@/lib/schema'
 
 /**
  * Shared hero for every page except the homepage (which has its own layout —
@@ -45,7 +43,6 @@ type PageHeroImage = {
 }
 
 export function PageHero({
-  eyebrow,
   title,
   leads,
   cta = true,
@@ -53,10 +50,7 @@ export function PageHero({
   facts,
   image,
   backdrop = false,
-  breadcrumbs,
 }: {
-  /** Omit when the pill would only restate the H1 (D-177). */
-  eyebrow?: string
   title: string
   leads: string[]
   cta?: boolean
@@ -65,18 +59,10 @@ export function PageHero({
   facts?: PageHeroFact[]
   image?: PageHeroImage
   backdrop?: boolean
-  /**
-   * The SAME array the page passes to `<SchemaGraph breadcrumbs={...}>` — one
-   * source for the visible trail and the `BreadcrumbList` (D-180). Omit on the
-   * homepage, which is the trail's root and has no trail of its own.
-   */
-  breadcrumbs?: readonly SchemaCrumb[]
 }) {
   const copy = (
     <div className="et-stack et-hero-copy">
-      {breadcrumbs && <Breadcrumbs items={breadcrumbs} />}
-      {eyebrow && <span className="et-eyebrow">{eyebrow}</span>}
-      <h1 className="et-h1 et-measure-tight">{title}</h1>
+            <h1 className="et-h1 et-measure-tight">{title}</h1>
       {leads.map((lead, index) => (
         <p key={index} className="et-lead et-measure">
           {lead}

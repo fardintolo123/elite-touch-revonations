@@ -10,7 +10,6 @@ import { WorkStrip } from '@/components/WorkStrip'
 import { SchemaGraph } from '@/components/SchemaGraph'
 import { ExternalLink } from '@/components/ExternalLink'
 import { projects } from '@/lib/projects'
-import { Breadcrumbs } from '@/components/Breadcrumbs'
 
 /**
  * About us.
@@ -45,12 +44,6 @@ const featuredReviewAuthors = new Set(featuredReviews.map((review) => review.aut
 const otherReviews = reviews.filter((review) => !featuredReviewAuthors.has(review.author))
 
 export default function AboutPage() {
-  /* One array, two consumers: the visible trail and the BreadcrumbList (D-180). */
-  const breadcrumbs = [
-    { name: 'Home', url: `${businessInfo.siteUrl}/` },
-    { name: 'About Us', url: `${businessInfo.siteUrl}/about-us/` },
-  ] as const
-
   return (
     <>
       <SchemaGraph
@@ -58,11 +51,9 @@ export default function AboutPage() {
         name="About Us"
         description="Elite Touch Renovations is a family-run Sydney bathroom renovation business, founded in 2022 by the Dawood family. NSW Builder Licence 475204C."
         pageType="AboutPage"
-        breadcrumbs={breadcrumbs}
       />
       <section className="et-hero">
         <div className="et-container">
-          <Breadcrumbs items={breadcrumbs} />
           <div className="et-hero-grid">
             <div className="et-stack">
               <div className="et-hero-media">

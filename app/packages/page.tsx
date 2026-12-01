@@ -14,7 +14,6 @@ import { ExternalLink } from '@/components/ExternalLink'
 import { FaqList } from '@/components/FaqList'
 import { GoogleRating } from '@/components/GoogleRating'
 import { PriceStrip } from '@/components/PriceStrip'
-import { Breadcrumbs } from '@/components/Breadcrumbs'
 
 /**
  * Packages / pricing.
@@ -251,25 +250,17 @@ const heroImage = heroProject.images[1]
 const packagePricingMonth = formatMonthYear(businessInfo.packagePricingUpdated)
 
 export default function PackagesPage() {
-  /* One array, two consumers: the visible trail and the BreadcrumbList (D-180). */
-  const breadcrumbs = [
-    { name: 'Home', url: `${businessInfo.siteUrl}/` },
-    { name: 'Packages', url: `${businessInfo.siteUrl}/packages/` },
-  ] as const
-
   return (
     <>
       <SchemaGraph
         path="/packages/"
         name="Bathroom Renovation Cost & Packages"
         description="How much does a bathroom renovation cost in Sydney? See three package starting scopes with stated bathroom sizes and get a fixed-scope written quote."
-        breadcrumbs={breadcrumbs}
         faqs={FAQS}
         primaryImage={heroProject.images[1]}
       />
       <section className="et-hero">
         <div className="et-container">
-          <Breadcrumbs items={breadcrumbs} />
           <div className="et-hero-grid">
             <div className="et-stack et-packages-hero-photo">
               <div className="et-hero-media">
