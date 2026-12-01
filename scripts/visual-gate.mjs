@@ -193,6 +193,20 @@ async function measurePage() {
 
   // Images: upscale and crop ratio. Background images are measured too, because the homepage hero is
   // a CSS background.
+  //
+  // ⚠️ `img.naturalWidth` is NOT the file's pixel width when the image came from a `srcset`: Chromium
+  // divides it by the chosen candidate's density (resourceWidth / sizesWidth), so a 1126px file picked
+  // from a 1920w candidate at a 1440px slot reports 844. Measuring against that number inflated every
+  // upscale figure by about a third (2026-12-01). The true raster size is read by loading the same URL
+  // into a plain Image() with no srcset.
+  const fileSize = async (url) => {
+    if (!url) return null
+    if (fileSizes.has(url)) return fileSizes.get(url)
+    const size = await naturalSize(url)
+    fileSizes.set(url, size)
+    return size
+  }
+  const fileSizes = new Map()
   const imageChecks = []
   for (const img of document.querySelectorAll('img')) {
     if (!visible(img) || !img.naturalWidth) continue
@@ -201,12 +215,14 @@ async function measurePage() {
     const s = cs(img)
     const natAR = img.naturalWidth / img.naturalHeight
     const boxAR = r.width / r.height
+    const real = await fileSize(img.currentSrc || img.src)
+    const fileWidth = real ? real.w : img.naturalWidth
     imageChecks.push({
       source: 'img',
       src: (img.currentSrc || img.src || '').slice(-80),
-      naturalWidth: img.naturalWidth,
+      naturalWidth: fileWidth,
       displayedWidth: Math.round(r.width),
-      upscale: +(r.width / img.naturalWidth).toFixed(2),
+      upscale: +(r.width / fileWidth).toFixed(2),
       cropRatio: +(boxAR / natAR).toFixed(2),
       objectFit: s.objectFit,
       inFirstSection: blocks[0] ? blocks[0].contains(img) : false,
