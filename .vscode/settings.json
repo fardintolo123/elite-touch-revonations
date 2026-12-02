@@ -1,2 +1,33 @@
 {
+  // WHY THESE TWO SETTINGS EXIST
+  //
+  // This repository is worked by several agent sessions at once (CLAUDE.md,
+  // Testing Workflow: "Multi-session concurrency is routine here"). That makes
+  // VS Code's two Git conveniences actively dangerous here, and they are on in
+  // the user-level settings at
+  // %APPDATA%\Code\User\settings.json.
+  //
+  // git.enableSmartCommit: when nothing is staged, pressing Commit commits
+  // EVERY modified file instead of doing nothing. That is the mechanism behind
+  // the 75 commits in this repo whose entire message is "1": one keystroke
+  // sweeps the whole working tree, bundling unrelated work from several
+  // sessions under a meaningless message. It is how a 588MB zip
+  // (.tmp/issue-90-isolated/source.zip) and 4,363 files of scratch under
+  // /.tmp/ were committed, and how unresolved merge conflict markers reached
+  // main in CLAUDE.md and a session-history file.
+  //
+  // git.confirmSync: false removes the confirmation before Sync, which pulls
+  // and pushes. On this project a push to main is a production deploy to
+  // Vercel, so an accidental sweep could reach the live site within seconds.
+  //
+  // These are set at workspace level on purpose, not edited in the user-level
+  // file: they fix this repository without changing how VS Code behaves in the
+  // owner's other projects. Workspace settings win over user settings.
+  //
+  // Effect: Commit now only commits what you deliberately staged, and Sync
+  // asks first. Nothing stops a deliberate "Stage All Changes" followed by a
+  // commit - that is a choice, not an accident.
+
+  "git.enableSmartCommit": false,
+  "git.confirmSync": true
 }
