@@ -1,0 +1,49 @@
+name: Head-term check
+
+# Fails when a money page's title or H1 claims another money page's search term, or when an indexable
+# page the build emits is missing from the sitemap. Port of 4EP's build guard (#132); the ownership
+# rows live in scripts/data/money-terms.json, generated from service-areas.json.
+
+on:
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  check-head-terms:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - run: npm ci --ignore-scripts
+
+      # Matcher self-test first: it is instant and catches a change that would silently stop the guard
+      # from recognising the revert fixture ("Bathroom Renovations Across Sydney").
+      - name: Matcher self-test
+        run: node scripts/check-head-terms.mjs --self-test
+
+      - name: Build
+        run: npm run build
+
+      - name: Start the production server
+        run: |
+          nohup npm run start -- -p 3210 > /tmp/next-start.log 2>&1 &
+          for attempt in $(seq 1 60); do
+            if curl -sf -o /dev/null http://127.0.0.1:3210/; then
+              echo "Server is up."
+              exit 0
+            fi
+            sleep 2
+          done
+          echo "Server did not start within 120s:"
+          cat /tmp/next-start.log
+          exit 1
+
+      - name: Check head-term ownership
+        run: node scripts/check-head-terms.mjs http://127.0.0.1:3210

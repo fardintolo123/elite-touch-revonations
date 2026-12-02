@@ -103,3 +103,5 @@ Add a row when a task becomes recurring, and put its instructions in the file th
 copy the steps into the table. Delete the row when the task stops being needed, and delete the
 instructions it pointed at if nothing else uses them. A task that only one person remembers is not
 recurring; it is a note.
+| Head-term ownership check: 
+pm run check:head-terms -- <base> on a production build (#132) | Monthly + every PR (CI) | Agent | .github/workflows/check-head-terms.yml, scripts/data/money-terms.json | A collision or orphan fails the PR; in-content inlink warnings print in the job log |

@@ -1,34 +1,36 @@
 {
-  "name": "elite-touch-renovations",
-  "version": "0.1.0",
-  "private": true,
-  "description": "Elite Touch Renovations — Sydney bathroom renovations. Next.js 16 App Router.",
-  "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "postbuild": "node scripts/indexnow-ping.mjs",
-    "start": "next start",
-    "typecheck": "tsc --noEmit",
-    "verify:redirects": "node scripts/verify-redirects.mjs",
-    "check:design": "node scripts/check-design.mjs",
-    "check:instructions": "node scripts/check-instructions.mjs",
-    "check:readability": "node scripts/check-readability.mjs",
-    "check:visual": "node scripts/visual-gate.mjs",
-    "images:xmp": "node scripts/inject-project-image-xmp.mjs",
-    "images:xmp:verify": "node scripts/inject-project-image-xmp.mjs --verify",
-    "indexnow:ping": "node scripts/indexnow-ping.mjs --force"
-  },
-  "dependencies": {
-    "@supabase/supabase-js": "^2.112.3",
-    "next": "16.3.1",
-    "react": "19.2.0",
-    "react-dom": "19.2.0",
-    "resend": "^6.20.0"
-  },
-  "devDependencies": {
-    "@types/node": "24.10.1",
-    "@types/react": "19.2.2",
-    "@types/react-dom": "19.2.2",
-    "typescript": "5.9.3"
-  }
+    "name":  "elite-touch-renovations",
+    "version":  "0.1.0",
+    "private":  true,
+    "description":  "Elite Touch Renovations â€” Sydney bathroom renovations. Next.js 16 App Router.",
+    "scripts":  {
+                    "dev":  "next dev",
+                    "build":  "next build",
+                    "postbuild":  "node scripts/indexnow-ping.mjs",
+                    "start":  "next start",
+                    "typecheck":  "tsc --noEmit",
+                    "verify:redirects":  "node scripts/verify-redirects.mjs",
+                    "check:design":  "node scripts/check-design.mjs",
+                    "check:instructions":  "node scripts/check-instructions.mjs",
+                    "check:readability":  "node scripts/check-readability.mjs",
+                    "check:visual":  "node scripts/visual-gate.mjs",
+                    "images:xmp":  "node scripts/inject-project-image-xmp.mjs",
+                    "images:xmp:verify":  "node scripts/inject-project-image-xmp.mjs --verify",
+                    "indexnow:ping":  "node scripts/indexnow-ping.mjs --force",
+                    "check:head-terms":  "node scripts/check-head-terms.mjs",
+                    "generate:money-terms":  "node scripts/generate-money-terms.mjs"
+                },
+    "dependencies":  {
+                         "@supabase/supabase-js":  "^2.112.3",
+                         "next":  "16.3.1",
+                         "react":  "19.2.0",
+                         "react-dom":  "19.2.0",
+                         "resend":  "^6.20.0"
+                     },
+    "devDependencies":  {
+                            "@types/node":  "24.10.1",
+                            "@types/react":  "19.2.2",
+                            "@types/react-dom":  "19.2.2",
+                            "typescript":  "5.9.3"
+                        }
 }
