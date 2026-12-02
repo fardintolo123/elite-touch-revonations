@@ -30,13 +30,12 @@
  * Project Info document and a genuine matched before/after photo pair
  * (consent confirmed by the user 2026-08-25). Full intake triage is preserved in the
  * 2026-09-05 project-photo intake record (consolidated; recover it from git history).
- * Three projects from that
- * same folder were NOT added — see PROJECT_CONTEXT.md K14 for why
- * (unconfirmed location, and two standalone-laundry jobs outside the
- * confirmed service scope). The `before.webp` in each of these six IS
- * labelled as the pre-renovation state, because the source folder supplied
- * genuine matched pairs — unlike the first batch above, where no pairing was
- * evidenced (D-06).
+ * Three projects from that same folder were held back at the time. Two of them shipped on 2026-12-02
+ * (#154): Enmore laundry and Drummoyne bathroom + ensuite — the owner approved them, and standalone
+ * laundry is a service page now, so the old scope objection no longer applied. The third ("North Ryde" /
+ * "North Sydney") is still held on a location conflict. See PROJECT_CONTEXT.md K14. The `before.webp` in
+ * each of these six IS labelled as the pre-renovation state, because the source folder supplied genuine
+ * matched pairs — unlike the first batch above, where no pairing was evidenced (D-06).
  */
 
 export type ProjectImage = {
@@ -67,10 +66,11 @@ export type Project = {
   /** Last meaningful content review for the project page and sitemap lastmod. */
   updated: string
   /**
-   * Latest evidenced completion year. Exact calendar completion dates are not
-   * recorded in the repo, so page copy says "Completed by {year}".
+   * Latest evidenced completion year. Exact calendar completion dates are not recorded in the repo, so
+   * page copy says "Completed by {year}". Optional: when the source states only a timeframe in weeks and
+   * no year, it is omitted rather than invented (D-06, #154).
    */
-  completedByYear: number
+  completedByYear?: number
   /**
    * Optional owner-supplied historical project budget. Keep the original
    * qualifier (for example, "about") and never infer a range or package tier.
@@ -615,6 +615,70 @@ export const projects: readonly Project[] = [
         alt: 'Black-and-white photograph of the bathroom before renovation, showing a corner shower enclosure, a wall-hung toilet beneath a window, and a laminate vanity with a mirrored cabinet.',
         width: 867,
         height: 511,
+      },
+    ],
+  },
+  {
+    slug: 'drummoyne-bathroom-ensuite',
+    suburb: 'Drummoyne',
+    name: 'Drummoyne bathroom and ensuite renovation',
+    service: 'Bathroom renovation',
+    updated: '2026-12-02',
+    priceRange: 'about $48,000',
+    weeksOnSite: 4,
+    blurb:
+      'Full-height marble-look tiles run through both rooms, with brushed brass tapware, natural oak joinery and a floating oak vanity. The main bathroom and the ensuite were renovated in one four-week program.',
+    metaDescription:
+      'Drummoyne bathroom and ensuite renovation with full-height marble-look tiles, brushed brass tapware, natural oak joinery and a floating oak vanity.',
+    story:
+      'The two rooms share one material language: full-height marble-look wall tiles, brushed brass fixtures and warm natural oak. The main bathroom pairs a floating oak vanity with a matching tall cabinet and a mirrored cabinet under a brass picture light; the ensuite carries the same oak and brass over a built-in bath behind a brass-framed screen. The work was hand-cut around corners, niches and fixtures, and the oak was matched across the joinery in both rooms.',
+    images: [
+      {
+        src: `${DIR}/drummoyne-bathroom-ensuite/main-bathroom-oak-vanity.webp`,
+        alt: 'Floating natural oak vanity with a white countertop and a mirrored cabinet above, a brass picture light over the mirror, a brass heated towel ladder to the left and a tall oak cabinet beside it, against full-height white marble-look tiles.',
+        width: 1180,
+        height: 680,
+      },
+      {
+        src: `${DIR}/drummoyne-bathroom-ensuite/ensuite-shower-bath.webp`,
+        alt: 'Ensuite with a built-in white bath below a shower behind a brass-framed glass screen, a recessed niche in marble-look tiles, a brass heated towel ladder and an oak-topped vanity at the left.',
+        width: 1180,
+        height: 680,
+      },
+      {
+        src: `${DIR}/drummoyne-bathroom-ensuite/main-bathroom-marble-wall.webp`,
+        alt: 'Recessed shower niche set into white marble-look wall tiles, with a brass wall mixer below it and the edge of a brass shower hose at the left.',
+        width: 1180,
+        height: 680,
+      },
+    ],
+  },
+  {
+    slug: 'enmore-laundry',
+    suburb: 'Enmore',
+    name: 'Enmore laundry renovation',
+    service: 'Laundry renovation',
+    updated: '2026-12-02',
+    priceRange: 'about $12,000',
+    weeksOnSite: 2,
+    blurb:
+      'A narrow laundry turned into one working run: white cabinetry, a full-length stone benchtop with a stainless sink, and the washer and dryer built in under the bench. Timber-look floor tiles tie the room to the original timber door.',
+    metaDescription:
+      'Enmore laundry renovation with white cabinetry, a full-length stone benchtop and stainless sink, and the washer and dryer integrated under the bench.',
+    story:
+      'The room is long and narrow, so the layout became a single run down one wall: overhead cupboards above, a full-length benchtop and sink in the middle, and the washer and dryer integrated below. The floor was tiled in a timber-look tile chosen to match the original timber door, and the walls and cabinetry were kept white so the room reads bright from the garden doorway.',
+    images: [
+      {
+        src: `${DIR}/enmore-laundry/laundry-bench-appliances.webp`,
+        alt: 'Laundry with white overhead cupboards, a stone benchtop with a stainless sink and gooseneck tap, and a washer and dryer built in under the bench, with timber-look floor tiles and an open door to a garden.',
+        width: 1180,
+        height: 680,
+      },
+      {
+        src: `${DIR}/enmore-laundry/laundry-sink-run.webp`,
+        alt: 'Close view along a laundry benchtop with a stainless sink, a gooseneck tap and a soap bottle, white drawers and doors below, the washer and dryer at the end of the run, timber-look floor tiles and an original timber door.',
+        width: 1180,
+        height: 680,
       },
     ],
   },

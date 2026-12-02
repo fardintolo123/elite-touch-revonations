@@ -167,6 +167,8 @@ const ROUTES = [
   '/gallery/artarmon-bathroom/',
   '/gallery/castle-hill-bathroom/',
   '/gallery/hornsby-bathroom/',
+  '/gallery/drummoyne-bathroom-ensuite/',
+  '/gallery/enmore-laundry/',
   '/gallery/hornsby-ensuite/',
   '/gallery/randwick-bathroom/',
   '/gallery/balmain-bathroom/',

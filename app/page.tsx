@@ -374,7 +374,7 @@ export default function HomePage() {
                 <div>
                   {/* Only the year is recorded, so it reads "Completed by", as on the project page. */}
                   <dt>Completed by</dt>
-                  <dd>{theRocks.completedByYear}</dd>
+                  <dd>{theRocks.completedByYear ?? "—"}</dd>
                 </div>
                 <div>
                   <dt>Waterproofing</dt>

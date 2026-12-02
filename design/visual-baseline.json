@@ -473,6 +473,26 @@
       "issue": 140,
       "reason": "re-recorded after fixing the srcset density bug in the image-upscale metric; the old entries were inflated by a third (#137)",
       "recordedAt": "2026-12-01"
+    },
+    {
+      "route": "/gallery/drummoyne-bathroom-ensuite/",
+      "viewport": "390",
+      "budget": "footerScreens",
+      "value": 1.73,
+      "limit": 1.4,
+      "detail": "footer height in screens",
+      "issue": 140,
+      "reason": "Same site-wide tall phone footer already recorded on 13 routes; the two new project pages are measured for the first time (#154)"
+    },
+    {
+      "route": "/gallery/enmore-laundry/",
+      "viewport": "390",
+      "budget": "footerScreens",
+      "value": 1.73,
+      "limit": 1.4,
+      "detail": "footer height in screens",
+      "issue": 140,
+      "reason": "Same site-wide tall phone footer already recorded on 13 routes; the two new project pages are measured for the first time (#154)"
     }
   ]
 }

@@ -173,7 +173,9 @@ async function measurePage() {
   for (const el of blocks) {
     const r = rect(el)
     const imgs = [...el.querySelectorAll('img, picture, video, svg[role="img"], canvas')].filter(visible)
-    const bigImgs = imgs.filter((i) => i.getBoundingClientRect().width > 160)
+    // An image breaks a text run as soon as it is visible. 160px missed the two-column project tiles on a
+  // phone (about 150px wide), so a gallery of real photographs was being measured as a wall of text.
+  const bigImgs = imgs.filter((i) => i.getBoundingClientRect().width > 120)
     const sectionBgUrl = [...el.querySelectorAll('*')].some((child) => bgImageUrl(child))
     sections.push({
       tag: el.tagName.toLowerCase(),

@@ -215,7 +215,9 @@ export default async function ProjectPage({
                   "Our Work" step of the breadcrumb trail above (D-180). Two
                   ways back to the same index is the duplication D-174 forbids,
                   and it also freed a scored <p> from the readability gate. */}
-              <p className="et-caption">Completed by {project.completedByYear}</p>
+              {typeof project.completedByYear === 'number' && (
+                <p className="et-caption">Completed by {project.completedByYear}</p>
+              )}
               <h1 className="et-h1 et-measure-tight">{project.name}</h1>
               <p className="et-lead et-measure">{project.blurb}</p>
               {projectFacts.length > 0 ? (
