@@ -111,3 +111,15 @@ coding keys separate from site keys.
 **Application/status:** issues filed 2026-12-01; no code changed yet.
 
 ---
+
+## Conversion — seven landing-page hacks, checked against the enquiry form (HeyTony video, shared 2026-12-02)
+
+**The tip:** put the form where people land, say exactly what they get, ask only for what you need and let the browser
+fill it, show proof right under the form, use the thank-you screen for the next step, and change one thing at a time.
+
+**Verdict:** mostly already true here (room choice in the hero, clear button wording, autofill tokens, folded optional
+details, next steps after sending). Two gaps: the hidden spam trap is named `company`, so autofill can make a real
+enquiry silently vanish (#155), and no proof is on screen at the Send button (#156, after the #111 baseline). The paid
+upsell and countdown timer were rejected. Record: [docs/reel-landing-page-hacks-2026-12-02.md](docs/reel-landing-page-hacks-2026-12-02.md).
+
+---
