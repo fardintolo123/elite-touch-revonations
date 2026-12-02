@@ -187,6 +187,7 @@ The reference collapses H1/H2/H3 to 50/50/46, which gives no hierarchy. Rebuilt 
 - **Measure:** 60–75ch for body prose, 20–28ch for display headings. Long headlines must wrap in 2–3 lines, never 1 wide line.
 - **Negative tracking scales with size.** Anything ≥34px gets `-0.015em`; body gets `0`. Never track out body text.
 - **Uppercase only for small caption labels** (the `eyebrow` size and `caption`), always with ≥0.1em tracking.
+- **Headings in two voices (#148).** A section heading may split into a lighter setup and a bolder payoff — `et-voice-setup` at weight 300 and `et-voice-payoff` at 600 in ink — for example "Four services. **Wet areas are all we do.**" The words, their order and the heading level never change, and the payoff is ink rather than magenta, because magenta is for actions.
 - **One heading level per section.** Don't stack `h2` + `h3` as a title/subtitle pair — use `h2` + `lead`.
 
 ---
@@ -295,9 +296,10 @@ Flat by default. Four tiers, and the first two are the ones you should be using.
 
 | Tier | Definition | Use |
 |---|---|---|
-| `flat` | none | Everything in the content layer |
+| `flat` | none | Plain content, prose, lists |
 | `tone` | `surface` on `canvas` | Cards, form fields, floating info cards |
-| `float` | `0 8px 24px rgba(20,20,22,0.08)` | Dropdowns, popovers, sticky nav once scrolled |
+| `card` | `0 1px 2px rgb(20 20 22 / .04), 0 12px 32px rgb(20 20 22 / .07)` (`--et-shadow-card`) | Every card (#148). One soft shadow, one radius (20px; 28px on the large feature card), no border |
+| `float` | `0 8px 24px rgba(20,20,22,0.08)` | Dropdowns, popovers, sticky nav once scrolled, a lifted button on hover |
 | `overlay` | `0 24px 64px rgba(20,20,22,0.18)` | Modals, command palettes, toasts |
 
 The reference exposed a set of hard offset shadows (`6px 6px 0`, `12px 12px 50px`) — unused framework presets, not part of the design. Ignore them.
@@ -305,6 +307,8 @@ The reference exposed a set of hard offset shadows (`6px 6px 0`, `12px 12px 50px
 ---
 
 ## 6. Motion
+
+**#148 additions.** A button lifts `translateY(-2px)` with the `float` shadow on hover, a project image zooms to `1.04` inside its frame, and a row arrow nudges `4px` — all inside `@media (hover: hover) and (pointer: fine)` and off under reduced motion. The homepage process line draws itself top-to-bottom with a scroll-driven animation (`animation-timeline: view()`), is drawn statically where that is unsupported, and is static under reduced motion.
 
 Base: `200ms ease` (from the reference), formalized:
 
@@ -318,6 +322,8 @@ Base: `200ms ease` (from the reference), formalized:
 | `ease-standard` | `cubic-bezier(0.2, 0, 0, 1)` | Default |
 | `ease-out` | `cubic-bezier(0.16, 1, 0.3, 1)` | Entrances |
 | `ease-in` | `cubic-bezier(0.7, 0, 0.84, 0)` | Exits |
+
+**#148 additions.** A button lifts `translateY(-2px)` with the `float` shadow on hover, a project image zooms to `1.04` inside its frame, and a row arrow nudges `4px` — all inside `@media (hover: hover) and (pointer: fine)` and off under reduced motion. The homepage process line draws itself top-to-bottom with a scroll-driven animation (`animation-timeline: view()`), is drawn statically where that is unsupported, and is static under reduced motion.
 
 **Rules**
 - Animate `transform` and `opacity` only. Never animate `width`, `height`, `top`, or `box-shadow` in a hover state.
@@ -408,12 +414,15 @@ Labels sit above the field: `caption`, `ink-400`, 8px gap. Never rely on placeho
 
 ### 8.4 Card
 
+**One card look (#148):** white, one radius, no border, one soft shadow.
+
 | Property | Value |
 |---|---|
 | Background | `surface` |
-| Radius | `radius-lg` (28px) |
+| Radius | `radius-md` (20px); `radius-lg` (28px) on `.et-card-lg` |
+| Shadow | `--et-shadow-card` — the one card shadow |
 | Padding | 32px mobile / 40px desktop |
-| Border | none (tone elevation) — or `1px ink-100` when on a `surface` background |
+| Border | none — the shadow and the tone step do the work (#148) |
 | Hover (interactive only) | `translateY(-2px)`, `duration-base` |
 
 Variants:
@@ -457,6 +466,10 @@ The process/feature-list marker. 48–56px square, `radius-sm`, `magenta-50` bg,
   not hand-maintain a second route list in the header.
 - Verify shared-header changes at desktop and 390px mobile, including hover travel, keyboard focus,
   click dismissal, wrapping/overflow and successful responses from representative child links.
+
+### 8.9a Header over the hero — stopped on contrast (#148)
+
+A transparent header over the homepage photo hero was attempted and withdrawn: the Artarmon photo's bright ceiling gave white header text **4.16:1 at best** (brightest pixel 1.00:1), and the ink band that would fix it has to be about 0.8 opaque, which hides the photograph the hero exists to show. The header stays a solid bar until a photo with a darker top edge is available.
 
 ### 8.10 Footer
 

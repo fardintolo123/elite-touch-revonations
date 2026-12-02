@@ -126,6 +126,8 @@
   --et-radius-pill: 999px;
 
   /* ---- Elevation ---- */
+  /* #148: the one card elevation. Soft, low-contrast, and the only shadow allowed on a card. */
+  --et-shadow-card: 0 1px 2px rgb(20 20 22 / 0.04), 0 12px 32px rgb(20 20 22 / 0.07);
   --et-shadow-float: 0 8px 24px rgba(20, 20, 22, 0.08);
   --et-shadow-overlay: 0 24px 64px rgba(20, 20, 22, 0.18);
 
@@ -317,6 +319,15 @@ svg {
   font-weight: 600;
   line-height: 1.35;
 }
+/* #148: a heading in two voices — the setup in Jost 300, the payoff in 600 and ink. Words never change. */
+.et-voice-setup {
+  font-weight: 300;
+}
+.et-voice-payoff {
+  font-weight: 600;
+  color: var(--et-text);
+}
+
 .et-lead {
   font-size: var(--et-text-lead);
   font-weight: 400;
@@ -348,6 +359,24 @@ svg {
 }
 .et-measure-wide {
   max-width: 760px;
+}
+
+/* #148: on phones the project row is a swipe rail — about 82% wide so the next card peeks. The desktop
+   grid is unchanged and every link stays. */
+@media (max-width: 767px) {
+  .et-grid.et-work-strip {
+    display: flex;
+    gap: var(--et-space-4);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--et-gutter);
+    padding-bottom: var(--et-space-3);
+    -webkit-overflow-scrolling: touch;
+  }
+  .et-grid.et-work-strip > * {
+    flex: 0 0 82%;
+    scroll-snap-align: start;
+  }
 }
 
 .et-blog-grid {
@@ -602,6 +631,25 @@ svg {
   text-underline-offset: 3px;
   text-decoration-color: var(--et-border);
   transition: color var(--et-duration-instant) var(--et-ease-standard);
+/* #148: hover lift — buttons rise 2px with a soft shadow; off under reduced motion. */
+@media (hover: hover) and (pointer: fine) {
+  .et-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--et-shadow-float);
+  }
+  .et-btn:active {
+    transform: translateY(0);
+    box-shadow: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .et-btn:hover,
+  .et-btn:active {
+    transform: none;
+    box-shadow: none;
+  }
+}
+
 }
 @media (hover: hover) and (pointer: fine) {
   .et-link:hover {
@@ -628,9 +676,14 @@ svg {
 
 /* §8.4 Card — tone elevation, no shadow in the content layer */
 .et-card {
+  /* #148: white, one radius, no border, one soft shadow — the single card look. */
   background: var(--et-surface);
-  border-radius: var(--et-radius-lg);
+  border-radius: var(--et-radius-md);
+  box-shadow: var(--et-shadow-card);
   padding: var(--et-space-8);
+}
+.et-card-lg {
+  border-radius: var(--et-radius-lg);
 }
 @media (min-width: 1024px) {
   .et-card {
@@ -638,11 +691,11 @@ svg {
   }
 }
 .et-band-surface .et-card {
-  border: 1px solid var(--et-border);
+  border: 0;
 }
 .et-card-tinted {
   background: var(--et-surface-accent);
-  border: 1px solid var(--et-magenta-200);
+  border: 0;
 }
 .et-card-dark {
   background: var(--et-ink-800);
@@ -2252,7 +2305,58 @@ form [role='status'] {
 }
 
 /* Numbered process row */
+/* #148: the process line. A thin track behind the step numbers, filled by a scroll-driven animation
+   where the browser supports it and drawn statically everywhere else (and always under reduced motion). */
+.et-process-track {
+  position: relative;
+}
+.et-process-track::before,
+.et-process-track::after {
+  content: '';
+  position: absolute;
+  left: 23px;
+  top: 10px;
+  width: 2px;
+  border-radius: 2px;
+  pointer-events: none;
+}
+.et-process-track::before {
+  bottom: 10px;
+  background: var(--et-border);
+}
+.et-process-track::after {
+  height: calc(100% - 20px);
+  background: var(--et-text-accent);
+  transform-origin: top;
+  animation: et-process-draw linear both;
+  animation-timeline: view();
+  animation-range: entry 10% cover 55%;
+}
+@keyframes et-process-draw {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+@supports not (animation-timeline: view()) {
+  .et-process-track::after {
+    animation: none;
+    transform: scaleY(1);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .et-process-track::after {
+    animation: none;
+    transform: scaleY(1);
+  }
+}
+
 .et-step {
+  /* #148: the number tiles sit on the process line, so they paint above it. */
+  position: relative;
+  z-index: 1;
   display: flex;
   gap: var(--et-space-5);
   align-items: flex-start;
@@ -2726,4 +2830,9 @@ form [role='status'] {
   }
 }
 
-
+/* #148: the homepage hero runs under the transparent header, so the photo fills the whole first
+   screen (D-186's bound still holds: the section is one header-height taller and pulled up by the same
+   amount). */
+.et-hero-overlap {
+  margin-top: calc(-1 * var(--et-header-flow-height));
+}

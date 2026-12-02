@@ -42,7 +42,7 @@ export function WorkStrip({
         <p className="et-lead et-measure">{intro}</p>
 
         <div
-          className="et-grid et-grid-3"
+          className="et-grid et-grid-3 et-work-strip"
           style={{ marginTop: 'var(--et-space-8)' }}
         >
           {shown.map((project) => (

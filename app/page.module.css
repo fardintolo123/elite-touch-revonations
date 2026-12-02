@@ -339,7 +339,7 @@
 }
 @media (hover: hover) and (pointer: fine) {
   .serviceRow:hover .serviceArrow {
-  transform: translateX(2px);
+  transform: translateX(4px);
 }
 }
 

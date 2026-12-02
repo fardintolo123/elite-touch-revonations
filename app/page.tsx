@@ -346,7 +346,8 @@ export default function HomePage() {
                 {theRocks.suburb} · {theRocks.service}
               </p>
               <h2 id="then-now-heading" className="et-h2 et-measure-tight">
-                The same leadlight window, before and after.
+                <span className="et-voice-setup">The same leadlight window,</span>{' '}
+                <span className="et-voice-payoff">before and after.</span>
               </h2>
               <p className="et-lead et-measure">{theRocks.blurb}</p>
             </div>
@@ -406,7 +407,8 @@ export default function HomePage() {
           <div className={styles.concerns}>
             <div className="et-stack">
               <h2 className="et-h2 et-measure-tight">
-                The three questions we put in writing.
+                <span className="et-voice-setup">The three questions</span>{' '}
+                <span className="et-voice-payoff">we put in writing.</span>
               </h2>
               <p className="et-lead et-measure">
                 Scope, waterproofing and timing should be clear before the bathroom
@@ -472,7 +474,8 @@ export default function HomePage() {
 
             <div>
               <h2 className="et-h2 et-measure-tight">
-                Four services. Wet areas are all we do.
+                <span className="et-voice-setup">Four services.</span>{' '}
+                <span className="et-voice-payoff">Wet areas are all we do.</span>
               </h2>
               <p className="et-lead et-measure" style={{ marginTop: 'var(--et-space-5)' }}>
                 We are not a general building company that also does bathrooms.
@@ -503,7 +506,8 @@ export default function HomePage() {
         <div className="et-container">
           <div className="et-stack">
             <h2 className="et-h2 et-measure-tight">
-              Know what happens before the bathroom comes out.
+              <span className="et-voice-setup">Know what happens</span>{' '}
+              <span className="et-voice-payoff">before the bathroom comes out.</span>
             </h2>
             <p className="et-lead et-measure">
               You will know the sequence, what each stage covers and when the room
@@ -513,7 +517,7 @@ export default function HomePage() {
           </div>
 
           <div className={styles.process}>
-            <div>
+            <div className="et-process-track">
               {PROCESS.map((item) => (
                 <div key={item.step} className="et-step">
                   <span className="et-icon-tile" aria-hidden="true">
@@ -566,7 +570,8 @@ export default function HomePage() {
           <div className="et-grid et-grid-2 et-grid-align-center">
             <div className="et-stack">
             <h2 className="et-h2 et-measure-tight">
-              What customers notice while we are in the house.
+              <span className="et-voice-setup">What customers notice</span>{' '}
+              <span className="et-voice-payoff">while we are in the house.</span>
             </h2>
             <p className="et-lead et-measure">
               Customers often mention clear updates, care in the home and
@@ -646,7 +651,8 @@ export default function HomePage() {
       <section className="et-section et-section--tight et-band-surface">
         <div className="et-container">
           <h2 className="et-h2 et-measure-tight">
-            Frequently asked questions about bathroom renovations in Sydney
+            <span className="et-voice-setup">Frequently asked questions</span>{' '}
+            <span className="et-voice-payoff">about bathroom renovations in Sydney</span>
           </h2>
           {/* A divided list, not eleven cards (F5). <details> keeps every
               answer in the server HTML for the FAQPage schema. */}

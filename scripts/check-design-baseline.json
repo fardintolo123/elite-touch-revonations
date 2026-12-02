@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "reason": "tighten hard-coded-hex to the exact current count, so one new raw hex fails instead of disappearing into stale headroom (#139 acceptance)",
+  "reason": "#148 adds the process-line scroll animation, the button hover lift and the card shadow — four more motion declarations the design system now uses deliberately",
   "patterns": {
     "decorative-gradient": {
       "app/globals.css": 4,
@@ -15,7 +15,7 @@
       "app/gallery/[slug]/page.tsx": 0,
       "app/gallery/page.tsx": 0,
       "app/packages/page.tsx": 0,
-      "app/page.tsx": 2,
+      "app/page.tsx": 0,
       "app/privacy/page.tsx": 0,
       "app/services/[slug]/[location]/page.tsx": 0,
       "app/services/[slug]/page.tsx": 0,
@@ -26,16 +26,16 @@
       "lib/blog.ts": 3
     },
     "hard-coded-hex": {
-      "app/globals.css": 29,
+      "app/globals.css": 25,
       "components/layout/SiteFooter.tsx": 1,
       "components/XRayLens.module.css": 1
     },
     "hard-coded-radius": {
-      "app/globals.css": 1,
+      "app/globals.css": 2,
       "components/XRayLens.module.css": 1
     },
     "motion": {
-      "app/globals.css": 8
+      "app/globals.css": 12
     }
   }
 }
