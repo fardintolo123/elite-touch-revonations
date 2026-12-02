@@ -1,0 +1,41 @@
+name: Wake-up robot for waiting issues
+
+# Daily. Labels dated issues `waiting` until their `Not before:` date, then `ready-now` with one comment;
+# flags `lane:owner` issues with no comment for 45 days as `owner-stale`. No AI tokens, no site traffic,
+# silent when nothing changes. Rules: .agents/workflows/guardrails.md §1 "Waiting work".
+# Test without writing: Actions → this workflow → Run workflow → dry_run = true.
+
+on:
+  schedule:
+    - cron: '0 21 * * *' # about 08:00 the next morning in Sydney, 10:00 in Auckland
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Print the changes without writing them'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: gated-wake
+  cancel-in-progress: false
+
+jobs:
+  wake:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Label waiting and ready issues
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          SITE_TZ: Australia/Sydney
+          DRY_RUN: ${{ inputs.dry_run && '1' || '0' }}
+        run: node .github/scripts/gated-wake.mjs

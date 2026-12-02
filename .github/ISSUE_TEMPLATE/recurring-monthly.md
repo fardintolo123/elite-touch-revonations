@@ -25,6 +25,9 @@ fill in the three values above from `docs/recurring-tasks.md`.
 - [ ] `npm run check:readability` and `npm run check:design` against `main`, and record any new failures.
 - [ ] `npm audit --omit=dev`: record the high and critical count, and open an issue for each new finding.
 - [ ] Count the files in `session-history/` (rule: 20 or fewer). Consolidate before adding more.
+- [ ] **Waiting work** (guardrails §1 "Waiting work"): start or batch every `ready-now` issue; post the open
+  `lane:owner` issues to the owner as one checklist; close each `owner-stale` issue as *not planned* with a
+  "Reopen when …" line.
 - [ ] Write a five-line summary in `plans/recurring/{{PERIOD}}-monthly.md`, then close this issue.
 
 ## Execution

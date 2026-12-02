@@ -1,6 +1,6 @@
 # Guardrails — work intake, recurring work and repeat mistakes
 
-<!-- shared-core:v3 · Sections 1–4 are word-for-word the same in 4ElementsPainting,
+<!-- shared-core:v4 · Sections 1–4 are word-for-word the same in 4ElementsPainting,
      elite-touch-revonations and manawatu-car-removal. Change them in all three repos in the same
      session, or not at all. Section 5 belongs to this repo only. -->
 
@@ -17,7 +17,7 @@ it lives. Decide it before you write anything down.
 | Type | How to recognise it | Where it lives | Never |
 |---|---|---|---|
 | **One-time** | It has a finish line that someone else can verify | One issue in a `Batch:` milestone | Reopen it every month, or bolt new scope onto it |
-| **Gated one-time** | One-time, but it cannot start before a date or before data exists (28 days of clean GA4, a re-test date) | One issue with `(due YYYY-MM-DD)` in the title and a `Not before:` line in the body | Leave it open with no date, or turn it into a recurring row |
+| **Gated one-time** | One-time, but it cannot start before a date or before data exists (28 days of clean GA4, a re-test date) | One issue with `(due YYYY-MM-DD)` in the title and a `Not before: YYYY-MM-DD` line in the body. The wake-up robot labels it `waiting`, then `ready-now` on that date (see Waiting work below) | Leave it open with no date, or turn it into a recurring row |
 | **Event-triggered** | It happens whenever something else happens: a deploy, a new page or photo, a DNS change, new outside material | A step in the workflow or checklist that the event already runs (§5 lists them) | A scheduled issue, or a reminder that fires when nothing happened |
 | **Recurring, mechanical** | It repeats on a clock, and a script can decide pass or fail without judgement | The robot (`.github/workflows/health-checks.yml`); it speaks only on failure | AI tokens, a POST, or a test lead written by a robot |
 | **Recurring, judgement** | It repeats on a clock, and someone has to read numbers or decide | One row in `docs/recurring-tasks.md` plus one line in the matching cycle template | Its own never-closing issue, or a `Batch:` milestone |
@@ -65,6 +65,34 @@ Use the slowest cadence that still catches the problem before it costs more than
 - A cycle issue still open after its period is a **missed cycle**. Link it from the next cycle issue,
   carry over what is unfinished, and close it. Do not keep it open "until done".
 
+### Who does it: one lane label per issue
+
+Every open issue except trackers and cycle issues carries exactly one lane label. It names who acts
+**next**, so the owner can filter for what needs them. Swap the label when that changes (for example
+from `lane:owner` to `lane:deepseek` once the owner has posted what the agent step needs).
+
+| Label | Use it when the next step needs | Examples |
+|---|---|---|
+| `lane:owner` | The owner's accounts, money, ID, phone, customers, photos or a decision | Claiming a listing, an identity check, a DNS change in the owner's account, approving a design |
+| `lane:deepseek` | Code or document edits from a complete spec with an `## Execution` block, and nothing live to judge | An approved edit list, a data change, a template line |
+| `lane:claude` | Live data gathering in a browser or a connector, judgement across sources or repos, or a review of another agent's diff | A Search Console or GA4 pull, an AI-answer check, a triage, reviewing a DeepSeek diff before it closes |
+
+### Waiting work: dates and owner answers
+
+Waiting issues stay open and look idle, so a robot (`.github/workflows/gated-wake.yml`) watches them
+daily. It spends no AI tokens and comments only when something changes.
+
+- **Dated work.** The robot reads the `Not before: YYYY-MM-DD` line (or `(due YYYY-MM-DD)` in the
+  title). Before that date the issue carries `waiting`; on the date the robot swaps it for `ready-now`
+  and comments once. Start `ready-now` issues in the next session, or put them in a batch. Never start
+  a `waiting` issue early.
+- **Owner answers.** A `lane:owner` issue with no new comment for 45 days gets `owner-stale` and one
+  comment. The next monthly cycle issue lists every `lane:owner` issue in one checklist for the owner,
+  and closes each `owner-stale` one as *not planned* with a line saying exactly what reopens it
+  ("Reopen when the owner posts …"). A `waiting` issue is never stale. A new comment clears the label.
+- **Things only the clock unblocks** (an API quota reset, a provider top-up) also get a `Not before:`
+  line, so they wake up the same way instead of being forgotten.
+
 ## 2. Before you create anything: the duplicate check
 
 Run this before every new issue, batch, decision row, plan file or triage. Work that already exists
@@ -87,6 +115,12 @@ gets a comment, not a twin.
 Record every triage verdict where step 3 will find it next time. Accepted items become issues.
 Rejected items become a decision row or a line in the intake record, with the source and the date.
 
+A triage report to the owner always contains, in this order: a plain summary of the material; a
+description of every image, slide or screenshot in it (and, for a private repo, the image itself in
+the intake record); a verdict for each of the three sites (adopt, adapt, reject, defer or already
+met); and, for every action, its lane (owner, DeepSeek or Claude). Each new issue gets its lane label
+when it is filed.
+
 ## 3. Repeat-mistake register
 
 Each row has already happened in one of these repos. The rule is mandatory. The check is how you show
@@ -103,6 +137,7 @@ you followed it.
 | A background task's exit code reported a failed build as passing | Read the captured output, not the wrapper's status | The last lines of the log show the real result |
 | Tests from the agent machine were read as the customer's experience. The machine connects from outside Australia and New Zealand, and Cloudflare applies country rules | Treat results from this machine as overseas traffic. Before calling a page blocked or slow, check `/cdn-cgi/trace` and any country rule | The `loc=` value is noted next to the finding |
 | A zero AI-provider balance looked like broken chat code, and a Search Console quota ran out mid-task | When a live AI or API feature fails with a generic message, check the balance, the quota and any open `[Health]` issue before touching code | The balance or quota is noted in the issue |
+| A company registration detail went into a public Elite Touch issue (ETR #153, removed the same day), and ETR's Search Console query × page file is world-readable. Elite Touch is a **public** repo | In Elite Touch, never write owner screenshots, identity or registration details, account emails, money figures from the owner's accounts or third-party images into issues, comments or committed files. Put them in the 4EP private record and link to it | Before posting in Elite Touch, the text names no person, registration number, account or private figure |
 | A live API key sat in committed report files | Never commit generated output (Lighthouse JSON, HAR files, traces, exports) without scanning it | `git diff --cached` contains none of `AIza`, `sk-`, `re_`, `eyJ` or `service_role` |
 | A schedule written into a plan never ran. Monthly and quarterly local-SEO reviews were due from 2026-09, and none happened | A recurring task exists only as a runbook row with a lane (§1) | The row is in `docs/recurring-tasks.md`, or, before a runbook exists, in the issue that will build it |
 | A rule added in one repo never reached the other two | When you add a guardrail, check the other two repos in the same session. Add it there, or record why not | Sections 1–4 of this file are identical in all three repos |
@@ -110,7 +145,7 @@ you followed it.
 | A finished-batch cleanup could delete the permanent recurring milestone | Delete only milestones whose title starts with `Batch:` | The delete command filters on the title |
 | One search was claimed by several pages. The 4EP keyword map gave "painters in Newcastle" to the homepage but "house painters" and "Newcastle painters" to the hub, and four ETR pages were titled for "bathroom renovations Sydney". Google rotated them and often showed the weaker page, at positions 27–59 (4EP #637, ETR #129) | One owner page per search cluster. Word order, singular and plural, and "in <place>" forms count as one search. Decide the owner from a query × page pull, then keep its head term out of every other page's title and H1 | A crawl, or `audit:head-terms` / `check:head-terms` where it exists, finds the head term in no other page's title or H1 |
 | The property's average position was read as "our ranking". It mixed guides, national searches and desktop impressions, and fell from about 11 to 17 while the 4EP homepage held its place (2026-11-29) | Judge a ranking per money search: the owner URL, on mobile, in the home country. The property average is context only | Every position quoted in a report or issue names its URL, device and country |
-| One business showed three locations. The 4EP Business Profile, its directory listings, the ABN register and the site schema disagreed (4EP #640) | Name, address, phone and website are one record. Change them on the site, the Business Profile and the citation tracker in the same task | The site schema, the profile and the citation tracker show the same values |
+| One business showed three locations. The 4EP Business Profile, its directory listings, the ABN register and the site schema disagreed (4EP #640) | Name, address, phone and website are one record. Change them on the site, the Business Profile and the citation tracker in the same task. Claim no new listing (ChatGPT Business Hub, Bing, Apple, a directory) until that record is settled, and give every listing a tracker row | The site schema, the profile and the citation tracker show the same values |
 | A design system existed only in documents. 4EP's `design/tokens.css` was imported nowhere (3 `var(--4ep-` uses in `src/`), so one page carried 10 button and 12 heading styles; Manawatū had two token files until D-53 | A token or component rule counts only when the code reads it and a check fails on a violation | The check fails on a seeded violation |
 | Design issues closed on the builder's own score while the owner still saw weak heroes, footers and text walls (4EP #542–#545 and #612–#615; ETR #73 and #100) | A UI issue closes only on the owner's "approved" reply to a before/after contact sheet, after the rendered-page visual gate passes (`audit:visual` or `check:visual`, 4EP #652) | The approval comment is on the issue, with the gate output |
 | WhatsApp-compressed photos (1,600px at most) were used full-bleed, so heroes looked soft (ETR's 1,125px hero shown 1,440px wide) | A hero or full-bleed photo needs a source at least twice its displayed width (2,400px or more for a 1,440px hero). Otherwise use a framed layout | The visual gate's upscale budget passes |
