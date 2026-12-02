@@ -101,9 +101,12 @@
   text-decoration-color: rgba(255, 255, 255, 0.5);
   text-underline-offset: 4px;
 }
-.heroCall:hover {
+@media (hover: hover) and (pointer: fine) {
+  .heroCall:hover {
   text-decoration-color: var(--et-on-photo);
 }
+}
+
 .heroCall :global(.et-nav-icon) {
   color: var(--et-on-photo);
 }
@@ -331,13 +334,21 @@
   font-weight: 600;
   transition: transform var(--et-duration-fast) var(--et-ease-standard);
 }
-.serviceRow:hover .serviceArrow,
 .serviceRow:focus-visible .serviceArrow {
   transform: translateX(2px);
 }
-.serviceRow:hover h3 {
+@media (hover: hover) and (pointer: fine) {
+  .serviceRow:hover .serviceArrow {
+  transform: translateX(2px);
+}
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .serviceRow:hover h3 {
   color: var(--et-text-accent);
 }
+}
+
 /* Photo on the right at desktop: the then / now section above it is photo-left, and DESIGN.md §4.4
    alternates split sides. */
 @media (min-width: 1024px) {

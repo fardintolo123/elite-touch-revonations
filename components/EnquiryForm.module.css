@@ -55,9 +55,12 @@
     border-color var(--et-duration-base) var(--et-ease-standard);
 }
 
-.timingChoiceLabel:hover {
+@media (hover: hover) and (pointer: fine) {
+  .timingChoiceLabel:hover {
   border-color: var(--et-border-strong);
 }
+}
+
 
 .timingInput:checked + .timingChoiceLabel {
   border-color: var(--et-accent);
@@ -66,10 +69,13 @@
   font-weight: 600;
 }
 
-.timingInput:checked + .timingChoiceLabel:hover {
+@media (hover: hover) and (pointer: fine) {
+  .timingInput:checked + .timingChoiceLabel:hover {
   border-color: var(--et-accent-hover);
   background: var(--et-accent-hover);
 }
+}
+
 
 .timingInput:focus-visible + .timingChoiceLabel {
   outline: 3px solid color-mix(in srgb, var(--et-accent) 55%, transparent);

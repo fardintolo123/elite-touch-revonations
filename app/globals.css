@@ -534,10 +534,13 @@ svg {
   background: var(--et-accent);
   color: var(--et-on-accent);
 }
-.et-btn-primary:hover {
+@media (hover: hover) and (pointer: fine) {
+  .et-btn-primary:hover {
   background: var(--et-accent-hover);
   transform: translateY(-1px);
 }
+}
+
 .et-btn-primary:active {
   background: var(--et-accent-active);
   transform: translateY(0);
@@ -552,10 +555,13 @@ svg {
   border-color: var(--et-border);
   color: var(--et-text);
 }
-.et-btn-secondary:hover {
+@media (hover: hover) and (pointer: fine) {
+  .et-btn-secondary:hover {
   background: var(--et-canvas);
   border-color: var(--et-border-strong);
 }
+}
+
 .et-btn-secondary:active {
   background: var(--et-ink-50);
 }
@@ -564,17 +570,23 @@ svg {
   background: var(--et-ink-900);
   color: #ffffff;
 }
-.et-btn-ink:hover {
+@media (hover: hover) and (pointer: fine) {
+  .et-btn-ink:hover {
   background: var(--et-ink-700);
 }
+}
+
 
 .et-btn-on-dark {
   background: #ffffff;
   color: var(--et-ink-900);
 }
-.et-btn-on-dark:hover {
+@media (hover: hover) and (pointer: fine) {
+  .et-btn-on-dark:hover {
   background: #f1f1f2;
 }
+}
+
 
 /* Full-width buttons only below md (§8.1) */
 @media (max-width: 767px) {
@@ -591,18 +603,24 @@ svg {
   text-decoration-color: var(--et-border);
   transition: color var(--et-duration-instant) var(--et-ease-standard);
 }
-.et-link:hover {
+@media (hover: hover) and (pointer: fine) {
+  .et-link:hover {
   color: var(--et-magenta-700);
   text-decoration-color: currentColor;
 }
+}
+
 .et-band-ink .et-link,
 .et-card-dark .et-link {
   color: var(--et-magenta-400);
 }
-.et-band-ink .et-link:hover,
-.et-card-dark .et-link:hover {
+@media (hover: hover) and (pointer: fine) {
+  .et-band-ink .et-link:hover,
+  .et-card-dark .et-link:hover {
   color: #ffffff;
 }
+}
+
 
 /* §8.5 Eyebrow chip — REMOVED 2026-12-01 (D-202). The owner called the label pills "ai slop and
    should be deleted"; the facts they carried are plain text now, and check:visual fails on any new
@@ -637,9 +655,12 @@ svg {
   text-decoration: none;
   transition: transform var(--et-duration-base) var(--et-ease-standard);
 }
-.et-card-link:hover {
+@media (hover: hover) and (pointer: fine) {
+  .et-card-link:hover {
   transform: translateY(-2px);
 }
+}
+
 
 .et-area-list {
   margin-top: var(--et-space-8);
@@ -664,9 +685,12 @@ svg {
   font-weight: 600;
   text-decoration: none;
 }
-.et-area-list-region:hover {
+@media (hover: hover) and (pointer: fine) {
+  .et-area-list-region:hover {
   color: var(--et-text-accent);
 }
+}
+
 .et-area-list-detail {
   display: grid;
   gap: var(--et-space-2);
@@ -687,10 +711,13 @@ svg {
   text-decoration: none;
 }
 
-.et-google-rating:hover .et-google-rating-link {
+@media (hover: hover) and (pointer: fine) {
+  .et-google-rating:hover .et-google-rating-link {
   color: var(--et-magenta-700);
   text-decoration-color: currentColor;
 }
+}
+
 
 .et-google-rating-score {
   display: inline-flex;
@@ -952,11 +979,14 @@ svg {
 .et-form-details > .et-stack {
   padding-block: var(--et-space-3) var(--et-space-5);
 }
-.et-input:hover,
-.et-textarea:hover,
-.et-select:hover {
+@media (hover: hover) and (pointer: fine) {
+  .et-input:hover,
+  .et-textarea:hover,
+  .et-select:hover {
   border-color: var(--et-border-strong);
 }
+}
+
 .et-input:focus,
 .et-textarea:focus,
 .et-select:focus {
@@ -1096,12 +1126,17 @@ svg {
   font-weight: 500;
   transition: color var(--et-duration-instant) var(--et-ease-standard);
 }
-.et-nav > a:hover,
-.et-nav-menu > summary:hover,
-.et-nav-menu[open] > summary,
-.et-nav-menu-label:hover {
+.et-nav-menu[open] > summary {
   color: var(--et-text-accent);
 }
+@media (hover: hover) and (pointer: fine) {
+  .et-nav > a:hover,
+  .et-nav-menu > summary:hover,
+  .et-nav-menu-label:hover {
+  color: var(--et-text-accent);
+}
+}
+
 
 .et-nav-menu {
   position: relative;
@@ -1121,10 +1156,15 @@ svg {
   transform: rotate(45deg) translateY(-2px);
   transition: transform var(--et-duration-fast) var(--et-ease-standard);
 }
-.et-nav-menu-hover:hover > .et-nav-menu-label::after,
 .et-nav-menu-hover:focus-within > .et-nav-menu-label::after {
   transform: rotate(225deg) translateY(-1px);
 }
+@media (hover: hover) and (pointer: fine) {
+  .et-nav-menu-hover:hover > .et-nav-menu-label::after {
+  transform: rotate(225deg) translateY(-1px);
+}
+}
+
 .et-nav-menu > summary {
   display: flex;
   align-items: center;
@@ -1159,6 +1199,7 @@ svg {
   max-width: calc(100vw - (var(--et-gutter) * 2));
   max-height: min(70vh, 680px);
   overflow-y: auto;
+  overscroll-behavior: contain;
   padding: var(--et-space-3);
   border: 1px solid var(--et-border);
   border-radius: var(--et-radius-lg);
@@ -1183,13 +1224,21 @@ svg {
     transform var(--et-duration-fast) var(--et-ease-standard),
     visibility var(--et-duration-fast) var(--et-ease-standard);
 }
-.et-nav-menu-hover:hover > .et-nav-panel,
 .et-nav-menu-hover:focus-within > .et-nav-panel {
   visibility: visible;
   opacity: 1;
   pointer-events: auto;
   transform: translate(-50%, 0);
 }
+@media (hover: hover) and (pointer: fine) {
+  .et-nav-menu-hover:hover > .et-nav-panel {
+  visibility: visible;
+  opacity: 1;
+  pointer-events: auto;
+  transform: translate(-50%, 0);
+}
+}
+
 .et-nav-menu-hover[data-enhanced='true'] > .et-nav-panel {
   visibility: hidden;
   opacity: 0;
@@ -1213,10 +1262,13 @@ svg {
   transition: color var(--et-duration-instant) var(--et-ease-standard),
     background-color var(--et-duration-instant) var(--et-ease-standard);
 }
-.et-nav-panel a:hover {
+@media (hover: hover) and (pointer: fine) {
+  .et-nav-panel a:hover {
   background: var(--et-surface-accent);
   color: var(--et-text-accent);
 }
+}
+
 /* Dropdown rows with an icon (D-176): a quiet neutral tile that turns accent on hover, so fifteen
    rows do not shout. Suburb links have no icon on purpose. */
 .et-nav-panel a.et-nav-link-icon {
@@ -1240,12 +1292,18 @@ svg {
   transition: color var(--et-duration-instant) var(--et-ease-standard),
     background-color var(--et-duration-instant) var(--et-ease-standard);
 }
-.et-nav-panel a:hover .et-nav-icon,
 .et-nav-panel a:focus-visible .et-nav-icon,
 .et-nav-panel .et-nav-panel-index .et-nav-icon {
   background: var(--et-surface-accent);
   color: var(--et-text-accent);
 }
+@media (hover: hover) and (pointer: fine) {
+  .et-nav-panel a:hover .et-nav-icon {
+  background: var(--et-surface-accent);
+  color: var(--et-text-accent);
+}
+}
+
 .et-nav-panel-label {
   flex: 1;
   min-width: 0;
@@ -1293,10 +1351,15 @@ svg {
 .et-nav-panel-services-main .et-nav-icon {
   background: var(--et-surface);
 }
-.et-nav-panel-services-main a:hover,
 .et-nav-panel-services-main a:focus-visible {
   background: var(--et-surface);
 }
+@media (hover: hover) and (pointer: fine) {
+  .et-nav-panel-services-main a:hover {
+  background: var(--et-surface);
+}
+}
+
 .et-nav-panel-services-list {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -1428,9 +1491,12 @@ svg {
 .et-faq-question::-webkit-details-marker {
   display: none;
 }
-.et-faq-question:hover {
+@media (hover: hover) and (pointer: fine) {
+  .et-faq-question:hover {
   color: var(--et-text-accent);
 }
+}
+
 /* Chevron, drawn from the same two borders the nav disclosures use so the
    whole site has one disclosure affordance. */
 .et-faq-question::after {
@@ -1511,6 +1577,7 @@ svg {
   z-index: var(--et-z-header);
   max-height: min(70vh, 520px);
   overflow-y: auto;
+  overscroll-behavior: contain;
   padding: var(--et-space-4) var(--et-gutter) var(--et-space-5);
   border-top: 1px solid var(--et-border);
   border-bottom: 1px solid var(--et-border);
@@ -1535,11 +1602,16 @@ svg {
   font-size: var(--et-text-sm);
   font-weight: 500;
 }
-.et-nav-mobile > a:hover,
-.et-nav-mobile .et-nav-menu > summary:hover,
 .et-nav-mobile .et-nav-menu[open] > summary {
   color: var(--et-text-accent);
 }
+@media (hover: hover) and (pointer: fine) {
+  .et-nav-mobile > a:hover,
+  .et-nav-mobile .et-nav-menu > summary:hover {
+  color: var(--et-text-accent);
+}
+}
+
 .et-nav-mobile > .et-nav-menu {
   flex-basis: 100%;
 }
@@ -1629,9 +1701,12 @@ svg {
   font-size: var(--et-text-sm);
   transition: color var(--et-duration-instant) var(--et-ease-standard);
 }
-.et-footer a:hover {
+@media (hover: hover) and (pointer: fine) {
+  .et-footer a:hover {
   color: #ffffff;
 }
+}
+
 .et-footer li + li {
   margin-top: var(--et-space-3);
 }
@@ -1867,11 +1942,14 @@ form [role='status'] {
   background: rgba(20, 20, 22, 0.28);
   color: #ffffff;
 }
-.et-location-hero .et-btn-secondary:hover,
-.et-hero-backdrop .et-btn-secondary:hover {
+@media (hover: hover) and (pointer: fine) {
+  .et-location-hero .et-btn-secondary:hover,
+  .et-hero-backdrop .et-btn-secondary:hover {
   border-color: #ffffff;
   background: rgba(20, 20, 22, 0.55);
 }
+}
+
 .et-location-hero .et-google-rating {
   margin-top: var(--et-space-6);
 }
@@ -1919,9 +1997,12 @@ form [role='status'] {
   text-decoration-color: rgba(255, 255, 255, 0.45);
   text-underline-offset: 3px;
 }
-.et-location-hero-project:hover {
+@media (hover: hover) and (pointer: fine) {
+  .et-location-hero-project:hover {
   text-decoration-color: #ffffff;
 }
+}
+
 @media (min-width: 1024px) {
   .et-location-hero {
     min-height: 560px;
@@ -2249,9 +2330,12 @@ form [role='status'] {
   transition: transform var(--et-duration-slow) var(--et-ease-standard);
 }
 
-.et-card-link:hover .et-media-frame img {
+@media (hover: hover) and (pointer: fine) {
+  .et-card-link:hover .et-media-frame img {
   transform: scale(1.04);
 }
+}
+
 
 .et-badge-suburb {
   /* #143 (D-202): the suburb is a fact, not a badge. Plain uppercase caption text — no pill, no tint,

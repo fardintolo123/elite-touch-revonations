@@ -29,11 +29,14 @@
     color var(--et-duration-fast) var(--et-ease-standard);
 }
 
-.topicLink:hover {
+@media (hover: hover) and (pointer: fine) {
+  .topicLink:hover {
   border-color: var(--et-magenta-200);
   background: var(--et-surface-accent);
   color: var(--et-text-accent);
 }
+}
+
 
 .topicCount,
 .articleTime {
