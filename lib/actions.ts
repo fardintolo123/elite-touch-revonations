@@ -155,10 +155,17 @@ export async function submitEnquiry(
   const message = asTrimmedString(formData.get('message'))
   const startTiming = getEnquiryStartTiming(formData.get('startTiming'))
 
-  // Honeypot. A real person never fills this — it is visually hidden.
-  if (asTrimmedString(formData.get('company')) !== '') {
-    // Silently accept so the bot learns nothing.
-    return { status: 'success', message: 'Thanks — we have your enquiry.' }
+  /* Spam trap (D-206, superseding D-189's "honeypot unchanged" clause). A real
+     person never fills this: it is visually hidden and its name matches no
+     contact field, so no autofill tool classifies it. A filled trap used to
+     return success HERE, before any email or row — which silently destroyed a
+     real enquiry whenever browser autofill filled the old "company" field
+     (issue #155). It no longer decides the outcome on its own: the enquiry
+     takes the normal path and is only flagged. */
+  const trapFilled = asTrimmedString(formData.get('et_hp_ref')) !== ''
+  if (trapFilled) {
+    // No personal data in this line — it exists so the count shows in the logs.
+    console.warn('[enquiry] trap filled')
   }
 
   // Rate limit (issue #101) — before any Resend/Supabase call, so a throttled
@@ -218,6 +225,12 @@ export async function submitEnquiry(
     ['Message', message || 'Not provided'],
   ]
 
+  /* A flagged enquiry keeps its flag as a first line of the stored message, not
+     as a new column, so the table needs no schema change (D-206). */
+  const storedMessage = trapFilled
+    ? `[spam trap filled]\n${buildStoredEnquiryMessage(message, startTiming)}`
+    : buildStoredEnquiryMessage(message, startTiming)
+
   const resend = new Resend(apiKey)
 
   // Photos (D-150) — never on the critical path. Each file gets its own
@@ -258,7 +271,7 @@ export async function submitEnquiry(
     const { error } = await resend.emails.send({
       from,
       to: officeRecipients,
-      subject: `New enquiry - ${name}${suburb ? `, ${suburb}` : ''}`,
+      subject: `${trapFilled ? 'Possible spam: ' : ''}New enquiry - ${name}${suburb ? `, ${suburb}` : ''}`,
       // Reply goes straight back to the customer where we have their address.
       replyTo: email,
       text: rows.map(([k, v]) => `${k}: ${v}`).join('\n'),
@@ -287,34 +300,37 @@ export async function submitEnquiry(
 
   // 2. Customer confirmation — BEST EFFORT. The office already has the lead
   //    from step 1, so a failure here is logged and swallowed, never surfaced
-  //    to the customer as an error.
-  try {
-    const { error } = await resend.emails.send({
-      from,
-      to: [email],
-      replyTo: to,
-      subject: 'We have received your enquiry - Elite Touch Renovations',
-      text: `Hi ${name},\n\nThanks for getting in touch with Elite Touch Renovations. We have your details and will be in touch to arrange your free on-site measure.\n\nWhat you sent us:\n${rows
-        .map(([k, v]) => `${k}: ${v}`)
-        .join('\n')}\n\nIf anything is urgent, call us on ${businessInfo.phone.display}.\n\n- Elite Touch Renovations`,
-      html: `<p>Hi ${escapeHtml(name)},</p><p>Thanks for getting in touch with Elite Touch Renovations. We have your details and will be in touch to arrange your free on-site measure.</p><p><strong>What you sent us</strong></p><table cellpadding="6">${rows
-        .map(
-          ([k, v]) =>
-            `<tr><td><strong>${k}</strong></td><td>${escapeHtml(v).replace(
-              /\n/g,
-              '<br>'
-            )}</td></tr>`
-        )
-        .join(
-          ''
-        )}</table><p>If anything is urgent, call us on ${businessInfo.phone.display}.</p><p>- Elite Touch Renovations</p>`,
-    })
+  //    to the customer as an error. Skipped for a flagged enquiry: a bot must
+  //    not be able to make the form send mail to a stranger's address (D-206).
+  if (!trapFilled) {
+    try {
+      const { error } = await resend.emails.send({
+        from,
+        to: [email],
+        replyTo: to,
+        subject: 'We have received your enquiry - Elite Touch Renovations',
+        text: `Hi ${name},\n\nThanks for getting in touch with Elite Touch Renovations. We have your details and will be in touch to arrange your free on-site measure.\n\nWhat you sent us:\n${rows
+          .map(([k, v]) => `${k}: ${v}`)
+          .join('\n')}\n\nIf anything is urgent, call us on ${businessInfo.phone.display}.\n\n- Elite Touch Renovations`,
+        html: `<p>Hi ${escapeHtml(name)},</p><p>Thanks for getting in touch with Elite Touch Renovations. We have your details and will be in touch to arrange your free on-site measure.</p><p><strong>What you sent us</strong></p><table cellpadding="6">${rows
+          .map(
+            ([k, v]) =>
+              `<tr><td><strong>${k}</strong></td><td>${escapeHtml(v).replace(
+                /\n/g,
+                '<br>'
+              )}</td></tr>`
+          )
+          .join(
+            ''
+          )}</table><p>If anything is urgent, call us on ${businessInfo.phone.display}.</p><p>- Elite Touch Renovations</p>`,
+      })
 
-    if (error) {
-      console.error('[enquiry] customer confirmation failed', error)
+      if (error) {
+        console.error('[enquiry] customer confirmation failed', error)
+      }
+    } catch (caught) {
+      console.error('[enquiry] customer confirmation failed', caught)
     }
-  } catch (caught) {
-    console.error('[enquiry] customer confirmation failed', caught)
   }
 
   // 3. Supabase copy — BEST EFFORT, and skipped entirely (not attempted) when
@@ -326,7 +342,7 @@ export async function submitEnquiry(
       email,
       suburb: suburb || null,
       service: service || null,
-      message: buildStoredEnquiryMessage(message, startTiming),
+      message: storedMessage,
     })
     if (error) {
       console.error('[enquiry] supabase insert failed', error)

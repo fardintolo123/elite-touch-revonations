@@ -317,10 +317,19 @@ export function EnquiryForm() {
       // errors. Keep the answers and FileList so the customer can correct/retry.
       onReset={(event) => event.preventDefault()}
     >
-      {/* Honeypot — hidden from people, irresistible to bots. */}
+      {/* Spam trap (D-206). Hidden from people, and named and labelled so no
+          autofill tool classifies it as a contact field. It used to be called
+          "company", which browser autofill happily filled for a real customer —
+          and a filled trap used to destroy the enquiry silently (#155). */}
       <div className="et-visually-hidden" aria-hidden="true">
-        <label htmlFor="company">Company</label>
-        <input id="company" name="company" tabIndex={-1} autoComplete="off" />
+        <label htmlFor="et_hp_ref">Leave this empty</label>
+        <input
+          id="et_hp_ref"
+          name="et_hp_ref"
+          type="text"
+          tabIndex={-1}
+          autoComplete="nope"
+        />
       </div>
 
       {/* Progress. Only truthful once the step flow is actually running, so it
