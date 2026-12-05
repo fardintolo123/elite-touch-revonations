@@ -55,13 +55,13 @@ export const blogPosts: BlogPost[] = [
     metaTitle: 'Bathroom Renovation Cost Sydney',
     description: 'Room size, layout, tiles, fittings and site conditions all shape a Sydney bathroom quote.',
     published: '2026-09-10',
-    updated: '2026-11-02',
+    updated: '2026-12-05',
     readTime: '4 min read',
     category: 'Planning and cost',
     quickAnswer: {
       heading: 'Quick answer',
       paragraphs: [
-        'Elite Touch bathroom packages start at the prices below for the room sizes shown. Your room, choices and scope will shape the written quote.',
+        'A full bathroom renovation in Sydney typically costs between $18,000 and $50,000 depending on the room size, scope and finish level. Elite Touch bathroom packages start at the prices below for the room sizes shown, and your room, choices and scope will shape the written quote.',
       ],
       table: {
         caption: 'Elite Touch package starting prices and bathroom size bases.',
@@ -676,7 +676,7 @@ export const blogPosts: BlogPost[] = [
     readTime: '2 min read',
     category: 'Choosing a renovator',
     sections: [
-      { heading: 'The short version', paragraphs: ['1) In NSW, a bathroom renovation warranty should cover the statutory period for residential building work, and ETR also provides a 10-year workmanship warranty on the work it carries out. The statutory protection and the written workmanship warranty should both be read carefully, because the terms and exclusions matter as much as the headline number.', 'Read the terms. Ask what is covered. Keep the final papers. A clear warranty leaves less room for doubt. Clear terms help.'] },
+      { heading: 'The short version', paragraphs: ['1) In NSW, residential building work carries a statutory warranty of 6 years for major defects and 2 years for other defects (<a href="https://www.nsw.gov.au/departments-and-agencies/building-commission/about-us/building-defect-complaints" class="et-link" target="_blank" rel="noopener noreferrer">Building Commission NSW</a>), and ETR also provides a 10-year workmanship warranty on the work it carries out. The statutory protection and the written workmanship warranty should both be read carefully, because the terms and exclusions matter as much as the headline number.', 'Read the terms. Ask what is covered. Keep the final papers. A clear warranty leaves less room for doubt. Clear terms help.'] },
       { heading: 'Read the wording, not just the number', paragraphs: ['A warranty should say what it covers, how long it lasts, how to make a claim and what it leaves out. Ask for the terms before you accept the quote.', 'A headline warranty term does not tell you if it covers fittings, products or work by other trades.'] },
       { heading: 'Separate workmanship from products', paragraphs: ['Workmanship and product warranties cover different things. Ask who handles a product fault and who handles a fault with the fitting work.', 'Keep invoices, product details, the final scope and handover papers together when the job is done.'] },
       { heading: 'ETR warranty wording', paragraphs: ['Elite Touch Renovations offers a 10-year workmanship warranty. It should be read as written in the <a href="/blog/bathroom-renovation-contract-guide/" class="et-link">agreement</a> and does not automatically extend to third-party fittings.', 'Ask questions before work begins so the protection you expect matches the written terms.'] },
