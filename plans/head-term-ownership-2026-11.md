@@ -1,8 +1,8 @@
 ---
 milestone: "Batch: Head-term ownership & rank tracking"
-status: Active — #129 and #130 implemented, reviewed (independent review PASS) and closed 2026-11-30
-  (D-200; `ee8784e`, `8d76b5c`, `cd29ea4`); #131 complete except its 2026-12-12 re-check; #132 blocked on
-  4EP #637/#605/#638/#639, all still open
+status: Active — #129 and #130 closed 2026-11-30 after independent review (D-200; `ee8784e`, `8d76b5c`,
+  `cd29ea4`); #131 complete except its 2026-12-12 re-check; #132 guard and report both built and verified,
+  with only the first real report (data) and the 2027-01-05 cycle run left
 author: Claude (Opus 5.5), 2026-11-29
 data: the owner's Search Console UI export (28 days, 2026-10-31 → 2026-11-27) plus UI pulls made the same day. Raw
   files are kept off this public repo; the figures the issues need are quoted below.
@@ -60,7 +60,7 @@ directory work in `docs/`.
 - [x] 1. Homepage owns "bathroom renovations Sydney" + `sameAs` — #129 (closed 2026-11-30, review PASS, D-200)
 - [x] 2. Tier-1 suburb page links — #130 (closed 2026-11-30, review PASS: 9–11 inlinks, was 2–4)
 - [x] 3. Granville-area volume test — #131 (D-197; the 2026-12-12 apex re-check stays open)
-- [ ] 4. Monthly report + build guard, ported from 4EP — #132
+- [ ] 4. Monthly report + build guard — #132 (guard `7d8b8d9`, report `6e9f447`; both verified 2026-12-05, only the first data pull and the dated cycle run remain)
 - [x] Guardrails §3 rows (shared-core:v2) — done 2026-11-29
 - Tracker: #133
 - [ ] Re-measure 28 days after item 1 deploys (**2026-12-24**): query × page for "bathroom renovations sydney" — the homepage should hold it and `/services/` fall away (#129) — and the suburb page's share of impressions should rise for the five suburb queries (#130). Both issues close on review; these measurements are carried here. Search Console state on 2026-12-01: sitemap Success, 119 discovered, last read 2026-11-28; "Request indexing" queued for `/`, `/services/`, `/ai/` and the hub (recorded on #129).
