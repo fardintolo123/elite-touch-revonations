@@ -18,6 +18,7 @@
                     "images:xmp:verify":  "node scripts/inject-project-image-xmp.mjs --verify",
                     "indexnow:ping":  "node scripts/indexnow-ping.mjs --force",
                     "check:head-terms":  "node scripts/check-head-terms.mjs",
+                    "audit:money-keywords":  "node scripts/gsc-money-keywords.mjs",
                     "generate:money-terms":  "node scripts/generate-money-terms.mjs"
                 },
     "dependencies":  {

@@ -47,6 +47,8 @@ This file is the runbook (#116). The mechanical checks it names are built in #11
 | Re-check what the last quarter changed against fresh Search Console data | Quarterly | Agent | Same | A keep-or-iterate comment on each closed issue |
 | Rendered-page visual review: `npm run check:visual` across every page class in `design/visual-routes.json`, on a fresh production build | Quarterly | Agent, then Owner | [DISTINCTIVE_DESIGN_CHECKLIST.md](DISTINCTIVE_DESIGN_CHECKLIST.md) §7 and [design/visual-budgets.json](../design/visual-budgets.json) | The contact sheet goes on the quarter's cycle issue; the owner marks anything weak and those findings become one batch |
 | Consolidate `session-history/` when it passes 20 files | When the monthly count says so | Agent | [session-management.md](../.agents/workflows/session-management.md) | #120 |
+| Head-term ownership check: `npm run check:head-terms -- <base>` on a production build (#132) | Monthly + every PR (CI) | Agent | [check-head-terms.yml](../.github/workflows/check-head-terms.yml), [money-terms.json](../scripts/data/money-terms.json) | A collision or orphan fails the PR; in-content inlink warnings print in the job log |
+| Money-keyword report: owner URL, its share of each money query's impressions, and its mobile Australia position — `npm run audit:money-keywords -- <export.tsv>` (#132) | Monthly, with the cycle issue | Agent | [gsc-money-keywords.mjs](../scripts/gsc-money-keywords.mjs) — the pull method is in its header | `plans/money-keywords/YYYY-MM.md` plus its `.json` sibling, linked from the cycle issue |
 
 **Instruction files are capped.** The harness truncates `CLAUDE.md` past 65,536 bytes and Codex caps
 `AGENTS.md` at 32 KiB, both silently — a rule past the cap is written but never loaded. Run
@@ -104,5 +106,4 @@ Add a row when a task becomes recurring, and put its instructions in the file th
 copy the steps into the table. Delete the row when the task stops being needed, and delete the
 instructions it pointed at if nothing else uses them. A task that only one person remembers is not
 recurring; it is a note.
-| Head-term ownership check: 
-pm run check:head-terms -- <base> on a production build (#132) | Monthly + every PR (CI) | Agent | .github/workflows/check-head-terms.yml, scripts/data/money-terms.json | A collision or orphan fails the PR; in-content inlink warnings print in the job log |
+
