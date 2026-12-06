@@ -1,8 +1,9 @@
 # Conversion: leaks and baseline first (2026-11)
 
-Status 2026-11-28: no page changed. #103 and #113 are done and verified live; #114's tag is saved and only
-its GA4 read is outstanding (due by 2026-12-05); #111 and #109 are date-gated to **on or after 2026-12-24**
-(28 complete days of clean GA4 data from 2026-11-26). Source of the `Batch: Conversion — leaks & baseline`
+Status 2026-12-06: no page changed. #103, #113, #114 and #155 are done. #114's read is in: `gbp-listing`
+is its own session campaign (13 sessions, 8 Nov – 5 Dec 2026). What is left is the measurement that needs
+28 days — #111 and #109 are date-gated to **on or after 2026-12-24** (28 complete days of clean GA4 data
+from 2026-11-26), and #156 waits behind #111. Source of the `Batch: Conversion — leaks & baseline`
 (tracker #112) milestone.
 
 ## Why
@@ -49,12 +50,11 @@ What this shows:
       Re-confirmed live 2026-11-28: both hosts are in `connect-src`.
 - [ ] **#109** GA4 hour-of-day report, to set phone cover (moved here; it is the same export session).
       Same **2026-12-24** gate.
-- [ ] **#114** Tag the Business Profile website link (`utm_campaign=gbp-listing`, medium stays `organic`)
-      so Maps visits can be counted separately. Agent side **verified 2026-11-28** (D-194): tagged URL is
-      200 with no redirect and a clean canonical. **Owner saved the tag 2026-11-28 14:05** (confirmed in the
-      editor's Contact → Website field). Remaining check: GA4 listing `gbp-listing` sessions under Organic
-      Search — **due by 2026-12-05**. The public panel's Website button still showed the untagged URL at
-      14:05, so the panel is not the evidence; GA4 is.
+- [x] **#114** Tag the Business Profile website link (`utm_campaign=gbp-listing`, medium stays `organic`)
+      so Maps visits can be counted separately. **Closed 2026-12-06:** owner saved the tag 2026-11-28;
+      GA4 → Traffic acquisition → **Session campaign**, last 28 days (8 Nov – 5 Dec 2026) reports
+      `gbp-listing` as its own campaign with **13 sessions** (two rows, 7 and 6). The duplicate name is a
+      watch item (a stray character on one link, at most 7 sessions), not a failure. D-194.
 
 After E1: open page issues only for pages the data names, each with a before/after measurement
 (words, phone screens, first-screen controls) and a 28-day enquiries-per-100-users comparison.
