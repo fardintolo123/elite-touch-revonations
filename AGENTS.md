@@ -34,6 +34,8 @@ grouped by use, and the rules for which to prefer are in `docs/AGENT_TOOLING.md`
 the independent design critique use `impeccable`; for SEO audits use `seo` and `seo-audit`. Skill
 output never overrides the Business Rules.
 
+Design plugins `hallmark` (sloplint check before and after a UI change), `unslop` (AI-look audit of a live page, stops for the owner's OK), `hairline-create` / `hairline-adopt` (one pointer figure, only when the owner picks a concept) and `astryx` (reference only, never added to this site): when and how to use each, and what to ignore in their output, is in CLAUDE.md under "Design plugins".
+
 ## Design Standard: Must Not Look AI-Generated
 
 Before building or modifying any UI, define the business-specific visual direction: which real

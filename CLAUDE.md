@@ -342,6 +342,13 @@ output never overrides the Business Rules: no invented statistics, reviews, proj
 skill inventory, the per-tool instruction/skill lookup table and the platform quirks are in
 [docs/AGENT_TOOLING.md](docs/AGENT_TOOLING.md).
 
+**Design plugins (added 2026-12-06, tried on all three sites):** `impeccable` stays the default; these are extra lenses, and this file's rules win where they disagree.
+- **`hallmark`**: quick check before and after a UI change: `node ~/.agents/skills/hallmark/scripts/sloplint.mjs <changed files>`. Run its full `audit` or `redesign` only when the owner names Hallmark. Triage its findings, don't obey them: its house style (no dashes in copy, the stamp comment, short H1s, typographic quotes) is not a rule here, and the H1 stays service + city. Colour literals go to the tokens work in `design/tokens.css`. It reads files, not rendered components, so "no heading" and contrast results need a check on the rendered page.
+- **`unslop`** (heydamir, CC BY 4.0): AI-look audit of a live page: `node ~/.agents/skills/unslop/scripts/snapshot.mjs <url>`, then its `references/signs.md`. Use light or polish mode on existing pages; it stops after the audit and waits for the owner's OK.
+- **`hairline-create` / `hairline-adopt`**: one isometric line figure that answers the pointer (an empty state, the 404, an explainer). Only when the owner picks one of the concepts it offers, never as decoration on service pages, and measure First Load JS like any client script.
+- **`astryx`**: reference only (`astryx search`, `astryx docs`) or for a new standalone app. Don't add `@astryxdesign/*` to this site: it would be a second component system next to the existing components.
+- First run: #159 (overflow clip, svh heroes, table-head caps, disabled states); full pass in a comment on #136.
+
 ---
 
 ## Business Rules
