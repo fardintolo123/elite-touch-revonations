@@ -55,9 +55,15 @@ text was written (D-36 step 9).
    say three. The copy therefore never claims separate customers, and `Ryde Bathroom renovation 2` and
    `Ensuite Ryde` were **not** published in this pass.
 
-**Still held from this folder:** `Ryde Bathroom renovation 2` (a mirror reflection appears in the shots
-inspected so far; the rest of that folder has not been checked) and all 11 videos. `Ensuite Ryde`
+**Still held from this folder:** `Ryde Bathroom renovation 2` and all 11 videos. `Ensuite Ryde`
 shipped on 2026-12-07 as `ensuite-ryde` — all three of its photos were clean.
+
+`Ryde Bathroom renovation 2` is held because **the photographer is reflected in the mirror** in every
+file inspected: `20250804_175542.jpg` and `20250804_175704.jpg` show him plainly, and
+`20250804_180009.jpg` shows a fainter reflection in the shower glass. The vanity wall is the subject
+of this folder, so cropping the mirror out would leave a detail shot rather than a room. It needs
+either a re-shoot without the reflection or an owner decision to publish a cropped detail. Do not
+publish the mirror shots.
 
 **Title trap for future project entries:** the gallery title fallback is `<suburb> Bathroom Project`
 whenever the suburb has a published Tier-1 page. An ensuite or laundry project in such a suburb gets
