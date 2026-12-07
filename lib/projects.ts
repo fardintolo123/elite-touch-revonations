@@ -772,6 +772,38 @@ export const projects: readonly Project[] = [
       },
     ],
   },
+  {
+    slug: 'ensuite-ryde',
+    suburb: 'Ryde',
+    name: 'Ryde ensuite renovation',
+    service: 'Ensuite renovation',
+    updated: '2026-12-07',
+    completedByYear: 2025,
+    blurb:
+      'A compact ensuite built around a black-framed corner shower with a rain head, a wall-hung toilet and a curved timber vanity with a fluted basin. Large-format grey marble-look tiles run wall to floor, and a backlit round mirror does most of the lighting.',
+    metaDescription:
+      'Ryde ensuite renovation with grey marble-look tiles, a black-framed corner shower, wall-hung toilet and curved timber vanity.',
+    images: [
+      {
+        src: `${DIR}/ensuite-ryde/vanity-shower-black-frame.webp`,
+        alt: 'Ensuite tiled in grey marble-look tiles, with a black-framed shower screen and black handle, a round backlit mirror, and a curved timber vanity with a white stone top and fluted white vessel basin.',
+        width: 1400,
+        height: 1050,
+      },
+      {
+        src: `${DIR}/ensuite-ryde/shower-round-mirror.webp`,
+        alt: 'Small ensuite in grey marble-look wall and floor tiles, with a black-framed corner shower and rain shower head, a round backlit mirror above a curved timber vanity, and a black towel rail.',
+        width: 1400,
+        height: 1050,
+      },
+      {
+        src: `${DIR}/ensuite-ryde/toilet-shower-wide.webp`,
+        alt: 'Ensuite with a wall-hung white toilet and black flush plate, a black-framed corner shower with a rain head and two tiled niches, and a curved timber vanity with a fluted basin beneath a backlit round mirror.',
+        width: 1400,
+        height: 1050,
+      },
+    ],
+  },
 ]
 
 export function projectBySlug(slug: string) {
