@@ -768,6 +768,12 @@ marketing, but are **not** a software engineer. Explain a technical term the mom
   is not a working feature, a successful deploy is not a working page, and a changed title is not an
   indexed page. Never let one stand in for another.
 - **What's still a problem** — only real remaining problems. If none: *"Nothing important remains."*
+- **Recommendation** — your professional recommendation from the findings: the approach you believe is
+  best, briefly why it beats the alternatives, weighed against business impact, SEO, user experience,
+  priorities and available resources. Keep it separate from verified facts, do not simply restate the
+  next task, and do not offer a menu for the owner to choose from. When no meaningful recommendation is
+  necessary, say so rather than inventing one. Have an opinion: advise the owner what to do and why,
+  don't just report what happened.
 - **What I need to decide** — only genuine owner decisions, and say whether you need a **decision** (a
   choice only the owner can make) or **input** (a file, photo, export or access only they can supply).
   If none: *"Nothing — no decision is needed from you."*
