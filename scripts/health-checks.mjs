@@ -196,7 +196,9 @@ async function checkContactForm({ base }) {
   if (page.status !== 200) return { ok: false, evidence: `contact page returned HTTP ${page.status}` }
   if (challenged(page)) return { ok: false, evidence: 'contact page served a Cloudflare challenge' }
 
-  const missing = ['<form', 'name="company"'].filter((marker) => !page.body.includes(marker))
+  // The spam-trap field was renamed from "company" to "et_hp_ref" in #155; it is the marker
+  // that proves the full EnquiryForm rendered (not just any <form>).
+  const missing = ['<form', 'name="et_hp_ref"'].filter((marker) => !page.body.includes(marker))
   if (missing.length > 0) {
     return { ok: false, evidence: `contact page is missing the enquiry form markers: ${missing.join(', ')}` }
   }
