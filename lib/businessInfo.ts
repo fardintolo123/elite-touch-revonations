@@ -313,11 +313,13 @@ export const businessInfo = {
   ],
 
   /**
-   * Google Business Profile. The rating/count were live-checked on 2026-09-04
-   * from the public ProvenExpert profile that mirrors Google Maps reviews:
-   * 5.00 from 19 Google Maps reviews. The canonical profile link remains the
-   * owner-supplied share.google URL. These are Google-only reputation figures,
-   * separate from the 19 verbatim testimonials in Customer Reviews.md.
+   * Google Business Profile. The rating/count were live-checked on 2026-12-07
+   * from the public HomeDone "Top 100 Bathroom Renovators In NSW" listing
+   * (updated November 2026): 5.0 from 20 reviews. The earlier figure was 5.0
+   * from 19, read on 2026-09-04 from the ProvenExpert profile that mirrors
+   * Google Maps. The canonical profile link remains the owner-supplied
+   * share.google URL. These are Google-only reputation figures, separate from
+   * the 19 verbatim testimonials in Customer Reviews.md.
    */
   googleBusinessProfile: {
     url: 'https://share.google/PLJDhhWBCrWAq6GVH',
@@ -358,11 +360,11 @@ export const businessInfo = {
      */
     reviewPromptUrl: 'https://share.google/PLJDhhWBCrWAq6GVH',
     ratingAtLastCheck: 5.0,
-    reviewCountAtLastCheck: 19,
+    reviewCountAtLastCheck: 20,
     verifiedLive: true,
-    verifiedAt: '2026-09-04',
+    verifiedAt: '2026-12-07',
     verificationSource:
-      'Public ProvenExpert profile mirroring Google Maps reviews showed 5.00 from 19 Google Maps reviews.',
+      'Public HomeDone "Top 100 Bathroom Renovators In NSW" listing (updated November 2026) showed 5.0 from 20 reviews, read 2026-12-07. Previous check (2026-09-04) read 5.0 from 19 on the ProvenExpert mirror.',
   },
 
   /**
