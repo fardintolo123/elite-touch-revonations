@@ -40,70 +40,66 @@ export function ContactSection({
   return (
     <section className="et-section et-band-canvas" id="enquire">
       <div className="et-container">
-        <div className="et-grid et-grid-2 et-grid-align-center">
-          <div className="et-stack">
-            {/* #140: this band ends every page and used to be text-only, which left the last two
-                phone screens of the site without a single room in them. It is a documented project
-                photo, captioned with its real suburb — never a stock room standing in for the page. */}
-            <figure style={{ margin: 0 }}>
-              <div className="et-photo-frame">
-                <Image
-                  src={contactProject.images[0].src}
-                  alt={contactProject.images[0].alt}
-                  width={contactProject.images[0].width}
-                  height={contactProject.images[0].height}
-                  sizes="(min-width: 1024px) 520px, 100vw"
-                  loading="lazy"
-                />
-              </div>
-              <figcaption className="et-caption">
-                {contactProject.name} ·{' '}
-                <Link href={`/gallery/${contactProject.slug}/`} className="et-link">
-                  See this project
-                </Link>
-              </figcaption>
-            </figure>
-
-            <h2 className="et-h2 et-measure-tight">{title}</h2>
-            <p className="et-lead et-measure">
-              {intro} It will list what is included, what is not, and the price.
+        <div className="et-grid et-grid-2 et-contact-grid">
+          {/* #140: this band ends every page and used to be text-only, so it carries a documented project
+              photo, captioned with its real suburb. #160 / D-207: the photo is now the background of a
+              dark closing card (the reels' last card) with the heading, the call and the facts on it. */}
+          <div className="et-closing-card">
+            <div className="et-closing-card-photo">
+              <Image
+                src={contactProject.images[0].src}
+                alt={contactProject.images[0].alt}
+                fill
+                sizes="(min-width: 1280px) 600px, (min-width: 1024px) 46vw, 100vw"
+                loading="lazy"
+              />
+            </div>
+            <p className="et-closing-card-credit">
+              {contactProject.name} ·{' '}
+              <Link href={`/gallery/${contactProject.slug}/`} className="et-link">
+                See this project
+              </Link>
             </p>
 
-            {/* Real tel: anchor — D-33. Never a JS click handler. */}
-            <a
-              href={businessInfo.phone.href}
-              className="et-btn et-btn-lg et-btn-primary et-btn-block-mobile"
-              style={{ alignSelf: 'flex-start' }}
-            >
-              Call {businessInfo.phone.display}
-            </a>
+            <div className="et-stack">
+              <h2 className="et-h2 et-measure-tight">{title}</h2>
+              <p className="et-lead et-measure">
+                {intro} It will list what is included, what is not, and the price.
+              </p>
 
-            <ul className="et-facts">
-              <li className="et-fact">
-                <strong>NSW Builder Licence</strong>{' '}
-                {businessInfo.builderLicence}
-              </li>
-              <li className="et-fact">
-                <strong>{businessInfo.workmanshipWarrantyYears}-year</strong>{' '}
-                workmanship warranty
-              </li>
-              <li className="et-fact">
-                <strong>Free</strong> on-site measure
-              </li>
-            </ul>
-
-            <p
-              className="et-body"
-              style={{ color: 'var(--et-text-secondary)' }}
-            >
-              Or email{' '}
+              {/* Real tel: anchor — D-33. Never a JS click handler. */}
               <a
-                href={`mailto:${businessInfo.email.primary}`}
-                className="et-link"
+                href={businessInfo.phone.href}
+                className="et-btn et-btn-lg et-btn-primary et-btn-block-mobile"
+                style={{ alignSelf: 'flex-start' }}
               >
-                {businessInfo.email.primary}
+                Call {businessInfo.phone.display}
               </a>
-            </p>
+
+              <ul className="et-facts">
+                <li className="et-fact">
+                  <strong>NSW Builder Licence</strong>{' '}
+                  {businessInfo.builderLicence}
+                </li>
+                <li className="et-fact">
+                  <strong>{businessInfo.workmanshipWarrantyYears}-year</strong>{' '}
+                  workmanship warranty
+                </li>
+                <li className="et-fact">
+                  <strong>Free</strong> on-site measure
+                </li>
+              </ul>
+
+              <p className="et-body">
+                Or email{' '}
+                <a
+                  href={`mailto:${businessInfo.email.primary}`}
+                  className="et-link"
+                >
+                  {businessInfo.email.primary}
+                </a>
+              </p>
+            </div>
           </div>
 
           <div className="et-card">

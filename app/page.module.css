@@ -5,10 +5,28 @@
    Keep the complete section to the visible area below the sticky header. The image is a background
    layer, so it does not push the booking and proof content below the first screen. */
 .heroSection:global(.et-hero) {
-  height: calc(100vh - var(--et-header-flow-height) - 1px);
-  height: calc(100svh - var(--et-header-flow-height) - 1px);
-  min-height: 0;
+  min-height: calc(100vh - 2 * var(--et-frame));
+  min-height: calc(100svh - 2 * var(--et-frame));
   padding: 0;
+}
+/* #160: the homepage hero is the inset card the header bar sits inside (globals.css "Reel look").
+   Its top padding only clears the bar; the copy keeps its own block gap below. */
+main > section.heroSection:global(.et-hero-backdrop):first-of-type {
+  min-height: calc(100vh - 2 * var(--et-frame));
+  min-height: calc(100svh - 2 * var(--et-frame));
+  padding-top: calc(var(--et-header-flow-height) - var(--et-frame));
+}
+/* The trust strip along the card's bottom edge: the card's own ink, a hairline above it. */
+.heroMarquee {
+  position: absolute;
+  z-index: 1;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  padding-block: var(--et-space-4);
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(20, 20, 22, 0.8);
+  color: rgba(255, 255, 255, 0.92);
 }
 .heroMedia {
   position: absolute;
@@ -41,7 +59,7 @@
      220px at 1440 and 200px at 390). The photo still fills the rest of the hero. */
   align-items: flex-start;
   height: 100%;
-  padding-block: clamp(20px, 3vh, 40px) 64px;
+  padding-block: clamp(20px, 3vh, 40px) calc(64px + var(--et-space-14));
 }
 .hero {
   display: grid;
@@ -65,7 +83,7 @@
 .heroCaption {
   position: absolute;
   z-index: 1;
-  bottom: 12px;
+  bottom: calc(var(--et-space-14) + var(--et-space-3));
   right: max(20px, calc((100vw - 1280px) / 2));
   margin: 0;
   padding-inline: var(--et-space-3);
@@ -113,7 +131,7 @@
 @media (max-width: 1023px) {
   .heroContainer {
     align-items: flex-start;
-    padding-block: clamp(14px, 2vh, 20px) 48px;
+    padding-block: clamp(14px, 2vh, 20px) calc(48px + var(--et-space-14));
   }
   .hero {
     gap: var(--et-space-5);
@@ -255,33 +273,9 @@
   color: var(--et-text);
 }
 
-/* ---------- Three questions: copy beside a documented project photo (#140) ---------- */
-.concerns {
-  display: grid;
-  gap: var(--et-space-10);
-}
-.concernsPhoto {
-  margin: 0;
-  min-width: 0;
-}
-.concernsPhoto > div {
-  overflow: hidden;
-  border-radius: var(--et-radius-xl);
-  aspect-ratio: 4 / 3;
-  background: var(--et-ink-50);
-}
-.concernsPhoto img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-@media (min-width: 1024px) {
-  .concerns {
-    grid-template-columns: minmax(0, 55fr) minmax(0, 45fr);
-    column-gap: var(--et-space-16);
-    align-items: center;
-  }
+/* ---------- Packages (#160): the switcher sits under its heading ---------- */
+.packagesIntro {
+  margin-bottom: var(--et-space-10);
 }
 
 /* ---------- Services: one real photo beside a ruled list of the four services ---------- */
@@ -402,18 +396,7 @@
   }
 }
 
-/* ---------- FAQ: a divided list. <details> stays, so answers remain in the server HTML ---------- */
+/* ---------- FAQ (#160): the shared numbered cards; this only spaces them from the heading ---------- */
 .faqList {
   margin-top: var(--et-space-8);
-  border-top: 1.5px solid var(--et-text);
-}
-.faqItem {
-  border-bottom: 1px solid var(--et-border);
-  padding-block: var(--et-space-5);
-}
-/* The disclosure marker hangs outside, so wrapped questions line up under their first word. */
-.faqItem summary {
-  cursor: pointer;
-  list-style-position: outside;
-  margin-left: 1.1em;
 }

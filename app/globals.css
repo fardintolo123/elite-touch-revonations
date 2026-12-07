@@ -2836,3 +2836,405 @@ form [role='status'] {
 .et-hero-overlap {
   margin-top: calc(-1 * var(--et-header-flow-height));
 }
+
+/* ==========================================================================
+   Reel look (#160, D-207): a floating dark header bar, an inset hero card the
+   header sits inside, a trust marquee, a rotating room word, numbered FAQ cards,
+   a closing photo card and an inset footer. Magenta stays the only accent; no
+   scroll is ever captured, and motion stops under prefers-reduced-motion.
+   ========================================================================== */
+
+:root {
+  /* How far the hero card and the footer sit in from the viewport edge. */
+  --et-frame: var(--et-space-2);
+  /* The header bar's own margin. It is larger than the frame, so on a page that opens with a hero
+     card the bar reads as sitting inside the card's top edge. */
+  --et-header-gap: var(--et-space-4);
+  --et-header-h: var(--et-space-16);
+  --et-header-flow-height: calc(var(--et-header-h) + var(--et-header-gap));
+  /* The header's own ink. 0.86 opaque, so its white text measures against the bar (about 15:1),
+     never against the photograph behind it — the D-203 stop condition. */
+  --et-header-glass: rgba(20, 20, 22, 0.86);
+}
+@media (min-width: 1024px) {
+  :root {
+    --et-frame: var(--et-space-3);
+    --et-header-gap: var(--et-space-6);
+    --et-header-h: calc(var(--et-space-16) + var(--et-space-2));
+  }
+}
+
+.et-header {
+  top: var(--et-space-2);
+  margin: var(--et-header-gap) var(--et-header-gap) 0;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: var(--et-radius-md);
+  background: var(--et-header-glass);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  backdrop-filter: blur(16px) saturate(140%);
+  box-shadow: var(--et-shadow-float);
+  color: var(--et-on-photo);
+}
+.et-header > .et-container {
+  max-width: none;
+  padding-inline: var(--et-space-3) var(--et-space-2);
+}
+@media (min-width: 1024px) {
+  .et-header > .et-container {
+    padding-inline: var(--et-space-6) var(--et-space-3);
+  }
+}
+.et-header .et-header-inner {
+  min-height: var(--et-header-h);
+  gap: var(--et-space-3);
+}
+.et-header .et-logo,
+.et-header .et-logo-name > span:first-child {
+  color: var(--et-on-photo);
+}
+.et-header .et-logo-name > span:last-child {
+  color: var(--et-magenta-400);
+}
+.et-header .et-nav > a,
+.et-header .et-nav-menu-label,
+.et-header .et-nav > .et-nav-menu > summary,
+.et-header .et-mobile-navigation > summary {
+  color: rgba(255, 255, 255, 0.88);
+}
+@media (hover: hover) and (pointer: fine) {
+  .et-header .et-nav > a:hover,
+  .et-header .et-nav-menu-label:hover {
+    color: var(--et-on-photo);
+  }
+}
+.et-header .et-mobile-navigation[open] .et-nav-mobile {
+  top: calc(100% + var(--et-space-2));
+  border: 1px solid var(--et-border);
+  border-radius: var(--et-radius-md);
+}
+@media (max-width: 479px) {
+  .et-header .et-header-actions .et-btn {
+    padding-inline: var(--et-space-4);
+  }
+}
+
+/* ---------- The inset hero card ----------
+   The first photo hero on a page (homepage, service backdrop heroes, suburb heroes) becomes a
+   rounded ink card inset by the frame. It is pulled up under the header bar, so the bar sits inside
+   its top edge, and its own top padding clears the bar. */
+main > section.et-hero-backdrop:first-of-type,
+main > section.et-location-hero:first-of-type {
+  margin: calc(var(--et-frame) - var(--et-header-flow-height)) var(--et-frame) 0;
+  padding-top: calc(var(--et-header-flow-height) - var(--et-frame) + var(--et-space-10));
+  border-radius: var(--et-radius-lg);
+  min-height: max(calc(420px + var(--et-header-flow-height)), calc(100vh - 2 * var(--et-frame)));
+  min-height: max(calc(420px + var(--et-header-flow-height)), calc(100svh - 2 * var(--et-frame)));
+}
+@media (min-width: 640px) and (max-width: 1023px) {
+  main > section.et-hero-backdrop:first-of-type {
+    min-height: min(
+      calc(640px + var(--et-header-flow-height)),
+      max(calc(420px + var(--et-header-flow-height)), calc(100svh - 2 * var(--et-frame)))
+    );
+  }
+}
+@media (min-width: 1024px) {
+  main > section.et-hero-backdrop:first-of-type,
+  main > section.et-location-hero:first-of-type {
+    padding-top: calc(var(--et-header-flow-height) - var(--et-frame) + var(--et-space-12));
+    border-radius: var(--et-radius-xl);
+    min-height: max(calc(560px + var(--et-header-flow-height)), calc(100vh - 2 * var(--et-frame)));
+    min-height: max(calc(560px + var(--et-header-flow-height)), calc(100svh - 2 * var(--et-frame)));
+  }
+}
+@media (max-width: 767px) {
+  main > section.et-location-hero:first-of-type {
+    padding-top: calc(var(--et-header-flow-height) - var(--et-frame));
+  }
+}
+
+/* ---------- Trust marquee ----------
+   Plain text with line icons, never pills (D-202). The list is in the HTML twice so the loop is
+   seamless; the copy is aria-hidden. Hover or focus pauses it; reduced motion shows one static,
+   wrapped row. */
+.et-marquee {
+  position: relative;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, black 6%, black 94%, transparent);
+  mask-image: linear-gradient(90deg, transparent, black 6%, black 94%, transparent);
+}
+.et-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: et-marquee 38s linear infinite;
+}
+.et-marquee:hover .et-marquee-track,
+.et-marquee:focus-within .et-marquee-track {
+  animation-play-state: paused;
+}
+.et-marquee-list {
+  display: flex;
+  flex-shrink: 0;
+  gap: var(--et-space-10);
+  margin: 0;
+  padding: 0 var(--et-space-10) 0 0;
+  list-style: none;
+}
+.et-marquee-item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--et-space-2);
+  white-space: nowrap;
+  font-size: var(--et-text-sm);
+  font-weight: 500;
+}
+.et-marquee-item .et-nav-icon {
+  color: var(--et-magenta-400);
+}
+@keyframes et-marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .et-marquee {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .et-marquee-track {
+    width: auto;
+    animation: none;
+  }
+  .et-marquee-list {
+    flex-wrap: wrap;
+    gap: var(--et-space-2) var(--et-space-6);
+    padding: 0;
+  }
+  .et-marquee-list[aria-hidden='true'] {
+    display: none;
+  }
+}
+
+/* ---------- Rotating room word ----------
+   Every word is in the HTML; they share one grid cell so the line never changes width. Screen
+   readers get the full phrase from a visually hidden span. */
+.et-rotator {
+  display: inline-grid;
+  vertical-align: bottom;
+}
+.et-rotator > span {
+  grid-area: 1 / 1;
+  font-weight: 600;
+  color: var(--et-magenta-400);
+  opacity: 0;
+  animation: et-rotate 12s var(--et-ease-standard) infinite;
+}
+.et-rotator > span:nth-child(2) { animation-delay: 3s; }
+.et-rotator > span:nth-child(3) { animation-delay: 6s; }
+.et-rotator > span:nth-child(4) { animation-delay: 9s; }
+@keyframes et-rotate {
+  0% { opacity: 0; transform: translateY(0.35em); filter: blur(6px); }
+  4%, 22% { opacity: 1; transform: none; filter: blur(0); }
+  26%, 100% { opacity: 0; transform: translateY(-0.35em); filter: blur(6px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .et-rotator > span {
+    animation: none;
+  }
+  .et-rotator > span:first-child {
+    opacity: 1;
+  }
+}
+
+/* ---------- Numbered FAQ cards ----------
+   One white card per question with its number, and a plus that turns into a magenta circle when
+   open. <details> keeps every answer in the server HTML for the FAQPage schema (D-31). */
+.et-faq {
+  counter-reset: et-faq;
+  display: grid;
+  gap: var(--et-space-3);
+}
+.et-faq .et-faq-item {
+  counter-increment: et-faq;
+  padding: 0;
+  border: 0;
+  border-radius: var(--et-radius-md);
+  background: var(--et-surface);
+  box-shadow: var(--et-shadow-card);
+}
+.et-faq .et-faq-question {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--et-space-4);
+  padding: var(--et-space-5);
+  cursor: pointer;
+  list-style: none;
+}
+.et-faq .et-faq-question::-webkit-details-marker {
+  display: none;
+}
+.et-faq .et-faq-question::before {
+  content: counter(et-faq, decimal-leading-zero);
+  color: var(--et-text-muted);
+  font-size: var(--et-text-sm);
+  font-variant-numeric: tabular-nums;
+}
+.et-faq .et-faq-question::after {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--et-border);
+  border-radius: var(--et-radius-pill);
+  content: '+';
+  color: var(--et-text);
+  font-size: 1.25rem;
+  line-height: 1;
+  transition: transform var(--et-duration-base) var(--et-ease-standard),
+    background-color var(--et-duration-base) var(--et-ease-standard);
+}
+.et-faq .et-faq-item[open] > .et-faq-question::after {
+  border-color: var(--et-accent);
+  background: var(--et-accent);
+  color: var(--et-on-accent);
+  transform: rotate(45deg);
+}
+.et-faq .et-faq-answer,
+.et-faq .et-faq-link {
+  margin: 0;
+  padding: 0 var(--et-space-5) var(--et-space-5) calc(var(--et-space-5) + 2.6ch + var(--et-space-4));
+}
+.et-faq .et-faq-answer + .et-faq-link {
+  margin-top: calc(-1 * var(--et-space-2));
+}
+@media (max-width: 479px) {
+  .et-faq .et-faq-answer,
+  .et-faq .et-faq-link {
+    padding-left: var(--et-space-5);
+  }
+}
+
+/* ---------- Closing photo card (ContactSection) ----------
+   The contact band's left column is a dark card over a real project photo: heading, call and the
+   three facts. A photograph is not a surface colour, so the background set (D-202) still holds. */
+.et-closing-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: grid;
+  align-content: end;
+  min-height: 520px;
+  padding: var(--et-space-8);
+  border-radius: var(--et-radius-lg);
+  background: var(--et-ink-900);
+  color: var(--et-on-photo);
+}
+@media (min-width: 1024px) {
+  .et-closing-card {
+    padding: var(--et-space-10);
+  }
+}
+.et-closing-card-photo {
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+}
+.et-closing-card-photo img {
+  object-fit: cover;
+}
+.et-closing-card::after {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  content: '';
+  /* DESIGN.md §9's bottom-up scrim, darkened where the text sits. */
+  background: linear-gradient(to top, rgba(20, 20, 22, 0.94) 0%, rgba(20, 20, 22, 0.82) 48%, rgba(20, 20, 22, 0.25) 100%);
+}
+.et-closing-card .et-h2 {
+  color: var(--et-on-photo);
+}
+.et-closing-card .et-lead,
+.et-closing-card .et-fact,
+.et-closing-card .et-body {
+  color: rgba(255, 255, 255, 0.88);
+}
+.et-closing-card .et-fact strong {
+  color: var(--et-on-photo);
+}
+.et-closing-card .et-link {
+  color: var(--et-on-photo);
+  text-decoration-color: rgba(255, 255, 255, 0.55);
+}
+.et-closing-card-credit {
+  position: absolute;
+  top: var(--et-space-5);
+  right: var(--et-space-5);
+  margin: 0;
+  padding: var(--et-space-1) var(--et-space-3);
+  border-radius: var(--et-radius-sm);
+  background: rgba(20, 20, 22, 0.72);
+  font-size: var(--et-text-caption);
+}
+
+/* ---------- Inset footer ---------- */
+.et-footer {
+  margin: var(--et-space-6) var(--et-frame) var(--et-frame);
+  border-radius: var(--et-radius-lg);
+}
+@media (min-width: 1024px) {
+  .et-footer {
+    border-radius: var(--et-radius-xl);
+  }
+}
+
+/* ---------- #159 (folded into #160) ---------- */
+.et-nav-panel-services {
+  overflow-x: clip;
+}
+.et-table thead th {
+  letter-spacing: 0;
+  text-transform: none;
+}
+.et-btn:disabled,
+.et-btn[aria-disabled='true'],
+.et-input:disabled,
+.et-select:disabled,
+.et-textarea:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+}
+.et-band-ink .et-voice-payoff,
+.et-card-dark .et-voice-payoff,
+.et-closing-card .et-voice-payoff {
+  color: var(--et-on-photo);
+}
+/* Marquee icons are bare line icons, not the nav's tinted tiles. */
+.et-marquee-item .et-nav-icon {
+  width: auto;
+  height: auto;
+  border-radius: 0;
+  background: none;
+}
+/* #160: reset the old divided-list chevron under the numbered cards. */
+.et-faq {
+  border-top: 0;
+}
+.et-faq .et-faq-question {
+  min-height: 64px;
+  font-weight: 600;
+}
+.et-faq .et-faq-question::after {
+  margin-top: 0;
+  opacity: 1;
+  transform: none;
+}
+.et-faq .et-faq-answer {
+  max-width: none;
+  font-size: var(--et-text-body);
+}
+/* The closing card and the form card stand side by side at full height. */
+.et-contact-grid {
+  align-items: stretch;
+}

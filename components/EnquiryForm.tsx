@@ -196,12 +196,38 @@ export function EnquiryForm() {
     if (input) input.checked = true
   }
 
-  useEffect(() => listenForEnquiryStart((service) => {
+  /**
+   * #160: the homepage planner also hands over a start timing and a one-line note. Both are set on
+   * the existing uncontrolled fields (the timing radio and the optional message), so the visitor
+   * sees them, can change them, and nothing new is posted.
+   */
+  function applyPlannerAnswers(startTiming?: string, note?: string) {
+    const form = formRef.current
+    if (!form) return
+    if (startTiming && ENQUIRY_START_TIMING_OPTIONS.some((option) => option.value === startTiming)) {
+      const radio = form.querySelector<HTMLInputElement>(
+        `input[name="startTiming"][value="${CSS.escape(startTiming)}"]`
+      )
+      if (radio) radio.checked = true
+    }
+    if (note) {
+      const message = form.querySelector<HTMLTextAreaElement>('textarea[name="message"]')
+      if (message && !message.value.includes(note)) {
+        message.value = message.value ? `${note}
+${message.value}` : note
+        const details = message.closest('details')
+        if (details) details.open = true
+      }
+    }
+  }
+
+  useEffect(() => listenForEnquiryStart(({ service, startTiming, note }) => {
     if (service !== '' && !services.some((item) => item.title === service)) return
     if (!isPending && state.status !== 'success') {
       // The visitor already answered step 1 in the hero, so land them on the
       // contact step instead of asking the same question twice.
       if (service) selectRoom(service)
+      applyPlannerAnswers(startTiming, note)
       setStep(2)
     }
     const target = state.status === 'success'

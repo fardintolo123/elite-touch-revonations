@@ -12,7 +12,12 @@ import { ProjectPhotoBand } from '@/components/ProjectPhotoBand'
 import { SchemaGraph } from '@/components/SchemaGraph'
 import { GoogleRating } from '@/components/GoogleRating'
 import { HomeEnquiryStarter } from '@/components/EnquiryForm'
-import { NavIcon } from '@/components/layout/NavIcon'
+import { NavIcon, serviceIcon } from '@/components/layout/NavIcon'
+import { BathroomPlanner, type PlannerRoom } from '@/components/BathroomPlanner'
+import { FaqList } from '@/components/FaqList'
+import { TrustMarquee } from '@/components/TrustMarquee'
+import { PackageSwitcher, type PackageView } from '@/components/PackageSwitcher'
+import { packageTiers } from '@/lib/packageStarts'
 import { XRayLens } from '@/components/XRayLens'
 import { THE_ROCKS_WINDOW } from '@/lib/beforeAfterPairs'
 import { projectBySlug } from '@/lib/projects'
@@ -81,21 +86,47 @@ const PROCESS = [
   },
 ] as const
 
-const TOP_CONCERNS = [
-  {
-    question: 'What is included in the quote?',
-    answer:
-      'The work, exclusions and price are set out in a fixed-scope written quote before work begins.',
-  },
-  {
-    question: 'How is the waterproofing handled?',
-    answer: `We waterproof to ${businessInfo.standards.waterproofing} with primer plus two coats, and provide the compliance certificate.`,
-  },
-  {
-    question: 'How long will the bathroom be out of action?',
-    answer: `Most full renovations on the same footprint take ${businessInfo.buildDurations[0].weeks}. If demolition reveals a hidden problem, we discuss the cost and timing before extra work proceeds.`,
-  },
-] as const
+/* #160: the package switcher reads the tier sheet (lib/packageStarts.ts, D-60/D-61). Floor sizes are
+   the sheet's size basis; the inclusion lines are its own words, picked per tier and filtered so a
+   line that ever leaves the sheet drops out here too. */
+const PACKAGE_PICKS: Record<string, string[]> = {
+  Basic: ['600 mm vanity', 'Custom-made semi-frameless shower screen', 'Back-to-wall toilet'],
+  Standard: ['900 mm vanity', 'Custom-made fully frameless shower screen', 'Rain shower head with hand rail'],
+  Premium: ['Freestanding bath', 'Heated towel rail and heated flooring', '2 LED downlights and an exhaust fan'],
+}
+const PACKAGE_FLOORS: Record<string, { width: number; depth: number }> = {
+  Basic: { width: 1.8, depth: 1.5 },
+  Standard: { width: 2.4, depth: 1.8 },
+  Premium: { width: 2.4, depth: 2.4 },
+}
+/* The planner's four rooms are the four services, in businessInfo order (Business Rules). */
+const PLANNER_KINDS: Record<string, Pick<PlannerRoom, 'label' | 'kind'>> = {
+  'bathroom-renovations': { label: 'Bathroom', kind: 'bathroom' },
+  'ensuite-bathroom-renovations': { label: 'Ensuite', kind: 'ensuite' },
+  'laundry-renovations': { label: 'Bathroom + laundry', kind: 'laundry' },
+  'powder-room-renovations': { label: 'Powder room', kind: 'powder' },
+}
+const PLANNER_ROOMS: PlannerRoom[] = services
+  .filter((service) => PLANNER_KINDS[service.slug])
+  .map((service) => ({
+    title: service.title,
+    ...PLANNER_KINDS[service.slug],
+    icon: serviceIcon(service.slug),
+  }))
+
+const PACKAGE_VIEWS: PackageView[] = packageTiers.map((tier) => {
+  const fittings: readonly string[] = tier.fittings
+  return {
+    name: tier.name,
+    price: tier.price,
+    size: tier.size,
+    ...PACKAGE_FLOORS[tier.name],
+    vanityMm: fittings.includes('600 mm vanity') ? 600 : 900,
+    frameless: fittings.includes('Custom-made fully frameless shower screen'),
+    bath: fittings.includes('Freestanding bath'),
+    inclusions: PACKAGE_PICKS[tier.name].filter((line) => fittings.includes(line)),
+  }
+})
 
 /**
  * Homepage FAQ — visible `<details>` block + `FAQPage` JSON-LD, emitted as
@@ -235,13 +266,9 @@ const theRocks = projectBySlug('the-rocks-bathroom')!
 const servicesProject = projectBySlug('hornsby-ensuite')!
 const servicesImage = servicesProject.images[0]
 
-/* #140: a third documented project for the "three questions" panel. Castle Hill is a real,
-   suburb-attributed renovation in lib/projects.ts; nothing here implies a project we cannot show. */
-const concernsProject = projectBySlug('castle-hill-bathroom')!
 
 /* #140: a fourth documented project for the proof band. */
 const proofProject = projectBySlug('randwick-bathroom')!
-const concernsImage = concernsProject.images[0]
 
 export default function HomePage() {
   /* The hero no longer carries a review card (D-174); the first featured review
@@ -294,9 +321,19 @@ export default function HomePage() {
                 Bathroom renovations near you in Sydney.
               </h1>
 
+              {/* #160 / D-207: the reel's rotating word, in the supporting line rather than the H1 (the H1
+                  keeps the D-200 head term). CSS only; every word is in the HTML, screen readers get
+                  the whole phrase, and reduced motion shows the first word. */}
               <p className="et-lead et-measure">
-                We measure on site, then put the work, exclusions and price in
-                writing.
+                We measure on site, then put the work and price in writing for
+                your new{' '}
+                <span className="et-visually-hidden">bathroom, ensuite, powder room or laundry.</span>
+                <span className="et-rotator" aria-hidden="true">
+                  <span>bathroom.</span>
+                  <span>ensuite.</span>
+                  <span>powder room.</span>
+                  <span>laundry.</span>
+                </span>
               </p>
             </div>
 
@@ -315,24 +352,14 @@ export default function HomePage() {
                 </a>
               </div>
 
-              {/* Licence and AS 3740 left the hero (D-174: visitors do not weigh
-                  them here). They stay in the footer, About page, FAQ and schema. */}
-              <ul className="et-facts">
-                <li className="et-fact">
-                  <strong>Quotes</strong> Fixed scope, in writing
-                </li>
-                <li className="et-fact">
-                  <strong>{businessInfo.workmanshipWarrantyYears}-year</strong>{' '}
-                  workmanship warranty
-                </li>
-                {/* The hero's label pill carried this fact; it is plain text now (D-202). */}
-                <li className="et-fact">
-                  <strong>Family-run</strong> since {businessInfo.foundedYear}
-                </li>
-              </ul>
             </div>
           </div>
         </div>
+
+        {/* #160: the quote, warranty and family facts D-175 kept in the hero now run along the card's
+            bottom edge with three more site-stated facts. Licence and AS 3740 stay out of the hero
+            (D-174); they are in the footer, About page, FAQ and schema. */}
+        <TrustMarquee className={styles.heroMarquee} />
       </section>
 
       {/* ---------------- Then / now ----------------
@@ -398,51 +425,21 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ---------------- Top concerns ----------------
-          #140: this was a full-width pink band holding three columns of small text. It is now a
-          two-column panel with a documented project photo, so the band carries proof instead of
-          empty colour and the page never runs a long stretch without a room in it. */}
-      <section className="et-section et-band-surface">
+      {/* ---------------- Packages ----------------
+          #160 / D-207: the reel's option switcher, with Elite Touch's own published packages. It
+          replaces the "three questions" panel, whose three answers are all in the FAQ below. */}
+      <section className="et-section et-band-surface" aria-labelledby="packages-heading">
         <div className="et-container">
-          <div className={styles.concerns}>
-            <div className="et-stack">
-              <h2 className="et-h2 et-measure-tight">
-                <span className="et-voice-setup">The three questions</span>{' '}
-                <span className="et-voice-payoff">we put in writing.</span>
-              </h2>
-              <p className="et-lead et-measure">
-                Scope, waterproofing and timing should be clear before the bathroom
-                comes out, not explained after the job begins.
-              </p>
-
-              <dl className="et-assurance-list">
-                {TOP_CONCERNS.map((concern) => (
-                  <div key={concern.question} className="et-assurance-item">
-                    <dt className="et-h4">{concern.question}</dt>
-                    <dd className="et-body-sm">{concern.answer}</dd>
-                  </div>
-                ))}
-              </dl>
-            </div>
-
-            <figure className={styles.concernsPhoto}>
-              <div className="et-image-fade" data-fade="left">
-                <Image
-                  src={concernsImage.src}
-                  alt={concernsImage.alt}
-                  width={concernsImage.width}
-                  height={concernsImage.height}
-                  sizes="(min-width: 1280px) 520px, (min-width: 1024px) 42vw, 100vw"
-                />
-              </div>
-              <figcaption className={styles.caption}>
-                {concernsProject.name} ·{' '}
-                <Link href={`/gallery/${concernsProject.slug}/`} className="et-link">
-                  See this project
-                </Link>
-              </figcaption>
-            </figure>
+          <div className={`et-stack ${styles.packagesIntro}`}>
+            <h2 id="packages-heading" className="et-h2 et-measure-tight">
+              <span className="et-voice-setup">Three packages,</span>{' '}
+              <span className="et-voice-payoff">each priced to a room size.</span>
+            </h2>
+            <p className="et-lead et-measure">
+              Pick one to see the room it is priced against and what it includes.
+            </p>
           </div>
+          <PackageSwitcher views={PACKAGE_VIEWS} />
         </div>
       </section>
 
@@ -654,36 +651,29 @@ export default function HomePage() {
             <span className="et-voice-setup">Frequently asked questions</span>{' '}
             <span className="et-voice-payoff">about bathroom renovations in Sydney</span>
           </h2>
-          {/* A divided list, not eleven cards (F5). <details> keeps every
-              answer in the server HTML for the FAQPage schema. */}
+          {/* #160: the shared numbered FAQ cards. <details> keeps every answer in the server HTML for
+              the FAQPage schema; the follow-on links are outside the schema text. */}
           <div className={styles.faqList}>
-            {HOME_FAQS.map((item) => (
-              <details key={item.question} className={styles.faqItem}>
-                <summary className="et-h4" style={{ cursor: 'pointer' }}>
-                  {item.question}
-                </summary>
-                <p
-                  className="et-body"
-                  style={{
-                    marginTop: 'var(--et-space-4)',
-                    color: 'var(--et-text-secondary)',
-                  }}
-                >
-                  {item.answer}
-                </p>
-                {item.link && (
-                  <p
-                    className="et-body"
-                    style={{ marginTop: 'var(--et-space-3)' }}
-                  >
-                    <Link href={item.link.href} className="et-link">
-                      {item.link.label}
-                    </Link>
-                  </p>
-                )}
-              </details>
-            ))}
+            <FaqList items={HOME_FAQS} />
           </div>
+        </div>
+      </section>
+
+      {/* ---------------- Plan as you answer ----------------
+          #160 / D-207: the reels' quiz whose picture builds as you answer. Its answers go straight into
+          the enquiry form below (room, start timing and a size line in the optional message). */}
+      <section className="et-section et-band-canvas" aria-labelledby="planner-heading">
+        <div className="et-container">
+          <div className={`et-stack ${styles.packagesIntro}`}>
+            <h2 id="planner-heading" className="et-h2 et-measure-tight">
+              <span className="et-voice-setup">Plan your bathroom</span>{' '}
+              <span className="et-voice-payoff">as you answer.</span>
+            </h2>
+            <p className="et-lead et-measure">
+              Three taps. The drawing fills in as you go, and your answers carry into the form.
+            </p>
+          </div>
+          <BathroomPlanner rooms={PLANNER_ROOMS} />
         </div>
       </section>
 

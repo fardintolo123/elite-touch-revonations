@@ -1,4 +1,4 @@
-import { packageStarts } from '@/lib/packageStarts'
+import { packageTiers } from '@/lib/packageStarts'
 import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
@@ -78,65 +78,8 @@ export const metadata: Metadata = buildMetadata({
   ],
 })
 
-const TIERS = [
-  {
-    name: packageStarts[0].name,
-    price: packageStarts[0].price,
-    size: packageStarts[0].size,
-    electrical: '1 power point and 1 light switch replaced',
-    tiling:
-      '300×600 ceramic wall tiles in the shower enclosure to 2.1 m, and 1.2 m outside the shower area',
-    fittings: [
-      '300×600 or 600×600 ceramic floor and wall tiles',
-      '600 mm pencil edge shaving cabinet',
-      '600 mm vanity',
-      'Basin mixer and shower mixer',
-      'Shower head with hand rail',
-      'Custom-made semi-frameless shower screen',
-      'Back-to-wall toilet',
-      'Accessories - towel ring, toilet paper holder, towel rail, floor wastes',
-    ],
-  },
-  {
-    name: packageStarts[1].name,
-    price: packageStarts[1].price,
-    size: packageStarts[1].size,
-    electrical: '2 power points and 1 light switch replaced',
-    tiling:
-      '300×600 or 600×600 wall and floor tiles, tiled complete floor to ceiling',
-    fittings: [
-      '300×600 or 600×600 ceramic floor and wall tiles',
-      '900 mm pencil edge shaving cabinet',
-      '900 mm vanity',
-      'Basin mixer and shower mixer',
-      'Rain shower head with hand rail',
-      'Custom-made fully frameless shower screen',
-      'Back-to-wall toilet',
-      'Accessories - towel ring, toilet paper holder, towel rail, floor wastes',
-    ],
-  },
-  {
-    name: packageStarts[2].name,
-    price: packageStarts[2].price,
-    size: packageStarts[2].size,
-    electrical:
-      '3 power points and 1 light switch replaced, 2 LED downlights, exhaust fan, heated flooring',
-    tiling:
-      '300×600 or 600×600 wall and floor tiles, tiled complete floor to ceiling',
-    fittings: [
-      '300×600 or 600×600 ceramic floor and wall tiles',
-      '900 mm pencil edge shaving cabinet',
-      '900 mm vanity',
-      'Basin mixer and shower mixer',
-      'Rain shower head with hand rail',
-      'Custom-made fully frameless shower screen',
-      'Freestanding bath',
-      'Heated towel rail and heated flooring',
-      'Back-to-wall toilet',
-      '2 LED downlights and an exhaust fan',
-    ],
-  },
-] as const
+/* The tier sheet lives in lib/packageStarts.ts (#160) so the homepage switcher reads the same copy. */
+const TIERS = packageTiers
 
 const PACKAGE_COMPARISON_ROWS = [
   {

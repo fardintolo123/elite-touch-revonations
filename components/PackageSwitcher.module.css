@@ -1,0 +1,190 @@
+/* Package switcher (#160, D-207). One white card; the tabs are DESIGN.md §8.7 filter chips. */
+
+.switcher {
+  display: grid;
+  gap: var(--et-space-6);
+}
+
+.tabs {
+  display: inline-flex;
+  justify-self: start;
+  gap: var(--et-space-1);
+  padding: var(--et-space-1);
+  border-radius: var(--et-radius-pill);
+  background: var(--et-surface);
+  box-shadow: var(--et-shadow-card);
+}
+
+.tab {
+  min-height: 44px;
+  padding: var(--et-space-2) var(--et-space-6);
+  border: 0;
+  border-radius: var(--et-radius-pill);
+  background: transparent;
+  color: var(--et-text-secondary);
+  font: inherit;
+  font-size: var(--et-text-sm);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color var(--et-duration-base) var(--et-ease-standard),
+    color var(--et-duration-base) var(--et-ease-standard);
+}
+.tab[aria-selected='true'] {
+  background: var(--et-accent);
+  color: var(--et-on-accent);
+}
+@media (hover: hover) and (pointer: fine) {
+  .tab[aria-selected='false']:hover {
+    color: var(--et-text);
+  }
+}
+
+.panel {
+  display: grid;
+  gap: var(--et-space-6);
+  padding: var(--et-space-5);
+  border-radius: var(--et-radius-lg);
+  background: var(--et-surface);
+  box-shadow: var(--et-shadow-card);
+}
+.panel[hidden] {
+  display: none;
+}
+@media (min-width: 1024px) {
+  .panel {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    align-items: center;
+    gap: var(--et-space-12);
+    padding: var(--et-space-6) var(--et-space-12) var(--et-space-6) var(--et-space-6);
+  }
+}
+
+.drawing {
+  margin: 0;
+  padding: var(--et-space-4);
+  border-radius: var(--et-radius-md);
+  background: var(--et-canvas);
+}
+.plan {
+  display: block;
+  width: 100%;
+  max-width: 440px;
+  height: auto;
+  margin-inline: auto;
+  aspect-ratio: 360 / 340;
+}
+.caption {
+  margin-top: var(--et-space-2);
+  color: var(--et-text-muted);
+  font-size: var(--et-text-caption);
+  text-align: center;
+}
+
+/* Line drawing: ink lines on the canvas, one tone for fixtures. */
+.floor {
+  fill: var(--et-surface);
+}
+.wall {
+  fill: none;
+  stroke: var(--et-ink-500);
+  stroke-width: 6;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.door {
+  fill: none;
+  stroke: var(--et-ink-200);
+  stroke-width: 1.5;
+  stroke-dasharray: 4 4;
+}
+.fixture {
+  fill: var(--et-ink-50);
+  stroke: var(--et-ink-400);
+  stroke-width: 1.5;
+}
+.basin {
+  fill: var(--et-surface);
+  stroke: var(--et-ink-400);
+  stroke-width: 1.5;
+}
+.drain {
+  fill: none;
+  stroke: var(--et-ink-400);
+  stroke-width: 1.5;
+}
+.glass {
+  fill: none;
+  stroke: var(--et-ink-400);
+  stroke-width: 2.5;
+}
+.glassFramed {
+  fill: none;
+  stroke: var(--et-ink-400);
+  stroke-width: 2.5;
+  stroke-dasharray: 10 4;
+}
+.label {
+  fill: var(--et-text-secondary);
+  font-size: 11px;
+  font-weight: 500;
+  text-anchor: middle;
+}
+.dim {
+  fill: none;
+  stroke: var(--et-ink-300);
+  stroke-width: 1;
+}
+.dimText {
+  fill: var(--et-text);
+  font-size: 13px;
+  font-weight: 600;
+  text-anchor: middle;
+}
+
+.detail {
+  display: grid;
+  gap: var(--et-space-3);
+  justify-items: start;
+}
+.price {
+  margin: 0;
+  color: var(--et-text);
+  font-size: var(--et-text-h2);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+.size {
+  margin: 0;
+  color: var(--et-text-secondary);
+  font-size: var(--et-text-body);
+}
+.inclusions {
+  display: grid;
+  gap: var(--et-space-2);
+  margin: var(--et-space-2) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.inclusions li {
+  position: relative;
+  padding-left: var(--et-space-6);
+  font-size: var(--et-text-body);
+}
+.inclusions li::before {
+  position: absolute;
+  top: 0.55em;
+  left: 0;
+  width: 12px;
+  height: 7px;
+  border-bottom: 2px solid var(--et-text-accent);
+  border-left: 2px solid var(--et-text-accent);
+  content: '';
+  transform: rotate(-45deg);
+}
+.note {
+  margin: var(--et-space-2) 0 0;
+  color: var(--et-text-secondary);
+  font-size: var(--et-text-sm);
+}

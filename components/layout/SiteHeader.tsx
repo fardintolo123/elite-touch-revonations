@@ -227,7 +227,7 @@ export function SiteHeader() {
           <Link href="/" className="et-logo" aria-label={`${businessInfo.name} - home`}>
             <Image
               className="et-logo-mark"
-              src="/brand/etr-mark.webp"
+              src="/brand/etr-mark-light.webp"
               alt=""
               width={163}
               height={160}

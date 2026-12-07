@@ -1,3 +1,5 @@
+import Link from 'next/link'
+
 /**
  * The one FAQ accordion for the whole site.
  *
@@ -24,6 +26,8 @@
 export type FaqItem = {
   question: string
   answer: string
+  /** Optional follow-on link, rendered after the answer and never part of the schema text. */
+  link?: { href: string; label: string }
 }
 
 export function FaqList({ items }: { items: readonly FaqItem[] }) {
@@ -37,6 +41,13 @@ export function FaqList({ items }: { items: readonly FaqItem[] }) {
             <span>{item.question}</span>
           </summary>
           <p className="et-faq-answer">{item.answer}</p>
+          {item.link && (
+            <p className="et-faq-link">
+              <Link href={item.link.href} className="et-link">
+                {item.link.label}
+              </Link>
+            </p>
+          )}
         </details>
       ))}
     </div>

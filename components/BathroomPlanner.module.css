@@ -1,0 +1,266 @@
+/* Bathroom planner (#160, D-207). One white card: the drawing stage and the question panel. */
+
+.planner {
+  display: grid;
+  overflow: hidden;
+  border-radius: var(--et-radius-lg);
+  background: var(--et-surface);
+  box-shadow: var(--et-shadow-card);
+}
+@media (min-width: 1024px) {
+  .planner {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+
+.stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  margin: var(--et-space-3);
+  padding: var(--et-space-4);
+  border-radius: var(--et-radius-md);
+  background: var(--et-canvas);
+}
+.model {
+  display: block;
+  width: 100%;
+  max-width: 420px;
+  height: auto;
+  aspect-ratio: 400 / 340;
+}
+.ready {
+  position: absolute;
+  top: var(--et-space-4);
+  right: var(--et-space-4);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--et-space-2);
+  margin: 0;
+  padding: var(--et-space-2) var(--et-space-4);
+  border-radius: var(--et-radius-pill);
+  background: var(--et-surface);
+  box-shadow: var(--et-shadow-card);
+  color: var(--et-text);
+  font-size: var(--et-text-sm);
+  font-weight: 600;
+}
+.ready span {
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: var(--et-radius-pill);
+  background: var(--et-accent);
+  color: var(--et-on-accent);
+  font-size: 0.75rem;
+}
+
+/* Isometric faces: white tops, two tones of ink for the sides. */
+.outline {
+  fill: none;
+  stroke: var(--et-ink-300);
+  stroke-width: 1.5;
+  stroke-dasharray: 6 6;
+}
+.floor {
+  fill: var(--et-surface);
+  stroke: var(--et-ink-300);
+  stroke-width: 1.5;
+}
+.wall {
+  fill: var(--et-ink-50);
+  stroke: var(--et-ink-300);
+  stroke-width: 1.5;
+}
+.wallSide {
+  fill: var(--et-surface);
+  stroke: var(--et-ink-300);
+  stroke-width: 1.5;
+}
+.tiles {
+  fill: none;
+  stroke: var(--et-ink-100);
+  stroke-width: 1;
+}
+.faceTop {
+  fill: var(--et-surface);
+  stroke: var(--et-ink-400);
+  stroke-width: 1.2;
+  stroke-linejoin: round;
+}
+.faceFront {
+  fill: var(--et-ink-50);
+  stroke: var(--et-ink-400);
+  stroke-width: 1.2;
+  stroke-linejoin: round;
+}
+.faceSide {
+  fill: var(--et-ink-100);
+  stroke: var(--et-ink-400);
+  stroke-width: 1.2;
+  stroke-linejoin: round;
+}
+.glass {
+  fill: rgba(255, 255, 255, 0.45);
+  stroke: var(--et-ink-400);
+  stroke-width: 1.2;
+}
+.bath .faceTop {
+  fill: var(--et-surface);
+}
+
+/* Each piece drops into place when it appears. Reduced motion: it is simply there. */
+.piece {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: plannerIn var(--et-duration-deliberate) var(--et-ease-out) both;
+}
+@keyframes plannerIn {
+  from {
+    opacity: 0;
+    transform: translateY(-12px) scale(0.96);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .piece {
+    animation: none;
+  }
+}
+
+.panel {
+  display: grid;
+  align-content: start;
+  gap: var(--et-space-5);
+  padding: var(--et-space-5) var(--et-space-5) var(--et-space-6);
+}
+@media (min-width: 1024px) {
+  .panel {
+    padding: var(--et-space-10) var(--et-space-10) var(--et-space-8) var(--et-space-6);
+  }
+}
+
+.progress {
+  display: grid;
+  gap: var(--et-space-2);
+  color: var(--et-text-secondary);
+  font-size: var(--et-text-sm);
+  font-weight: 500;
+}
+.bar {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--et-space-1);
+}
+.bar span {
+  height: 4px;
+  border-radius: var(--et-radius-pill);
+  background: var(--et-ink-50);
+  transition: background-color var(--et-duration-slow) var(--et-ease-standard);
+}
+.bar span[data-done] {
+  background: var(--et-accent);
+}
+
+.question {
+  display: grid;
+  gap: var(--et-space-5);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+.question legend {
+  margin-bottom: var(--et-space-5);
+  padding: 0;
+}
+
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--et-space-3);
+}
+.tile {
+  position: relative;
+}
+.tileInput {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+.tileLabel {
+  display: grid;
+  align-content: start;
+  gap: var(--et-space-2);
+  min-height: 100%;
+  padding: var(--et-space-4);
+  border: 1.5px solid var(--et-border);
+  border-radius: var(--et-radius-md);
+  background: var(--et-surface);
+  color: var(--et-text);
+  cursor: pointer;
+  transition: border-color var(--et-duration-base) var(--et-ease-standard),
+    transform var(--et-duration-base) var(--et-ease-standard);
+}
+.tileLabel strong {
+  font-size: var(--et-text-body);
+  font-weight: 600;
+}
+.tileLabel span:not(:global(.et-nav-icon)) {
+  color: var(--et-text-secondary);
+  font-size: var(--et-text-sm);
+}
+@media (hover: hover) and (pointer: fine) {
+  .tileLabel:hover {
+    border-color: var(--et-ink-300);
+    transform: translateY(-2px);
+  }
+}
+.tileInput:focus-visible + .tileLabel {
+  outline: 3px solid color-mix(in srgb, var(--et-accent) 55%, transparent);
+  outline-offset: 2px;
+}
+.tileInput:checked + .tileLabel {
+  border-color: var(--et-accent);
+}
+.sizeIcon {
+  width: 28px;
+  height: 28px;
+}
+.sizeIcon rect {
+  fill: none;
+  stroke: var(--et-text-accent);
+  stroke-width: 1.6;
+}
+
+.back {
+  justify-self: start;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--et-text-secondary);
+  font: inherit;
+  font-size: var(--et-text-sm);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+
+.done {
+  display: grid;
+  justify-items: start;
+  gap: var(--et-space-4);
+}
+.done :global(.et-body) {
+  color: var(--et-text-secondary);
+}
+
+.summary {
+  margin: 0;
+  padding-top: var(--et-space-4);
+  border-top: 1px solid var(--et-border);
+  color: var(--et-text-secondary);
+  font-size: var(--et-text-sm);
+}
