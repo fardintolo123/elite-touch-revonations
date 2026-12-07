@@ -177,6 +177,9 @@ const ROUTES = [
   '/gallery/hunters-hill-bathroom/',
   '/gallery/the-rocks-bathroom/',
   '/gallery/artarmon-bathroom-ensuite/',
+  '/gallery/bathroom-ryde/',
+  '/gallery/bathroom-putney/',
+  '/gallery/ensuite-thornleigh/',
 ]
 
 function routeToStaticFile(route) {

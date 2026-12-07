@@ -193,16 +193,16 @@ export const suburbContent: Record<string, SuburbContent> = {
     ],
   },
   ryde: {
+    projectSlug: 'bathroom-ryde',
     answer: [
       'Elite Touch Renovations completes bathroom renovations in Ryde as part of our Sydney-wide service. We manage the strip-out, plumbing, electrical, <a href="/blog/bathroom-waterproofing-certificate-sydney/" class="et-link">waterproofing to AS 3740</a>, tiling and fit-off, with the full scope and price set out in writing before work starts.',
       'A small bathroom renovation starts from $18,000 for a room about 1.5 by 1.8 by 2.4 metres on the <a href="/packages/" class="et-link">Basic package</a>. Standard starts from $25,000 and Premium from $30,000. The final price is firm after a free on-site measure. Every job is carried out under NSW Builder Licence 475204C and includes a <a href="/blog/bathroom-renovation-warranty-guide/" class="et-link">10-year workmanship warranty</a>.',
     ],
     localAngle: {
-      heading: 'The closest photographed bathroom project to Ryde',
+      heading: 'A photographed bathroom renovation in Ryde',
       paragraphs: [
-        'The closest photographed regional example is the Gladesville bathroom. It ran for three weeks and included a full strip-out, waterproofing, tiling, a new shower, custom vanity storage and plumbing and electrical upgrades.',
-        "That project is in Gladesville, not Ryde. We haven't published a photographed Ryde job yet; we check your room, access and existing services at the free on-site measure before setting out the scope.",
-        'In the meantime, you can see a real, photographed bathroom renovation we completed nearby in North-Western Sydney - our Gladesville project - on the regional hub page linked below.',
+        'This Ryde bathroom pairs large-format grey marble-look wall and floor tiles with a freestanding fluted bath and a walk-in shower behind black-framed glass. The timber floating vanity keeps the floor clear, and the matte black tapware repeats at the bath and the shower.',
+        'The gallery page shows the photographs from that job, taken once the room was finished. Every quote starts with a free on-site measure, where we check the room, access and existing services before setting out the scope and price in writing.',
       ],
     },
     faqs: [
