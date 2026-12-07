@@ -26,8 +26,9 @@ Owner-supplied folder `D:\downloads\etr new images` — **72 files, 1,391 MB**: 
 | `Putney Bathroom renovation` | 17 | 4 | 2026-06-13 → 2026-09-13 |
 | `Master ensuite Thornleigh` | 22 | 4 | 2026-06-18 → 2026-09-26 |
 
-**Shipped: 3 projects, 8 photographs** — `bathroom-ryde`, `bathroom-putney`, `ensuite-thornleigh`.
-Every published image was opened individually before its alt text was written (D-36 step 9).
+**Shipped: 4 projects, 11 photographs** — `bathroom-ryde`, `bathroom-putney`,
+`ensuite-thornleigh`, `ensuite-ryde`. Every published image was opened individually before its alt
+text was written (D-36 step 9).
 
 **Flags — read these before reusing anything from this folder**
 
@@ -54,9 +55,13 @@ Every published image was opened individually before its alt text was written (D
    say three. The copy therefore never claims separate customers, and `Ryde Bathroom renovation 2` and
    `Ensuite Ryde` were **not** published in this pass.
 
-**Still held from this folder:** `Ryde Bathroom renovation 2` (mirror reflection in the usable shots),
-`Ensuite Ryde` (only three photos, unverified beyond the first), and all 11 videos.
+**Still held from this folder:** `Ryde Bathroom renovation 2` (a mirror reflection appears in the shots
+inspected so far; the rest of that folder has not been checked) and all 11 videos. `Ensuite Ryde`
+shipped on 2026-12-07 as `ensuite-ryde` — all three of its photos were clean.
 
+**Title trap for future project entries:** the gallery title fallback is `<suburb> Bathroom Project`
+whenever the suburb has a published Tier-1 page. An ensuite or laundry project in such a suburb gets
+the wrong noun and a duplicate title unless it sets `metaTitle`. `ensuite-ryde` does.
 ---
 
 ## Second batch — "Projects Before & After (1)" (2026-08-25)
