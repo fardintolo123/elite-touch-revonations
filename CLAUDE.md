@@ -224,7 +224,7 @@ Next.js 16 site, **live in production on Vercel** at https://www.elitetouchrenov
 | Standards claim | Built to **AS 3740** waterproofing + current Australian Standards |
 | Offer | **Free on-site measure** across Sydney · **fixed-scope written quotes** |
 | Workmanship warranty | **10 years** (owner-confirmed 2026-08-19 — D-58). ⚠️ A contractual claim: state as written, never embellish, never extend it to third-party fittings |
-| Google Business Profile | https://share.google/PLJDhhWBCrWAq6GVH — **5.0 / 17 reviews** as at the issue-#2 PDF. ⚠️ Unverified live; **not displayed and not in schema** (D-52) |
+| Google Business Profile | https://share.google/PLJDhhWBCrWAq6GVH — **5.0 from 20 reviews**, live-checked 2026-12-07 (code is authoritative). Displayed on-site and emitted as `aggregateRating` (D-52) |
 | Packages | **Basic from $18,000 · Standard from $25,000 · Premium from $30,000** — three tiers, all "from" prices, each tied to a stated bathroom size (D-60/D-61). The ORIGINAL tier no longer exists |
 | Real customer reviews | **19, verbatim, in [Customer Reviews.md](Customer%20Reviews.md)** — the only approved source of testimonial copy |
 | Case studies (3) | The Rocks heritage bathroom · Hunters Hill marble bathroom · Artarmon bathroom + ensuite |
