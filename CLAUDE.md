@@ -173,6 +173,21 @@ Before starting the next task:
 - Stop only for a genuine owner-side dependency (below), one of the hard stops above, or when no
   worthwhile work remains.
 
+### Continuous execution
+
+- Completing one task does not end the working session.
+- **Do not** end the session after reporting a completed task.
+- Immediately select and begin the next highest-priority actionable task within the assigned project
+  or batch.
+- Keep cycling: implement → verify → report → prioritise.
+- Continue until every actionable task in the assigned scope is done.
+- Do not invent unrelated tasks to stay busy, and do not widen the scope.
+- Stop only when the assigned work is finished, one of the hard stops in
+  [Autonomy & Session Handoff](#autonomy--session-handoff) applies, a genuine owner-side dependency
+  blocks all remaining progress, or a system or usage limit stops the session.
+- If the session has to end on a system or usage limit, leave a complete handoff that names the last
+  verified result and the exact next task.
+
 ### Owner-side dependencies
 
 Some work genuinely needs the owner: real job photos, prices, invoices, job records, business facts,
