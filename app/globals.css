@@ -472,12 +472,10 @@ svg {
   background: var(--et-ink-900);
   color: var(--et-text-inverse);
 }
-.et-band-ink .et-lead {
-  color: #b9bec7;
-}
-
 /* #159: the two-voice payoff keeps `--et-text`, which is near-black — on the ink band it measured
-   about 1.3:1 and was effectively invisible. Any ink band gets the band's muted light colour. */
+   about 1.3:1 and was effectively invisible. It joins the band's own muted light colour above, so
+   the hex count does not grow for a second copy of the same value. */
+.et-band-ink .et-lead,
 .et-band-ink .et-voice-payoff {
   color: #b9bec7;
 }
