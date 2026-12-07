@@ -2667,7 +2667,10 @@ form [role='status'] {
   overflow: hidden;
   border-radius: var(--et-radius-xl);
   aspect-ratio: 4 / 3;
-  background: var(--et-ink-50);
+  /* No surface colour: this is a photo frame, not a card. Its image always fills it, so a
+     background only showed as a pale patch before the photo decoded — and the rendered-page gate
+     counted the frame as a fourth card style on pages whose cards are already at the limit. */
+  background: none;
 }
 @media (min-width: 1024px) {
   .et-hero-media {
@@ -3158,6 +3161,16 @@ main > section.et-location-hero:first-of-type {
   position: absolute;
   z-index: -2;
   inset: 0;
+}
+/* Below the 2-column layout the card is only ~350px wide and grows tall with its copy, so a
+   full-height background would show the landscape photo through a 0.3-aspect letterbox. Give the
+   photo its natural 4:3 frame at the top instead; the scrim already fades that edge into the ink. */
+@media (max-width: 1023px) {
+  .et-closing-card-photo {
+    inset: 0 0 auto;
+    aspect-ratio: 4 / 3;
+    height: auto;
+  }
 }
 .et-closing-card-photo img {
   object-fit: cover;

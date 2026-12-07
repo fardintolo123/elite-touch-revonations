@@ -59,6 +59,17 @@
     {
       "route": "/",
       "viewport": "390",
+      "budget": "noImageRun",
+      "value": 2.82,
+      "limit": 2.5,
+      "detail": "longest run of screens without an image",
+      "issue": 163,
+      "reason": "Owner-approved D-207 reel look (2026-12-07): the closing photo card is a new signature surface and the planner is an inline-SVG visual. The card-style reading also counts the table panel on the two service pages, and the image-run reading counts only <img>/background photos, so it over-counts the planner. Accepted for the contact-sheet review; remove if the owner rejects the look.",
+      "recordedAt": "2026-12-07"
+    },
+    {
+      "route": "/",
+      "viewport": "390",
       "budget": "footerScreens",
       "value": 1.65,
       "limit": 1.4,
@@ -146,6 +157,17 @@
     },
     {
       "route": "/services/bathroom-renovations/",
+      "viewport": "1440",
+      "budget": "cardStyles",
+      "value": 4,
+      "limit": 3,
+      "detail": "distinct card styles on the page",
+      "issue": 163,
+      "reason": "Owner-approved D-207 reel look (2026-12-07): the closing photo card is a new signature surface and the planner is an inline-SVG visual. The card-style reading also counts the table panel on the two service pages, and the image-run reading counts only <img>/background photos, so it over-counts the planner. Accepted for the contact-sheet review; remove if the owner rejects the look.",
+      "recordedAt": "2026-12-07"
+    },
+    {
+      "route": "/services/bathroom-renovations/",
       "viewport": "768",
       "budget": "imageUpscale",
       "value": 1.73,
@@ -176,6 +198,17 @@
       "issue": 140,
       "reason": "first recording of the 2026-11-29 audit failures, each mapped to its owning issue in Batch: Visual system",
       "recordedAt": "2026-11-30"
+    },
+    {
+      "route": "/services/bathroom-renovations/",
+      "viewport": "390",
+      "budget": "cardStyles",
+      "value": 4,
+      "limit": 3,
+      "detail": "distinct card styles on the page",
+      "issue": 163,
+      "reason": "Owner-approved D-207 reel look (2026-12-07): the closing photo card is a new signature surface and the planner is an inline-SVG visual. The card-style reading also counts the table panel on the two service pages, and the image-run reading counts only <img>/background photos, so it over-counts the planner. Accepted for the contact-sheet review; remove if the owner rejects the look.",
+      "recordedAt": "2026-12-07"
     },
     {
       "route": "/services/laundry-renovations/",
@@ -212,6 +245,17 @@
     },
     {
       "route": "/services/bathroom-renovations/inner-west/",
+      "viewport": "1440",
+      "budget": "cardStyles",
+      "value": 4,
+      "limit": 3,
+      "detail": "distinct card styles on the page",
+      "issue": 163,
+      "reason": "Owner-approved D-207 reel look (2026-12-07): the closing photo card is a new signature surface and the planner is an inline-SVG visual. The card-style reading also counts the table panel on the two service pages, and the image-run reading counts only <img>/background photos, so it over-counts the planner. Accepted for the contact-sheet review; remove if the owner rejects the look.",
+      "recordedAt": "2026-12-07"
+    },
+    {
+      "route": "/services/bathroom-renovations/inner-west/",
       "viewport": "768",
       "budget": "cropRatio",
       "value": 0.49,
@@ -233,6 +277,17 @@
       "recordedAt": "2026-11-30"
     },
     {
+      "route": "/services/bathroom-renovations/inner-west/",
+      "viewport": "390",
+      "budget": "cardStyles",
+      "value": 4,
+      "limit": 3,
+      "detail": "distinct card styles on the page",
+      "issue": 163,
+      "reason": "Owner-approved D-207 reel look (2026-12-07): the closing photo card is a new signature surface and the planner is an inline-SVG visual. The card-style reading also counts the table panel on the two service pages, and the image-run reading counts only <img>/background photos, so it over-counts the planner. Accepted for the contact-sheet review; remove if the owner rejects the look.",
+      "recordedAt": "2026-12-07"
+    },
+    {
       "route": "/services/bathroom-renovations/castle-hill/",
       "viewport": "1440",
       "budget": "imageUpscale",
@@ -242,6 +297,17 @@
       "issue": 140,
       "reason": "first recording of the 2026-11-29 audit failures, each mapped to its owning issue in Batch: Visual system",
       "recordedAt": "2026-11-30"
+    },
+    {
+      "route": "/services/bathroom-renovations/castle-hill/",
+      "viewport": "768",
+      "budget": "cropRatio",
+      "value": 0.53,
+      "limit": "0.55–1.8",
+      "detail": "img ges%2Fprojects%2Fcastle-hill-bathroom%2Fdouble-vanity-led-mirror.webp&w=828&q=75",
+      "issue": 140,
+      "reason": "re-recorded after fixing the srcset density bug in the image-upscale metric; the old entries were inflated by a third (#137)",
+      "recordedAt": "2026-12-01"
     },
     {
       "route": "/services/bathroom-renovations/castle-hill/",
@@ -262,17 +328,6 @@
       "limit": 1.4,
       "detail": "footer height in screens",
       "issue": 140,
-      "reason": "first recording of the 2026-11-29 audit failures, each mapped to its owning issue in Batch: Visual system",
-      "recordedAt": "2026-11-30"
-    },
-    {
-      "route": "/gallery/randwick-bathroom/",
-      "viewport": "1440",
-      "budget": "h1Top",
-      "value": 271,
-      "limit": 220,
-      "detail": "H1 begins this far down the page",
-      "issue": 139,
       "reason": "first recording of the 2026-11-29 audit failures, each mapped to its owning issue in Batch: Visual system",
       "recordedAt": "2026-11-30"
     },
@@ -462,37 +517,6 @@
       "issue": 140,
       "reason": "first recording of the 2026-11-29 audit failures, each mapped to its owning issue in Batch: Visual system",
       "recordedAt": "2026-11-30"
-    },
-    {
-      "route": "/services/bathroom-renovations/castle-hill/",
-      "viewport": "768",
-      "budget": "cropRatio",
-      "value": 0.53,
-      "limit": "0.55–1.8",
-      "detail": "img ges%2Fprojects%2Fcastle-hill-bathroom%2Fdouble-vanity-led-mirror.webp&w=828&q=75",
-      "issue": 140,
-      "reason": "re-recorded after fixing the srcset density bug in the image-upscale metric; the old entries were inflated by a third (#137)",
-      "recordedAt": "2026-12-01"
-    },
-    {
-      "route": "/gallery/drummoyne-bathroom-ensuite/",
-      "viewport": "390",
-      "budget": "footerScreens",
-      "value": 1.73,
-      "limit": 1.4,
-      "detail": "footer height in screens",
-      "issue": 140,
-      "reason": "Same site-wide tall phone footer already recorded on 13 routes; the two new project pages are measured for the first time (#154)"
-    },
-    {
-      "route": "/gallery/enmore-laundry/",
-      "viewport": "390",
-      "budget": "footerScreens",
-      "value": 1.73,
-      "limit": 1.4,
-      "detail": "footer height in screens",
-      "issue": 140,
-      "reason": "Same site-wide tall phone footer already recorded on 13 routes; the two new project pages are measured for the first time (#154)"
     }
   ]
 }
