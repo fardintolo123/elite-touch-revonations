@@ -180,6 +180,7 @@ const ROUTES = [
   '/gallery/bathroom-ryde/',
   '/gallery/bathroom-putney/',
   '/gallery/ensuite-thornleigh/',
+  '/gallery/ensuite-ryde/',
 ]
 
 function routeToStaticFile(route) {
