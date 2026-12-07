@@ -682,6 +682,96 @@ export const projects: readonly Project[] = [
       },
     ],
   },
+  {
+    slug: 'bathroom-ryde',
+    suburb: 'Ryde',
+    name: 'Ryde bathroom renovation',
+    service: 'Bathroom renovation',
+    updated: '2026-12-07',
+    completedByYear: 2025,
+    blurb:
+      'Cool grey marble-look tiles run from wall to floor around a freestanding fluted bath and a walk-in shower behind black-framed glass. A timber floating vanity keeps the floor clear, and the matte black tapware repeats at the shower and the bath.',
+    metaDescription:
+      'Ryde bathroom renovation with grey marble-look tiles, a freestanding fluted bath, walk-in shower and a timber floating vanity.',
+    images: [
+      {
+        src: `${DIR}/bathroom-ryde/vanity-bath-led-mirror.webp`,
+        alt: 'Bathroom in large-format grey marble-look wall and floor tiles, with a timber floating vanity, white stone top and fluted round basin, a round backlit mirror, a freestanding fluted white bath with a timber tray, a black tiled niche and a matte black floor waste.',
+        width: 1400,
+        height: 1050,
+      },
+      {
+        src: `${DIR}/bathroom-ryde/bath-walk-in-shower.webp`,
+        alt: 'Freestanding fluted white bath with a timber tray resting on it, beside a frameless glass walk-in shower with a matte black shower head, in a bathroom tiled in grey marble-look tiles.',
+        width: 1400,
+        height: 1050,
+      },
+      {
+        src: `${DIR}/bathroom-ryde/shower-niche-detail.webp`,
+        alt: 'Walk-in shower in grey marble-look tiles with a matte black rain shower head and hand shower on a rail, a long horizontal niche lined in black herringbone tiles and a black linear floor waste.',
+        width: 1400,
+        height: 1050,
+      },
+    ],
+  },
+  {
+    slug: 'bathroom-putney',
+    suburb: 'Putney',
+    name: 'Putney bathroom renovation',
+    service: 'Bathroom renovation',
+    updated: '2026-12-07',
+    completedByYear: 2026,
+    blurb:
+      'Full-height Calacatta-look porcelain wraps this bathroom in soft grey and gold veining. A fluted timber double vanity carries two undermount basins in a curved stone top, with brushed gold tapware and a backlit frameless mirror above.',
+    metaDescription:
+      'Putney bathroom renovation with Calacatta-look marble tiles, a fluted timber double vanity and brushed gold tapware.',
+    images: [
+      {
+        src: `${DIR}/bathroom-putney/double-vanity-marble-wall.webp`,
+        alt: 'Bathroom tiled floor to ceiling in Calacatta-look marble porcelain, with a fluted timber double vanity, curved white stone top, two undermount basins, brushed gold tapware and a backlit frameless mirror.',
+        width: 1400,
+        height: 1050,
+      },
+      {
+        src: `${DIR}/bathroom-putney/marble-vanity-led-mirror.webp`,
+        alt: 'Fluted timber vanity with a curved white stone top, two undermount basins and brushed gold tapware, set against Calacatta-look marble wall tiles, with an irregular-shaped backlit mirror above it.',
+        width: 1400,
+        height: 1050,
+      },
+    ],
+  },
+  {
+    slug: 'ensuite-thornleigh',
+    suburb: 'Thornleigh',
+    name: 'Thornleigh master ensuite renovation',
+    service: 'Ensuite renovation',
+    updated: '2026-12-07',
+    completedByYear: 2026,
+    blurb:
+      'A freestanding bath sits under a wide frosted window, with brushed nickel tapware and a heated towel rail against warm grey stone-look tiles. The shower runs along one wall behind fixed glass, and a stone-topped timber vanity holds a round vessel basin below a backlit mirror.',
+    metaDescription:
+      'Thornleigh master ensuite with a freestanding bath, warm stone-look tiles, brushed nickel tapware and a walk-in shower.',
+    images: [
+      {
+        src: `${DIR}/ensuite-thornleigh/freestanding-bath-window.webp`,
+        alt: 'White freestanding bath in an ensuite tiled in warm grey stone-look tiles, with a brushed nickel wall-mounted bath spout and a recessed shelf beside the bath.',
+        width: 1400,
+        height: 1050,
+      },
+      {
+        src: `${DIR}/ensuite-thornleigh/vanity-shower-led-mirror.webp`,
+        alt: 'Ensuite with a stone-topped timber vanity and a round white vessel basin, a brushed nickel basin mixer and a backlit mirror, with a walk-in shower behind fixed glass in grey stone-look tiles.',
+        width: 1400,
+        height: 1050,
+      },
+      {
+        src: `${DIR}/ensuite-thornleigh/shower-mixer-detail.webp`,
+        alt: 'Close view of a brushed nickel shower mixer on a warm grey stone-look tiled wall, with a metal shower hose beside it.',
+        width: 1400,
+        height: 1050,
+      },
+    ],
+  },
 ]
 
 export function projectBySlug(slug: string) {

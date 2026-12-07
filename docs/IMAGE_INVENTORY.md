@@ -12,6 +12,53 @@ location or case-study match. Flags 3, 5 and 6 remain standing production notes.
 
 ---
 
+## Third batch — "etr new images" (2026-12-07)
+
+Owner-supplied folder `D:\downloads\etr new images` — **72 files, 1,391 MB**: 61 phone photos
+(4000×3000 JPEG) and **11 MP4 videos** (47–169 MB each), in five suburb-named folders. There are
+**no Project Info documents** for this batch, unlike the 2026-08-25 one.
+
+| Folder | Photos | Videos | Dates |
+|---|---:|---:|---|
+| `Ryde Bath renovation` | 10 | 1 | 2025-08-04 |
+| `Ryde Bathroom renovation 2` | 12 | 1 | 2025-08-04 |
+| `Ensuite Ryde` | 3 | 2 | 2025-08-04 |
+| `Putney Bathroom renovation` | 17 | 4 | 2026-06-13 → 2026-09-13 |
+| `Master ensuite Thornleigh` | 22 | 4 | 2026-06-18 → 2026-09-26 |
+
+**Shipped: 3 projects, 8 photographs** — `bathroom-ryde`, `bathroom-putney`, `ensuite-thornleigh`.
+Every published image was opened individually before its alt text was written (D-36 step 9).
+
+**Flags — read these before reusing anything from this folder**
+
+1. **People appear in some photos.** The photographer is reflected in the mirror in
+   `Ryde Bathroom renovation 2/20250804_175542.jpg`, and a person is in frame in
+   `Putney Bathroom renovation/20260913_155737.jpg`. Neither was published. Every image that ships
+   must be one someone has actually looked at.
+2. **All sources are portrait phone photos; the gallery tiles are 4:3 landscape.** Publishing the
+   raw files put the tile crop at **2.0 against a 0.55–1.8 budget** and failed `npm run check:visual`.
+   They are converted with a deliberate 4:3 crop (long edge 1400, quality 82). **The crop anchor
+   matters:** sharp's `attention` strategy kept the ceiling and sliced off the vanity, so room shots
+   crop low (`position: south`) and detail shots stay centred (`centre`). Alt text describes the
+   cropped photograph, not the original frame.
+3. **A stale image cache hides a re-crop.** Next caches optimised variants by URL, so re-writing a
+   file under the same name keeps serving the old crop. Clear `.next/cache/images` before trusting
+   `check:visual` after a re-conversion.
+4. **The 11 videos are not published.** They are 1.28 GB of the 1.39 GB total; the site has no video
+   pipeline, and shipping them would break the performance budget. Held pending an owner decision.
+5. **No budgets, durations or scope documents exist for these three jobs**, so the project pages carry
+   no price, no weeks on site and no story — only what the photographs show and the year the
+   photograph was taken (`completedByYear`).
+6. **The three Ryde folders were all shot on 2025-08-04 between 17:55 and 18:08.** They may be three
+   rooms in one home rather than three separate jobs; the folder names are the only evidence and they
+   say three. The copy therefore never claims separate customers, and `Ryde Bathroom renovation 2` and
+   `Ensuite Ryde` were **not** published in this pass.
+
+**Still held from this folder:** `Ryde Bathroom renovation 2` (mirror reflection in the usable shots),
+`Ensuite Ryde` (only three photos, unverified beyond the first), and all 11 videos.
+
+---
+
 ## Second batch — "Projects Before & After (1)" (2026-08-25)
 
 A separate, later-supplied folder — 9 named projects, 38 photos, each with a written Project Info doc
