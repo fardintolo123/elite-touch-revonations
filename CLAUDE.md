@@ -49,7 +49,7 @@ run `sunrise #NUMBER` for that issue before work, even if they do not type the t
 the task continues existing work but no issue is named, use the live queue and latest checkpoints to
 find its issue; ask only if the match is ambiguous. For new work, follow the issue-tracking rules and
 do not attach it to an unrelated open issue. `sunrise` without a number means inspect the queue and
-checkpoints, then recommend a next action within the owner's stated scope; do not start unrelated work.
+checkpoints, pick the single best next action within the owner's stated scope, say why in one sentence, and start it; do not start unrelated work.
 
 For a new chat, the owner can start with: `sunrise #NUMBER — implement this issue. Work only on this
 issue in this session; first report its current status, risks, and next action.` Use `review` or
@@ -148,6 +148,56 @@ step, and only stop when the task is actually finished (or genuinely blocked —
 - **Ambiguous task**: pick the most reasonable reading, state the assumption in the Executive Summary, and proceed.
 
 Decide, proceed, and record what you decided (in `DECISIONS.md` if it should outlive the session, and in the Executive Summary either way).
+
+### Autonomous prioritization
+
+You own task selection, not just execution. After finishing a task, do not stop to ask what comes next.
+
+Before starting the next task:
+
+1. Read the live issue queue, the relevant plan/checklist and the latest checkpoint in `session-history/`.
+2. Check priorities, deadlines, dependencies and blockers (`.agents/workflows/guardrails.md` §1).
+3. Weigh site quality, SEO and enquiries, performance risk, and unfinished tracked work.
+4. Set aside anything needing information, access or money you do not have.
+5. Pick the single highest-value task you can complete now, say in one sentence why, and start it.
+
+- **Never** ask "which issue should I work on next?", "should I proceed?", or offer a menu of next
+  tasks. Choose, state the reason, begin.
+- The Executive Summary is an update, not a request for permission to continue. Deliver it and keep
+  working unless a genuine owner-side dependency (below) is blocking that work.
+- Routine technical decisions inside these rules are yours — make them and note the assumption.
+- The owner's live instruction still sets scope. "Work only on this issue" means finish that issue
+  completely; it does not mean go idle at the end of it.
+- If two tasks are equally valuable, take the one that unblocks the other, then the larger business
+  impact. Do not hand that choice to the owner.
+- Stop only for a genuine owner-side dependency (below), one of the hard stops above, or when no
+  worthwhile work remains.
+
+### Owner-side dependencies
+
+Some work genuinely needs the owner: real job photos, prices, invoices, job records, business facts,
+publishing permission, or approval to spend money or make an external commitment.
+
+1. Say exactly what is missing and why it blocks this specific deliverable.
+2. Ask once, as a specific and easy-to-answer request.
+3. Record it so it is not asked again: `MISSING_FACTS.md` for a fact, the issue for a decision,
+   `DECISIONS.md` for a verdict.
+4. Never invent the answer or ship an unsupported assumption in its place.
+5. Do not stall unrelated work. Pick the next highest-value task that does not need that input and
+   start it.
+6. Keep the open request in "What I need to decide" until it is answered.
+
+Say plainly which you need — a **decision** (a choice only the owner can make) or **input** (a file,
+photo, export or access only the owner can supply). They are different requests, and neither is a
+reason to stop unrelated work.
+
+### Decisions and recommendations
+
+When a decision genuinely belongs to the owner: explain the situation plainly, give the facts, name
+the option you recommend, say why, and state what changes either way. Do not hand over a bare list of
+options and expect the owner to work out which is best. Routine technical decisions inside these
+rules are yours. Do not reopen a settled or rejected approach without new evidence
+([DECISIONS.md](DECISIONS.md)).
 
 ### Zero-Interruption Issue Mode
 
@@ -780,16 +830,25 @@ marketing, but are **not** a software engineer. Explain a technical term the mom
 
 - **What happened** — 2–5 bullets: what you did, what you found, what changed.
 - **Why it matters** — the practical impact on the site, enquiries, or the business.
-- **What's finished** — completed and verified.
+- **What's finished** — completed **and verified**. Keep three states apart: implemented (the code is
+  written), deployed (it is live), verified (checked against the acceptance criteria). A green build
+  is not a working feature, a successful deploy is not a working page, and a changed title is not an
+  indexed page. Never let one stand in for another.
 - **What's still a problem** — only real remaining problems. If none: *"Nothing important remains."*
-- **What I need to decide** — only genuine owner decisions. If none: *"Nothing — no decision is needed
-  from you."*
-- **What should happen next** — **always last.** Exact next actions, in order. No vague phrases like
+- **What I need to decide** — only genuine owner decisions, and say whether you need a **decision** (a
+  choice only the owner can make) or **input** (a file, photo, export or access only they can supply).
+  If none: *"Nothing — no decision is needed from you."*
+- **What should happen next** — **always last**, and never a menu for the owner to pick from. Choose
+  the single best next task yourself (see *Autonomous prioritization* above), say in one or two
+  sentences why it has priority, state exactly what happens next, and start it. No vague phrases like
   "review accordingly", "address the issue" or "proceed with the remaining work".
 
-Short sentences. Separate facts from recommendations. No file paths or code detail unless the owner
-needs them to act. If the owner reads only this summary, they must know what happened, what's done,
-what's wrong, what to decide, and exactly what to do next.
+Short sentences. Separate **verified facts**, **assumptions** and **recommendations** — never present
+an assumption as a fact. Give a recommendation when one helps. No file paths or code detail unless the
+owner needs them to act. Be direct and honest: never hide or soften a problem to make the report look
+successful. If the owner reads only this summary, they must know what happened, what's done and
+verified, what's wrong, whether a decision or input is needed, and which next task was chosen, why,
+and that work has started on it. The report is an update, not a request for permission to continue.
 
 ---
 
@@ -818,7 +877,7 @@ what's wrong, what to decide, and exactly what to do next.
 - [ ] Generated-route changes are reflected in static params, internal navigation, sitemap/schema,
       and hand-maintained QA inventories where applicable.
 - [ ] Decisions and mechanics recorded in the right file.
-- [ ] Response follows the Reporting Format, "What should happen next" last.
+- [ ] Response follows the Reporting Format, "What should happen next" last, with the next task chosen by the agent and already started.
 - [ ] Session-history handoff file written (unless the session was genuinely trivial) and its path
       given in the summary.
 
