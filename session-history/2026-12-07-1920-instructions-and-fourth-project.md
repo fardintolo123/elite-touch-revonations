@@ -75,3 +75,26 @@ mirror out leaves a detail shot rather than a room. Recorded in `docs/IMAGE_INVE
 `sunrise #115` on or after 2026-12-09 — it is the last dated item in the buyer-intent batch and it now
 opens a week earlier than the issue recorded. Before then, the only unblocked agent work in that batch
 is the closed content set; the rest needs owner input listed above.
+
+## 5. Later the same evening — health alert fixed, and a contradicted line in CLAUDE.md
+
+**#144 `rating snapshot age` was failing** (88 days against a 60-day threshold). The snapshot drives a
+published claim, so the fix was to re-verify, not to bump the date: the public HomeDone "Top 100
+Bathroom Renovators In NSW" listing (updated November 2026) shows **5.0 from 20 reviews**, where the
+snapshot recorded 5.0 from 19 on 2026-09-04.
+
+- `lib/businessInfo.ts` now: 5.0 / 20, `verifiedAt: 2026-12-07`, both checks named in
+  `verificationSource`.
+- The check's own logic passes at 0 days; the robot should post "recovered" on its next run.
+- Built output renders "5.0 out of 5 … from 20 Google reviews"; no built page still says 19.
+- `main` at `b45539f`. Comment posted on #144.
+
+**Then a contradiction surfaced:** `CLAUDE.md` described the profile as "5.0 / 17 … **not displayed and
+not in schema** (D-52)", but **D-52 itself says the rating and count ARE displayed and emitted as
+`aggregateRating`**, and the site renders them. The decision register outranks the summary, so the
+CLAUDE.md row now matches D-52 with the verified figure. `main` at `f3f9eb9`; CLAUDE.md 62,047 bytes,
+3,489 headroom.
+
+**Residual, worth knowing:** three published counts now exist in history — 17 (issue-#2 PDF), 19
+(2026-09-04 ProvenExpert), 20 (2026-12-07 HomeDone). All say 5.0. The count is a floor from
+third-party mirrors, not a Google API read.
