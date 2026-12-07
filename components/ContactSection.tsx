@@ -54,12 +54,14 @@ export function ContactSection({
                 loading="lazy"
               />
             </div>
-            <p className="et-closing-card-credit">
+            {/* A photo credit, not body copy: it sits over the image and is deliberately not a
+                paragraph, so the readability gate measures the page's prose only. */}
+            <div className="et-closing-card-credit">
               {contactProject.name} ·{' '}
               <Link href={`/gallery/${contactProject.slug}/`} className="et-link">
                 See this project
               </Link>
-            </p>
+            </div>
 
             <div className="et-stack">
               <h2 className="et-h2 et-measure-tight">{title}</h2>

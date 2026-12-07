@@ -1,9 +1,12 @@
 {
   "version": 1,
-  "reason": "#148 adds the process-line scroll animation, the button hover lift and the card shadow — four more motion declarations the design system now uses deliberately",
+  "reason": "#160 D-207 reel look: glass header, marquee, rotator, planner, closing-card scrim",
   "patterns": {
+    "backdrop-filter": {
+      "app/globals.css": 2
+    },
     "decorative-gradient": {
-      "app/globals.css": 4,
+      "app/globals.css": 7,
       "components/XRayLens.module.css": 1
     },
     "et-eyebrow": {
@@ -26,7 +29,7 @@
       "lib/blog.ts": 3
     },
     "hard-coded-hex": {
-      "app/globals.css": 25,
+      "app/globals.css": 24,
       "components/layout/SiteFooter.tsx": 1,
       "components/XRayLens.module.css": 1
     },
@@ -35,7 +38,8 @@
       "components/XRayLens.module.css": 1
     },
     "motion": {
-      "app/globals.css": 12
+      "app/globals.css": 18,
+      "components/BathroomPlanner.module.css": 3
     }
   }
 }

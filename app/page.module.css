@@ -70,7 +70,7 @@ main > section.heroSection:global(.et-hero-backdrop):first-of-type {
   max-width: 680px;
 }
 .heroIntro :global(.et-display) {
-  color: white;
+  color: var(--et-on-photo);
 }
 .heroAct {
   min-width: 0;
@@ -95,7 +95,7 @@ main > section.heroSection:global(.et-hero-backdrop):first-of-type {
   text-shadow: 0 1px 4px rgba(20, 20, 22, 0.9);
 }
 .heroCaption :global(.et-link) {
-  color: white;
+  color: var(--et-on-photo);
   text-decoration-color: rgba(255, 255, 255, 0.65);
 }
 .heroAct :global(.et-room-choices .et-btn-secondary) {
