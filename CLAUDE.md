@@ -16,12 +16,7 @@ Read the linked docs; do not assume their contents.
 
 > **Guardrails (mandatory):** read [.agents/workflows/guardrails.md](.agents/workflows/guardrails.md) at every `sunrise`, and its §1–§2 again before you create any issue, batch, decision row, plan or triage. It sorts work into one-time, gated, event-triggered or recurring, runs the duplicate check, and lists the mistakes these three repos have already made.
 
-> ⚠️ **This file was seeded from a sibling project (4 Elements Painting) that had been through nine
-> performance repairs, three SEO-invisibility bugs and one fabricated-content purge. The rules below
-> are what that cost.** The workflow rules were adapted for this repository, and the business facts
-> below are included for routing and guardrails; their canonical values still live in the sources named
-> in the hierarchy. If a line is ever marked **`TODO:`**, it needs a real answer before it can be
-> trusted — **do not invent it.**
+> ⚠️ **Seeded from a sibling project that had been through nine performance repairs, three SEO-invisibility bugs and one fabricated-content purge.** The rules below are what that cost. Business facts here are for routing; their canonical values live in the sources named below. A line marked **`TODO:`** needs a real answer — **do not invent it.**
 
 ---
 
@@ -61,17 +56,12 @@ works the member issues one at a time and leaves a batch checkpoint on the track
 
 ### Session batching (GitHub milestones)
 
-Open issues are grouped into milestones named `Batch: <theme>`, each holding 3–5 related issues —
-this is the sizing unit for one agent session, not a date-based release. Several batches also have
-a tracker issue (title ending "— tracker") whose checklist links every member issue and auto-checks
-as each one closes; open that single issue to see the whole batch's state at a glance.
-
-- List batches and their open-issue counts: `gh api repos/:owner/:repo/milestones -q '.[] | select(.open_issues>0) | "\(.title): \(.open_issues) open"'`
-- List one batch's issues: `gh issue list --milestone "Batch: <name>"`
-- When `sunrise` runs without a number and no issue is already in progress, pick the next unstarted batch (or its tracker issue) rather than one issue in isolation — working a whole related batch in one session is what keeps the backlog from fragmenting into one session per issue.
-- Stay inside one batch per session. If the usage window runs out mid-batch, checkpoint per the sunset workflow above and resume the same batch next session.
-- Keep batches at 3–5 issues as the backlog changes — split an oversized milestone, fold small single-issue ones into a themed batch.
-- **Delete a batch milestone once it is finished** — every issue in it closed, tracker included. A finished batch must not stay in the milestone filter: it makes the real backlog look bigger than it is. List finished batches with `gh api 'repos/:owner/:repo/milestones?state=all&per_page=100' -q '.[] | select(.open_issues==0 and (.title|startswith("Batch:"))) | "\(.number): \(.title)"'`, then delete each with `gh api -X DELETE repos/:owner/:repo/milestones/<number>`. The closed issues and the tracker are the permanent record, so the milestone adds nothing. Never delete a batch that still holds an open issue — move that issue to the right batch first. **Never delete "Recurring: maintenance cycles"**: it is permanent, and the robot files every cycle issue into it by name.
+Open issues are grouped into milestones named `Batch: <theme>`, each holding 3–5 related issues — the
+sizing unit for one agent session, not a date-based release. A tracker issue (title ending
+"— tracker") links its members. Work one batch per session; delete a finished batch milestone (only
+titles starting `Batch:`), and never delete "Recurring: maintenance cycles". The commands, the
+finished-batch query and the full batching rules are in
+[.agents/workflows/session-management.md](.agents/workflows/session-management.md#batch-mode).
 
 **Recurring maintenance is separate from batching.** Robots open dated cycle issues and health alerts
 by themselves, and the runbook is [docs/recurring-tasks.md](docs/recurring-tasks.md). An open cycle
@@ -101,34 +91,16 @@ the issue unless they were published or included in an approved recovery artifac
 
 ## Project knowledge: tips and winning features
 
-Maintain [tips.md](tips.md) and [winning-features.md](winning-features.md) using
-[project knowledge maintenance](.agents/workflows/project-knowledge.md). Record owner-shared tips
-promptly with source, date, applicability and status. When a meaningful pattern is added, changed
-or removed, update its verified implementation/evidence and reusable principle in the catalogue.
-Advice is not implementation approval, and a design rationale is not measured conversion lift.
-
-## Session / Chat Naming
-
-At the start of every session, put the repository name in the chat or session title so the project
-is identifiable. Use the prefix **`elite-touch-revonations`** plus a short task description, for
-example **`elite-touch-revonations - Fix enquiry form validation`**. Keep the prefix when renaming or
-continuing the session. If the tool cannot rename the title, state the suggested title in the first
-response.
-
----
+Maintain [tips.md](tips.md) and [winning-features.md](winning-features.md) per
+[project knowledge maintenance](.agents/workflows/project-knowledge.md): record owner-shared tips with
+source, date, applicability and status, and keep each pattern's verified evidence current. Advice is not
+implementation approval, and a design rationale is not measured conversion lift.
 
 ## Task Depth: Deeper, Not Bigger
 
-When shaping or rewriting a task, deepen the work while preserving the owner's objective, scope, constraints, and deliverables.
-
-Before rewriting it:
-
-1. Say what a top professional in this field would do here that the owner is not asking for.
-2. Name the rawest material they would start from instead of what has already been digested for the owner: original artifacts, primary records, source data, or direct observations relevant to this task.
-3. Name the specific methods and tools they would use, and what each would establish. Choose tools for the actual task rather than listing generic capabilities.
-4. Say what, other than the agent's or owner's opinion, would show the result is right. Define observable acceptance criteria and the independent evidence, repeatable checks, or authoritative sources that would support or disprove success.
-
-Then rewrite the owner's prompt to ask for exactly that. Produce one self-contained prompt that connects the professional approach, primary inputs, named methods/tools, and independent verification to the original outcome. Depth must come from better evidence, reasoning, and validation; do not expand the task with unrelated features, deliverables, or research. If the underlying task is missing, provide a reusable prompt with an explicit task placeholder rather than inventing a field. Identify missing inputs or unavailable checks honestly; do not present proposed verification as completed.
+Deepen a reshaped task through better evidence, reasoning and validation — not by adding scope. The
+four-step method and the prompt-writing guidance are in
+[docs/AGENT_TOOLING.md](docs/AGENT_TOOLING.md#task-depth-deeper-not-bigger).
 
 ## Autonomy & Session Handoff
 
@@ -272,56 +244,14 @@ a conversation.
 
 ## Documentation Map
 
-**Root — always relevant:**
-- [PROJECT_CONTEXT.md](PROJECT_CONTEXT.md) — business facts, architecture, and how the codebase
-  actually behaves. The place for "why does it do that".
-- [DECISIONS.md](DECISIONS.md) — what was decided, why, and **what was rejected.** Check before
-  proposing a change.
-- [DESIGN.md](DESIGN.md) — ⭐ **authoritative for brand, colour, type, spacing, components, motion.**
-  Already written. Do not contradict it, and do not start a second design system.
-- [Customer Reviews.md](Customer%20Reviews.md) — the 19 real testimonials. **The only permitted source
-  of review copy.**
-- [service-areas.json](service-areas.json) — ⭐ **machine-readable service areas:** every suburb with
-  slug, postcode, tier and Tier-1 URL. **Generate location routes from this file; never retype the
-  list.** Entries flagged `isNotASuburb` exist for postcode completeness and get no service-area copy.
-- `ETR images/` · `ETR images and reviews/` — **33 original image files (19 + 14), tracked in the
-  repository but not approved for production use.** They include raw/mostly raw room images and
-  marketing graphics. Every image — these 33 and any added later — follows one standing pipeline
-  before it ships: **Detect → Inventory → Verify → Flag issues → Approve → Add to repo → Commit →
-  Use public asset URL → Add accurate alt text** (decision record D-36 in [DECISIONS.md](DECISIONS.md)).
-  This is automatic — don't wait to be told to run it again.
-- [docs/IMAGE_INVENTORY.md](docs/IMAGE_INVENTORY.md) — ⭐ **Detect/Inventory/Verify are done for all 34
-  files in the original batch** (the 33 plus the root logo). **Approve is not** for that batch — read
-  the flags before shortlisting anything from it (an unverified testimonial not in `Customer Reviews.md`,
-  an undocumented family member, unconfirmed provenance on several template graphics). The later
-  2026-08-25 project-photo batch is documented separately; do not conflate the two inventories.
-- [Web Design Research.md](Web%20Design%20Research.md) — background UX/CRO reference. Useful reading,
-  **not** a rulebook; where it disagrees with `DESIGN.md`, `DESIGN.md` wins.
-- `plans/` — **active execution checklists only.** A completed, cancelled or superseded plan is not
-  permanent documentation; transfer durable decisions to `DECISIONS.md`, mechanics to
-  `PROJECT_CONTEXT.md`, write the session handoff, then delete the stale plan.
-- `session-history/` — detailed historical handoffs. Use them to find repeated failure patterns and
-  prior reasoning, **not** as current status. Verify every claimed route, flag, count, open item and
-  implementation detail against current code and the higher sources below before acting.
+**Always read:** [PROJECT_CONTEXT.md](PROJECT_CONTEXT.md) (facts and mechanics) ·
+[DECISIONS.md](DECISIONS.md) (settled, and what was rejected) ·
+[DESIGN.md](DESIGN.md) (authoritative for anything visual) ·
+[service-areas.json](service-areas.json) (the one machine-readable service-area list — generate
+location routes from it, never retype it).
 
-**`docs/` — specialised guides:**
-- [docs/SEO_CONTENT_GUIDE.md](docs/SEO_CONTENT_GUIDE.md) — how to plan and write pages and posts:
-  keyword rules, search intent, local SEO, internal linking, schema, trust signals.
-- [docs/PERFORMANCE_BUDGET.md](docs/PERFORMANCE_BUDGET.md) — ⭐ budgets, the before/after regression
-  process, and the measurement runbook. Read before **any** change that adds weight.
-- [docs/SEO_AEO_GEO_CHECKLIST.md](docs/SEO_AEO_GEO_CHECKLIST.md) — per-page QA gate before shipping.
-- [docs/CONTENT_QUALITY_CHECKLIST.md](docs/CONTENT_QUALITY_CHECKLIST.md) — copy quality, readability,
-  keyword placement, conversion requirements.
-- [docs/DISTINCTIVE_DESIGN_CHECKLIST.md](docs/DISTINCTIVE_DESIGN_CHECKLIST.md) — ⭐ **the "must not look
-  AI-generated" standard** (owner, 2026-10-28, D-158): the AI-default patterns as they show up here,
-  the per-section test, the rendered-screenshot workflow, and the evidence needed before a design
-  change is done. Read for **any** page, section or UI work, new or existing.
-- [docs/BATHROOM_SITE_STRUCTURE.md](docs/BATHROOM_SITE_STRUCTURE.md) — which suburbs get a dedicated
-  page (Tier 1) vs. a regional hub (Tier 2), the agreed URL/route structure and internal-linking rule,
-  the competitive landscape, and GKP-confirmed keyword volumes. Read before creating any suburb or
-  location page.
-
----
+Every other root document, and every `docs/` guide with what each is for, is in
+[docs/DOCS_MAP.md](docs/DOCS_MAP.md).
 
 ## Source-of-Truth Hierarchy
 
@@ -386,14 +316,7 @@ The main agent remains responsible for routing, coordination, integrating specia
 verification, and completion. Do **not** automatically invoke all specialists for every task; choose
 only the roles that match the work.
 
-| Situation | Specialists to consider |
-|---|---|
-| Visual/UI issue | Designer + Vision Auditor |
-| Technical implementation | Developer |
-| Copy/content issue | Copywriter - eliminate AI-slop |
-| Image/media issue | Media Creator |
-| Complex UI implementation | Designer + Developer + Vision Auditor |
-| Landing-page or conversion work | Relevant combination of Designer + Copywriter + Media Creator + Developer + Vision Auditor |
+Pick the role from the routing table in [docs/AGENT_TOOLING.md](docs/AGENT_TOOLING.md#specialist-agent-routing).
 
 ### Skills
 
@@ -407,12 +330,7 @@ output never overrides the Business Rules: no invented statistics, reviews, proj
 skill inventory, the per-tool instruction/skill lookup table and the platform quirks are in
 [docs/AGENT_TOOLING.md](docs/AGENT_TOOLING.md).
 
-**Design plugins (added 2026-12-06, tried on all three sites):** `impeccable` stays the default; these are extra lenses, and this file's rules win where they disagree.
-- **`hallmark`**: quick check before and after a UI change: `node ~/.agents/skills/hallmark/scripts/sloplint.mjs <changed files>`. Run its full `audit` or `redesign` only when the owner names Hallmark. Triage its findings, don't obey them: its house style (no dashes in copy, the stamp comment, short H1s, typographic quotes) is not a rule here, and the H1 stays service + city. Colour literals go to the tokens work in `design/tokens.css`. It reads files, not rendered components, so "no heading" and contrast results need a check on the rendered page.
-- **`unslop`** (heydamir, CC BY 4.0): AI-look audit of a live page: `node ~/.agents/skills/unslop/scripts/snapshot.mjs <url>`, then its `references/signs.md`. On Windows set `CHROME_PATH` to the installed Chrome first, or the script asks for a Playwright browser download onto C:. Use light or polish mode on existing pages; it stops after the audit and waits for the owner's OK.
-- **`hairline-create` / `hairline-adopt`**: one isometric line figure that answers the pointer (an empty state, the 404, an explainer). Only when the owner picks one of the concepts it offers, never as decoration on service pages, and measure First Load JS like any client script.
-- **`astryx`**: reference only (`astryx search`, `astryx docs`) or for a new standalone app. Don't add `@astryxdesign/*` to this site: it would be a second component system next to the existing components.
-- First run (2026-12-06, all four): #159 (overflow clip, svh heroes, table-head caps, disabled states, and the invisible dark-band heading Hallmark's contrast check caught, so check its contrast warnings on the rendered page before calling them false); unslop polish list waits for the owner in a #159 comment; Astryx offered only a generic contact-form template; hairline shower-floor preview in `D:	mp\design-plugins\hairline-previews-20261206`.
+**Design plugins (2026-12-06):** `impeccable` stays the default; the rest are extra lenses and this file's rules win where they disagree. Never add `@astryxdesign/*` to this site. Commands, caveats and the first-run notes are in [docs/AGENT_TOOLING.md](docs/AGENT_TOOLING.md#design-plugins-added-2026-12-06-tried-on-all-three-sites).
 
 ---
 

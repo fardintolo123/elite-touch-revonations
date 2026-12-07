@@ -46,12 +46,19 @@ Planner layers fade/scale in on answer, instant under reduced motion. No scroll 
 ## Checklist
 - [x] Health alert #158 checked: robot looked for the old spam-trap name; fixed in 71113ab.
 - [x] Duplicate check; #160 created; D-207 written.
-- [ ] Header: floating dark glass bar on every page.
-- [ ] Hero card: homepage, `.et-hero-backdrop`, `.et-location-hero` inset under the header.
-- [ ] Homepage hero: rotating word, marquee band, room starter on the card.
-- [ ] Package switcher (data moved to `lib/packageStarts.ts`).
-- [ ] Bathroom planner feeding the enquiry form.
-- [ ] Numbered FAQ cards; closing dark photo card; inset footer.
-- [ ] #159's five CSS fixes.
-- [ ] Build, type check, check:design, check:visual; screenshots 390/1440; independent critique.
-- [ ] Push; contact sheet on #160; handoff; delete this plan when #160 closes.
+Built on branch `reel-look-160` (cfa27e3), type check green, nothing else verified yet:
+- [x] Header: floating dark glass bar on every page.
+- [x] Hero card: homepage, `.et-hero-backdrop`, `.et-location-hero` inset under the header.
+- [x] Homepage hero: rotating word, marquee band, room starter on the card.
+- [x] Package switcher (data moved to `lib/packageStarts.ts`).
+- [x] Bathroom planner feeding the enquiry form.
+- [x] Numbered FAQ cards; closing dark photo card; inset footer.
+- [x] #159's CSS fixes (the 100svh one was already on `main`).
+
+## Verification batch
+Milestone "Batch: Reel look verification", tracker #160. In order, one writer at a time, all on `reel-look-160`:
+- [ ] A. #161 Build, First Load JS, check:design (reasoned baseline), check:readability, sloplint triage. DeepSeek.
+- [ ] B. #162 Planner to enquiry form hand-off, keyboard use, `tel:` anchors. DeepSeek.
+- [ ] C. #163 check:visual, 390/1440 sweep of every page class, reduced motion, contrast, served HTML. DeepSeek.
+- [ ] D. #164 Independent review, fast-forward merge to `main`, contact sheet on #160, close #159, delete the branch. Claude.
+- [ ] Owner "approved" on #160 (D-199). Then delete this plan and the milestone.
