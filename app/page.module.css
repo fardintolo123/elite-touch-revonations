@@ -126,6 +126,9 @@ main > section.heroSection:global(.et-hero-backdrop):first-of-type {
 }
 
 .heroCall :global(.et-nav-icon) {
+  /* The shared icon tile has a light ink background, which read as a blank white dot with the
+     white glyph on this dark hero; the phone icon is a bare line icon here. */
+  background: none;
   color: var(--et-on-photo);
 }
 @media (max-width: 1023px) {
