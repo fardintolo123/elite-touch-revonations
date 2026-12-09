@@ -469,7 +469,20 @@ The process/feature-list marker. 48–56px square, `radius-sm`, `magenta-50` bg,
 
 ### 8.9a Header over the hero — stopped on contrast (#148)
 
-A transparent header over the homepage photo hero was attempted and withdrawn: the Artarmon photo's bright ceiling gave white header text **4.16:1 at best** (brightest pixel 1.00:1), and the ink band that would fix it has to be about 0.8 opaque, which hides the photograph the hero exists to show. The header stays a solid bar until a photo with a darker top edge is available.
+A transparent header over the homepage photo hero was attempted and withdrawn: the Artarmon photo's bright ceiling gave white header text **4.16:1 at best** (brightest pixel 1.00:1), and the ink band that would fix it has to be about 0.8 opaque, which hides the photograph the hero exists to show. The header stays a solid bar until a photo with a darker top edge is available. **Superseded by 8.9b:** the bar now carries its own ink, so the text no longer measures against the photo.
+
+### 8.9b Floating header and the inset hero card (#160 / D-207)
+
+- The header is a floating **ink glass** bar on every page: `space-3` inset, `radius-md`, ink at 0.86
+  with a 16px blur, and `z-header`. Its text measures against the bar (about 15:1), never the photo.
+  This is the **only** glass surface — do not add `backdrop-filter` elsewhere.
+- On the full-bleed photo heroes (homepage, service backdrop, location) the first section is an inset
+  ink card pulled up under the bar, so the bar sits inside its top edge. The photo must reach the
+  card's bottom edge; a gap under it is a defect.
+- The closing card (`ContactSection`) is the same photo-card idea at the end of every page. Below
+  1024px its photo keeps a 4:3 frame at the top of the card instead of stretching its full height.
+- Motion is CSS-only. The rotating word, the marquee and the planner pieces are static under
+  `prefers-reduced-motion`, and no section captures or pins scroll.
 
 ### 8.10 Footer
 
