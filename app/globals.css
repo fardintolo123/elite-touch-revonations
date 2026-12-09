@@ -3160,16 +3160,10 @@ main > section.et-location-hero:first-of-type {
 .et-faq .et-faq-answer,
 .et-faq .et-faq-link {
   margin: 0;
-  padding: 0 var(--et-space-5) var(--et-space-5) calc(var(--et-space-5) + 2.6ch + var(--et-space-4));
+  padding: 0 0 var(--et-space-5) calc(2.6ch + var(--et-space-4));
 }
 .et-faq .et-faq-answer + .et-faq-link {
   margin-top: calc(-1 * var(--et-space-2));
-}
-@media (max-width: 479px) {
-  .et-faq .et-faq-answer,
-  .et-faq .et-faq-link {
-    padding-left: var(--et-space-5);
-  }
 }
 
 /* ---------- Closing photo card (ContactSection) ----------
