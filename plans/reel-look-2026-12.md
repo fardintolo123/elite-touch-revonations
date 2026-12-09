@@ -60,5 +60,5 @@ Milestone "Batch: Reel look verification", tracker #160. In order, one writer at
 - [x] A. #161 Build, First Load JS, check:design (reasoned baseline), check:readability, sloplint triage. DeepSeek. — done `496a8ee`: 131 pages / 127 HTML (main 127), `/` 157.4 kB and shared 140.9 kB within budget, design and readability green.
 - [x] B. #162 Planner to enquiry form hand-off, keyboard use, `tel:` anchors. DeepSeek. — done, 65/65 Playwright checks, no source change.
 - [x] C. #163 check:visual, 390/1440 sweep of every page class, reduced motion, contrast, served HTML. DeepSeek. — done `135cdcd` + `d63d634`: gate green (39/39), sweep all checks, 5 D-207 baseline entries.
-- [ ] D. #164 Independent review, fast-forward merge to `main`, contact sheet on #160, close #159, delete the branch. Claude.
+- [x] D. #164 Independent review, fast-forward merge to `main`, contact sheet on #160, close #159, delete the branch. Claude. — done `95b0321`, live, contact sheet posted, #159 closed, branch deleted.
 - [ ] Owner "approved" on #160 (D-199). Then delete this plan and the milestone.
