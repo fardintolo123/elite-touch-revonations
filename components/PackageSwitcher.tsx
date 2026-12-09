@@ -31,7 +31,7 @@ export type PackageView = {
 }
 
 const SCALE = 100 // px per metre
-const ORIGIN = { x: 56, y: 44 }
+const PAD = 44 // px around the room for the dimension lines and labels
 
 function Plan({ view }: { view: PackageView }) {
   const W = view.width * SCALE
@@ -47,14 +47,20 @@ function Plan({ view }: { view: PackageView }) {
   const doorW = 0.62 * SCALE
   const bath = { x: 0.15 * SCALE, y: D - 0.95 * SCALE, w: 1.5 * SCALE, d: 0.75 * SCALE }
 
+  /* One square frame for every tier, sized to the largest room dimension and centred, so the Basic
+     plan does not float in the corner of a 360×340 box and the drawing fills the panel. */
+  const span = Math.max(W, D)
+  const ox = PAD + (span - W) / 2
+  const oy = PAD + (span - D) / 2
+
   return (
     <svg
       className={styles.plan}
-      viewBox="0 0 360 340"
+      viewBox={`0 0 ${span + PAD * 2} ${span + PAD * 2}`}
       role="img"
       aria-label={`${view.name} floor plan, ${view.size}. Illustrative layout.`}
     >
-      <g transform={`translate(${ORIGIN.x} ${ORIGIN.y})`}>
+      <g transform={`translate(${ox} ${oy})`}>
         {/* floor */}
         <rect className={styles.floor} x={0} y={0} width={W} height={D} />
         {/* walls, with the door gap */}
@@ -79,7 +85,11 @@ function Plan({ view }: { view: PackageView }) {
         {/* vanity */}
         <rect className={styles.fixture} x={vanityX} y={0} width={vanityW} height={45} />
         <ellipse className={styles.basin} cx={vanityX + vanityW / 2} cy={22} rx={vanityW * 0.28} ry={12} />
-        <text className={styles.label} x={vanityX + vanityW / 2} y={64}>
+        <text
+          className={`${styles.label} ${styles.labelEnd}`}
+          x={W - 6}
+          y={64}
+        >
           {view.vanityMm} mm vanity
         </text>
         {/* toilet */}

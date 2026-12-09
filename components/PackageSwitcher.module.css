@@ -125,9 +125,13 @@
 }
 .label {
   fill: var(--et-text-secondary);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 500;
   text-anchor: middle;
+}
+/* The vanity label sits at the room's right edge; anchoring it to the end keeps it inside the wall. */
+.labelEnd {
+  text-anchor: end;
 }
 .dim {
   fill: none;

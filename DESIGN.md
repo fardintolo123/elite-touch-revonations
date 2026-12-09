@@ -473,9 +473,10 @@ A transparent header over the homepage photo hero was attempted and withdrawn: t
 
 ### 8.9b Floating header and the inset hero card (#160 / D-207)
 
-- The header is a floating **ink glass** bar on every page: `space-3` inset, `radius-md`, ink at 0.86
-  with a 16px blur, and `z-header`. Its text measures against the bar (about 15:1), never the photo.
-  This is the **only** glass surface — do not add `backdrop-filter` elsewhere.
+- The header is a floating **ink glass** bar on every page: inset by `--et-frame` (12px, and a 24px
+  `--et-header-gap` above 1024px), `radius-md`, ink at 0.86 with a 16px blur, and `z-header`. Its text
+  measures against the bar (about 15:1), never the photo. This is the **only** glass surface — do not
+  add `backdrop-filter` elsewhere.
 - On the full-bleed photo heroes (homepage, service backdrop, location) the first section is an inset
   ink card pulled up under the bar, so the bar sits inside its top edge. The photo must reach the
   card's bottom edge; a gap under it is a defect.

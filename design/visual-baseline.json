@@ -64,7 +64,7 @@
       "limit": 2.5,
       "detail": "longest run of screens without an image",
       "issue": 163,
-      "reason": "Owner-approved D-207 reel look (2026-12-07): the closing photo card is a new signature surface and the planner is an inline-SVG visual. The card-style reading also counts the table panel on the two service pages, and the image-run reading counts only <img>/background photos, so it over-counts the planner. Accepted for the contact-sheet review; remove if the owner rejects the look.",
+      "reason": "D-207: the planner section is a deliberate inline-SVG visual, and the gate only counts <img> and background photos as image breaks. The 2.8-screen run is real but not a text wall; accepted for the owner contact-sheet review (D-199).",
       "recordedAt": "2026-12-07"
     },
     {
@@ -163,7 +163,7 @@
       "limit": 3,
       "detail": "distinct card styles on the page",
       "issue": 163,
-      "reason": "Owner-approved D-207 reel look (2026-12-07): the closing photo card is a new signature surface and the planner is an inline-SVG visual. The card-style reading also counts the table panel on the two service pages, and the image-run reading counts only <img>/background photos, so it over-counts the planner. Accepted for the contact-sheet review; remove if the owner rejects the look.",
+      "reason": "D-207: the closing photo card is a fourth surface on these two service pages, which also carry the bordered table panel the gate counts as a card. The FAQ is now ruled rows, not cards. Accepted for the owner contact-sheet review (D-199); delete if the look is rejected.",
       "recordedAt": "2026-12-07"
     },
     {
@@ -207,7 +207,7 @@
       "limit": 3,
       "detail": "distinct card styles on the page",
       "issue": 163,
-      "reason": "Owner-approved D-207 reel look (2026-12-07): the closing photo card is a new signature surface and the planner is an inline-SVG visual. The card-style reading also counts the table panel on the two service pages, and the image-run reading counts only <img>/background photos, so it over-counts the planner. Accepted for the contact-sheet review; remove if the owner rejects the look.",
+      "reason": "D-207: the closing photo card is a fourth surface on these two service pages, which also carry the bordered table panel the gate counts as a card. The FAQ is now ruled rows, not cards. Accepted for the owner contact-sheet review (D-199); delete if the look is rejected.",
       "recordedAt": "2026-12-07"
     },
     {
@@ -251,7 +251,7 @@
       "limit": 3,
       "detail": "distinct card styles on the page",
       "issue": 163,
-      "reason": "Owner-approved D-207 reel look (2026-12-07): the closing photo card is a new signature surface and the planner is an inline-SVG visual. The card-style reading also counts the table panel on the two service pages, and the image-run reading counts only <img>/background photos, so it over-counts the planner. Accepted for the contact-sheet review; remove if the owner rejects the look.",
+      "reason": "D-207: the closing photo card is a fourth surface on these two service pages, which also carry the bordered table panel the gate counts as a card. The FAQ is now ruled rows, not cards. Accepted for the owner contact-sheet review (D-199); delete if the look is rejected.",
       "recordedAt": "2026-12-07"
     },
     {
@@ -284,7 +284,7 @@
       "limit": 3,
       "detail": "distinct card styles on the page",
       "issue": 163,
-      "reason": "Owner-approved D-207 reel look (2026-12-07): the closing photo card is a new signature surface and the planner is an inline-SVG visual. The card-style reading also counts the table panel on the two service pages, and the image-run reading counts only <img>/background photos, so it over-counts the planner. Accepted for the contact-sheet review; remove if the owner rejects the look.",
+      "reason": "D-207: the closing photo card is a fourth surface on these two service pages, which also carry the bordered table panel the gate counts as a card. The FAQ is now ruled rows, not cards. Accepted for the owner contact-sheet review (D-199); delete if the look is rejected.",
       "recordedAt": "2026-12-07"
     },
     {
@@ -517,6 +517,26 @@
       "issue": 140,
       "reason": "first recording of the 2026-11-29 audit failures, each mapped to its owning issue in Batch: Visual system",
       "recordedAt": "2026-11-30"
+    },
+    {
+      "route": "/gallery/drummoyne-bathroom-ensuite/",
+      "viewport": "390",
+      "budget": "footerScreens",
+      "value": 1.73,
+      "limit": 1.4,
+      "detail": "footer height in screens",
+      "issue": 140,
+      "reason": "Same site-wide tall phone footer already recorded on 13 routes; the two new project pages are measured for the first time (#154)"
+    },
+    {
+      "route": "/gallery/enmore-laundry/",
+      "viewport": "390",
+      "budget": "footerScreens",
+      "value": 1.73,
+      "limit": 1.4,
+      "detail": "footer height in screens",
+      "issue": 140,
+      "reason": "Same site-wide tall phone footer already recorded on 13 routes; the two new project pages are measured for the first time (#154)"
     }
   ]
 }

@@ -2975,13 +2975,16 @@ main > section.et-location-hero:first-of-type {
 
 /* ---------- Trust marquee ----------
    Plain text with line icons, never pills (D-202). The list is in the HTML twice so the loop is
-   seamless; the copy is aria-hidden. Hover or focus pauses it; reduced motion shows one static,
-   wrapped row. */
+   seamless; the copy is aria-hidden. Hover or focus pauses it; the shell carries a real pause button
+   for touch and keyboard users (WCAG 2.2.2), and reduced motion shows one static, wrapped row. */
+.et-marquee-shell {
+  position: relative;
+}
 .et-marquee {
   position: relative;
   overflow: hidden;
-  -webkit-mask-image: linear-gradient(90deg, transparent, black 6%, black 94%, transparent);
-  mask-image: linear-gradient(90deg, transparent, black 6%, black 94%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, black 10%, black 90%, transparent);
+  mask-image: linear-gradient(90deg, transparent, black 10%, black 90%, transparent);
 }
 .et-marquee-track {
   display: flex;
@@ -2989,8 +2992,34 @@ main > section.et-location-hero:first-of-type {
   animation: et-marquee 38s linear infinite;
 }
 .et-marquee:hover .et-marquee-track,
-.et-marquee:focus-within .et-marquee-track {
+.et-marquee:focus-within .et-marquee-track,
+.et-marquee[data-paused='true'] .et-marquee-track {
   animation-play-state: paused;
+}
+.et-marquee-toggle {
+  position: absolute;
+  top: 50%;
+  right: var(--et-space-2);
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  transform: translateY(-50%);
+  border: 0;
+  border-radius: var(--et-radius-pill);
+  background: rgba(20, 20, 22, 0.8);
+  color: var(--et-on-photo);
+  cursor: pointer;
+}
+@media (hover: hover) and (pointer: fine) {
+  .et-marquee-toggle:hover {
+    background: var(--et-ink-900);
+  }
+}
+.et-marquee-toggle:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--et-accent) 55%, transparent);
+  outline-offset: 2px;
 }
 .et-marquee-list {
   display: flex;
@@ -3033,6 +3062,9 @@ main > section.et-location-hero:first-of-type {
   .et-marquee-list[aria-hidden='true'] {
     display: none;
   }
+  .et-marquee-toggle {
+    display: none;
+  }
 }
 
 /* ---------- Rotating room word ----------
@@ -3066,28 +3098,33 @@ main > section.et-location-hero:first-of-type {
   }
 }
 
-/* ---------- Numbered FAQ cards ----------
-   One white card per question with its number, and a plus that turns into a magenta circle when
-   open. <details> keeps every answer in the server HTML for the FAQPage schema (D-31). */
+/* ---------- Numbered FAQ list ----------
+   The number and the plus-that-turns-magenta stay (D-207); the entries are ruled rows in one block
+   rather than eleven floating white cards, so the section does not read as a component library and
+   needs neither a shadow nor a second white surface (DESIGN.md §2). */
 .et-faq {
   counter-reset: et-faq;
   display: grid;
-  gap: var(--et-space-3);
+  gap: 0;
+  border-top: 1px solid var(--et-border);
 }
 .et-faq .et-faq-item {
   counter-increment: et-faq;
   padding: 0;
   border: 0;
-  border-radius: var(--et-radius-md);
-  background: var(--et-surface);
-  box-shadow: var(--et-shadow-card);
+  border-bottom: 1px solid var(--et-border);
+  background: none;
+  box-shadow: none;
+}
+.et-faq .et-faq-item:last-child {
+  border-bottom: 0;
 }
 .et-faq .et-faq-question {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
   gap: var(--et-space-4);
-  padding: var(--et-space-5);
+  padding: var(--et-space-5) 0;
   cursor: pointer;
   list-style: none;
 }
@@ -3160,14 +3197,28 @@ main > section.et-location-hero:first-of-type {
   z-index: -2;
   inset: 0;
 }
-/* Below the 2-column layout the card is only ~350px wide and grows tall with its copy, so a
-   full-height background would show the landscape photo through a 0.3-aspect letterbox. Give the
-   photo its natural 4:3 frame at the top instead; the scrim already fades that edge into the ink. */
+/* Below the 2-column layout the card would stretch to the form column and put the copy inside a
+   full-height photo, with the absolutely positioned credit over the heading. Stack it instead:
+   the photo keeps its 4:3 frame in normal flow and the copy sits on solid ink beneath it. */
 @media (max-width: 1023px) {
+  .et-closing-card {
+    align-self: start;
+    align-content: start;
+    min-height: 0;
+    padding: 0;
+  }
   .et-closing-card-photo {
-    inset: 0 0 auto;
+    position: relative;
+    z-index: 0;
+    inset: auto;
     aspect-ratio: 4 / 3;
     height: auto;
+  }
+  .et-closing-card::after {
+    display: none;
+  }
+  .et-closing-card .et-stack {
+    padding: var(--et-space-6);
   }
 }
 .et-closing-card-photo img {
@@ -3205,6 +3256,17 @@ main > section.et-location-hero:first-of-type {
   border-radius: var(--et-radius-sm);
   background: rgba(20, 20, 22, 0.72);
   font-size: var(--et-text-caption);
+}
+/* The mobile card puts the photo in normal flow, so the credit goes back into flow between the
+   photo and the copy instead of floating over them. */
+@media (max-width: 1023px) {
+  .et-closing-card-credit {
+    position: static;
+    margin: var(--et-space-4) var(--et-space-6) 0;
+    padding: 0;
+    background: none;
+    color: var(--et-on-ink-muted);
+  }
 }
 
 /* ---------- Inset footer ---------- */
