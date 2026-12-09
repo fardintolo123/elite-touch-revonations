@@ -26,8 +26,9 @@ Owner-supplied folder `D:\downloads\etr new images` — **72 files, 1,391 MB**: 
 | `Putney Bathroom renovation` | 17 | 4 | 2026-06-13 → 2026-09-13 |
 | `Master ensuite Thornleigh` | 22 | 4 | 2026-06-18 → 2026-09-26 |
 
-**Shipped: 3 projects, 8 photographs** — `bathroom-ryde`, `bathroom-putney`, `ensuite-thornleigh`.
-Every published image was opened individually before its alt text was written (D-36 step 9).
+**Shipped: 4 projects, 11 photographs** — `bathroom-ryde`, `bathroom-putney`,
+`ensuite-thornleigh`, `ensuite-ryde`. Every published image was opened individually before its alt
+text was written (D-36 step 9).
 
 **Flags — read these before reusing anything from this folder**
 
@@ -54,9 +55,19 @@ Every published image was opened individually before its alt text was written (D
    say three. The copy therefore never claims separate customers, and `Ryde Bathroom renovation 2` and
    `Ensuite Ryde` were **not** published in this pass.
 
-**Still held from this folder:** `Ryde Bathroom renovation 2` (mirror reflection in the usable shots),
-`Ensuite Ryde` (only three photos, unverified beyond the first), and all 11 videos.
+**Still held from this folder:** `Ryde Bathroom renovation 2` and all 11 videos. `Ensuite Ryde`
+shipped on 2026-12-07 as `ensuite-ryde` — all three of its photos were clean.
 
+`Ryde Bathroom renovation 2` is held because **the photographer is reflected in the mirror** in every
+file inspected: `20250804_175542.jpg` and `20250804_175704.jpg` show him plainly, and
+`20250804_180009.jpg` shows a fainter reflection in the shower glass. The vanity wall is the subject
+of this folder, so cropping the mirror out would leave a detail shot rather than a room. It needs
+either a re-shoot without the reflection or an owner decision to publish a cropped detail. Do not
+publish the mirror shots.
+
+**Title trap for future project entries:** the gallery title fallback is `<suburb> Bathroom Project`
+whenever the suburb has a published Tier-1 page. An ensuite or laundry project in such a suburb gets
+the wrong noun and a duplicate title unless it sets `metaTitle`. `ensuite-ryde` does.
 ---
 
 ## Second batch — "Projects Before & After (1)" (2026-08-25)

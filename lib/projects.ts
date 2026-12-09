@@ -776,6 +776,10 @@ export const projects: readonly Project[] = [
     slug: 'ensuite-ryde',
     suburb: 'Ryde',
     name: 'Ryde ensuite renovation',
+    // Ryde is a published Tier-1 suburb, so the gallery fallback would title this
+    // "Ryde Bathroom Project" — wrong for an ensuite, and a duplicate of the
+    // bathroom-ryde title. Explicit override, which is what metaTitle is for.
+    metaTitle: 'Ryde Ensuite Renovation Project',
     service: 'Ensuite renovation',
     updated: '2026-12-07',
     completedByYear: 2025,

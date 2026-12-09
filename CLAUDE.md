@@ -224,7 +224,7 @@ Next.js 16 site, **live in production on Vercel** at https://www.elitetouchrenov
 | Standards claim | Built to **AS 3740** waterproofing + current Australian Standards |
 | Offer | **Free on-site measure** across Sydney · **fixed-scope written quotes** |
 | Workmanship warranty | **10 years** (owner-confirmed 2026-08-19 — D-58). ⚠️ A contractual claim: state as written, never embellish, never extend it to third-party fittings |
-| Google Business Profile | https://share.google/PLJDhhWBCrWAq6GVH — **5.0 / 17 reviews** as at the issue-#2 PDF. ⚠️ Unverified live; **not displayed and not in schema** (D-52) |
+| Google Business Profile | https://share.google/PLJDhhWBCrWAq6GVH — **5.0 from 20 reviews**, live-checked 2026-12-07 (code is authoritative). Displayed on-site and emitted as `aggregateRating` (D-52) |
 | Packages | **Basic from $18,000 · Standard from $25,000 · Premium from $30,000** — three tiers, all "from" prices, each tied to a stated bathroom size (D-60/D-61). The ORIGINAL tier no longer exists |
 | Real customer reviews | **19, verbatim, in [Customer Reviews.md](Customer%20Reviews.md)** — the only approved source of testimonial copy |
 | Case studies (3) | The Rocks heritage bathroom · Hunters Hill marble bathroom · Artarmon bathroom + ensuite |
@@ -775,6 +775,12 @@ marketing, but are **not** a software engineer. Explain a technical term the mom
   the single best next task yourself (see *Autonomous prioritization* above), say in one or two
   sentences why it has priority, state exactly what happens next, and start it. No vague phrases like
   "review accordingly", "address the issue" or "proceed with the remaining work".
+  - **Recommendation** — your professional recommendation from the findings: the approach you believe
+    is best and briefly why it beats the alternatives, weighed against business impact, SEO, user
+    experience, priorities and available resources. Keep it separate from verified facts, do not
+    simply restate the next task, and do not offer a menu for the owner to choose from. When no
+    meaningful recommendation is necessary, say so rather than inventing one. Have an opinion: advise
+    the owner what to do and why, don't just report what happened.
 
 Short sentences. Separate **verified facts**, **assumptions** and **recommendations** — never present
 an assumption as a fact. Give a recommendation when one helps. No file paths or code detail unless the

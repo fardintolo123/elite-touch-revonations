@@ -1,0 +1,100 @@
+<!-- session-checkpoint:v1 -->
+# Session checkpoint — instruction budget, deployment proof, and the fourth Ryde project
+
+- **Repository / issue:** `fardintolo123/elite-touch-revonations` — #67 (Ryde photos), plus a `CLAUDE.md` repair.
+- **Observed at:** 2026-12-07 19:20 Asia/Kabul.
+- **Session:** DeepSeek Harness, root agent `lead`.
+- **Mode requested / work performed:** the owner asked me to re-read `CLAUDE.md`, then clarified they meant the new *Autonomous prioritization*, *Continuous execution* and *Reporting Format* sections. Read them, named where the previous turn broke them, then worked on.
+- **Ownership:** released for handoff. Files touched: `CLAUDE.md`, `docs/AGENT_TOOLING.md`, `lib/projects.ts`, `scripts/check-readability.mjs`, `docs/IMAGE_INVENTORY.md`, `MISSING_FACTS.md`, `public/images/projects/ensuite-ryde/`.
+- **Code:** `main` at `8fb25c6`.
+
+## 1. CLAUDE.md was over its own budget
+
+It had reached **70,594 bytes** against a 65,536-byte cap, so the harness was silently truncating it
+before any agent saw it — and the part being cut was the Next.js rules block at the end. This is the
+exact failure the file warns about in *Documentation Workflow*.
+
+Fixed by moving reference detail into `docs/AGENT_TOOLING.md`, which exists for the purpose: the
+specialist routing table, the four design-plugin commands and caveats, the Task Depth method, and the
+batch-mode command detail. `CLAUDE.md` keeps every rule and a pointer to each. Compressed the preamble,
+Session/Chat Naming and Project knowledge sections. **No rule was deleted.**
+
+Now **65,144 bytes, 392 headroom**, `npm run check:instructions` exit 0. Committed as `1a2a43c`.
+
+⚠️ Headroom is thin. The next rule added needs another block moved out first. One hazard found while
+editing: three of my early replacements used `\n` against a CRLF file and silently did nothing; a
+second pass with `\r?\n` regexes worked, and two headings had to be restored by hand. Verify structure
+after any bulk edit of that file.
+
+## 2. Deployment and wiring proved, and one earlier claim corrected
+
+Checked production rather than assuming "pushed" means "live": `bathroom-ryde`, `bathroom-putney` and
+`ensuite-thornleigh` all return **200** on `www`, all carry their image references, all appear in
+`sitemap.xml` (124 URLs, 87 image entries) and on `/gallery/`.
+
+**Correction:** an earlier message in this session said Thornleigh is a North Shore suburb. It is in
+**North-Western Sydney** in `service-areas.json`. The North Shore hub therefore does not link it and
+should not; the North-Western hub links Putney, Ryde and Thornleigh correctly. A check against the
+wrong hub had made a correct state look broken.
+
+## 3. Fourth project shipped: `ensuite-ryde`
+
+All three `Ensuite Ryde` photos were opened and were clean — no reflection, no person — so the set
+shipped: `/gallery/ensuite-ryde/`, 3 photos, live on production with a sitemap entry and a hub link.
+
+**A real defect surfaced while shipping it:** the gallery title fallback is
+`${suburb} Bathroom Project` for any suburb with a published Tier-1 page, so an ensuite in Ryde was
+titled "Ryde Bathroom Project" and duplicated the bathroom project's title. Fixed with the documented
+`metaTitle` override (`Ryde Ensuite Renovation Project`), not by changing the shared rule. H1 and the
+entry name stay factual. The trap is now recorded in `docs/IMAGE_INVENTORY.md` for future entries.
+
+Gates: tsc clean; build green 131 pages; `check:readability` 125/125 with the new route added to the
+hand-maintained list; `check:visual` exit 0 against a local production server; served HTML checked for
+title, H1, gallery index, hub link and sitemap.
+
+## 4. Last Ryde folder held, with named evidence
+
+`Ryde Bathroom renovation 2` stays unpublished. Three files inspected — `20250804_175542.jpg`,
+`20250804_175704.jpg` and `20250804_180009.jpg` — all show the photographer reflected in the mirror,
+the last one more faintly in the shower glass. The vanity wall is the folder's subject, so cropping the
+mirror out leaves a detail shot rather than a room. Recorded in `docs/IMAGE_INVENTORY.md`.
+
+## Remaining / blocker
+
+- **Owner decision:** approve or reject the four published project pages (contact sheet,
+  `visual-report/contact-sheet.html`, D-199). Asked once and recorded; not repeated as a blocker for
+  other work.
+- **Owner decision:** the 11 videos (1.28 GB, no pipeline).
+- **Owner input:** budget and weeks on site for the four new projects, and whether the last Ryde folder
+  is re-shot or a cropped detail is approved. Both rows are in `MISSING_FACTS.md`.
+- **Gated:** #115 opens **2026-12-09** (corrected from 2026-12-15 earlier in the session); #135 follows
+  it because both write `lib/blog.ts`.
+
+## Next action
+
+`sunrise #115` on or after 2026-12-09 — it is the last dated item in the buyer-intent batch and it now
+opens a week earlier than the issue recorded. Before then, the only unblocked agent work in that batch
+is the closed content set; the rest needs owner input listed above.
+
+## 5. Later the same evening — health alert fixed, and a contradicted line in CLAUDE.md
+
+**#144 `rating snapshot age` was failing** (88 days against a 60-day threshold). The snapshot drives a
+published claim, so the fix was to re-verify, not to bump the date: the public HomeDone "Top 100
+Bathroom Renovators In NSW" listing (updated November 2026) shows **5.0 from 20 reviews**, where the
+snapshot recorded 5.0 from 19 on 2026-09-04.
+
+- `lib/businessInfo.ts` now: 5.0 / 20, `verifiedAt: 2026-12-07`, both checks named in
+  `verificationSource`.
+- The check's own logic passes at 0 days; the robot should post "recovered" on its next run.
+- Built output renders "5.0 out of 5 … from 20 Google reviews"; no built page still says 19.
+- `main` at `b45539f`. Comment posted on #144.
+
+**Then a contradiction surfaced:** `CLAUDE.md` described the profile as "5.0 / 17 … **not displayed and
+not in schema** (D-52)", but **D-52 itself says the rating and count ARE displayed and emitted as
+`aggregateRating`**, and the site renders them. The decision register outranks the summary, so the
+CLAUDE.md row now matches D-52 with the verified figure. `main` at `f3f9eb9`; CLAUDE.md 62,047 bytes,
+3,489 headroom.
+
+**Residual, worth knowing:** three published counts now exist in history — 17 (issue-#2 PDF), 19
+(2026-09-04 ProvenExpert), 20 (2026-12-07 HomeDone). All say 5.0. The count is a floor from
+third-party mirrors, not a Google API read.
