@@ -118,3 +118,20 @@ two sessions converged on the same conclusion independently.
 **Lesson worth keeping:** both issues' file:line anchors were stale by the time they were worked.
 `app/globals.css:1390` is `.et-nav-panel-heading`, not an overflow rule. Re-derive anchors with a grep
 before acting on any issue older than a few days.
+## 7. Why the agent queue is exhausted on 2026-12-10
+
+Chose `#156` next, read it, and **backed out**: it carries `Not before: 2026-12-24` because starting it
+early would muddy the #111 conversion baseline. Checked `#118` instead (overdue cycle): its agent item —
+the rating snapshot — was already done in `b45539f`, so the cycle is recorded as open pending owner
+numbers only.
+
+Then `#164`: **the branch it wants reviewed does not exist.** `reel-look-160` is absent locally and on
+origin, and the diff command fails with *unknown revision*. #161–#163 have not been pushed. Blocked on
+upstream, recorded on the issue.
+
+Remaining queue, all blocked for a named reason: #115 and #135 (Search Console export), #156 (24 Dec
+gate), #164 (missing branch), #67 (owner photos), #131/#111/#109 (GA4 / GSC data), #142/#145/#153
+(owner outreach and account access), #122/#119 (later cycle dates).
+
+**Do not manufacture work to stay busy.** The next real action is the owner's export, and everything
+downstream of it is already specified.
