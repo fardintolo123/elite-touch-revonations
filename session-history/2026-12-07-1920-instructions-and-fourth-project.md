@@ -98,3 +98,23 @@ CLAUDE.md row now matches D-52 with the verified figure. `main` at `f3f9eb9`; CL
 **Residual, worth knowing:** three published counts now exist in history — 17 (issue-#2 PDF), 19
 (2026-09-04 ProvenExpert), 20 (2026-12-07 HomeDone). All say 5.0. The count is a floor from
 third-party mirrors, not a Google API read.
+## 6. 2026-12-10 — #115 gated on data, #159 found already done
+
+**#115 (page-two push):** the robot released it on the corrected `Not before: 2026-12-09`, and it is now
+`ready-now` / `lane:claude`. Step 1 cannot run here: the repo has **no Search Console API access** —
+`scripts/gsc-money-keywords.mjs` documents the standing method as "the owner's-Chrome method; no API
+key, no service account", and raw exports are not committed because the repo is public. The newest
+committed data (`plans/gsc-exports/2026-12-03/head-term-baseline.md`) is 3-month aggregates, not a
+28-day query × page pull. Posted the exact export request on the issue (Queries + Pages tab CSV, last
+28 days, Web). **Blocked on input, not on a date.** Do not fabricate a band from the aggregate file.
+
+**#159 (five CSS fixes):** verified against source *and* the built bundle — all five were already
+implemented by the 2026-12-06 pass, which left `#159:` comments. Item 1 is not applicable: there is no
+page-root `overflow-x: hidden`; the only instance is `.et-nav-panel-services`, a nav dropdown with no
+sticky descendants, so it was deliberately left alone. The band payoff contrast is ~9.9:1 on
+`--et-ink-900`. The issue had **already been closed** by another session before my comment landed —
+two sessions converged on the same conclusion independently.
+
+**Lesson worth keeping:** both issues' file:line anchors were stale by the time they were worked.
+`app/globals.css:1390` is `.et-nav-panel-heading`, not an overflow rule. Re-derive anchors with a grep
+before acting on any issue older than a few days.
