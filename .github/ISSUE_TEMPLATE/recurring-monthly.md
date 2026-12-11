@@ -24,6 +24,7 @@ fill in the three values above from `docs/recurring-tasks.md`.
 - [ ] **Page-two sweep:** positions 8–20 with at least 10 impressions, skipping owned queries and pages changed in the last 28 days. From January 2027 this lands here; #115 owns the first one.
 - [ ] `npm run check:readability` and `npm run check:design` against `main`, and record any new failures.
 - [ ] `npm audit --omit=dev`: record the high and critical count, and open an issue for each new finding.
+- [ ] **Disk:** free space on the drive holding `npm`'s cache (`$env:LOCALAPPDATA\npm-cache` on Windows, `~/.npm` elsewhere) and in the repo. Record the figure, and run `npm cache clean --force` when the cache is large. A build failing with `ENOSPC`, `.next` emptying itself or a phantom "another build is already running" all mean this was skipped.
 - [ ] Count the files in `session-history/` (rule: 20 or fewer). Consolidate before adding more.
 - [ ] **Waiting work** (guardrails §1 "Waiting work"): start or batch every `ready-now` issue; post the open
   `lane:owner` issues to the owner as one checklist; close each `owner-stale` issue as *not planned* with a
