@@ -135,3 +135,33 @@ gate), #164 (missing branch), #67 (owner photos), #131/#111/#109 (GA4 / GSC data
 
 **Do not manufacture work to stay busy.** The next real action is the owner's export, and everything
 downstream of it is already specified.
+## 8. 2026-12-11 — #115 unblocked from live GSC; band pulled and committed
+
+The owner opened a Search Console session ("for now I have just GSC"), so the export request became
+unnecessary — the pull was done directly in the browser. Web, last 28 days
+(**2026-11-12 → 2026-12-09**), Pages tab, sorted by **Impressions** (not clicks: clicks return the
+pages already winning, which is the wrong list for a position-band issue).
+
+Committed: `plans/gsc-exports/2026-12-11/position-band-2026-11-12--2026-12-09.md` (`a851d71`).
+Aggregated figures only, since the repo is public.
+
+Property: **184 clicks · 30,857 impressions · 0.6% CTR · average position 22.8.**
+
+Band (8–20, ≥10 impressions): `bathroom-niche-design-ideas` **1,070 impr @ 13.6, 0.6%** ·
+`wet-room-bathroom-renovation` 865 @ 10.2 · `bathroom-colour-schemes-australia` 816 @ 13.2 ·
+`randwick` 235 @ 17.4 · `artarmon-bathroom` 119 @ 11.3 (11.8% CTR — the control) · apex 177 @ 15.1 ·
+www 188 @ 18.0.
+
+**Dropped with reasons, recorded in the file:** `/services/` at **53.8** with 1,690 impressions, and
+`inner-west` 38.6, `hills-district` 32.3, `eastern-suburbs` 33.7, `waterproofing` 45.1. Those are page
+four to six — an authority problem, not metadata. Rewriting their titles is the exact failure #115
+exists to prevent. The two homepage variants are a canonical/D-197 question, not a title test.
+
+**Correction made before committing:** my first draft claimed "all four region hubs" sit at 32–54 and
+that "every other gallery page" was in the band. Neither was supported by the captured rows — hubs
+absent from the pull fell below the impression cut and are *unmeasured, not fine*. Softened to what the
+rows show.
+
+**Next concrete step:** for each selected page, open the Queries tab filtered to that page and read the
+queries it ranks for, *then* write the title/H1/first sentence. Editing without the query list would be
+guessing the intent — the one thing this repo does not allow.
