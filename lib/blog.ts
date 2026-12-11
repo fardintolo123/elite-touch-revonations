@@ -2092,7 +2092,7 @@ export const blogPosts: BlogPost[] = [
     category: 'Planning and cost',
     sections: [
       {
-        heading: 'Do I need approval?',
+        heading: 'Do I need council approval for a bathroom renovation in NSW?',
         paragraphs: [
           'Most bathroom renovations in Sydney do not need council approval. If you are stripping the old room, fitting new pipes, sealing the wet area, tiling and putting in new fixtures - all in the same footprint - you can go ahead without a formal sign-off.',
           'That does not mean there are no rules. The wet area must be sealed to AS 3740. Pipe and wiring work must be done by licensed trades. And some jobs do need approval, based on what you change.',
@@ -5647,7 +5647,7 @@ export const blogPosts: BlogPost[] = [
   {
     slug: 'how-long-does-a-bathroom-renovation-last',
     title: 'How long does a bathroom renovation last?',
-    metaTitle: 'How Long Does a Reno Last?',
+    metaTitle: 'How Long Does a Bathroom Last? Lifespan Guide',
     description: 'See what helps a bathroom last, from waterproofing and tile work to airflow.',
     published: '2026-11-04',
     readTime: '4 min read',
@@ -5679,6 +5679,7 @@ export const blogPosts: BlogPost[] = [
       {
         heading: 'What makes a bathroom last?',
         paragraphs: [
+          'If you want to know how long the work takes, rather than how long the room lasts, our <a href="/blog/bathroom-renovation-timeline-sydney/" class="et-link">bathroom renovation timeline guide</a> answers that.',
           'The parts that keep water where it belongs are what make a bathroom last: the waterproofing, the way the floor falls to the drain, and a fan that clears the damp air. When these are right, the tiles stay sound and the walls behind them stay dry.',
           'Fittings and finishes matter too, but they are the easy part to change later. The hard part to fix is the work sealed under the tiles. That is why a lasting bathroom is decided before the first tile goes on, not at the shop when you pick the taps. Our guide to <a href="/blog/bathroom-waterproofing-explained/" class="et-link">how waterproofing works</a> sets out what sits under the surface.',
         ],
