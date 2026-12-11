@@ -1,0 +1,28 @@
+<!-- session-checkpoint:v1 -->
+# Session checkpoint — disk recovery, cycle close-outs, dependency bump blocked
+
+- **Repository:** `fardintolo123/elite-touch-revonations` · `main` · base `b1afc0c`, no code commit this session (the bump never installed).
+- **Observed at:** 2026-12-11 18:35 +04:30 (Asia/Kabul). Session spanned 2026-12-10 → 2026-12-11.
+- **Mode:** implement/verify. Followed the owner's approval to clear the disk, then attempted #165.
+
+## What was actually done
+
+1. **Disk recovered (owner-approved).** C: was at **0.2 GB free** and every `npm` call failed with `ENOSPC`. Clearing the npm cache (2.96 GB on disk) took it to **2.58 GB free**. D: was never short (721 GB) — only npm's own paths live on C:.
+2. **#144 closed.** The rating-snapshot health alert had already auto-recovered on 2026-12-08 (`verifiedAt: '2026-12-07'`, `b45539f`) but nobody had closed it. Closed with the recovered evidence.
+3. **#165 attempted three times, blocked.** `EIDLETIMEOUT`, then `npm error network`, then `ECONNRESET`. `registry.npmjs.org/-/ping` returns 200, so it is a large-download/connectivity failure, not DNS or proxy. **The tree is intact after each failure**: `node_modules/next` is 16.3.1 and `package.json` / `package-lock.json` are unchanged. Recorded on #165 with the retry command and the target versions (`next` 16.5.1, `sharp` 0.35.6, `source-map-js` 1.3.0).
+4. **Reel-look release verified live.** The batch merged and closed today (`b1afc0c`). Post-deploy check from the served HTML: nine key routes all **200**, planner and trust marquee present, H1 still bathroom + Sydney, `tel:` CTA present, title "Bathroom Renovations Near You in Sydney | Elite Touch". `/gallery/ensuite-ryde/` is live — the page this session had restored on the branch survived the merge. Recorded on #160.
+5. **#157 not touched.** Another session implemented it in `6b531e3` (council-approval heading, lifespan metaTitle, timeline link sentence near the top) and posted its own checkpoint at 13:41 today. It is still OPEN; left to its owner rather than duplicated.
+
+## Not done
+
+- **#165's bump** — network. Nothing else about it is blocked; disk is fine and versions are known.
+- **#118's GA4 partial-month figures** — needs the Analytics tab; no browser session was open. The cycle is now **past its 2026-12-07 due date**.
+- **#157's closure** — implemented, verified by its own session, awaiting whoever owns the closure call.
+
+## Next action
+
+Retry `npm install next@16.5.1 sharp@0.35.6 source-map-js@1.3.0 --save-exact` with raised fetch timeouts when the connection is stable, then run the four acceptance checks on #165. If the network stays bad, the highest-value alternative is finishing #118's GA4 numbers, which needs the Analytics tab open.
+
+## Note for the next session
+
+The full disk was the root cause of the "mystery" build failures on 2026-12-07 — `.next` emptying itself, a stale "another build is running" lock, and `check:readability` reporting no build output. It was recorded on #104 so it is not re-diagnosed as a code fault. npm's cache will grow back; a periodic `npm cache clean --force` is the cheap guard.
