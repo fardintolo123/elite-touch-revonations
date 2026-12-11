@@ -26,3 +26,10 @@ Retry `npm install next@16.5.1 sharp@0.35.6 source-map-js@1.3.0 --save-exact` wi
 ## Note for the next session
 
 The full disk was the root cause of the "mystery" build failures on 2026-12-07 — `.next` emptying itself, a stale "another build is running" lock, and `check:readability` reporting no build output. It was recorded on #104 so it is not re-diagnosed as a code fault. npm's cache will grow back; a periodic `npm cache clean --force` is the cheap guard.
+
+## Addendum 19:55 — after the owner approved the recommendation
+
+- **Fourth install attempt failed** (`ECONNRESET`) with raised timeouts. Stopped retrying per the agreed rule. `node_modules/next` still 16.3.1, `package.json` and the lockfile untouched. Cache cleared again; C: at ~1.1 GB free, which fluctuates because other processes share the drive.
+- **Disk now part of the monthly routine**: `.github/ISSUE_TEMPLATE/recurring-monthly.md` agent block gained the free-space + `npm cache clean --force` step, and `docs/recurring-tasks.md` its table row, with the symptom list (`ENOSPC`, `.next` emptying, phantom build lock). Committed `7e21b58`, pushed.
+- **Post-deploy SEO integrity verified** on the live site after the reel-look merge: canonical `https://www.elitetouchrenovations.au/`, `robots: index, follow`, one JSON-LD block that parses, licence 475204C / AS 3740 / ABN still on the page, `sitemap.xml` **125 URLs** (matches the readability inventory), `robots.txt` clean and pointing at the sitemap.
+- **Next:** #118's GA4 figures, which need the Analytics tab open. #165 stays blocked on the registry connection.
