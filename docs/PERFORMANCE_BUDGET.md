@@ -46,6 +46,13 @@ back.
 | **Third-party JS total** | **≤ 250 kB — and every entry needs a named business reason** |
 | **Preloaded web fonts** | **2 files max** |
 
+**How to read First Load JS in Next 16.** The build's route table no longer prints a size column, so
+measure from the build's own report instead: `.next/diagnostics/route-bundle-stats.json` lists each
+route's `firstLoadChunkPaths` and its uncompressed byte total. Gzip exactly those chunks — 1 kB =
+1024 bytes — and compare against the two budgets above. Do **not** sum `build-manifest.json`'s
+`rootMainFiles`: it overcounts, and once produced a false "over budget" reading of 165.5 kB against a
+true 143.7 kB (2026-12-12). The route whose chunk set is smallest is the shared baseline.
+
 **On third parties:** the sibling site ended up frozen at ~450 kB of third-party JS (a tag manager
 plus a consent platform) — enough that the answer to "can we add another script?" became a permanent
 no. Set the bar low now: **a chat widget, a review carousel, a heatmap tool and a booking embed will
