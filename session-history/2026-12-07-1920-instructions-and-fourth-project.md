@@ -165,3 +165,22 @@ rows show.
 **Next concrete step:** for each selected page, open the Queries tab filtered to that page and read the
 queries it ranks for, *then* write the title/H1/first sentence. Editing without the query list would be
 guessing the intent — the one thing this repo does not allow.
+## 9. 2026-12-12 — the internal-link half of #115 shipped
+
+Owner approved the recommendation ("go ahead"), so both halves ran together. Committed `0b7faf0`,
+live on production.
+
+Before: 231 blog internal links, almost all blog → blog. `/services/` 0 inbound, bathroom hub 8,
+region hubs 1. After: bathroom hub **11**, via one contextual link each in `splashback` (880 @ 8.9),
+`demolition` (709 @ 9.2) and `wet-room` (865 @ 10.2). Gates: tsc clean, build 131 pages, readability
+125/125, links confirmed in served HTML and on the live site.
+
+**Recommendation revised by its own evidence:** I had proposed linking the region hubs too. The guides
+mention "North Shore" once and "Inner West" twice, and the other four regions never. There is no local
+prose to anchor those links, so they were not added. Region-hub authority belongs to #142 (earn real
+links). Do not retry internal links for them.
+
+**Still open:** the four title/H1/first-sentence edits. They need per-page query lists, and the shared
+GSC browser session is now pointed at `4elementspainting.com.au` — the owner's live session for the
+sibling site. Deliberately not navigated away. Next session needs a tab on
+`sc-domain:elitetouchrenovations.au`, Queries tab, filtered to each selected page.
