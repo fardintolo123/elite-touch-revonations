@@ -184,3 +184,16 @@ links). Do not retry internal links for them.
 GSC browser session is now pointed at `4elementspainting.com.au` — the owner's live session for the
 sibling site. Deliberately not navigated away. Next session needs a tab on
 `sc-domain:elitetouchrenovations.au`, Queries tab, filtered to each selected page.
+## 10. 2026-12-12 — `/services/` verdict: not cannibalisation, leave it
+
+Investigated the consolidation idea the owner approved. Disproved it: `/services/` already defers the
+head term (title "Our four renovation services", H1 the four service types) because issue #38 changed
+the old "Bathroom Renovations Across Sydney" title when Google treated it as the same page as the hub,
+and D-200 settled homepage ownership afterwards. It is ~820 words, so not thin, and it has **1** internal
+link from `app/`/`components/` and **0** from 83 blog posts — it earns 1,690 impressions unassisted.
+
+Committed `9c97fb8`. Verdict and the condition that would overturn it are in the evidence file. Do not
+re-open without a `/services/`-filtered Queries pull showing overlap with the homepage.
+
+**#115's remaining work is unchanged:** the four title/H1/first-sentence edits, gated on a per-page query
+pull. The shared GSC tab is on `4elementspainting.com.au`; do not hijack the owner's live session.
