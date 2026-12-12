@@ -298,6 +298,35 @@ use a matched production homepage cohort's unique `generate_lead` users divided 
 eligible homepage users, with phone clicks and submit errors as guardrails. See
 `docs/reel-enquiry-starter-review-2026-10-20.md` for observations and limits.
 
+### The reel-look components (D-207)
+
+Three client components came out of the 2026-12-07 reel look (`b1afc0c`). All three mount on the
+homepage only, from `app/page.tsx`; none is imported by a shared layout or header component, so their
+weight lands on the homepage's route chunk rather than the shared bundle.
+
+- **`BathroomPlanner`** — "Plan your bathroom as you answer". Three taps (room, rough size, start
+  timing), and each one adds a piece to the drawing. "Add my details" calls
+  `startEnquiry(room.title, { startTiming, note })` from `lib/enquiryStarter.ts`, which is the same
+  one-shot hand-off the room starter uses (D-155), then the page moves to `#enquiry-form`. The form
+  arrives with the service selected, the matching start-timing radio checked, and the optional message
+  prefilled with one editable "Rough size from the planner: …" line. It reuses the existing server
+  action and events; it does **not** add a submit path or a new GTM tag.
+- **`PackageSwitcher`** — the tier switcher with a floor plan drawn to each tier's size basis. Every
+  figure arrives as a prop from the server parent, which reads `lib/packageStarts.ts` (the 2026-08-19
+  sheet, D-60/D-61): the "from" price is always paired with its size basis, and the inclusion lines are
+  the sheet's own words. **Never compute or restate a price inside the client component** — a price
+  that appears in two places drifts from the sheet that is the source of truth.
+- **`TrustMarquee`** — the hero's sliding trust strip, as text with line icons rather than pills
+  (D-202). Every item is a fact stated elsewhere on the site; licence and AS 3740 stay out of the hero
+  per D-175 and remain in the footer, About, FAQ and schema.
+
+Two constraints that are easy to break: the planner's four rooms are filtered from `businessInfo` in
+business order, so it can never offer a fifth service (Business Rules); and because all three are
+`'use client'`, the homepage is the route whose First Load JS moves first. Measured 2026-12-12 after
+the merge and the `next@16.5.1` bump: **162.4 kB gzip against the 230 kB route budget**, shared baseline
+143.7 kB against 150 kB. Read those from `.next/diagnostics/route-bundle-stats.json`, not from a sum of
+`rootManifest` chunks — see `docs/PERFORMANCE_BUDGET.md` §1.
+
 ### Homepage contact proof (D-156)
 
 The homepage passes `showReviewProof` to the existing server-rendered
