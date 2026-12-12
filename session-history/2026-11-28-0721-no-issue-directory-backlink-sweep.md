@@ -133,3 +133,21 @@ Also closed on 2026-11-30, finishing the last two unverified rows:
 - **aussiehvacdirectory.com** — `SKIPPED DUPLICATE ALIAS`. Cross-origin redirect to `aussiebuildersdirectory.com`, which is already tracked with a submission pending.
 
 With those two closed, **all 147 tracked domains have a disposition.** The only remaining autonomous work is re-checking submissions that other sites are sitting on; everything else needs the owner.
+
+## Citation copy audit 2026-12-12 (server-side fetch, no browser)
+
+Checked every live citation whose page could be fetched for out-of-scope wording ("kitchen", "extension", "over 25 years", "full home", "new construction"):
+
+| Citation | Result |
+|---|---|
+| directory.com.au | clean |
+| homedone | clean |
+| provenexpert | clean — confirms the 2026-11-28 correction held |
+| whosbest (Cumberland) | "kitchen" hit only from competitor rows in the ranking table |
+| stayingpower | "kitchen" hit only from competitor JSON-LD and table rows |
+| **seebuilds** | **kitchen, extension, full home — still wrong** |
+| localsearch | not checkable this way (405 on scripted request) |
+
+So **SeeBuilds is now the only live citation that still misdescribes the business**, and it is blocked because a correction needs either a mailbox on `elitetouchrenovations.au` or a support request.
+
+Also noted 2026-12-12: the **Best Rated confirmation deadline of 2026-12-11 has passed**. That listing should be treated as lost unless the approval email is still actionable; if it has expired, resubmitting is the only route.
