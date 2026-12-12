@@ -68,6 +68,15 @@ file is absent. So the owner's export, or a session with the owner's GA4 open, i
 1. GA4 → property `453254013` → Admin → Data display → Events. `phone_call_click` **is already a key
    event** (starred 2026-11-28). Check `generate_lead` on the **Recent events** tab: it only becomes
    starrable once it has fired inside the 28-day window, i.e. after the first enquiry since 2026-11-26.
+
+   **Known cross-check, verified 2026-12-12 from the `enquiries` table.** There *is* a genuine enquiry in
+   the window now: `2026-12-08T18:16:54Z`. The other submission since the fix (1 Dec) was flagged by the
+   spam trap. GA4 reports in the property's timezone, so that enquiry lands on **9 December, about 05:16
+   Sydney time** — look there, not on the 8th, or the check looks like a miss. If `generate_lead` shows
+   zero on 9 Dec, the event is not recording: the code path is sound (`components/EnquiryForm.tsx` pushes
+   it after the server action returns success, GTM `GTM-MVGQB9FW` is live), so suspect the key-event
+   marking or the tag trigger rather than the form.
+   Counts on 2026-12-12: 7 enquiries all time; 2 since 2026-11-26 (1 Dec trap-flagged, 8 Dec genuine).
 2. Explore → Blank. Dimensions: Landing page + query string, Session campaign, Day of week, Hour.
    Metrics: Sessions, Engaged sessions, Key events, plus Event count filtered to the two events above.
    Date range **2026-11-26 → 2026-12-24** (clean data only; do **not** extend to 90 days, the pre-fix weeks
