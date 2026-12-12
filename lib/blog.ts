@@ -1418,7 +1418,7 @@ export const blogPosts: BlogPost[] = [
       {
         heading: 'How ETR manages demolition',
         paragraphs: [
-          'Demolition is part of every full renovation scope. The on-site measure confirms the room condition, the likely findings at strip-out and the waste disposal requirements before the quote is written.',
+          'Demolition is part of <a href="/services/bathroom-renovations/" class="et-link">every full renovation scope</a>. The on-site measure confirms the room condition, the likely findings at strip-out and the waste disposal requirements before the quote is written.',
           'The team manages dust containment, waste removal and services isolation as part of the work. If asbestos is suspected, a testing and removal plan is included in the scope.',
           'Every bathroom is waterproofed to AS 3740 after demolition and preparation, carried out under NSW Builder Licence 475204C, with a 10-year workmanship warranty. A free on-site measure anywhere in Sydney is the starting point.',
         ],
@@ -1691,7 +1691,7 @@ export const blogPosts: BlogPost[] = [
         heading: 'Cost considerations',
         paragraphs: [
           'A wet room does not automatically cost more than a standard bathroom. The shower screen is removed from the scope, which saves $600 to $1,500. But the waterproofing area is larger, the floor preparation is more involved, and the screed needs to be set to a precise gradient across the full room.',
-          'In a compact bathroom, those costs roughly balance. In a larger room, the additional waterproofing and screed work can add to the total. ETR\'s packages start from $18,000 for a Basic renovation - the on-site measure confirms whether a wet room layout suits the room and the budget.',
+          'In a compact bathroom, those costs roughly balance. In a larger room, the additional waterproofing and screed work can add to the total. ETR\'s packages start from $18,000 for a <a href="/services/bathroom-renovations/" class="et-link">Basic renovation</a> - the on-site measure confirms whether a wet room layout suits the room and the budget.',
         ],
       },
       {
@@ -3298,7 +3298,7 @@ export const blogPosts: BlogPost[] = [
         heading: 'What a splashback does in a bathroom',
         paragraphs: [
           'A splashback is the section of wall behind the basin, around the bath or beside the toilet that catches water splashes. Without protection, the wall absorbs moisture, stains and eventually grows mould. A splashback is both practical and decorative - it protects the wall and finishes the room.',
-          'In a bathroom renovation, the splashback is an opportunity to add a design detail without committing to a feature wall across the entire room.',
+          'In a <a href="/services/bathroom-renovations/" class="et-link">bathroom renovation</a>, the splashback is an opportunity to add a design detail without committing to a feature wall across the entire room.',
         ],
       },
       {
