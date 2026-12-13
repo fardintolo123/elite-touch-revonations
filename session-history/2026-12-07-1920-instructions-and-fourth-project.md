@@ -232,3 +232,19 @@ Verified live on production; readability 125/125, page 74.6; build 131 pages.
 **Stopped here deliberately at a verified boundary.** Two of four pages are done; the remaining two
 (`bathroom-colour-schemes-australia` 816 @ 13.2, `randwick` 235 @ 17.4) need the same six-step cycle and
 stopping mid-cycle would leave the tree dirty. Re-measure all four on 2027-01-08 and 2027-01-22.
+## 13. 2026-12-13 — the last two #115 pages are blocked on GSC access again
+
+The owner approved finishing the remaining two pages. The shared browser tab now reports "navigated to an
+unsupported URL", so the Queries pull cannot be run.
+
+**Deliberately did not guess.** Both completed pages proved the queries decide the fix: the niche guide's
+H1 missed "shower recess" (5 of 10 rows), and the wet-room snippet answered none of "what is a wet room".
+Rewriting the last two from page copy alone would add two more unmeasured changes.
+
+**Re-measure now tracked:** extended the page-two sweep line on #122 (January cycle) to name both edited
+pages with their baselines (niche 6 clk / 1,222 impr / 0.5% / 12.3; wet-room 4 / 903 / 0.4% / 10.1) and
+point at `plans/gsc-exports/2026-12-11/`. Edits went live 2026-12-13; the January pull is their first
+meaningful result.
+
+**Blocked on:** a GSC session on `sc-domain:elitetouchrenovations.au`. Working URL pattern and the two
+baselines are in #115's latest comment. Do not re-open this without the pull.
