@@ -2780,9 +2780,9 @@ export const blogPosts: BlogPost[] = [
 
   {
     slug: 'bathroom-niche-design-ideas',
-    title: 'Bathroom niches and recessed shelves: design, sizing and waterproofing',
+    title: 'Bathroom niches and shower recesses: sizes, design and waterproofing',
     metaTitle: 'Bathroom Niche Ideas and Sizes',
-    description: 'A standard shower niche is 300 × 400 × 80 mm, sized for everyday bottles. Plan placement, waterproofing and tile alignment before tiling starts.',
+    description: 'A shower niche is usually 300 × 400 × 80 mm; a shower recess is bigger. Ideas, sizes, placement and waterproofing before tiling starts.',
     published: '2026-10-03',
     readTime: '4 min read',
     category: 'Design and finishes',
