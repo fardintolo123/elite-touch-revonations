@@ -218,3 +218,17 @@ Verified live: H1 and description confirmed on production, tsc clean, build 131 
 
 Remaining: `wet-room-bathroom-renovation` (865 @ 10.2), `bathroom-colour-schemes-australia` (816 @ 13.2),
 `randwick` (235 @ 17.4). Then the 4- and 6-week re-measure on 2027-01-08 and 2027-01-22.
+## 12. 2026-12-13 — second #115 edit shipped (`aeb6db8`)
+
+`wet-room-bathroom-renovation`: 4 clicks, 903 impressions, 0.4% CTR, average position 10.1. Queries are
+"wet room" (138) and "wet room bathroom" (132) plus a definitional group ("what is a wet room",
+"wet area bathroom", "wet zone bathroom"). The 72-character description answered none of them.
+
+Changed H1 to lead on "wet room bathroom", title tag to "What Is a Wet Room? Bathroom Guide" (60 chars
+with tail — at the cap, do not extend it), description to a definition-first sentence.
+
+Verified live on production; readability 125/125, page 74.6; build 131 pages.
+
+**Stopped here deliberately at a verified boundary.** Two of four pages are done; the remaining two
+(`bathroom-colour-schemes-australia` 816 @ 13.2, `randwick` 235 @ 17.4) need the same six-step cycle and
+stopping mid-cycle would leave the tree dirty. Re-measure all four on 2027-01-08 and 2027-01-22.
