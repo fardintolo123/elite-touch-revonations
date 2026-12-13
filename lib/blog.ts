@@ -1635,9 +1635,9 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: 'wet-room-bathroom-renovation',
-    title: 'Wet room design: is it right for your bathroom renovation?',
-    metaTitle: 'Wet Room Bathroom Guide',
-    description: 'Learn how a wet room differs from a standard bathroom and what it needs.',
+    title: 'Wet room bathroom: what a wet room is and whether it suits you',
+    metaTitle: 'What Is a Wet Room? Bathroom Guide',
+    description: 'A wet room is a bathroom where the shower floor is fully waterproofed and level, with no step or tray. What it needs, what changes and when it suits.',
     published: '2026-10-03',
     readTime: '4 min read',
     category: 'Design and finishes',
