@@ -197,3 +197,24 @@ re-open without a `/services/`-filtered Queries pull showing overlap with the ho
 
 **#115's remaining work is unchanged:** the four title/H1/first-sentence edits, gated on a per-page query
 pull. The shared GSC tab is on `4elementspainting.com.au`; do not hijack the owner's live session.
+## 11. 2026-12-13 — first of the four #115 edits shipped (`a10c5cc`)
+
+Owner supplied a GSC tab (it was on the sibling property; navigated to this one deliberately, and the
+sibling's saved URL is recoverable from the session record).
+
+Page: `bathroom-niche-design-ideas`, 28 days to 2026-12-11 — 6 clicks, 1,222 impressions, 0.5% CTR,
+average position 12.3.
+
+**The queries redirected the fix.** Intent is inspiration ("niche design", "niche ideas") plus size, and
+five of ten rows use **"shower recess"** — a term absent from both the H1 and the description. The
+`metaTitle` already matched, so the leak was the H1 ("recessed shelves", unsearched) and the
+description. Changed both; left the 57-character title tag alone.
+
+Verified live: H1 and description confirmed on production, tsc clean, build 131 pages, readability
+125/125 (page 71.5), `×` confirmed U+00D7.
+
+**Method that works for the remaining three:**
+`?resource_id=sc-domain%3Aelitetouchrenovations.au&breakdown=query&num_of_days=28&page=*<encoded URL>`
+
+Remaining: `wet-room-bathroom-renovation` (865 @ 10.2), `bathroom-colour-schemes-australia` (816 @ 13.2),
+`randwick` (235 @ 17.4). Then the 4- and 6-week re-measure on 2027-01-08 and 2027-01-22.
