@@ -12,6 +12,6 @@
 - Completed / takeaways: real gaps are the enquiry-photo byte validation (#168), the missing focus/landmark/navigation audits (#167), the shared-component detail pass (#166) and the unlinked-mention pass (#169). #102 CSP remains deliberately not planned (D-192); #101/#155/#165 closed.
 - Verification: docs path and issues checked on GitHub; no build required (docs/issues only). Only transcripts were supplied — no frames/images.
 - Remaining / blocker: none for the triage. #166/#167 await the owner-approved contact sheet where visible; #169 depends on #115/#135.
-- Next action: `sunrise #170` → #166 first, then #167 (depends on #166); #168 independent.
+- Next action: `sunrise #170` → #168 first (independent), then #166, then #167 (depends on #166).
 - Approval: none needed for this triage.
 - GitHub sync: issue and docs writes succeeded; no source issue comment.
