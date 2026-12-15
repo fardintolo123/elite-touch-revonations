@@ -4,10 +4,14 @@
 
 Reviewed `https://creativevisibility.com/directory/join`. The site advertises a free, Australia-wide tradie listing. The form accepts business name, owner name, trade, city/region, suburb, phone, email, website, ABN and optional description. It says listings are hand-reviewed before publication.
 
-## Blocker
+## Submission
 
-The form includes an owner declaration that the submitter owns or works for the business and is happy for the details to be shown. No data was entered and no declaration was checked.
+After owner confirmation, submitted the approved Fardin name, Builders trade, Sydney/Granville location, phone, campaign email, website, ABN and four-service description, and checked the owner declaration.
 
-## Next safe action
+## Evidence
 
-At action time, confirm transmission of the approved business details and ABN to Creative Visibility, then submit and wait for manual review. Do not count the listing live until a public page and website link are verified.
+The site displayed `Thanks, you're in the queue.` and stated that the listing will be checked by hand before it goes live. A badge URL was exposed, but no public business profile URL exists yet.
+
+## Follow-up
+
+Wait for manual review and verify the public profile and website link before counting this as a live citation.
