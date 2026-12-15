@@ -6,8 +6,8 @@ Rechecked HireUs. The current site advertises free forever provider listings, a 
 
 ## Blocker
 
-A provider account is required. The site already shows a separate `4 Elements Painting` provider, so its account must not be reused for Elite Touch. No account or listing was created.
+The live registration tab requires a username, email, phone and password. The site already shows a separate `4 Elements Painting` provider, so its account must not be reused for Elite Touch. No account or listing was created.
 
 ## Next safe action
 
-Create or authorize a distinct Elite Touch provider account, then submit only the approved business data. Verify the public profile and website link after moderation.
+Owner must provide or authorize a distinct Elite Touch username/password workflow. Do not invent a password or submit through the existing 4 Elements Painting account. Verify the public profile and website link after moderation.
