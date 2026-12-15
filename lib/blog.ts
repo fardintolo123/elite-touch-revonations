@@ -842,9 +842,9 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: 'bathroom-colour-schemes-australia',
-    title: 'Bathroom colour schemes that actually work in Australian homes',
+    title: 'Bathroom colour schemes and ideas for Australian homes',
     metaTitle: 'Bathroom Colour Schemes Australia',
-    description: 'Use Australian light, tile size and daily routines to choose bathroom colours.',
+    description: 'Popular bathroom colour schemes in Australia: warm neutrals, sage green and white, and charcoal pairings. How light, tile size and room size change what works.',
     published: '2026-10-02',
     readTime: '4 min read',
     category: 'Design and finishes',
