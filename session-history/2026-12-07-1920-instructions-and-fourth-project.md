@@ -248,3 +248,21 @@ meaningful result.
 
 **Blocked on:** a GSC session on `sc-domain:elitetouchrenovations.au`. Working URL pattern and the two
 baselines are in #115's latest comment. Do not re-open this without the pull.
+## 14. 2026-12-15 — #115's four pages all resolved
+
+Owner re-shared the GSC tab on the ETL property. Pulled the last two and finished.
+
+**`bathroom-colour-schemes-australia`** (7 clk / 883 impr / 0.8% / 11.4): all top nine queries returned
+zero clicks, 268 impressions on "bathroom colour schemes" alone; old description named no colour.
+H1 now includes "ideas"; description names only the colours the post covers (warm neutrals, sage green,
+charcoal). `b830cd2`, live.
+
+**`randwick`** (17 / 300 / 5.7% / 18.1): **deliberately unchanged** — 16 of 17 clicks from "bathroom
+renovations randwick" (20% CTR). Other queries are tiling-only, regrouting and full-home work, outside
+the four permitted services. Do not "fix" it.
+
+#115 left **open**: acceptance includes 4- and 6-week measurement. Re-measure is named in #122 (January
+cycle) with all baselines. Edits live 13–15 Dec; nothing is measurable before 2027-01-08.
+
+**The band method is now complete and documented** — pull queries per page, edit to match, verify live,
+re-measure in January. Three pages done; the control (artarmon) and randwick untouched by design.
