@@ -512,6 +512,14 @@ remains unpushed; the earlier performance gate is still open.
     them after the written-scope section and before service-specific build durations. They stay
     server-rendered. Use this field when a service needs a distinct H2 section, and keep the section
     order and band rhythm intentional.
+27. **The PSI performance findings that remain after D-209 are accepted on purpose.** GTM stays
+    `afterInteractive` because its native tel:/mailto: click triggers are the live phone/email
+    key-event path; deferring it would lose early calls. That, plus the React/Next runtime, is the
+    unused-JavaScript and legacy-JavaScript cost (D-93/D-191/D-112). Do not enable
+    `experimental.inlineCss`: it was tried 2026-12-16 and reverted (it duplicates CSS in the RSC
+    payload and grew the home document 29.8 → 51.1 KB compressed). On dark surfaces, footer headings
+    use `--et-on-ink-muted` and the floating-header wordmark uses `magenta-300`; `ink-300` and
+    `magenta-400` do not clear AA on the header glass over a light page.
 
 ### How it is verified
 
