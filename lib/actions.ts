@@ -10,6 +10,7 @@ import {
   type EnquiryState,
 } from './enquiry'
 import { checkEnquiryRateLimit, clientIpFromHeaders } from './rateLimit'
+import { extractValidEnquiryPhotos } from './enquiryPhoto'
 
 /**
  * Enquiry submission.
@@ -45,8 +46,14 @@ import { checkEnquiryRateLimit, clientIpFromHeaders } from './rateLimit'
  * them client-side with Canvas — no new dependency — before upload). Neither
  * step below is allowed to touch the critical path in step 1:
  *
- *   - Each photo is uploaded to the private Supabase Storage bucket
- *     `enquiry-photos`, best-effort, one try/catch per file.
+ *   - Before anything is stored or attached, `lib/enquiryPhoto.ts` verifies
+ *     the BYTES are a real JPEG, PNG or WebP: signature check + `sharp`
+ *     metadata and full decode (issue #168). The browser's declared type, file
+ *     name and extension are never trusted.
+ *   - Each verified photo is uploaded to the private Supabase Storage bucket
+ *     `enquiry-photos`, best-effort, one try/catch per file. Its stored
+ *     content type and file extension come from the detected format, not the
+ *     client.
  *   - Each successfully-read photo buffer is attached to the OFFICE email only
  *     (never the customer confirmation). If reading or uploading a photo fails,
  *     that photo is skipped and the office email still sends — a photo problem
@@ -115,24 +122,6 @@ const MAX_PHOTO_BYTES = 2 * 1024 * 1024 // 2MB — server ceiling; client target
 
 function asTrimmedString(value: FormDataEntryValue | null): string {
   return typeof value === 'string' ? value.trim() : ''
-}
-
-/**
- * Pulls valid image Files out of `formData.getAll('photos')`. Never trusts the
- * client — `EnquiryForm.tsx` compresses and caps client-side, but this re-checks
- * type, size and count regardless. Invalid entries are dropped, not rejected:
- * photos are an enhancement, so a bad file should not block a real enquiry
- * (the customer sees no photo-specific error for this — same "never let the
- * optional thing cost the lead" reasoning as D-85).
- */
-function extractValidPhotos(formData: FormData): File[] {
-  const files = formData
-    .getAll('photos')
-    .filter((entry): entry is File => entry instanceof File && entry.size > 0)
-    .filter((file) => file.type.startsWith('image/'))
-    .filter((file) => file.size <= MAX_PHOTO_BYTES)
-
-  return files.slice(0, MAX_PHOTOS)
 }
 
 function escapeHtml(value: string): string {
@@ -233,20 +222,23 @@ export async function submitEnquiry(
 
   const resend = new Resend(apiKey)
 
-  // Photos (D-150) — never on the critical path. Each file gets its own
-  // upload attempt and its own attachment-read attempt; a failure in either
-  // just drops that one photo, it never fails the enquiry. Uploading and
-  // building the attachment share the same buffer read, so each photo costs
-  // one `arrayBuffer()` call, not two.
-  const photos = extractValidPhotos(formData)
+  // Photos (D-150, #168) — never on the critical path. Bytes are validated by
+  // `extractValidEnquiryPhotos` BEFORE anything is stored or attached; invalid
+  // files are dropped and the enquiry continues without them. Each file's
+  // buffer is read once and reused for the attachment and the storage upload.
+  // Each upload attempt catches its own failure, so a photo problem never
+  // fails the enquiry.
+  const photos = await extractValidEnquiryPhotos(formData, {
+    maxPhotos: MAX_PHOTOS,
+    maxBytes: MAX_PHOTO_BYTES,
+  })
   const photoAttachments: Array<{ filename: string; content: Buffer }> = []
 
   if (photos.length > 0) {
     const datePrefix = new Date().toISOString().slice(0, 10)
     for (const [index, photo] of photos.entries()) {
       try {
-        const buffer = Buffer.from(await photo.arrayBuffer())
-        const extension = photo.type.split('/')[1]?.replace('jpeg', 'jpg') || 'jpg'
+        const { buffer, extension, mime } = photo
         const filename = `photo-${index + 1}.${extension}`
         photoAttachments.push({ filename, content: buffer })
 
@@ -254,7 +246,7 @@ export async function submitEnquiry(
           const path = `${datePrefix}/${crypto.randomUUID()}.${extension}`
           const { error } = await supabase.storage
             .from(PHOTOS_BUCKET)
-            .upload(path, buffer, { contentType: photo.type })
+            .upload(path, buffer, { contentType: mime })
           if (error) {
             console.error('[enquiry] photo storage upload failed', error)
           }
