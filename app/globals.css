@@ -1276,6 +1276,11 @@ textarea:disabled {
   background: var(--et-surface);
   box-shadow: var(--et-shadow-float);
   transform: translateX(-50%);
+  /* #166 concentric corners: inner radius = outer (radius-lg) - panel padding - border. */
+  --et-nav-panel-link-radius: max(
+    0px,
+    calc(var(--et-radius-lg) - var(--et-space-3) - 1px)
+  );
 }
 .et-nav-menu-hover::after {
   position: absolute;
@@ -1324,7 +1329,7 @@ textarea:disabled {
 .et-nav-panel a {
   display: block;
   padding: var(--et-space-3) var(--et-space-3);
-  border-radius: var(--et-radius-sm);
+  border-radius: var(--et-nav-panel-link-radius);
   color: var(--et-text-secondary);
   font-size: var(--et-text-sm);
   line-height: 1.35;
@@ -1391,6 +1396,11 @@ textarea:disabled {
   color: var(--et-text-accent);
   font-weight: 600;
 }
+/* #166 icon weight: the index rows are weight 600, while other rows are 400.
+   At 18px the 1.6 viewBox stroke renders 1.2px; match the bold label at 1.5px. */
+.et-nav-panel .et-nav-panel-index svg {
+  stroke-width: 2;
+}
 .et-nav-panel-heading {
   grid-column: 1 / -1;
   margin: var(--et-space-4) var(--et-space-3) var(--et-space-1);
@@ -1405,6 +1415,11 @@ textarea:disabled {
   width: min(820px, calc(100vw - (var(--et-gutter) * 2)));
   padding: 0;
   overflow-x: hidden;
+  /* Its zones carry the 20px padding, so the inner corner is radius-lg - 20px - border. */
+  --et-nav-panel-link-radius: max(
+    0px,
+    calc(var(--et-radius-lg) - var(--et-space-5) - 1px)
+  );
 }
 .et-nav-panel-services-main,
 .et-nav-panel-areas {
@@ -1488,6 +1503,10 @@ textarea:disabled {
     left: calc(50% + var(--et-space-4));
     grid-template-columns: minmax(230px, 2fr) minmax(0, 3fr);
     width: min(640px, calc(100vw - (var(--et-gutter) * 2)));
+    --et-nav-panel-link-radius: max(
+      0px,
+      calc(var(--et-radius-lg) - var(--et-space-4) - 1px)
+    );
   }
   .et-nav-panel-services-main,
   .et-nav-panel-areas {
@@ -1702,6 +1721,8 @@ textarea:disabled {
   box-shadow: none;
   transform: none;
   grid-template-columns: 1fr;
+  /* The mobile panel is square in flow, not a radiused parent; keep the row's own radius. */
+  --et-nav-panel-link-radius: var(--et-radius-sm);
 }
 .et-nav-mobile .et-nav-panel-services-list {
   grid-template-columns: 1fr;
@@ -2413,7 +2434,8 @@ form [role='status'] {
    Project photography (DESIGN.md §8.4 media card, §9 imagery)
 
    Rules honoured here:
-     - all imagery is rounded; radius-md INSIDE a radius-lg card (nesting rule)
+     - media frames take the concentric inner radius: outer radius-md minus the card padding
+       (#166), so 0 at the 20px padding and 8px on the 12px-padded phone gallery tiles
      - aspect-ratio is always set, so images reserve their space and cannot
        cause layout shift as they load
      - hover scales the IMAGE inside an overflow:hidden frame; the frame itself
@@ -2421,7 +2443,8 @@ form [role='status'] {
    ========================================================================== */
 
 .et-media-card {
-  padding: var(--et-space-5);
+  --et-media-card-padding: var(--et-space-5);
+  padding: var(--et-media-card-padding);
 }
 
 .et-photo-frame {
@@ -2438,7 +2461,11 @@ form [role='status'] {
 .et-media-frame {
   display: block;
   overflow: hidden;
-  border-radius: var(--et-radius-md);
+  /* #166 concentric corners: radius-md outer card - card padding, clamped to 0. */
+  border-radius: max(
+    0px,
+    calc(var(--et-radius-md) - var(--et-media-card-padding, var(--et-space-5)))
+  );
   background: var(--et-ink-50);
   aspect-ratio: 3 / 2;
   margin-bottom: var(--et-space-5);
@@ -2486,7 +2513,8 @@ form [role='status'] {
 }
 @media (max-width: 767px) {
   .et-tiles .et-media-card {
-    padding: var(--et-space-3);
+    --et-media-card-padding: var(--et-space-3);
+    padding: var(--et-media-card-padding);
   }
   .et-tiles .et-media-frame {
     margin-bottom: var(--et-space-3);

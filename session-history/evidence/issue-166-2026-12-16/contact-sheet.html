@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Issue #166 — shared-component detail pass — before / after</title>
+<style>
+  body { font: 14px/1.5 Jost, system-ui, sans-serif; margin: 0; padding: 24px; background: #fafafa; color: #2a2a2a; }
+  h1 { font-size: 24px; margin: 0 0 4px; }
+  h2 { font-size: 18px; margin: 28px 0 8px; }
+  .meta { color: #69727d; font-size: 12px; }
+  .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; max-width: 1100px; }
+  .card { background: #fff; border: 1px solid #d9d9d9; border-radius: 12px; padding: 12px; }
+  .card h3 { margin: 0 0 8px; font-size: 14px; }
+  .card img { max-width: 100%; display: block; border-radius: 6px; }
+  .card p { margin: 8px 0 0; color: #545c66; font-size: 12px; }
+  .note { max-width: 900px; color: #545c66; }
+  .tag { display: inline-block; font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #dd0880; }
+</style>
+</head>
+<body>
+  <h1>Issue #166 — shared-component detail pass</h1>
+  <p class="meta">Before / after, 2026-12-16 · 390px and 1440px · local production build · dark bar is the sticky header in the viewport</p>
+  <p class="note">Changed on screen: the picture frame inside a media card now takes the concentric radius (card radius 20px − card padding), and the bold “All services / All guides” nav icons are slightly heavier to match their 600-weight labels. The nav link hover radius also follows the panel corner (not visible at rest). Everything else measured on the three rules was already met and is left alone.</p>
+
+  <h2>1. Media card corners — gallery tiles (card radius 20px)</h2>
+  <div class="grid">
+    <div class="card"><span class="tag">Before · 1440</span><h3>Padding 20px · frame radius 20px → gap 20px</h3><img src="before-gallery-tile-1440.png" alt="Before, gallery tile at 1440px"><p>Outer curve 20px, inner curve 20px.</p></div>
+    <div class="card"><span class="tag">After · 1440</span><h3>Padding 20px · frame radius 0px → concentric</h3><img src="after-gallery-tile-1440.png" alt="After, gallery tile at 1440px"><p>Inner = 20 − 20 = 0px.</p></div>
+    <div class="card"><span class="tag">Before · 390</span><h3>Padding 12px · frame radius 20px → gap 12px</h3><img src="before-gallery-tile-390.png" alt="Before, gallery tile at 390px"><p>Outer curve 20px, inner curve 20px.</p></div>
+    <div class="card"><span class="tag">After · 390</span><h3>Padding 12px · frame radius 8px → concentric</h3><img src="after-gallery-tile-390.png" alt="After, gallery tile at 390px"><p>Inner = 20 − 12 = 8px.</p></div>
+  </div>
+
+  <h2>2. Media card corners — WorkStrip cards (card radius 20px, padding 20px)</h2>
+  <div class="grid">
+    <div class="card"><span class="tag">Before · 1440</span><img src="before-workstrip-card-1440.png" alt="Before, WorkStrip card at 1440px"><p>Frame radius 20px.</p></div>
+    <div class="card"><span class="tag">After · 1440</span><img src="after-workstrip-card-1440.png" alt="After, WorkStrip card at 1440px"><p>Frame radius 0px.</p></div>
+    <div class="card"><span class="tag">Before · 390</span><img src="before-workstrip-card-390.png" alt="Before, WorkStrip card at 390px"><p>Frame radius 20px.</p></div>
+    <div class="card"><span class="tag">After · 390</span><img src="after-workstrip-card-390.png" alt="After, WorkStrip card at 390px"><p>Frame radius 0px.</p></div>
+  </div>
+
+  <h2>3. Nav panels — icon weight and row corners at 1440</h2>
+  <div class="grid">
+    <div class="card"><span class="tag">Before · Services</span><img src="before-nav-services-1440.jpg" alt="Before, Services dropdown"><p>“All services” 600-weight label; icon stroke 1.2px. Panel link radius 12px vs ideal 7px.</p></div>
+    <div class="card"><span class="tag">After · Services</span><img src="after-nav-services-1440.jpg" alt="After, Services dropdown"><p>Icon stroke 1.5px; panel link radius 7px. Other rows stay 1.2px beside their 400-weight labels.</p></div>
+    <div class="card"><span class="tag">Before · Blogs</span><img src="before-nav-blogs-1440.jpg" alt="Before, Blogs dropdown"><p>“All guides” 600-weight label; icon stroke 1.2px. Panel link radius 12px vs ideal 15px.</p></div>
+    <div class="card"><span class="tag">After · Blogs</span><img src="after-nav-blogs-1440.jpg" alt="After, Blogs dropdown"><p>Icon stroke 1.5px; panel link radius 15px.</p></div>
+  </div>
+
+  <h2>4. Mobile nav at 390 — corners and row radii unchanged; bold icon stroke still applies</h2>
+  <div class="grid">
+    <div class="card"><span class="tag">Before · 390</span><img src="before-mobile-nav-390.png" alt="Before, mobile nav at 390px"><p>Panel radius 0; row radius 12px kept; “All services” icon stroke 1.2px.</p></div>
+    <div class="card"><span class="tag">After · 390</span><img src="after-mobile-nav-390.png" alt="After, mobile nav at 390px"><p>Corners and row radii unchanged; “All services” icon stroke 1.5px (the same 600-weight match).</p></div>
+  </div>
+</body>
+</html>
