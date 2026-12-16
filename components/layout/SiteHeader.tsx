@@ -234,7 +234,7 @@ export function SiteHeader() {
               height={160}
             />
             <span className="et-logo-name" aria-hidden="true">
-              <span>Elite Touch</span>
+              <span>Elite Touch</span>{' '}
               <span>Renovations</span>
             </span>
           </Link>

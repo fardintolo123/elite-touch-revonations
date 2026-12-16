@@ -1783,7 +1783,10 @@ textarea:disabled {
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.12em;
-  color: var(--et-ink-300);
+  /* `ink-300` is a light-surface muted token (4.68:1 on canvas) and drops to
+     3.77:1 on the footer's ink-900 — below AA for 13px text. This is the dark
+     surface's secondary text tone (DESIGN.md §2.5), 9.86:1 on ink-900. */
+  color: var(--et-on-ink-muted);
   margin-bottom: var(--et-space-5);
 }
 .et-footer a {
@@ -2941,7 +2944,11 @@ form [role='status'] {
   color: var(--et-on-photo);
 }
 .et-header .et-logo-name > span:last-child {
-  color: var(--et-magenta-400);
+  /* The floating header is 86% ink over whatever is behind it. Over a light
+     page that composites to ~#343436, where magenta-400 is only 3.59:1 for
+     this 15px word (it reads as 5.3:1 only over the dark hero card). The next
+     step lighter, magenta-300, clears AA (5.38:1) even over white. */
+  color: var(--et-magenta-300);
 }
 .et-header .et-nav > a,
 .et-header .et-nav-menu-label,

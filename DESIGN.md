@@ -43,7 +43,7 @@ The single accent hue. `500` is the fill; `700` is the ink.
 | `magenta-50`  | `#FFF0F8` | Tinted panels, subtle accent backgrounds |
 | `magenta-100` | `#FFDCEF` | Badge backgrounds, selected chip fill |
 | `magenta-200` | `#FCB8DB` | Borders on tinted panels, disabled fill |
-| `magenta-300` | `#F587BF` | Decorative only |
+| `magenta-300` | `#F587BF` | Header wordmark accent on the ink glass; decorative elsewhere |
 | `magenta-400` | `#EC4BA0` | Dark-mode hover, decorative |
 | `magenta-500` | `#DD0880` | **Primary.** Button fills, active states |
 | `magenta-600` | `#C40772` | Primary hover |
@@ -477,6 +477,10 @@ A transparent header over the homepage photo hero was attempted and withdrawn: t
   `--et-header-gap` above 1024px), `radius-md`, ink at 0.86 with a 16px blur, and `z-header`. Its text
   measures against the bar (about 15:1), never the photo. This is the **only** glass surface — do not
   add `backdrop-filter` elsewhere.
+- Over a light page the 86% ink glass composites to about `#343436`; at that background
+  `magenta-400` is only 3.59:1 for the 15px logo word. The header wordmark therefore uses
+  `magenta-300` (5.38:1 on the glass, and 5.3:1 when the glass sits over a white page), not `magenta-400`.
+  `magenta-300` is not a text token on light surfaces.
 - On the full-bleed photo heroes (homepage, service backdrop, location) the first section is an inset
   ink card pulled up under the bar, so the bar sits inside its top edge. The photo must reach the
   card's bottom edge; a gap under it is a defect.

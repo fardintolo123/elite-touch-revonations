@@ -24,8 +24,14 @@ export function GoogleRating({ className, compact = false }: GoogleRatingProps) 
       href={profile.url}
       rel="noopener noreferrer"
       target="_blank"
-      aria-label={`${businessInfo.name} has a ${rating} out of 5 Google rating from ${reviewCount} ${reviewLabel}. Open reviews on Google.`}
     >
+      {/* The visible rating text is the accessible name. The old aria-label
+          paraphrased it (missing "on" and the "Reviews on Google" wording),
+          which failed the label-in-name check. Keep the brand context as
+          visually hidden text that sits alongside, not over, the visible copy. */}
+      <span className="et-visually-hidden">
+        {businessInfo.name} Google rating:{' '}
+      </span>
       <span className="et-google-rating-score">{rating}</span>
       <span className="et-google-rating-copy">
         <strong>out of 5 on Google</strong>
