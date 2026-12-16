@@ -80,6 +80,9 @@ batches. Plain `sunrise batch` picks the next unstarted batch.
 - **Per member:** claim it with a comment, implement it, run its own gates, commit and push under the
   project rules, and post its issue checkpoint. A member is finished for the batch when it is closed,
   or labelled "Ready for review" when the batch instructions ask for review before closure.
+- **Design/UI members are not held for owner sign-off:** owner instruction 2026-12-16 (ETR D-208)
+  pre-approves design updates, so a UI member closes once its rendered-page gate passes and the
+  before/after evidence is posted.
 - **Stop the batch** when a member fails its gates and the fix would go outside its files, when an
   Execution block's stop condition is hit, or when an owner decision is needed. Never start the next
   member on top of a broken `main`. Report the stop reason in the batch checkpoint.

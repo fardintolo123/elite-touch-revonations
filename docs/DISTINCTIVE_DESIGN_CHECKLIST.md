@@ -120,9 +120,12 @@ Required before a design change or audit issue is "done":
       production build measures the affected page classes against `design/visual-budgets.json` and
       writes `report.json` plus `contact-sheet.html`. Every remaining failure must already be in
       `design/visual-baseline.json` with the issue that owns it; a new failure is a stop.
-- [ ] **The owner has replied "approved"** to the contact sheet posted on the issue. A builder's own
-      score does not close a UI issue (owner, 2026-11-29 — D-199). The comment carries the first
-      screen at 390 and 1440, the changed sections full-page, and 768 as well for heroes and footers.
+- [ ] **The rendered evidence is complete** (D-199 gate; the owner-approval wait is superseded by
+      D-208, owner 2026-12-16). Keep the gate's `report.json` and contact sheet on the issue, carrying
+      the first screen at 390 and 1440, the changed sections full-page, and 768 as well for heroes and
+      footers. The implementing session closes the UI issue once the gate passes and the evidence is
+      posted; do not wait for an owner "approved" reply. A builder's own score or a source-only check
+      still does not close a UI issue.
 - [ ] **Before and after screenshots** at 390 and 1440, attached to the issue or PR.
 - [ ] **The pattern scan** (§3 signals) finds no counts above the committed baseline:
       `npm run check:design`. To deliberately raise the baseline, use
@@ -201,4 +204,3 @@ opinion or the code: start from the rendered page.
    every section you shortened.
 Finish with the Executive Summary and the session handoff file.
 ```
-

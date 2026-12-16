@@ -73,9 +73,11 @@ from `lane:owner` to `lane:deepseek` once the owner has posted what the agent st
 
 | Label | Use it when the next step needs | Examples |
 |---|---|---|
-| `lane:owner` | The owner's accounts, money, ID, phone, customers, photos or a decision | Claiming a listing, an identity check, a DNS change in the owner's account, approving a design |
+| `lane:owner` | The owner's accounts, money, ID, phone, customers, photos or a decision | Claiming a listing, an identity check, a DNS change in the owner's account, a real business fact |
 | `lane:deepseek` | Code or document edits from a complete spec with an `## Execution` block, and nothing live to judge | An approved edit list, a data change, a template line |
 | `lane:claude` | Live data gathering in a browser or a connector, judgement across sources or repos, or a review of another agent's diff | A Search Console or GA4 pull, an AI-answer check, a triage, reviewing a DeepSeek diff before it closes |
+
+Do not hold a design/UI issue in `lane:owner` or `Ready for review` merely for an owner "approved" reply: the owner instruction of 2026-12-16 pre-approves design updates.
 
 ### Waiting work: dates and owner answers
 
@@ -147,7 +149,7 @@ you followed it.
 | The property's average position was read as "our ranking". It mixed guides, national searches and desktop impressions, and fell from about 11 to 17 while the 4EP homepage held its place (2026-11-29) | Judge a ranking per money search: the owner URL, on mobile, in the home country. The property average is context only | Every position quoted in a report or issue names its URL, device and country |
 | One business showed three locations. The 4EP Business Profile, its directory listings, the ABN register and the site schema disagreed (4EP #640) | Name, address, phone and website are one record. Change them on the site, the Business Profile and the citation tracker in the same task. Claim no new listing (ChatGPT Business Hub, Bing, Apple, a directory) until that record is settled, and give every listing a tracker row | The site schema, the profile and the citation tracker show the same values |
 | A design system existed only in documents. 4EP's `design/tokens.css` was imported nowhere (3 `var(--4ep-` uses in `src/`), so one page carried 10 button and 12 heading styles; Manawatū had two token files until D-53 | A token or component rule counts only when the code reads it and a check fails on a violation | The check fails on a seeded violation |
-| Design issues closed on the builder's own score while the owner still saw weak heroes, footers and text walls (4EP #542–#545 and #612–#615; ETR #73 and #100) | A UI issue closes only on the owner's "approved" reply to a before/after contact sheet, after the rendered-page visual gate passes (`audit:visual` or `check:visual`, 4EP #652) | The approval comment is on the issue, with the gate output |
+| Design issues closed on the builder's own score while the owner still saw weak heroes, footers and text walls (4EP #542–#545 and #612–#615; ETR #73 and #100) | A UI issue closes once the rendered-page gate passes (`audit:visual` or `check:visual`, 4EP #652) and the before/after evidence is posted — no owner "approved" reply is required (owner instruction 2026-12-16; D-113's gate is retained) | Gate output and sheet/evidence are on the issue; the implementing session closes it |
 | WhatsApp-compressed photos (1,600px at most) were used full-bleed, so heroes looked soft (ETR's 1,125px hero shown 1,440px wide) | A hero or full-bleed photo needs a source at least twice its displayed width (2,400px or more for a 1,440px hero). Otherwise use a framed layout | The visual gate's upscale budget passes |
 
 Two more are written out in every repo already, so follow them where they live: one writer per issue,
@@ -183,7 +185,7 @@ or the issues guide), and live data gathered before hand-off (batch mode in `ses
 |---|---|
 | A copy or route change | `npm run check:readability`, then diff its route inventory against `.next/server/app/**.html` (`CLAUDE.md` → Testing Workflow) |
 | A visual or design change | `npm run check:design` and the distinctive design gate (`docs/DISTINCTIVE_DESIGN_CHECKLIST.md` §7) |
-| A new page, template, shared component or photo swap | `npm run check:visual` on the affected page classes, then the owner's "approved" reply to the posted contact sheet (§3 shared-core v3 row; D-199) |
+| A new page, template, shared component or photo swap | `npm run check:visual` on the affected page classes, post the before/after contact sheet and gate output on the issue, then close once it passes (D-199 gate retained by D-208; §3 shared-core row); no owner approval wait |
 | A local build | `npm run build --ignore-scripts`, unless the IndexNow `postbuild` hook is what you are testing |
 | An edit to `CLAUDE.md` or `AGENTS.md` | `npm run check:instructions` before and after. `CLAUDE.md` had about 3.4 KB of headroom on 2026-11-29 |
 | A meaningful pattern added, changed or removed | [project-knowledge.md](project-knowledge.md) → `winning-features.md` |

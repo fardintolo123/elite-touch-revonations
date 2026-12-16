@@ -45,7 +45,9 @@ at 390px and 1440px, have it critiqued by a reviewer that did not build it, and 
 deliberately designed for Elite Touch Renovations, not templated. Preserve authentic content,
 conversion paths, SEO, accessibility and speed. Full standard, section test and evidence gate:
 `docs/DISTINCTIVE_DESIGN_CHECKLIST.md` (DECISIONS.md D-158). `DESIGN.md` stays authoritative for
-the design system itself.
+the design system itself. The owner pre-approves design updates (D-208): once the rendered-page
+gate passes and the before/after evidence is posted, close the issue without waiting for an owner
+approval reply.
 
 ## Specialist Roles
 
