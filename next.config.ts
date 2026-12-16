@@ -138,12 +138,6 @@ const nextConfig: NextConfig = {
   // attachments (D-150). See note 4 above — Vercel's own 4.5MB Function body
   // cap is the real ceiling and cannot be changed here.
   experimental: {
-    // Inline the global CSS into the HTML so the two emitted stylesheets no
-    // longer block first render. The CSS is small (~20 KB transfer) and every
-    // page uses it; the trade-off is that returning visitors do not get a
-    // separately cached stylesheet. Verified against the mobile Lighthouse
-    // baseline in docs/PERFORMANCE_BUDGET.md.
-    inlineCss: true,
     serverActions: {
       bodySizeLimit: '4mb',
     },
