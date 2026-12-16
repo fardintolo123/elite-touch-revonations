@@ -1,0 +1,19 @@
+[FAIL] Skip link exists in the root layout and points at #main
+[PASS] Root layout renders the single <main id="main"> target
+[PASS] Exactly one component renders <main>, and it is read — app/layout.tsx
+[PASS] Skip link is visually hidden until focused, then shown on screen
+[PASS] Route live region exists with a same-route guard and announces the page title
+[PASS] FAQ accordion uses native <details>/<summary> semantics
+[PASS] Mobile navigation uses a native <details>/<summary> disclosure
+[PASS] Desktop hover menu exposes its state, closes on Escape and returns focus to its trigger
+[PASS] Mobile nav Escape closes the disclosure and returns focus to its summary
+[PASS] Package tabs expose tab semantics, controlled panels and arrow keys
+[PASS] No dialog/modal surface exists that would need focus-trap handling — none
+[PASS] No positive tabindex usage in app, components or lib
+[PASS] Global :focus-visible rule draws a visible outline
+[PASS] No CSS rule suppresses outlines globally
+[PASS] Custom radio/choice controls style their visible label on :focus-visible
+
+Rendered keyboard/name checks skipped — pass a base URL to run them on a production build.
+
+14/15 source checks passed; 0 rendered finding(s).

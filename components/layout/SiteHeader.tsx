@@ -4,6 +4,7 @@ import { businessInfo, services } from '@/lib/businessInfo'
 import { blogTopics } from '@/lib/blog'
 import { publishedRegions, publishedSuburbs } from '@/lib/locations'
 import { HoverNavMenu } from './HoverNavMenu'
+import { MobileNavMenu } from './MobileNavMenu'
 import { NavIcon, serviceIcon, topicIcon } from './NavIcon'
 
 /**
@@ -248,7 +249,7 @@ export function SiteHeader() {
                 every phone, which pushed the hero photo down. The native
                 <details> disclosure is unchanged, and every link stays in the
                 served HTML. */}
-            <details className="et-mobile-navigation">
+            <MobileNavMenu>
               <summary>
                 <span className="et-visually-hidden">Menu</span>
                 <svg
@@ -268,7 +269,7 @@ export function SiteHeader() {
               <nav className="et-nav-mobile" aria-label="Primary, mobile">
                 <MobileNavigationItems />
               </nav>
-            </details>
+            </MobileNavMenu>
 
             {/* DESIGN.md §8.9 specifies an `md` CTA in the header. It is also
                 the only way this clears the 44×44px minimum touch target

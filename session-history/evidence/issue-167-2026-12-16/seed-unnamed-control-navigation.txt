@@ -1,0 +1,37 @@
+[PASS] Header imports its links from the canonical business, blog and location data
+[PASS] Service, guide-topic and location links are generated from data, not retyped
+[PASS] Data-driven href shapes match the canonical routes
+[PASS] Desktop navigation keeps Home, Services, Packages, Blogs, Gallery, About and Contact
+[PASS] Mobile navigation uses native <details> disclosures for Services, Blogs and About
+[PASS] Header remains a server component; every nav link is in the served HTML
+[PASS] Mobile menu leaf closes on link click and Escape; children stay server-rendered
+[PASS] Icon-only mobile menu trigger carries a hidden accessible name and hides its icon from AT
+[PASS] Desktop hover menu keeps its state accessible, dismisses on click and escapes back to the trigger
+[PASS] Header call CTA stays a real tel: anchor, not a JS handler
+[PASS] Nav icons are decorative inline SVG with no icon-library dependency
+
+Rendered navigation sweep: 20 route/viewport pages at 390 + 1440.
+
+Rendered findings (20):
+  FAIL 1440 /: unnamed header control(s): BUTTON.
+  FAIL 1440 /services/: unnamed header control(s): BUTTON.
+  FAIL 1440 /services/bathroom-renovations/: unnamed header control(s): BUTTON.
+  FAIL 1440 /services/bathroom-renovations/inner-west/: unnamed header control(s): BUTTON.
+  FAIL 1440 /blog/: unnamed header control(s): BUTTON.
+  FAIL 1440 /blog/bathroom-renovation-cost-sydney/: unnamed header control(s): BUTTON.
+  FAIL 1440 /gallery/: unnamed header control(s): BUTTON.
+  FAIL 1440 /packages/: unnamed header control(s): BUTTON.
+  FAIL 1440 /contact-us/: unnamed header control(s): BUTTON.
+  FAIL 1440 /about-us/: unnamed header control(s): BUTTON.
+  FAIL 390 /: unnamed header control(s): BUTTON.
+  FAIL 390 /services/: unnamed header control(s): BUTTON.
+  FAIL 390 /services/bathroom-renovations/: unnamed header control(s): BUTTON.
+  FAIL 390 /services/bathroom-renovations/inner-west/: unnamed header control(s): BUTTON.
+  FAIL 390 /blog/: unnamed header control(s): BUTTON.
+  FAIL 390 /blog/bathroom-renovation-cost-sydney/: unnamed header control(s): BUTTON.
+  FAIL 390 /gallery/: unnamed header control(s): BUTTON.
+  FAIL 390 /packages/: unnamed header control(s): BUTTON.
+  FAIL 390 /contact-us/: unnamed header control(s): BUTTON.
+  FAIL 390 /about-us/: unnamed header control(s): BUTTON.
+
+11/11 source checks passed; 20 rendered finding(s).

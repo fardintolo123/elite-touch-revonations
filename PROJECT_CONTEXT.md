@@ -269,6 +269,9 @@ Built 2026-08-17. Decisions and their reasoning are D-40 … D-48 in
 | `scripts/verify-redirects.mjs` | `npm run verify:redirects` |
 | `app/llms.txt/route.ts` | Served at `/llms.txt` (D-90). Generated from `services`, `projects` and `publishedRegions()` — same data `sitemap.ts` reads — so it can never state a fact the rest of the site doesn't |
 | `scripts/check-readability.mjs` | `npm run check:readability` — Flesch Reading Ease for `p`, `li` and `dd` prose within each page's `<main>`, read straight from `.next/server/app/**.html`. Reviews count; headings and UI labels do not. It checks the hardcoded route list against the built HTML files so newly published pages cannot go unscored. A whole-DOM score from a third-party tool can differ because it also counts navigation text (D-96) |
+| `scripts/focus_accessibility_audit.mjs` | `npm run audit:focus -- http://localhost:<port>` — source checks (skip link, `main#main`, route live region, accordions/tabs, no positive `tabindex`) + Playwright keyboard/name sweep of the route list at 390 and 1440 (#167) |
+| `scripts/landmark_regions_audit.mjs` | `npm run audit:landmarks -- http://localhost:<port>` — source + rendered landmark/banner/contentinfo/nav/h1 checks for the route list at 390 and 1440 (#167) |
+| `scripts/navigation_smoke_audit.mjs` | `npm run audit:navigation -- http://localhost:<port>` — header nav source checks + rendered menu Escape/close, header accessible names and link-target status for the route list at 390 and 1440 (#167) |
 
 ### Homepage room-to-enquiry entry (D-155)
 
@@ -382,8 +385,11 @@ remains unpushed; the earlier performance gate is still open.
    `dynamicParams = false` makes unknown slugs 404 rather than render, but adding a fifth record
    ships a fifth service page — and D-01 says there are four.
 5. **Client boundaries stay as narrow leaves.** `EnquiryForm.tsx` owns form state;
-   `HoverNavMenu.tsx` owns desktop dismissal state. Their parents and link/copy collections remain
-   server-rendered. Do not lift either directive into the page, header or shared data panels.
+   `HoverNavMenu.tsx` owns desktop dismissal state (including Escape/focus return),
+   `MobileNavMenu.tsx` owns the mobile disclosure's Escape/click-close behaviour, and
+   `ScrollToTop.tsx` owns route scroll reset plus the route-title live region. Their parents and
+   link/copy collections remain server-rendered. Do not lift those directives into the page,
+   header or shared data panels.
 6. **The enquiry form sends via Resend** (D-78). Set `RESEND_API_KEY` and `ETR_ENQUIRY_FROM` in
    Vercel, then send a live test before telling anyone it works. Unset, it fails loudly (D-47).
    ⚠️ **Never export a non-function from `lib/actions.ts`** — that exact mistake produced a

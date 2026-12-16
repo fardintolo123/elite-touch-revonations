@@ -1,7 +1,7 @@
 'use client'
 
 import { usePathname } from 'next/navigation'
-import { useEffect } from 'react'
+import { useEffect, useRef, useState } from 'react'
 
 /**
  * App Router navigation should start a normal page at its top. Next's native
@@ -10,9 +10,26 @@ import { useEffect } from 'react'
  */
 export function ScrollToTop() {
   const pathname = usePathname()
+  const previousPathRef = useRef<string | null>(null)
+  const [routeAnnouncement, setRouteAnnouncement] = useState('')
 
   useEffect(() => {
-    if (window.location.hash) return
+    const previousPath = previousPathRef.current
+    previousPathRef.current = pathname
+
+    /* Route live region (#167): announce the new page title after a
+       client-side navigation, but never on first load or when only the hash
+       changes. */
+    let announcementFrame = 0
+    if (previousPath !== null && previousPath !== pathname) {
+      announcementFrame = window.requestAnimationFrame(() =>
+        setRouteAnnouncement(document.title)
+      )
+    }
+
+    if (window.location.hash) {
+      return () => window.cancelAnimationFrame(announcementFrame)
+    }
 
     // The site keeps smooth scrolling for intentional in-page anchors. Next's
     // route scroll should be immediate, otherwise the new page visibly sweeps
@@ -32,10 +49,21 @@ export function ScrollToTop() {
 
     return () => {
       window.clearTimeout(restoreTimer)
+      window.cancelAnimationFrame(announcementFrame)
       root.style.scrollBehavior = previousRootBehavior
       body.style.scrollBehavior = previousBodyBehavior
     }
   }, [pathname])
 
-  return null
+  return (
+    <div
+      className="et-visually-hidden"
+      role="status"
+      aria-live="polite"
+      aria-atomic="true"
+      data-route-announcer
+    >
+      {routeAnnouncement}
+    </div>
+  )
 }

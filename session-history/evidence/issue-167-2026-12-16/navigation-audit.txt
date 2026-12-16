@@ -1,0 +1,20 @@
+
+> elite-touch-renovations@0.1.0 audit:navigation
+> node scripts/navigation_smoke_audit.mjs http://127.0.0.1:3411
+
+[PASS] Header imports its links from the canonical business, blog and location data
+[PASS] Service, guide-topic and location links are generated from data, not retyped
+[PASS] Data-driven href shapes match the canonical routes
+[PASS] Desktop navigation keeps Home, Services, Packages, Blogs, Gallery, About and Contact
+[PASS] Mobile navigation uses native <details> disclosures for Services, Blogs and About
+[PASS] Header remains a server component; every nav link is in the served HTML
+[PASS] Mobile menu leaf closes on link click and Escape; children stay server-rendered
+[PASS] Icon-only mobile menu trigger carries a hidden accessible name and hides its icon from AT
+[PASS] Desktop hover menu keeps its state accessible, dismisses on click and escapes back to the trigger
+[PASS] Header call CTA stays a real tel: anchor, not a JS handler
+[PASS] Nav icons are decorative inline SVG with no icon-library dependency
+
+Rendered navigation sweep: 20 route/viewport pages at 390 + 1440.
+Rendered findings: none.
+
+11/11 source checks passed; 0 rendered finding(s).

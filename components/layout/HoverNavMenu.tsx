@@ -1,7 +1,14 @@
 'use client'
 
 import Link from 'next/link'
-import { useEffect, useState, type FocusEvent, type ReactNode } from 'react'
+import {
+  useEffect,
+  useRef,
+  useState,
+  type FocusEvent,
+  type KeyboardEvent,
+  type ReactNode,
+} from 'react'
 
 type HoverNavMenuProps = {
   href: string
@@ -22,16 +29,30 @@ export function HoverNavMenu({ href, label, children }: HoverNavMenuProps) {
   const [hovered, setHovered] = useState(false)
   const [focused, setFocused] = useState(false)
   const [dismissed, setDismissed] = useState(false)
+  const [escaped, setEscaped] = useState(false)
+  const triggerRef = useRef<HTMLAnchorElement>(null)
 
   useEffect(() => {
     setEnhanced(true)
   }, [])
 
-  const open = !dismissed && (hovered || focused)
+  const open = !escaped && !dismissed && (hovered || focused)
 
   function handleBlur(event: FocusEvent<HTMLDivElement>) {
     if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
       setFocused(false)
+      setEscaped(false)
+    }
+  }
+
+  function handleKeyDown(event: KeyboardEvent<HTMLDivElement>) {
+    if (event.key === 'Escape' && open) {
+      event.preventDefault()
+      event.stopPropagation()
+      setEscaped(true)
+      setHovered(false)
+      setFocused(false)
+      triggerRef.current?.focus()
     }
   }
 
@@ -43,17 +64,21 @@ export function HoverNavMenu({ href, label, children }: HoverNavMenuProps) {
       onMouseEnter={() => {
         setHovered(true)
         setDismissed(false)
+        setEscaped(false)
       }}
       onMouseLeave={() => {
         setHovered(false)
         setFocused(false)
         setDismissed(false)
+        setEscaped(false)
       }}
       onFocus={() => setFocused(true)}
       onBlur={handleBlur}
       onClickCapture={() => setDismissed(true)}
+      onKeyDown={handleKeyDown}
     >
       <Link
+        ref={triggerRef}
         href={href}
         className="et-nav-menu-label"
         aria-haspopup="true"

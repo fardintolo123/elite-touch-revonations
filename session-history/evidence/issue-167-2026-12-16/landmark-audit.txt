@@ -1,0 +1,17 @@
+
+> elite-touch-renovations@0.1.0 audit:landmarks
+> node scripts/landmark_regions_audit.mjs http://127.0.0.1:3411
+
+[PASS] Exactly one <main id="main"> landmark exists and the layout renders it — app/layout.tsx
+[PASS] Skip link → SiteHeader → main → SiteFooter order is present in the root layout
+[PASS] Header renders a banner with two distinctly labelled navigation landmarks
+[PASS] Footer renders the contentinfo landmark
+[PASS] Every <nav> in app/components has an accessible name
+[PASS] Home labelled sections point at real heading ids
+[PASS] Packages comparison region is labelled by its heading
+[PASS] Blog and location sub-navigation landmarks have labels
+
+Rendered landmark sweep: 20 route/viewport pages at 390 + 1440.
+Rendered findings: none.
+
+8/8 source checks passed; 0 rendered finding(s).
