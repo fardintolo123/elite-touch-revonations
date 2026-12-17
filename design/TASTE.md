@@ -17,8 +17,8 @@ photography, verifiable credentials and a warm, accountable voice — not throug
 
 One loud colour (magenta `#DD0880`), used sparingly — the primary action and nothing else.
 Jost headings at medium weight. Flat tone elevation (white cards on off-white canvas, no shadows
-in the content layer). Full-bleed image bands under a scrim alternate with light sections to create
-rhythm. Generous vertical space; density lives inside cards, never between sections.
+in the content layer). Full-bleed image bands under a scrim and at most one dark ink band create
+rhythm against the one canvas background (owner, 2026-12-16; D-210). Generous vertical space; density lives inside cards, never between sections.
 
 ## Voice
 
@@ -50,18 +50,18 @@ per section — never stack h2 + h3 as title/subtitle (use h2 + lead).
 
 ### 2. Rhythm
 
-The page alternates light sections, full-bleed image bands and dark ink sections — this
-alternation is the layout. Pill geometry on CTAs and inputs (radius 999px). Eyebrow chips above
+Light sections share one canvas background; full-bleed image bands and one dark ink band carry the
+rhythm (owner, 2026-12-16; D-210). Pill geometry on CTAs and inputs (radius 999px). Eyebrow chips above
 section headings, but only when they carry a fact (suburb, step number, price, date) per D-159.
 4px grid spacing throughout. Section padding follows the spacing scale (80px mobile → 120px
 desktop).
 
 | Score | Meaning |
 |---|---|
-| 1–3 | No band alternation, broken spacing, non-pill CTAs |
-| 4–5 | Band rhythm exists but adjacent same-background sections, or spacing off-grid |
+| 1–3 | Multiple light band colours, broken spacing, non-pill CTAs |
+| 4–5 | One background works but spacing or photo/dark contrast rhythm is off-grid |
 | 6–7 | Correct rhythm with minor spacing inconsistencies |
-| 8–10 | Perfect alternation, every spacing value on the 4px grid, pill geometry everywhere |
+| 8–10 | One consistent background, strong photo/dark contrast, every spacing value on the 4px grid, pill geometry everywhere |
 
 ### 3. Density
 
@@ -147,7 +147,7 @@ actions use the secondary or ghost button variant.
 3. **Verifiable facts.** Licence 475204C. 10-year workmanship warranty. Family-run since 2022.
    Package from-prices with size basis. Verbatim reviews from `Customer Reviews.md` only.
 4. **The design system's identity.** Magenta as the one loud colour. Jost headings at medium
-   weight. Flat tone elevation. Light / image band / ink band rhythm.
+   weight. Flat tone elevation. One canvas with image-band / ink-band contrast (D-210).
 5. **Warm, accountable voice.** A considered high-value purchase, not urgency.
 
 ---

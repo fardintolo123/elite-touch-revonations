@@ -1,7 +1,5 @@
 import type { Metadata } from 'next'
-import Link from 'next/link'
-import { EnquiryForm } from '@/components/EnquiryForm'
-import { ProjectPhotoBand } from '@/components/ProjectPhotoBand'
+import { ContactSection } from '@/components/ContactSection'
 import { businessInfo } from '@/lib/businessInfo'
 import { buildMetadata } from '@/lib/metadata'
 import { SchemaGraph } from '@/components/SchemaGraph'
@@ -14,14 +12,9 @@ import { GoogleRating } from '@/components/GoogleRating'
  * WordPress site's booking page, so this one has to do the same job: get a
  * measure booked.
  *
- * The page is a SERVER component. Only the form itself is a client leaf —
- * every word of copy below is in the server HTML, so none of it depends on
- * hydration to be crawlable.
- *
- * Phone is presented first, and deliberately. The reviews repeatedly praise
- * how responsive Omar and Adam are by phone and SMS — it is the channel that
- * demonstrably works. The form sends via Resend (D-78) once its keys are set in
- * Vercel; until then it fails loudly rather than dropping leads (D-47).
+ * The page is a SERVER component. Only the form itself is a client leaf, and
+ * the form section is the shared ContactSection used at the end of every page
+ * (owner instruction, 2026-12-16: one form section everywhere).
  */
 
 export const metadata: Metadata = buildMetadata({
@@ -63,7 +56,7 @@ export default function ContactPage() {
           </div>
           <GoogleRating compact />
           <p className="et-body">
-            <a href="#send-details" className="et-link">
+            <a href="#enquire" className="et-link">
               Or send us your details
             </a>
           </p>
@@ -75,8 +68,6 @@ export default function ContactPage() {
           <div className="et-grid et-grid-2">
             {/* ---- Contact routes that work today ---- */}
             <div className="et-stack">
-      <ProjectPhotoBand band="surface" caption="Recent work" />
-
               <h2 className="et-h2 et-measure-tight">Call or text us.</h2>
               <p className="et-body et-measure">
                 Our customers often mention quick replies by phone and SMS. If
@@ -120,81 +111,41 @@ export default function ContactPage() {
                   ))}
                 </ul>
               </div>
-
             </div>
 
-            {/* ---- Enquiry form ---- */}
-            <div className="et-card" style={{ alignSelf: 'start' }}>
-              <h2 className="et-h3">Send us your details</h2>
-              <p
-                className="et-body"
+            <div className="et-stack">
+              <h2 className="et-h3">What happens after you get in touch</h2>
+              <ol
+                className="et-stack-tight"
                 style={{
-                  marginTop: 'var(--et-space-3)',
-                  marginBottom: 'var(--et-space-8)',
-                  color: 'var(--et-text-secondary)',
+                  marginTop: 'var(--et-space-2)',
+                  listStyle: 'decimal',
+                  paddingInlineStart: 'var(--et-space-8)',
                 }}
               >
-                We will call to learn about the room and arrange the measure.
-              </p>
-              <span
-                id="send-details"
-                tabIndex={-1}
-                style={{ display: 'block', scrollMarginTop: '16rem' }}
-              />
-              <EnquiryForm />
-
-              {/* Privacy notice — issue #37 / content audit C-1. Server-rendered
-                  copy, kept out of the 'use client' form leaf. */}
-              <p
-                className="et-body"
-                style={{
-                  marginTop: 'var(--et-space-5)',
-                  color: 'var(--et-text-secondary)',
-                }}
-              >
-                We use your details only to arrange your measure and reply to
-                your enquiry. See our{' '}
-                <Link className="et-link" href="/privacy/">
-                  privacy policy
-                </Link>
-                .
-              </p>
+                <li className="et-body-sm">
+                  We ask what is not working, then arrange a free measure
+                  anywhere in Sydney.
+                </li>
+                <li className="et-body-sm">
+                  We talk through the scope, the fittings and the sequence on
+                  site.
+                </li>
+                <li className="et-body-sm">
+                  You get the agreed inclusions, exclusions and price in a
+                  fixed-scope written quote.
+                </li>
+                <li className="et-body-sm">
+                  If you go ahead, we book the demolition date and keep you
+                  updated as the job runs.
+                </li>
+              </ol>
             </div>
-          </div>
-
-          <div
-            className="et-stack"
-            style={{ marginTop: 'var(--et-space-16)' }}
-          >
-            <h2 className="et-h3">What happens after you get in touch</h2>
-            <ol
-              className="et-grid et-grid-4"
-              style={{
-                marginTop: 'var(--et-space-2)',
-                listStyle: 'decimal',
-                paddingInlineStart: 'var(--et-space-8)',
-              }}
-            >
-              <li className="et-body-sm">
-                We ask what is not working, then arrange a free measure
-                anywhere in Sydney.
-              </li>
-              <li className="et-body-sm">
-                We talk through the scope, the fittings and the sequence on
-                site.
-              </li>
-              <li className="et-body-sm">
-                You get the agreed inclusions, exclusions and price in a
-                fixed-scope written quote.
-              </li>
-              <li className="et-body-sm">
-                If you go ahead, we book the demolition date and keep you
-                updated as the job runs.
-              </li>
-            </ol>
           </div>
         </div>
       </section>
+
+      <ContactSection />
     </>
   )
 }

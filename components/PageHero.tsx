@@ -50,6 +50,8 @@ export function PageHero({
   facts,
   image,
   backdrop = false,
+  full = false,
+  children,
 }: {
   title: string
   leads: string[]
@@ -59,6 +61,10 @@ export function PageHero({
   facts?: PageHeroFact[]
   image?: PageHeroImage
   backdrop?: boolean
+  /** Fill the first screen below the header (blog index and blog articles). */
+  full?: boolean
+  /** Optional content below the facts, e.g. the blog topic index. */
+  children?: ReactNode
 }) {
   const copy = (
     <div className="et-stack et-hero-copy">
@@ -98,12 +104,14 @@ export function PageHero({
           ))}
         </ul>
       )}
+
+      {children}
     </div>
   )
 
   if (!image) {
     return (
-      <section className="et-hero">
+      <section className={full ? 'et-hero et-hero--full' : 'et-hero'}>
         <div className="et-container">{copy}</div>
       </section>
     )
@@ -134,7 +142,7 @@ export function PageHero({
   }
 
   return (
-    <section className="et-hero">
+    <section className={full ? 'et-hero et-hero--full' : 'et-hero'}>
       <div className="et-container">
         <div className="et-hero-grid">
           {copy}

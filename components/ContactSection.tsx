@@ -25,15 +25,12 @@ import { projects } from '@/lib/projects'
  * the heading and the copy are all in the served HTML for crawlers.
  */
 
-export function ContactSection({
-  title = 'Book a free on-site measure',
-  intro = 'Tell us what is not working in the room. We will measure it anywhere in Sydney at no cost, talk through the work, then send a written quote.',
-  showReviewProof = false,
-}: {
-  title?: string
-  intro?: string
-  showReviewProof?: boolean
-}) {
+export function ContactSection() {
+  // Owner instruction (2026-12-16): one form section on every page. The copy, proof and layout
+  // live here once; call sites never pass page-specific variants.
+  const title = 'Book a free on-site measure'
+  const intro =
+    'Tell us what is not working in the room. We will measure it anywhere in Sydney at no cost, talk through the work, then send a written quote.'
   /* One documented project, named with its real suburb in the caption (#140). */
   const contactProject = projects[0]
 
@@ -119,11 +116,9 @@ export function ContactSection({
               measure. After the visit, we will put the inclusions, exclusions
               and price in writing.
             </p>
-            {showReviewProof && (
-              <div style={{ marginBottom: 'var(--et-space-6)' }}>
-                <GoogleRating />
-              </div>
-            )}
+            <div style={{ marginBottom: 'var(--et-space-6)' }}>
+              <GoogleRating compact />
+            </div>
             <EnquiryForm />
 
             {/* Privacy notice — issue #37 / content audit C-1. Lives here in the

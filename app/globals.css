@@ -355,7 +355,7 @@ svg {
 
 /* Measure: 60–75ch prose, 20–28ch display headings (DESIGN.md §3.2) */
 .et-measure {
-  max-width: 68ch;
+  max-width: 60ch;
 }
 .et-measure-tight {
   max-width: 26ch;
@@ -469,7 +469,9 @@ svg {
    three-surface set; `check:visual` fails on one (`offSetSurfaces`, budget 0). Pink stays for actions
    and small accents. */
 .et-band-surface {
-  background: var(--et-surface);
+  /* Owner instruction (2026-12-16): one light page background. White stays for cards and form
+     fields (--et-surface), not for whole section bands. */
+  background: var(--et-canvas);
 }
 .et-band-ink {
   background: var(--et-ink-900);
@@ -1821,7 +1823,7 @@ textarea:disabled {
    ========================================================================== */
 
 .et-hero {
-  background: var(--et-surface);
+  background: var(--et-canvas);
   /* #139: the H1 has to start high enough to be the first thing read (§7 of the checklist), so the
      hero's top padding is a block gap, not a section gap. */
   padding-block: var(--et-space-10) var(--et-space-20);
@@ -3343,8 +3345,21 @@ main > section.et-location-hero:first-of-type {
   border-top: 0;
 }
 .et-faq .et-faq-question {
-  min-height: 64px;
+  /* Equal-size question rows (owner, 2026-12-16): one fixed row height fits the longest
+     question without clipping, so every row is the same size whether it wraps or not. */
+  min-height: 96px;
+  padding-block: var(--et-space-4);
+  font-size: 15px;
   font-weight: 600;
+  line-height: 1.4;
+}
+@media (min-width: 768px) {
+  .et-faq .et-faq-question {
+    min-height: 86px;
+    padding-block: var(--et-space-5);
+    font-size: var(--et-text-body);
+    line-height: 1.45;
+  }
 }
 .et-faq .et-faq-question::after {
   margin-top: 0;
@@ -3358,4 +3373,43 @@ main > section.et-location-hero:first-of-type {
 /* The closing card and the form card stand side by side at full height. */
 .et-contact-grid {
   align-items: stretch;
+}
+
+/* ---------- One-screen article heroes (owner, 2026-12-16) ----------
+   The blog index and every blog/article hero fill the screen below the header. Content sits in
+   the middle of the quiet canvas; a longer title or a facts row can still grow the section. */
+.et-hero--full {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  min-height: calc(100vh - var(--et-header-flow-height));
+  min-height: calc(100svh - var(--et-header-flow-height));
+  padding-block: var(--et-space-12) var(--et-space-16);
+}
+
+.et-hero--full > .et-container {
+  min-width: 0;
+  width: 100%;
+}
+
+@media (min-width: 1024px) {
+  .et-hero--full {
+    padding-block: var(--et-space-16) var(--et-space-20);
+  }
+}
+
+/* Article reading rhythm: 60ch keeps long-form paragraphs readable at 1440 while the existing
+   stack spacing handles the gaps. */
+.et-blog-prose .et-body {
+  max-width: 60ch;
+  font-size: 1.0625rem;
+  line-height: 1.65;
+}
+
+.et-blog-prose .et-h2 {
+  margin-bottom: var(--et-space-3);
+}
+
+.et-blog-section {
+  scroll-margin-top: calc(var(--et-header-flow-height) + var(--et-space-4));
 }

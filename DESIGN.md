@@ -26,7 +26,7 @@ Tokens are the foundation; the brand, voice, and layouts here are our own.
 1. **One loud color, used sparingly.** Magenta is the only saturated hue in the system. It marks the primary action and nothing else. A screen with three magenta things has no primary action.
 2. **Flat, but not flat-looking.** No drop shadows in the content layer. Depth comes from *tone* — pure white cards sitting on an off-white canvas — and from full-bleed image bands. Shadows are reserved for things that genuinely float above the page (dropdowns, modals, toasts).
 3. **Rounded to the point of softness.** Buttons and inputs are fully pill. Cards are generously rounded. Nothing in the UI has a sharp corner except full-bleed imagery.
-4. **Band rhythm.** The page alternates light sections, full-bleed image sections, and dark ink sections. This alternation *is* the layout — it replaces the need for borders and boxes between sections.
+4. **Band rhythm (owner update 2026-12-16, D-210).** Light sections share one canvas background; full-bleed image sections and at most one dark ink band carry the rhythm. The light surface is no longer used as a section band, so there is no light-band alternation to read as "different backgrounds".
 5. **Type does the hierarchy work.** Large, medium-weight Jost headings against small, relaxed body copy. Weight and size carry hierarchy; color and decoration don't.
 6. **Generous vertical space.** Sections breathe (96–160px of vertical padding). Density lives inside cards, never between sections.
 
@@ -131,21 +131,21 @@ In dark mode the ink sections invert too — a "dark band" becomes a *lighter* b
 - Reach for a shadow when a tone step or a border would do.
 - Put a tinted colour behind a whole section. See §2.7.
 
-### 2.7 The background set (D-202)
+### 2.7 The background set (D-202; owner update 2026-12-16, D-210)
 
-A page uses **three surfaces and no more**:
+The owner's 2026-12-16 instruction is **one light page background**. A page uses:
 
 | Surface | Value | Where |
 |---|---|---|
-| Light | `--et-surface` (#FFFFFF) | The default section background |
-| Soft | `--et-canvas` (#FAFAFA) | A step where the topic changes; about 2% darker than white |
+| Light page background | `--et-canvas` (#FAFAFA) | Every light section band (`et-band-surface` resolves here) |
+| Raised surface | `--et-surface` (#FFFFFF) | Cards, form fields and raised content — never a section band |
 | Dark | `--et-ink-900` (#141416) | At most one band per page outside the hero |
 
-Outside the set: the hero and any photo band, because a photograph is not a surface colour.
+Outside the set: the hero and any photo band, because a photograph is not a surface colour. The hero itself uses canvas; the photo sits inside it or on a dark band.
 
 **Not allowed:** a tinted band behind a whole section (the old pink accent band — the reason this rule exists), decorative gradients, fades between sections, and tinted boxes sitting on a different section colour. Pink stays for actions and small accents, never as a full-width background.
 
-**No sections-in-a-row rule.** Two neighbouring sections may share a surface. The old `sameBackgroundRun` budget punished that and pushed every section towards a new look; it is gone. The gate enforces the set instead: `offSetSurfaces` (0), `surfaceStyles` (3 or fewer) and `labelPills` (0), and `--self-test` proves each one catches a seeded violation.
+The old light `surface`/`canvas` alternation is retired: `.et-hero` and `.et-band-surface` both use canvas, while cards and form fields stay white. The gate still enforces the surface set (`offSetSurfaces`, `surfaceStyles`, `labelPills`).
 
 ---
 
@@ -263,7 +263,7 @@ The page is composed from these bands, alternated:
 | **Contact** | `canvas` | Rounded image left, form card (`surface`) right |
 | **Footer** | `ink-900` | 4 columns + newsletter, `space-24` vertical |
 
-Rule: never place two same-background bands adjacent. Use an accent band sparingly; if two light sections must follow each other, insert a divider or switch one to `surface`.
+Rule (owner update 2026-12-16, D-210): every light section shares the canvas; use full-bleed photographs or the single ink band for contrast, never a second light band colour. The accent band recipe is historical and does not override the one-background rule.
 
 ---
 

@@ -12,6 +12,9 @@ import { projectBySlug } from '@/lib/projects'
 import { FaqList } from '@/components/FaqList'
 import styles from '../blog.module.css'
 
+const sectionAnchor = (heading: string) =>
+  `section-${heading.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '')}`
+
 export function generateStaticParams() {
   return blogPosts.map((post) => ({ slug: post.slug }))
 }
@@ -64,7 +67,26 @@ export default async function BlogPostPage({
               ? { project: heroProject, imageIndex: post.heroProject?.imageIndex }
               : undefined
           }
-        />
+          full
+        >
+          {post.sections.length > 0 && (
+            <nav aria-label="In this guide" style={{ marginTop: 'var(--et-space-6)' }}>
+              <p className="et-caption">In this guide</p>
+              <ul className={styles.heroGuideLinks}>
+                {post.sections.slice(0, 4).map((section) => (
+                  <li key={section.heading}>
+                    <Link
+                      href={`#${sectionAnchor(section.heading)}`}
+                      className={styles.heroGuideLink}
+                    >
+                      {section.heading}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          )}
+        </PageHero>
       </div>
       <article className="et-section et-band-surface">
           <div className="et-container">
@@ -113,7 +135,11 @@ export default async function BlogPostPage({
                   </section>
                 ) : null}
                 {post.sections.map((section) => (
-                  <section key={section.heading}>
+                  <section
+                    key={section.heading}
+                    id={sectionAnchor(section.heading)}
+                    className="et-blog-section"
+                  >
                     <h2 className="et-h2">{section.heading}</h2>
                     {section.paragraphs.map((paragraph, i) => <p key={i} className="et-body" dangerouslySetInnerHTML={{ __html: paragraph }} />)}
                   </section>
@@ -159,7 +185,7 @@ export default async function BlogPostPage({
             </div>
           </div>
       </article>
-      <ContactSection title="Ready to talk about your bathroom?" intro="Bring your questions to a free on-site measure anywhere in Sydney. We will discuss the room and send a fixed-scope written quote." />
+      <ContactSection />
       <SchemaGraph
         path={`/blog/${post.slug}/`}
         name={post.title}

@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Visual gate contact sheet — after</title>
+<style>
+  body { font: 14px/1.5 Jost, system-ui, sans-serif; margin: 0; padding: 24px; background: #FAFAFA; color: #2A2A2A; }
+  h1 { font-size: 24px; margin: 0 0 4px; } h2 { font-size: 18px; margin: 32px 0 8px; }
+  .meta { color: #69727D; font-size: 12px; }
+  table { border-collapse: collapse; width: 100%; background: #fff; }
+  th, td { border: 1px solid #D9D9D9; padding: 8px; text-align: left; vertical-align: top; }
+  th { background: #141416; color: #fff; font-size: 12px; text-transform: uppercase; letter-spacing: .08em; }
+  td img { width: 240px; display: block; margin-bottom: 6px; border: 1px solid #D9D9D9; background: #fff; }
+  tr.known td { background: #F1F1F2; } tr.new td { background: #FBEAEA; }
+  .note { max-width: 900px; }
+</style></head>
+<body>
+  <h1>Visual gate — after</h1>
+  <p class="meta">Measured against http://127.0.0.1:3219 on 2026-12-17T04:37:49.133Z · 39 route/viewport pairs · before = none supplied</p>
+  <p class="note">Budgets: hero ≤ {&quot;390&quot;:1.15,&quot;768&quot;:1.15,&quot;1440&quot;:1} screens · H1 top ≤ {&quot;390&quot;:200,&quot;768&quot;:220,&quot;1440&quot;:220}px · image upscale ≤ 1.15× · no-image run ≤ {&quot;default&quot;:2.5,&quot;long&quot;:4} screens at 390 · footer ≤ {&quot;390&quot;:1.4,&quot;1440&quot;:0.8} screens · ≤ 4 button / 7 heading / 3 card styles · accent actions in the first screen ≤ 2 · no 3 same-background sections · no horizontal overflow.</p>
+
+  <h2>Budget failures (65; 0 new)</h2>
+  <table><thead><tr><th>Route</th><th>Viewport</th><th>Budget</th><th>Measured</th><th>Limit</th><th>Detail</th><th>State</th></tr></thead>
+  <tbody><tr class="known"><td>/</td><td>@1440</td><td>imageUpscale</td><td>1.95</td><td>1.15</td><td>img images%2Fprojects%2Fthe-rocks-bathroom%2Fshower-window-tub-wide.webp&amp;w=1200&amp;q=75 shown 2300px from 1180px</td><td>known</td></tr><tr class="known"><td>/</td><td>@1440</td><td>imageUpscale</td><td>1.22</td><td>1.15</td><td>img t/image/?url=%2Fimages%2Fprojects%2Fthe-rocks-bathroom%2Fbefore.webp&amp;w=1080&amp;q=75 shown 1063px from 872px</td><td>known</td></tr><tr class="known"><td>/</td><td>@1440</td><td>buttonStyles</td><td>6</td><td>4</td><td>distinct button styles on the page</td><td>known</td></tr><tr class="known"><td>/</td><td>@1440</td><td>cardStyles</td><td>10</td><td>3</td><td>distinct card styles on the page</td><td>known</td></tr><tr class="known"><td>/</td><td>@768</td><td>imageUpscale</td><td>2.07</td><td>1.15</td><td>img images%2Fprojects%2Fthe-rocks-bathroom%2Fshower-window-tub-wide.webp&amp;w=1200&amp;q=75 shown 2443px from 1180px</td><td>known</td></tr><tr class="known"><td>/</td><td>@768</td><td>imageUpscale</td><td>1.29</td><td>1.15</td><td>img t/image/?url=%2Fimages%2Fprojects%2Fthe-rocks-bathroom%2Fbefore.webp&amp;w=1080&amp;q=75 shown 1129px from 872px</td><td>known</td></tr><tr class="known"><td>/</td><td>@768</td><td>imageUpscale</td><td>1.73</td><td>1.15</td><td>img ges%2Fprojects%2Fcastle-hill-bathroom%2Fdouble-vanity-led-mirror.webp&amp;w=384&amp;q=75 shown 664px from 384px</td><td>known</td></tr><tr class="known"><td>/</td><td>@768</td><td>imageUpscale</td><td>1.73</td><td>1.15</td><td>img ages%2Fprojects%2Fhornsby-bathroom%2Fvanity-marble-storage-tower.webp&amp;w=384&amp;q=75 shown 664px from 384px</td><td>known</td></tr><tr class="known"><td>/</td><td>@390</td><td>cropRatio</td><td>0.33</td><td>0.55–1.8</td><td>img Fimages%2Fprojects%2Fartarmon-bathroom%2Ffull-room-shower-toilet.webp&amp;w=640&amp;q=75</td><td>known</td></tr><tr class="known"><td>/</td><td>@390</td><td>noImageRun</td><td>2.82</td><td>2.5</td><td>longest run of screens without an image</td><td>known</td></tr><tr class="known"><td>/</td><td>@390</td><td>footerScreens</td><td>1.76</td><td>1.4</td><td>footer height in screens</td><td>known</td></tr><tr class="known"><td>/</td><td>@390</td><td>buttonStyles</td><td>7</td><td>4</td><td>distinct button styles on the page</td><td>known</td></tr><tr class="known"><td>/</td><td>@390</td><td>cardStyles</td><td>9</td><td>3</td><td>distinct card styles on the page</td><td>known</td></tr><tr class="known"><td>/services/</td><td>@1440</td><td>imageUpscale</td><td>1.26</td><td>1.15</td><td>img ges%2Fprojects%2Fhornsby-bathroom%2Fvanity-marble-storage-tower.webp&amp;w=1920&amp;q=75 shown 1416px from 1126px</td><td>known</td></tr><tr class="known"><td>/services/</td><td>@768</td><td>imageUpscale</td><td>1.73</td><td>1.15</td><td>img Fimages%2Fprojects%2Fartarmon-bathroom%2Ffull-room-shower-toilet.webp&amp;w=384&amp;q=75 shown 664px from 384px</td><td>known</td></tr><tr class="known"><td>/services/</td><td>@768</td><td>imageUpscale</td><td>1.73</td><td>1.15</td><td>img ges%2Fprojects%2Fcastle-hill-bathroom%2Fdouble-vanity-led-mirror.webp&amp;w=384&amp;q=75 shown 664px from 384px</td><td>known</td></tr><tr class="known"><td>/services/</td><td>@768</td><td>imageUpscale</td><td>1.73</td><td>1.15</td><td>img ages%2Fprojects%2Fhornsby-bathroom%2Fvanity-marble-storage-tower.webp&amp;w=384&amp;q=75 shown 664px from 384px</td><td>known</td></tr><tr class="known"><td>/services/</td><td>@390</td><td>cropRatio</td><td>0.3</td><td>0.55–1.8</td><td>img ages%2Fprojects%2Fhornsby-bathroom%2Fvanity-marble-storage-tower.webp&amp;w=640&amp;q=75</td><td>known</td></tr><tr class="known"><td>/services/</td><td>@390</td><td>footerScreens</td><td>1.76</td><td>1.4</td><td>footer height in screens</td><td>known</td></tr><tr class="known"><td>/services/bathroom-renovations/</td><td>@1440</td><td>imageUpscale</td><td>1.26</td><td>1.15</td><td>img mages%2Fprojects%2Frandwick-bathroom%2Ffreestanding-bath-vanity.webp&amp;w=1920&amp;q=75 shown 1416px from 1128px</td><td>known</td></tr><tr class="known"><td>/services/bathroom-renovations/</td><td>@1440</td><td>cardStyles</td><td>4</td><td>3</td><td>distinct card styles on the page</td><td>known</td></tr><tr class="known"><td>/services/bathroom-renovations/</td><td>@768</td><td>imageUpscale</td><td>1.73</td><td>1.15</td><td>img Fimages%2Fprojects%2Fartarmon-bathroom%2Ffull-room-shower-toilet.webp&amp;w=384&amp;q=75 shown 664px from 384px</td><td>known</td></tr><tr class="known"><td>/services/bathroom-renovations/</td><td>@768</td><td>imageUpscale</td><td>1.73</td><td>1.15</td><td>img ges%2Fprojects%2Fcastle-hill-bathroom%2Fdouble-vanity-led-mirror.webp&amp;w=384&amp;q=75 shown 664px from 384px</td><td>known</td></tr><tr class="known"><td>/services/bathroom-renovations/</td><td>@768</td><td>imageUpscale</td><td>1.73</td><td>1.15</td><td>img ages%2Fprojects%2Fhornsby-bathroom%2Fvanity-marble-storage-tower.webp&amp;w=384&amp;q=75 shown 664px from 384px</td><td>known</td></tr><tr class="known"><td>/services/bathroom-renovations/</td><td>@390</td><td>cropRatio</td><td>0.3</td><td>0.55–1.8</td><td>img images%2Fprojects%2Frandwick-bathroom%2Ffreestanding-bath-vanity.webp&amp;w=640&amp;q=75</td><td>known</td></tr><tr class="known"><td>/services/bathroom-renovations/</td><td>@390</td><td>footerScreens</td><td>1.76</td><td>1.4</td><td>footer height in screens</td><td>known</td></tr><tr class="known"><td>/services/bathroom-renovations/</td><td>@390</td><td>cardStyles</td><td>4</td><td>3</td><td>distinct card styles on the page</td><td>known</td></tr><tr class="known"><td>/services/laundry-renovations/</td><td>@768</td><td>imageUpscale</td><td>1.73</td><td>1.15</td><td>img Fimages%2Fprojects%2Fartarmon-bathroom%2Ffull-room-shower-toilet.webp&amp;w=384&amp;q=75 shown 664px from 384px</td><td>known</td></tr><tr class="known"><td>/services/laundry-renovations/</td><td>@768</td><td>imageUpscale</td><td>1.73</td><td>1.15</td><td>img ges%2Fprojects%2Fcastle-hill-bathroom%2Fdouble-vanity-led-mirror.webp&amp;w=384&amp;q=75 shown 664px from 384px</td><td>known</td></tr><tr class="known"><td>/services/laundry-renovations/</td><td>@768</td><td>imageUpscale</td><td>1.73</td><td>1.15</td><td>img ages%2Fprojects%2Fhornsby-bathroom%2Fvanity-marble-storage-tower.webp&amp;w=384&amp;q=75 shown 664px from 384px</td><td>known</td></tr><tr class="known"><td>/services/laundry-renovations/</td><td>@390</td><td>footerScreens</td><td>1.76</td><td>1.4</td><td>footer height in screens</td><td>known</td></tr><tr class="known"><td>/services/bathroom-renovations/inner-west/</td><td>@1440</td><td>imageUpscale</td><td>1.2</td><td>1.15</td><td>img rl=%2Fimages%2Fprojects%2Fbalmain-bathroom%2Fvanity-bath-window.webp&amp;w=1920&amp;q=75 shown 1416px from 1180px</td><td>known</td></tr><tr class="known"><td>/services/bathroom-renovations/inner-west/</td><td>@1440</td><td>cardStyles</td><td>4</td><td>3</td><td>distinct card styles on the page</td><td>known</td></tr><tr class="known"><td>/services/bathroom-renovations/inner-west/</td><td>@768</td><td>cropRatio</td><td>0.43</td><td>0.55–1.8</td><td>img url=%2Fimages%2Fprojects%2Fbalmain-bathroom%2Fvanity-bath-window.webp&amp;w=828&amp;q=75</td><td>known</td></tr><tr class="known"><td>/services/bathroom-renovations/inner-west/</td><td>@390</td><td>footerScreens</td><td>1.76</td><td>1.4</td><td>footer height in screens</td><td>known</td></tr><tr class="known"><td>/services/bathroom-renovations/inner-west/</td><td>@390</td><td>cardStyles</td><td>4</td><td>3</td><td>distinct card styles on the page</td><td>known</td></tr><tr class="known"><td>/services/bathroom-renovations/castle-hill/</td><td>@1440</td><td>imageUpscale</td><td>1.26</td><td>1.15</td><td>img es%2Fprojects%2Fcastle-hill-bathroom%2Fdouble-vanity-led-mirror.webp&amp;w=1920&amp;q=75 shown 1416px from 1127px</td><td>known</td></tr><tr class="known"><td>/services/bathroom-renovations/castle-hill/</td><td>@768</td><td>cropRatio</td><td>0.5</td><td>0.55–1.8</td><td>img ges%2Fprojects%2Fcastle-hill-bathroom%2Fdouble-vanity-led-mirror.webp&amp;w=828&amp;q=75</td><td>known</td></tr><tr class="known"><td>/services/bathroom-renovations/castle-hill/</td><td>@390</td><td>footerScreens</td><td>1.76</td><td>1.4</td><td>footer height in screens</td><td>known</td></tr><tr class="known"><td>/gallery/</td><td>@390</td><td>footerScreens</td><td>1.76</td><td>1.4</td><td>footer height in screens</td><td>known</td></tr><tr class="known"><td>/gallery/randwick-bathroom/</td><td>@1440</td><td>imageUpscale</td><td>1.18</td><td>1.15</td><td>img Fimages%2Fprojects%2Frandwick-bathroom%2Fshower-black-rail-niche.webp&amp;w=640&amp;q=75 shown 588px from 497px</td><td>known</td></tr><tr class="known"><td>/gallery/randwick-bathroom/</td><td>@1440</td><td>cropRatio</td><td>2.26</td><td>0.55–1.8</td><td>img Fimages%2Fprojects%2Frandwick-bathroom%2Fshower-black-rail-niche.webp&amp;w=640&amp;q=75</td><td>known</td></tr><tr class="known"><td>/gallery/randwick-bathroom/</td><td>@1440</td><td>imageUpscale</td><td>1.19</td><td>1.15</td><td>img 2Fimages%2Fprojects%2Frandwick-bathroom%2Fbasin-black-tap-detail.webp&amp;w=640&amp;q=75 shown 588px from 496px</td><td>known</td></tr><tr class="known"><td>/gallery/randwick-bathroom/</td><td>@1440</td><td>cropRatio</td><td>2.27</td><td>0.55–1.8</td><td>img 2Fimages%2Fprojects%2Frandwick-bathroom%2Fbasin-black-tap-detail.webp&amp;w=640&amp;q=75</td><td>known</td></tr><tr class="known"><td>/gallery/randwick-bathroom/</td><td>@768</td><td>cropRatio</td><td>2.26</td><td>0.55–1.8</td><td>img Fimages%2Fprojects%2Frandwick-bathroom%2Fshower-black-rail-niche.webp&amp;w=640&amp;q=75</td><td>known</td></tr><tr class="known"><td>/gallery/randwick-bathroom/</td><td>@768</td><td>cropRatio</td><td>2.27</td><td>0.55–1.8</td><td>img 2Fimages%2Fprojects%2Frandwick-bathroom%2Fbasin-black-tap-detail.webp&amp;w=640&amp;q=75</td><td>known</td></tr><tr class="known"><td>/gallery/randwick-bathroom/</td><td>@390</td><td>cropRatio</td><td>2.26</td><td>0.55–1.8</td><td>img Fimages%2Fprojects%2Frandwick-bathroom%2Fshower-black-rail-niche.webp&amp;w=640&amp;q=75</td><td>known</td></tr><tr class="known"><td>/gallery/randwick-bathroom/</td><td>@390</td><td>cropRatio</td><td>2.27</td><td>0.55–1.8</td><td>img 2Fimages%2Fprojects%2Frandwick-bathroom%2Fbasin-black-tap-detail.webp&amp;w=640&amp;q=75</td><td>known</td></tr><tr class="known"><td>/gallery/randwick-bathroom/</td><td>@390</td><td>footerScreens</td><td>1.76</td><td>1.4</td><td>footer height in screens</td><td>known</td></tr><tr class="known"><td>/packages/</td><td>@1440</td><td>cardStyles</td><td>4</td><td>3</td><td>distinct card styles on the page</td><td>known</td></tr><tr class="known"><td>/packages/</td><td>@768</td><td>heroScreens</td><td>1.26</td><td>1.15</td><td>first section 1.26 screens (et-hero)</td><td>known</td></tr><tr class="known"><td>/packages/</td><td>@768</td><td>imageUpscale</td><td>1.73</td><td>1.15</td><td>img Fimages%2Fprojects%2Fartarmon-bathroom%2Ffull-room-shower-toilet.webp&amp;w=384&amp;q=75 shown 664px from 384px</td><td>known</td></tr><tr class="known"><td>/packages/</td><td>@768</td><td>imageUpscale</td><td>1.73</td><td>1.15</td><td>img ges%2Fprojects%2Fcastle-hill-bathroom%2Fdouble-vanity-led-mirror.webp&amp;w=384&amp;q=75 shown 664px from 384px</td><td>known</td></tr><tr class="known"><td>/packages/</td><td>@768</td><td>imageUpscale</td><td>1.73</td><td>1.15</td><td>img ages%2Fprojects%2Fhornsby-bathroom%2Fvanity-marble-storage-tower.webp&amp;w=384&amp;q=75 shown 664px from 384px</td><td>known</td></tr><tr class="known"><td>/packages/</td><td>@390</td><td>heroScreens</td><td>1.27</td><td>1.15</td><td>first section 1.27 screens (et-hero)</td><td>known</td></tr><tr class="known"><td>/packages/</td><td>@390</td><td>footerScreens</td><td>1.76</td><td>1.4</td><td>footer height in screens</td><td>known</td></tr><tr class="known"><td>/about-us/</td><td>@768</td><td>imageUpscale</td><td>1.73</td><td>1.15</td><td>img Fimages%2Fprojects%2Fartarmon-bathroom%2Ffull-room-shower-toilet.webp&amp;w=384&amp;q=75 shown 664px from 384px</td><td>known</td></tr><tr class="known"><td>/about-us/</td><td>@768</td><td>imageUpscale</td><td>1.73</td><td>1.15</td><td>img ges%2Fprojects%2Fcastle-hill-bathroom%2Fdouble-vanity-led-mirror.webp&amp;w=384&amp;q=75 shown 664px from 384px</td><td>known</td></tr><tr class="known"><td>/about-us/</td><td>@768</td><td>imageUpscale</td><td>1.73</td><td>1.15</td><td>img ages%2Fprojects%2Fhornsby-bathroom%2Fvanity-marble-storage-tower.webp&amp;w=384&amp;q=75 shown 664px from 384px</td><td>known</td></tr><tr class="known"><td>/about-us/</td><td>@390</td><td>footerScreens</td><td>1.76</td><td>1.4</td><td>footer height in screens</td><td>known</td></tr><tr class="known"><td>/contact-us/</td><td>@390</td><td>footerScreens</td><td>1.76</td><td>1.4</td><td>footer height in screens</td><td>known</td></tr><tr class="known"><td>/blog/</td><td>@390</td><td>noImageRun</td><td>21.45</td><td>4</td><td>longest run of screens without an image</td><td>known</td></tr><tr class="known"><td>/blog/</td><td>@390</td><td>footerScreens</td><td>1.76</td><td>1.4</td><td>footer height in screens</td><td>known</td></tr><tr class="known"><td>/blog/bathroom-renovation-cost-sydney/</td><td>@390</td><td>noImageRun</td><td>6.63</td><td>4</td><td>longest run of screens without an image</td><td>known</td></tr><tr class="known"><td>/blog/bathroom-renovation-cost-sydney/</td><td>@390</td><td>footerScreens</td><td>1.76</td><td>1.4</td><td>footer height in screens</td><td>known</td></tr></tbody></table>
+
+  <h2>Before / after</h2>
+  <table><thead><tr><th>Route</th><th>Before (none)</th><th>After (after)</th></tr></thead>
+  <tbody>
+    <tr>
+      <td class="route"><code>/</code><br><span class="meta">@1440 · hero 0.97 · h1 125 · btn 6 · h 4 · card 10</span></td>
+      <td></td>
+      <td><a href="shots/home__1440__fold.jpg"><img src="shots/home__1440__fold.jpg" alt="after / fold @1440"></a></td>
+    </tr>
+    <tr>
+      <td class="route"><code>/</code><br><span class="meta">@768 · hero 0.98 · h1 102 · btn 6 · h 4 · card 10</span></td>
+      <td></td>
+      <td><a href="shots/home__768__fold.jpg"><img src="shots/home__768__fold.jpg" alt="after / fold @768"></a></td>
+    </tr>
+    <tr>
+      <td class="route"><code>/</code><br><span class="meta">@390 · hero 0.98 · h1 99 · btn 7 · h 4 · card 9</span></td>
+      <td></td>
+      <td><a href="shots/home__390__fold.jpg"><img src="shots/home__390__fold.jpg" alt="after / fold @390"></a></td>
+    </tr>
+    <tr>
+      <td class="route"><code>/services/</code><br><span class="meta">@1440 · hero 0.97 · h1 146 · btn 3 · h 5 · card 3</span></td>
+      <td></td>
+      <td><a href="shots/services__1440__fold.jpg"><img src="shots/services__1440__fold.jpg" alt="after /services/ fold @1440"></a></td>
+    </tr>
+    <tr>
+      <td class="route"><code>/services/</code><br><span class="meta">@768 · hero 0.7 · h1 122 · btn 3 · h 5 · card 3</span></td>
+      <td></td>
+      <td><a href="shots/services__768__fold.jpg"><img src="shots/services__768__fold.jpg" alt="after /services/ fold @768"></a></td>
+    </tr>
+    <tr>
+      <td class="route"><code>/services/</code><br><span class="meta">@390 · hero 0.98 · h1 122 · btn 3 · h 5 · card 3</span></td>
+      <td></td>
+      <td><a href="shots/services__390__fold.jpg"><img src="shots/services__390__fold.jpg" alt="after /services/ fold @390"></a></td>
+    </tr>
+    <tr>
+      <td class="route"><code>/services/bathroom-renovations/</code><br><span class="meta">@1440 · hero 0.97 · h1 146 · btn 3 · h 4 · card 4</span></td>
+      <td></td>
+      <td><a href="shots/services_bathroom_renovations__1440__fold.jpg"><img src="shots/services_bathroom_renovations__1440__fold.jpg" alt="after /services/bathroom-renovations/ fold @1440"></a></td>
+    </tr>
+    <tr>
+      <td class="route"><code>/services/bathroom-renovations/</code><br><span class="meta">@768 · hero 0.7 · h1 122 · btn 3 · h 4 · card 4</span></td>
+      <td></td>
+      <td><a href="shots/services_bathroom_renovations__768__fold.jpg"><img src="shots/services_bathroom_renovations__768__fold.jpg" alt="after /services/bathroom-renovations/ fold @768"></a></td>
+    </tr>
+    <tr>
+      <td class="route"><code>/services/bathroom-renovations/</code><br><span class="meta">@390 · hero 0.98 · h1 122 · btn 3 · h 4 · card 4</span></td>
+      <td></td>
+      <td><a href="shots/services_bathroom_renovations__390__fold.jpg"><img src="shots/services_bathroom_renovations__390__fold.jpg" alt="after /services/bathroom-renovations/ fold @390"></a></td>
+    </tr>
+    <tr>
+      <td class="route"><code>/services/laundry-renovations/</code><br><span class="meta">@1440 · hero 0.53 · h1 146 · btn 3 · h 4 · card 3</span></td>
+      <td></td>
+      <td><a href="shots/services_laundry_renovations__1440__fold.jpg"><img src="shots/services_laundry_renovations__1440__fold.jpg" alt="after /services/laundry-renovations/ fold @1440"></a></td>
+    </tr>
+    <tr>
+      <td class="route"><code>/services/laundry-renovations/</code><br><span class="meta">@768 · hero 0.42 · h1 122 · btn 3 · h 4 · card 3</span></td>
+      <td></td>
+      <td><a href="shots/services_laundry_renovations__768__fold.jpg"><img src="shots/services_laundry_renovations__768__fold.jpg" alt="after /services/laundry-renovations/ fold @768"></a></td>
+    </tr>
+    <tr>
+      <td class="route"><code>/services/laundry-renovations/</code><br><span class="meta">@390 · hero 0.59 · h1 122 · btn 3 · h 4 · card 3</span></td>
+      <td></td>
+      <td><a href="shots/services_laundry_renovations__390__fold.jpg"><img src="shots/services_laundry_renovations__390__fold.jpg" alt="after /services/laundry-renovations/ fold @390"></a></td>
+    </tr>
+    <tr>
+      <td class="route"><code>/services/bathroom-renovations/inner-west/</code><br><span class="meta">@1440 · hero 0.97 · h1 182 · btn 3 · h 4 · card 4</span></td>
+      <td></td>
+      <td><a href="shots/services_bathroom_renovations_inner_west__1440__fold.jpg"><img src="shots/services_bathroom_renovations_inner_west__1440__fold.jpg" alt="after /services/bathroom-renovations/inner-west/ fold @1440"></a></td>
+    </tr>
+    <tr>
+      <td class="route"><code>/services/bathroom-renovations/inner-west/</code><br><span class="meta">@768 · hero 0.98 · h1 158 · btn 3 · h 4 · card 4</span></td>
+      <td></td>
+      <td><a href="shots/services_bathroom_renovations_inner_west__768__fold.jpg"><img src="shots/services_bathroom_renovations_inner_west__768__fold.jpg" alt="after /services/bathroom-renovations/inner-west/ fold @768"></a></td>
+    </tr>
+    <tr>
+      <td class="route"><code>/services/bathroom-renovations/inner-west/</code><br><span class="meta">@390 · hero 0.98 · h1 126 · btn 3 · h 4 · card 4</span></td>
+      <td></td>
+      <td><a href="shots/services_bathroom_renovations_inner_west__390__fold.jpg"><img src="shots/services_bathroom_renovations_inner_west__390__fold.jpg" alt="after /services/bathroom-renovations/inner-west/ fold @390"></a></td>
+    </tr>
+    <tr>
+      <td class="route"><code>/services/bathroom-renovations/castle-hill/</code><br><span class="meta">@1440 · hero 0.97 · h1 182 · btn 3 · h 3 · card 3</span></td>
+      <td></td>
+      <td><a href="shots/services_bathroom_renovations_castle_hill__1440__fold.jpg"><img src="shots/services_bathroom_renovations_castle_hill__1440__fold.jpg" alt="after /services/bathroom-renovations/castle-hill/ fold @1440"></a></td>
+    </tr>
+    <tr>
+      <td class="route"><code>/services/bathroom-renovations/castle-hill/</code><br><span class="meta">@768 · hero 0.98 · h1 158 · btn 3 · h 3 · card 3</span></td>
+      <td></td>
+      <td><a href="shots/services_bathroom_renovations_castle_hill__768__fold.jpg"><img src="shots/services_bathroom_renovations_castle_hill__768__fold.jpg" alt="after /services/bathroom-renovations/castle-hill/ fold @768"></a></td>
+    </tr>
+    <tr>
+      <td class="route"><code>/services/bathroom-renovations/castle-hill/</code><br><span class="meta">@390 · hero 0.98 · h1 126 · btn 3 · h 3 · card 3</span></td>
+      <td></td>
+      <td><a href="shots/services_bathroom_renovations_castle_hill__390__fold.jpg"><img src="shots/services_bathroom_renovations_castle_hill__390__fold.jpg" alt="after /services/bathroom-renovations/castle-hill/ fold @390"></a></td>
+    </tr>
+    <tr>
+      <td class="route"><code>/gallery/</code><br><span class="meta">@1440 · hero 0.75 · h1 146 · btn 3 · h 4 · card 3</span></td>
+      <td></td>
+      <td><a href="shots/gallery__1440__fold.jpg"><img src="shots/gallery__1440__fold.jpg" alt="after /gallery/ fold @1440"></a></td>
+    </tr>
+    <tr>
+      <td class="route"><code>/gallery/</code><br><span class="meta">@768 · hero 1.02 · h1 122 · btn 3 · h 4 · card 3</span></td>
+      <td></td>
+      <td><a href="shots/gallery__768__fold.jpg"><img src="shots/gallery__768__fold.jpg" alt="after /gallery/ fold @768"></a></td>
+    </tr>
+    <tr>
+      <td class="route"><code>/gallery/</code><br><span class="meta">@390 · hero 1.06 · h1 122 · btn 3 · h 4 · card 3</span></td>
+      <td></td>
+      <td><a href="shots/gallery__390__fold.jpg"><img src="shots/gallery__390__fold.jpg" alt="after /gallery/ fold @390"></a></td>
+    </tr>
+    <tr>
+      <td class="route"><code>/gallery/randwick-bathroom/</code><br><span class="meta">@1440 · hero 0.7 · h1 188 · btn 2 · h 4 · card 3</span></td>
+      <td></td>
+      <td><a href="shots/gallery_randwick_bathroom__1440__fold.jpg"><img src="shots/gallery_randwick_bathroom__1440__fold.jpg" alt="after /gallery/randwick-bathroom/ fold @1440"></a></td>
+    </tr>
+    <tr>
+      <td class="route"><code>/gallery/randwick-bathroom/</code><br><span class="meta">@768 · hero 1 · h1 164 · btn 2 · h 4 · card 3</span></td>
+      <td></td>
+      <td><a href="shots/gallery_randwick_bathroom__768__fold.jpg"><img src="shots/gallery_randwick_bathroom__768__fold.jpg" alt="after /gallery/randwick-bathroom/ fold @768"></a></td>
+    </tr>
+    <tr>
+      <td class="route"><code>/gallery/randwick-bathroom/</code><br><span class="meta">@390 · hero 0.96 · h1 164 · btn 2 · h 4 · card 3</span></td>
+      <td></td>
+      <td><a href="shots/gallery_randwick_bathroom__390__fold.jpg"><img src="shots/gallery_randwick_bathroom__390__fold.jpg" alt="after /gallery/randwick-bathroom/ fold @390"></a></td>
+    </tr>
+    <tr>
+      <td class="route"><code>/packages/</code><br><span class="meta">@1440 · hero 0.87 · h1 146 · btn 3 · h 4 · card 4</span></td>
+      <td></td>
+      <td><a href="shots/packages__1440__fold.jpg"><img src="shots/packages__1440__fold.jpg" alt="after /packages/ fold @1440"></a></td>
+    </tr>
+    <tr>
+      <td class="route"><code>/packages/</code><br><span class="meta">@768 · hero 1.26 · h1 122 · btn 3 · h 4 · card 4</span></td>
+      <td></td>
+      <td><a href="shots/packages__768__fold.jpg"><img src="shots/packages__768__fold.jpg" alt="after /packages/ fold @768"></a></td>
+    </tr>
+    <tr>
+      <td class="route"><code>/packages/</code><br><span class="meta">@390 · hero 1.27 · h1 122 · btn 3 · h 4 · card 3</span></td>
+      <td></td>
+      <td><a href="shots/packages__390__fold.jpg"><img src="shots/packages__390__fold.jpg" alt="after /packages/ fold @390"></a></td>
+    </tr>
+    <tr>
+      <td class="route"><code>/about-us/</code><br><span class="meta">@1440 · hero 0.76 · h1 146 · btn 3 · h 5 · card 3</span></td>
+      <td></td>
+      <td><a href="shots/about_us__1440__fold.jpg"><img src="shots/about_us__1440__fold.jpg" alt="after /about-us/ fold @1440"></a></td>
+    </tr>
+    <tr>
+      <td class="route"><code>/about-us/</code><br><span class="meta">@768 · hero 0.98 · h1 122 · btn 3 · h 5 · card 3</span></td>
+      <td></td>
+      <td><a href="shots/about_us__768__fold.jpg"><img src="shots/about_us__768__fold.jpg" alt="after /about-us/ fold @768"></a></td>
+    </tr>
+    <tr>
+      <td class="route"><code>/about-us/</code><br><span class="meta">@390 · hero 1.01 · h1 122 · btn 3 · h 5 · card 3</span></td>
+      <td></td>
+      <td><a href="shots/about_us__390__fold.jpg"><img src="shots/about_us__390__fold.jpg" alt="after /about-us/ fold @390"></a></td>
+    </tr>
+    <tr>
+      <td class="route"><code>/contact-us/</code><br><span class="meta">@1440 · hero 0.58 · h1 146 · btn 2 · h 5 · card 2</span></td>
+      <td></td>
+      <td><a href="shots/contact_us__1440__fold.jpg"><img src="shots/contact_us__1440__fold.jpg" alt="after /contact-us/ fold @1440"></a></td>
+    </tr>
+    <tr>
+      <td class="route"><code>/contact-us/</code><br><span class="meta">@768 · hero 0.46 · h1 122 · btn 2 · h 5 · card 2</span></td>
+      <td></td>
+      <td><a href="shots/contact_us__768__fold.jpg"><img src="shots/contact_us__768__fold.jpg" alt="after /contact-us/ fold @768"></a></td>
+    </tr>
+    <tr>
+      <td class="route"><code>/contact-us/</code><br><span class="meta">@390 · hero 0.65 · h1 122 · btn 2 · h 5 · card 2</span></td>
+      <td></td>
+      <td><a href="shots/contact_us__390__fold.jpg"><img src="shots/contact_us__390__fold.jpg" alt="after /contact-us/ fold @390"></a></td>
+    </tr>
+    <tr>
+      <td class="route"><code>/blog/</code><br><span class="meta">@1440 · hero 0.89 · h1 162 · btn 4 · h 5 · card 2</span></td>
+      <td></td>
+      <td><a href="shots/blog__1440__fold.jpg"><img src="shots/blog__1440__fold.jpg" alt="after /blog/ fold @1440"></a></td>
+    </tr>
+    <tr>
+      <td class="route"><code>/blog/</code><br><span class="meta">@768 · hero 0.92 · h1 130 · btn 4 · h 5 · card 2</span></td>
+      <td></td>
+      <td><a href="shots/blog__768__fold.jpg"><img src="shots/blog__768__fold.jpg" alt="after /blog/ fold @768"></a></td>
+    </tr>
+    <tr>
+      <td class="route"><code>/blog/</code><br><span class="meta">@390 · hero 0.91 · h1 130 · btn 4 · h 5 · card 2</span></td>
+      <td></td>
+      <td><a href="shots/blog__390__fold.jpg"><img src="shots/blog__390__fold.jpg" alt="after /blog/ fold @390"></a></td>
+    </tr>
+    <tr>
+      <td class="route"><code>/blog/bathroom-renovation-cost-sydney/</code><br><span class="meta">@1440 · hero 0.89 · h1 162 · btn 4 · h 4 · card 3</span></td>
+      <td></td>
+      <td><a href="shots/blog_bathroom_renovation_cost_sydney__1440__fold.jpg"><img src="shots/blog_bathroom_renovation_cost_sydney__1440__fold.jpg" alt="after /blog/bathroom-renovation-cost-sydney/ fold @1440"></a></td>
+    </tr>
+    <tr>
+      <td class="route"><code>/blog/bathroom-renovation-cost-sydney/</code><br><span class="meta">@768 · hero 0.92 · h1 130 · btn 4 · h 4 · card 3</span></td>
+      <td></td>
+      <td><a href="shots/blog_bathroom_renovation_cost_sydney__768__fold.jpg"><img src="shots/blog_bathroom_renovation_cost_sydney__768__fold.jpg" alt="after /blog/bathroom-renovation-cost-sydney/ fold @768"></a></td>
+    </tr>
+    <tr>
+      <td class="route"><code>/blog/bathroom-renovation-cost-sydney/</code><br><span class="meta">@390 · hero 0.91 · h1 130 · btn 4 · h 4 · card 3</span></td>
+      <td></td>
+      <td><a href="shots/blog_bathroom_renovation_cost_sydney__390__fold.jpg"><img src="shots/blog_bathroom_renovation_cost_sydney__390__fold.jpg" alt="after /blog/bathroom-renovation-cost-sydney/ fold @390"></a></td>
+    </tr></tbody></table>
+  <p class="meta">Full-page and footer crops are in <code>../gate-final2/shots/</code>. Open any image in a new tab for the full size.</p>
+</body></html>

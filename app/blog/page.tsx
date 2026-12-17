@@ -22,7 +22,25 @@ export default function BlogIndexPage() {
           'Start with the decision in front of you: price, scope, timing, layout, finishes or strata approval.',
           'Each guide helps you ask better questions before a free on-site measure and fixed-scope written quote.',
         ]}
-      />
+        full
+      >
+        <div className={styles.heroTopicNav}>
+          <nav className={styles.topicNavigation} aria-label="Blog guide topics">
+            <ul className={styles.topicLinks}>
+              {blogTopics.map((topic) => (
+                <li key={topic.id}>
+                  <a href={`#${topic.id}`} className={styles.topicLink}>
+                    <span>{topic.category}</span>
+                    <span className={styles.topicCount}>
+                      {topic.posts.length} {topic.posts.length === 1 ? 'guide' : 'guides'}
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        </div>
+      </PageHero>
 
       <section className="et-section et-band-surface">
           <div className="et-container et-stack">
@@ -32,21 +50,6 @@ export default function BlogIndexPage() {
                 Choose the topic that matches your next decision. Each guide includes its reading time.
               </p>
             </header>
-
-            <nav className={styles.topicNavigation} aria-label="Blog guide topics">
-              <ul className={styles.topicLinks}>
-                {blogTopics.map((topic) => (
-                  <li key={topic.id}>
-                    <a href={`#${topic.id}`} className={styles.topicLink}>
-                      <span>{topic.category}</span>
-                      <span className={styles.topicCount}>
-                        {topic.posts.length} {topic.posts.length === 1 ? 'guide' : 'guides'}
-                      </span>
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </nav>
 
             <div className={styles.topicSections}>
               {blogTopics.map((topic) => (

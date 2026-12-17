@@ -677,7 +677,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <ContactSection showReviewProof />
+      <ContactSection />
     </>
   )
 }
