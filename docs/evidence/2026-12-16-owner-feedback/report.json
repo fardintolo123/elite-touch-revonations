@@ -1,7 +1,7 @@
 {
   "baseUrl": "http://127.0.0.1:3219",
   "label": "after",
-  "measuredAt": "2026-12-17T04:37:49.125Z",
+  "measuredAt": "2026-12-17T04:54:55.154Z",
   "budgets": {
     "note": "Rendered-page budgets for scripts/visual-gate.mjs (issue #137, ported from 4ElementsPainting#652). Two budgets are Elite Touch settings: the homepage hero is exactly one screen including the header (D-186), so its limit is 1.0 rather than 0.92; and the podcast/blog/legal-style routes in longRunRoutes are allowed a longer run without an image because they are prose by design.",
     "heroScreens": {
@@ -198,14 +198,6 @@
       "value": 1.73,
       "limit": 1.15,
       "detail": "img ges%2Fprojects%2Fcastle-hill-bathroom%2Fdouble-vanity-led-mirror.webp&w=384&q=75 shown 664px from 384px"
-    },
-    {
-      "route": "/services/",
-      "viewport": "768",
-      "budget": "imageUpscale",
-      "value": 1.73,
-      "limit": 1.15,
-      "detail": "img ages%2Fprojects%2Fhornsby-bathroom%2Fvanity-marble-storage-tower.webp&w=384&q=75 shown 664px from 384px"
     },
     {
       "route": "/services/",
@@ -611,7 +603,7 @@
       "longestSameBgRun": 5,
       "overflowX": 0,
       "pageScreens": 12.86,
-      "pageWords": 1467,
+      "pageWords": 1477,
       "images": [
         {
           "source": "img",
@@ -732,7 +724,7 @@
       "longestSameBgRun": 5,
       "overflowX": 0,
       "pageScreens": 15.09,
-      "pageWords": 1461,
+      "pageWords": 1471,
       "images": [
         {
           "source": "img",
@@ -853,7 +845,7 @@
       "longestSameBgRun": 5,
       "overflowX": 0,
       "pageScreens": 18.03,
-      "pageWords": 1461,
+      "pageWords": 1471,
       "images": [
         {
           "source": "img",
@@ -974,7 +966,7 @@
       "longestSameBgRun": 4,
       "overflowX": 0,
       "pageScreens": 6.21,
-      "pageWords": 590,
+      "pageWords": 600,
       "images": [
         {
           "source": "img",
@@ -1018,11 +1010,11 @@
         },
         {
           "source": "img",
-          "src": "ages%2Fprojects%2Fhornsby-bathroom%2Fvanity-marble-storage-tower.webp&w=640&q=75",
-          "naturalWidth": 640,
+          "src": "ges%2Fprojects%2Fhornsby-bathroom%2Fvanity-marble-storage-tower.webp&w=1920&q=75",
+          "naturalWidth": 1126,
           "displayedWidth": 344,
-          "upscale": 0.54,
-          "cropRatio": 0.99,
+          "upscale": 0.31,
+          "cropRatio": 1,
           "objectFit": "cover",
           "inFirstSection": false
         },
@@ -1055,7 +1047,7 @@
       "longestSameBgRun": 4,
       "overflowX": 0,
       "pageScreens": 7.22,
-      "pageWords": 584,
+      "pageWords": 594,
       "images": [
         {
           "source": "img",
@@ -1099,10 +1091,10 @@
         },
         {
           "source": "img",
-          "src": "ages%2Fprojects%2Fhornsby-bathroom%2Fvanity-marble-storage-tower.webp&w=384&q=75",
-          "naturalWidth": 384,
+          "src": "ages%2Fprojects%2Fhornsby-bathroom%2Fvanity-marble-storage-tower.webp&w=828&q=75",
+          "naturalWidth": 828,
           "displayedWidth": 664,
-          "upscale": 1.73,
+          "upscale": 0.8,
           "cropRatio": 1,
           "objectFit": "cover",
           "inFirstSection": false
@@ -1136,7 +1128,7 @@
       "longestSameBgRun": 4,
       "overflowX": 0,
       "pageScreens": 9.03,
-      "pageWords": 584,
+      "pageWords": 594,
       "images": [
         {
           "source": "img",
@@ -1217,7 +1209,7 @@
       "longestSameBgRun": 5,
       "overflowX": 0,
       "pageScreens": 10.39,
-      "pageWords": 1016,
+      "pageWords": 1026,
       "images": [
         {
           "source": "img",
@@ -1318,7 +1310,7 @@
       "longestSameBgRun": 5,
       "overflowX": 0,
       "pageScreens": 10.48,
-      "pageWords": 1010,
+      "pageWords": 1020,
       "images": [
         {
           "source": "img",
@@ -1419,7 +1411,7 @@
       "longestSameBgRun": 5,
       "overflowX": 0,
       "pageScreens": 12.65,
-      "pageWords": 1010,
+      "pageWords": 1020,
       "images": [
         {
           "source": "img",
@@ -1520,7 +1512,7 @@
       "longestSameBgRun": 6,
       "overflowX": 0,
       "pageScreens": 9.27,
-      "pageWords": 881,
+      "pageWords": 891,
       "images": [
         {
           "source": "img",
@@ -1601,7 +1593,7 @@
       "longestSameBgRun": 6,
       "overflowX": 0,
       "pageScreens": 9.69,
-      "pageWords": 875,
+      "pageWords": 885,
       "images": [
         {
           "source": "img",
@@ -1682,7 +1674,7 @@
       "longestSameBgRun": 6,
       "overflowX": 0,
       "pageScreens": 11.51,
-      "pageWords": 875,
+      "pageWords": 885,
       "images": [
         {
           "source": "img",
@@ -1763,7 +1755,7 @@
       "longestSameBgRun": 6,
       "overflowX": 0,
       "pageScreens": 12.27,
-      "pageWords": 1168,
+      "pageWords": 1178,
       "images": [
         {
           "source": "img",
@@ -1864,7 +1856,7 @@
       "longestSameBgRun": 6,
       "overflowX": 0,
       "pageScreens": 10.6,
-      "pageWords": 1162,
+      "pageWords": 1172,
       "images": [
         {
           "source": "img",
@@ -1965,7 +1957,7 @@
       "longestSameBgRun": 6,
       "overflowX": 0,
       "pageScreens": 14.35,
-      "pageWords": 1162,
+      "pageWords": 1172,
       "images": [
         {
           "source": "img",
@@ -2066,7 +2058,7 @@
       "longestSameBgRun": 2,
       "overflowX": 0,
       "pageScreens": 5.73,
-      "pageWords": 693,
+      "pageWords": 703,
       "images": [
         {
           "source": "img",
@@ -2117,7 +2109,7 @@
       "longestSameBgRun": 2,
       "overflowX": 0,
       "pageScreens": 5.97,
-      "pageWords": 687,
+      "pageWords": 697,
       "images": [
         {
           "source": "img",
@@ -2168,7 +2160,7 @@
       "longestSameBgRun": 2,
       "overflowX": 0,
       "pageScreens": 8.71,
-      "pageWords": 687,
+      "pageWords": 697,
       "images": [
         {
           "source": "img",
@@ -2219,7 +2211,7 @@
       "longestSameBgRun": 6,
       "overflowX": 0,
       "pageScreens": 8.94,
-      "pageWords": 1148,
+      "pageWords": 1158,
       "images": [
         {
           "source": "img",
@@ -2413,10 +2405,10 @@
         },
         {
           "source": "img",
-          "src": "Fimages%2Fprojects%2Fartarmon-bathroom%2Ffull-room-shower-toilet.webp&w=640&q=75",
-          "naturalWidth": 640,
+          "src": "Fimages%2Fprojects%2Fartarmon-bathroom%2Ffull-room-shower-toilet.webp&w=750&q=75",
+          "naturalWidth": 750,
           "displayedWidth": 588,
-          "upscale": 0.92,
+          "upscale": 0.78,
           "cropRatio": 0.64,
           "objectFit": "cover",
           "inFirstSection": false
@@ -2440,7 +2432,7 @@
       "longestSameBgRun": 6,
       "overflowX": 0,
       "pageScreens": 9.13,
-      "pageWords": 1142,
+      "pageWords": 1152,
       "images": [
         {
           "source": "img",
@@ -2661,7 +2653,7 @@
       "longestSameBgRun": 6,
       "overflowX": 0,
       "pageScreens": 10.82,
-      "pageWords": 1142,
+      "pageWords": 1152,
       "images": [
         {
           "source": "img",
@@ -2882,7 +2874,7 @@
       "longestSameBgRun": 7,
       "overflowX": 0,
       "pageScreens": 6.37,
-      "pageWords": 552,
+      "pageWords": 562,
       "images": [
         {
           "source": "img",
@@ -3013,7 +3005,7 @@
       "longestSameBgRun": 7,
       "overflowX": 0,
       "pageScreens": 6.57,
-      "pageWords": 546,
+      "pageWords": 556,
       "images": [
         {
           "source": "img",
@@ -3144,7 +3136,7 @@
       "longestSameBgRun": 7,
       "overflowX": 0,
       "pageScreens": 8.86,
-      "pageWords": 546,
+      "pageWords": 556,
       "images": [
         {
           "source": "img",
@@ -3275,7 +3267,7 @@
       "longestSameBgRun": 9,
       "overflowX": 0,
       "pageScreens": 8.91,
-      "pageWords": 1121,
+      "pageWords": 1131,
       "images": [
         {
           "source": "img",
@@ -3366,7 +3358,7 @@
       "longestSameBgRun": 9,
       "overflowX": 0,
       "pageScreens": 10.44,
-      "pageWords": 1124,
+      "pageWords": 1134,
       "images": [
         {
           "source": "img",
@@ -3457,7 +3449,7 @@
       "longestSameBgRun": 9,
       "overflowX": 0,
       "pageScreens": 11.53,
-      "pageWords": 958,
+      "pageWords": 968,
       "images": [
         {
           "source": "img",
@@ -3548,7 +3540,7 @@
       "longestSameBgRun": 8,
       "overflowX": 0,
       "pageScreens": 10.36,
-      "pageWords": 1042,
+      "pageWords": 1047,
       "images": [
         {
           "source": "img",
@@ -3639,7 +3631,7 @@
       "longestSameBgRun": 8,
       "overflowX": 0,
       "pageScreens": 11.1,
-      "pageWords": 1036,
+      "pageWords": 1041,
       "images": [
         {
           "source": "img",
@@ -3730,7 +3722,7 @@
       "longestSameBgRun": 8,
       "overflowX": 0,
       "pageScreens": 12.82,
-      "pageWords": 1036,
+      "pageWords": 1041,
       "images": [
         {
           "source": "img",
@@ -3821,7 +3813,7 @@
       "longestSameBgRun": 3,
       "overflowX": 0,
       "pageScreens": 3.01,
-      "pageWords": 502,
+      "pageWords": 512,
       "images": [
         {
           "source": "img",
@@ -3852,7 +3844,7 @@
       "longestSameBgRun": 3,
       "overflowX": 0,
       "pageScreens": 3.41,
-      "pageWords": 496,
+      "pageWords": 506,
       "images": [
         {
           "source": "img",
@@ -3883,7 +3875,7 @@
       "longestSameBgRun": 3,
       "overflowX": 0,
       "pageScreens": 5.69,
-      "pageWords": 496,
+      "pageWords": 506,
       "images": [
         {
           "source": "img",
@@ -3914,7 +3906,7 @@
       "longestSameBgRun": 3,
       "overflowX": 0,
       "pageScreens": 12.32,
-      "pageWords": 2650,
+      "pageWords": 2655,
       "images": [
         {
           "source": "img",
@@ -3945,7 +3937,7 @@
       "longestSameBgRun": 3,
       "overflowX": 0,
       "pageScreens": 13.27,
-      "pageWords": 2644,
+      "pageWords": 2649,
       "images": [
         {
           "source": "img",
@@ -3976,7 +3968,7 @@
       "longestSameBgRun": 3,
       "overflowX": 0,
       "pageScreens": 25.51,
-      "pageWords": 2644,
+      "pageWords": 2649,
       "images": [
         {
           "source": "img",
@@ -4007,7 +3999,7 @@
       "longestSameBgRun": 3,
       "overflowX": 0,
       "pageScreens": 6.99,
-      "pageWords": 1194,
+      "pageWords": 1199,
       "images": [
         {
           "source": "img",
@@ -4038,7 +4030,7 @@
       "longestSameBgRun": 3,
       "overflowX": 0,
       "pageScreens": 6.92,
-      "pageWords": 1188,
+      "pageWords": 1193,
       "images": [
         {
           "source": "img",
@@ -4069,7 +4061,7 @@
       "longestSameBgRun": 3,
       "overflowX": 0,
       "pageScreens": 10.69,
-      "pageWords": 1188,
+      "pageWords": 1193,
       "images": [
         {
           "source": "img",
