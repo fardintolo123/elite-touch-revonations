@@ -201,7 +201,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
       return {
         url: `${base}/services/${LOCATION_PARENT_SLUG}/${suburb.slug}/`,
-        lastModified: project?.updated ?? LAST_CONTENT_PASS,
+        // A suburb whose own copy was revised carries its own date (Ryde, #119);
+        // otherwise the local project's date, then the real content pass.
+        lastModified: suburb.updated ?? project?.updated ?? LAST_CONTENT_PASS,
         changeFrequency: 'monthly',
         priority: 0.8,
         ...(project ? { images: [absolute(project.images[0].src)] } : {}),

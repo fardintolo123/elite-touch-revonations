@@ -219,7 +219,7 @@ export const suburbContent: Record<string, SuburbContent> = {
       {
         question: 'Do you have a photographed Ryde bathroom project to view?',
         answer:
-          "Not yet - we haven't completed a Ryde job with photos published on this site. You can see a real, photographed project nearby in North-Western Sydney, and we'll add Ryde photos here once a local job is finished and signed off.",
+          "Yes. Our photographed Ryde bathroom project uses large-format grey marble-look tiles, a freestanding fluted bath, a walk-in shower behind black-framed glass and a timber floating vanity. The gallery page shows the photographs and details.",
       },
       {
         question: 'How do I get a quote for a bathroom renovation in Ryde?',

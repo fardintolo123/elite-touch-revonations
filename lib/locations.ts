@@ -25,6 +25,8 @@ export type Suburb = {
   tier: number
   pagePublished?: boolean
   url?: string
+  /** Date this suburb page's own copy last changed, where service-areas.json records one. */
+  updated?: string
   isNotASuburb?: boolean
   note?: string
 }
