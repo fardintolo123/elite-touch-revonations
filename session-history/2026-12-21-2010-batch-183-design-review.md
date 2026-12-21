@@ -1,0 +1,26 @@
+<!-- session-checkpoint:v1 -->
+# Session checkpoint
+- Repository / issue: fardintolo123/elite-touch-revonations · batch #183, members #184/#185/#186
+- Observed at: 2026-12-21 20:10 +04:30
+- Session: DeepSeek Harness root session (lead); chat URL not exposed
+- Mode requested / work performed: implement and verify the ready batch #183 members; independent review followed by issue closure
+- Ownership: released for handoff. Files owned: guide hero/contact grid, shared footer, blog index/articles, guide figure map, ProjectFigure/FlowDiagram, facts/legal pages, batch evidence. Unrelated working-tree changes preserved: `plans/free-directory-opportunities.csv` and other sessions' untracked `session-history/` files.
+- GitHub state / closure reason / work status: #184 closed completed; #185 closed completed; #186 closed completed; #183 tracker OPEN; #187/#188 OPEN and waiting (`Not before: 2026-12-24`); #176/#177 OPEN health alerts. Batch complete for the ready members, paused at date gates.
+- Code: actual ref `f4bba27` (parallel session's Google verification meta tag added after the batch); batch code commit `51253b4`, evidence commit `e65a690`, merge `54258b4`.
+- Publication: pushed to `main` (`origin/main` = `f4bba27` after the parallel commit). Deployment not checked; live site is still returning HTTP 402 / DEPLOYMENT_DISABLED (#176/#177).
+- Recovery: published at the SHAs above. Local full capture set: `D:\tmp\etr-batch183\` (`before-shots`, `gate-final`, `gate-default`, `reviewer-phase1`). Dedicated durable evidence: `docs/evidence/2026-12-21-batch-183/`.
+- Completed / takeaways:
+  - #184: guide covers no longer widen the page; H1 and all section links lead at 390; hero fits budget at 390/768/1440; 320 and 1440-at-200% clear.
+  - #185: shared footer 1.27 screens at 390 (was 1.76), all 15 anchors, desktop 605px unchanged.
+  - #186: all 83 guide articles retested; 17 extra long guides beyond the original 61-path table were found and fixed; 76 guides now carry 1–2 curated real-project figures and the 7 short guides keep none; mobile index 14.84 screens (was 21.45); privacy/terms diagrams; `/ai/` figures.
+  - Durable mechanics recorded in `PROJECT_CONTEXT.md`; independent review records P2/P3 follow-ups (caption link target/name, footer link hit areas, legal caption alignment/text scale, `/ai/` figure alignment, mobile guide scroller width).
+- Verification:
+  - `npm run typecheck` PASS; `npm run build --ignore-scripts` PASS.
+  - Default visual gate (13 routes × 390/768/1440, 39 rows) PASS, 0 unlisted failures, recorded baselines only.
+  - Scoped visual gate (89 routes × 390/1440) only failure: `/ai/` @390 hero `cropRatio 0.33`, pre-existing and owned by #187.
+  - Independent reviewer-183 (different session): 90 routes × two sizes, 180 rows, all eight criteria ≥9.5, no blockers, no P0/P1; validator PASS at `51253b4`. No new dependency, client boundary, route or invented fact.
+  - All 83 guide articles ≤4 screens per no-visual reading stretch at both 390 and 1440. `check:design`, `check:readability` 125/125, focus 15/15, landmarks 8/8, navigation 11/11, reduced-motion/mobile-menu probes and 320/768/720/125% width checks pass.
+- Remaining / blocker: #187 and #188 cannot start before 2026-12-24; `/ai/` @390 crop waits for #187; home has recorded baseline image/button/card findings owned by #138/#140/#187/#188; pre-existing 16px home overflow at 320; production is unavailable with 402 and needs owner-side Vercel action. P2/P3 review notes remain follow-ups.
+- Next action: on or after 2026-12-24, `sunrise #183`, then run #187 and #188 in order; re-run the full inventory visual gate and a fresh independent review; only then close #183 and remove the `Batch:` milestone.
+- Approval: no owner approval needed for the completed design changes (D-208). Do not start date-gated work early; owner action needed for the live Vercel 402 health alerts.
+- GitHub sync: #184 https://github.com/fardintolo123/elite-touch-revonations/issues/184#issuecomment-7917471563 · #185 https://github.com/fardintolo123/elite-touch-revonations/issues/185#issuecomment-7917475999 · #186 https://github.com/fardintolo123/elite-touch-revonations/issues/186#issuecomment-7917483560 · tracker #183 https://github.com/fardintolo123/elite-touch-revonations/issues/183#issuecomment-7917593401

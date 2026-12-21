@@ -4,8 +4,8 @@
 
 Implementation is committed at `51253b4` and verified with the independent
 90-route, 180-row review (`docs/evidence/2026-12-21-batch-183/review.json`,
-validator PASS). The #184, #185 and #186 work items are closed or being closed
-on their own acceptance scope. **The batch is deliberately paused**, not
+validator PASS). The #184, #185 and #186 work items are closed on their own
+acceptance scope. **The batch is deliberately paused**, not
 complete: #187 and #188 are `Not before: 2026-12-24`, and #183 stays open for
 the known `/ai/` hero-crop residual owned by #187.
 
