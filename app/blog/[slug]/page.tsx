@@ -1,8 +1,10 @@
 import type { Metadata } from 'next'
+import { Fragment } from 'react'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { ContactSection } from '@/components/ContactSection'
 import { PageHero } from '@/components/PageHero'
+import { ProjectFigure } from '@/components/ProjectFigure'
 import { SchemaGraph } from '@/components/SchemaGraph'
 import { buildMetadata } from '@/lib/metadata'
 import { blogPosts, getBlogPost } from '@/lib/blog'
@@ -10,10 +12,61 @@ import { businessInfo } from '@/lib/businessInfo'
 import { formatDayMonthYear } from '@/lib/dateLabels'
 import { projectBySlug } from '@/lib/projects'
 import { FaqList } from '@/components/FaqList'
+import { getGuideFigures } from '@/lib/guideFigures'
 import styles from '../blog.module.css'
 
 const sectionAnchor = (heading: string) =>
   `section-${heading.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '')}`
+
+const countWords = (value: string) =>
+  value.replace(/<[^>]*>/g, ' ').split(/\s+/).filter(Boolean).length
+
+/**
+ * Choose the section boundaries that keep the text stretches around the new
+ * visuals within the four-screen mobile reading budget. One figure sits near
+ * 38% of the article weight; the longest guides get two, near 26% and 58%,
+ * counting the quick answer, body and FAQ. Section anchors and order stay put.
+ */
+function figureBoundaries(
+  sections: { heading: string; paragraphs: string[] }[],
+  quickAnswerWords: number,
+  faqWords: number,
+  count: number,
+) {
+  if (!sections.length || !count) return []
+
+  const sectionWords = sections.map(
+    (section) =>
+      countWords(section.heading) +
+      section.paragraphs.reduce((total, paragraph) => total + countWords(paragraph), 0),
+  )
+  const total =
+    quickAnswerWords + sectionWords.reduce((sum, words) => sum + words, 0) + faqWords + 90
+  const prefixes: number[] = []
+  let cumulative = quickAnswerWords
+  for (const words of sectionWords) {
+    cumulative += words
+    prefixes.push(cumulative)
+  }
+  const shares = count === 1 ? [0.38] : [0.26, 0.58]
+  const boundaries: number[] = []
+  let minimumIndex = 0
+  for (const share of shares.slice(0, count)) {
+    const target = total * share
+    let best = minimumIndex
+    let bestDistance = Number.POSITIVE_INFINITY
+    for (let index = minimumIndex; index < sections.length; index += 1) {
+      const distance = Math.abs(prefixes[index] - target)
+      if (distance < bestDistance) {
+        best = index
+        bestDistance = distance
+      }
+    }
+    boundaries.push(best)
+    minimumIndex = Math.min(best + 1, sections.length - 1)
+  }
+  return boundaries
+}
 
 export function generateStaticParams() {
   return blogPosts.map((post) => ({ slug: post.slug }))
@@ -48,10 +101,35 @@ export default async function BlogPostPage({
   const heroProject = post.heroProject
     ? projectBySlug(post.heroProject.slug)
     : undefined
+  const figures = getGuideFigures(post.slug)
+  const quickAnswerWords = post.quickAnswer
+    ? countWords(
+        [
+          post.quickAnswer.heading,
+          ...post.quickAnswer.paragraphs,
+          post.quickAnswer.table.caption,
+          ...post.quickAnswer.table.columns,
+          ...post.quickAnswer.table.rows.flatMap((row) => [row.label, row.detail, row.value]),
+          post.quickAnswer.note,
+          post.quickAnswer.cta.label,
+        ].join(' '),
+      )
+    : 0
+  const faqWords =
+    post.faq?.reduce(
+      (total, item) => total + countWords(item.question) + countWords(item.answer),
+      0,
+    ) ?? 0
+  const figureBoundaryIndexes = figureBoundaries(
+    post.sections,
+    quickAnswerWords,
+    faqWords,
+    figures.length,
+  )
 
   return (
     <>
-      <div className={heroProject ? styles.projectImageFirst : undefined}>
+      <div>
         <PageHero
           title={post.title}
           leads={[post.description]}
@@ -73,7 +151,7 @@ export default async function BlogPostPage({
             <nav aria-label="In this guide" style={{ marginTop: 'var(--et-space-6)' }}>
               <p className="et-caption">In this guide</p>
               <ul className={styles.heroGuideLinks}>
-                {post.sections.slice(0, 4).map((section) => (
+                {post.sections.map((section) => (
                   <li key={section.heading}>
                     <Link
                       href={`#${sectionAnchor(section.heading)}`}
@@ -134,15 +212,27 @@ export default async function BlogPostPage({
                     </p>
                   </section>
                 ) : null}
-                {post.sections.map((section) => (
-                  <section
-                    key={section.heading}
-                    id={sectionAnchor(section.heading)}
-                    className="et-blog-section"
-                  >
-                    <h2 className="et-h2">{section.heading}</h2>
-                    {section.paragraphs.map((paragraph, i) => <p key={i} className="et-body" dangerouslySetInnerHTML={{ __html: paragraph }} />)}
-                  </section>
+                {post.sections.map((section, index) => (
+                  <Fragment key={section.heading}>
+                    <section
+                      id={sectionAnchor(section.heading)}
+                      className="et-blog-section"
+                    >
+                      <h2 className="et-h2">{section.heading}</h2>
+                      {section.paragraphs.map((paragraph, i) => <p key={i} className="et-body" dangerouslySetInnerHTML={{ __html: paragraph }} />)}
+                    </section>
+                    {figureBoundaryIndexes.map((boundary, figureIndex) =>
+                      boundary === index && figures[figureIndex] ? (
+                        <ProjectFigure
+                          key={`${figures[figureIndex].photo}-${figureIndex}`}
+                          projectSlug={figures[figureIndex].projectSlug}
+                          photo={figures[figureIndex].photo}
+                          label="Real project"
+                          sizes="(min-width: 1024px) 600px, 100vw"
+                        />
+                      ) : null,
+                    )}
+                  </Fragment>
                 ))}
                 {post.faq && post.faq.length > 0 && (
                   <section>

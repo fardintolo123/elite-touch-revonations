@@ -5,6 +5,7 @@ import { buildMetadata } from '@/lib/metadata'
 import { SchemaGraph } from '@/components/SchemaGraph'
 import { ExternalLink } from '@/components/ExternalLink'
 import { PageHero } from '@/components/PageHero'
+import { FlowDiagram } from '@/components/FlowDiagram'
 import { formatMonthYear } from '@/lib/dateLabels'
 
 /**
@@ -139,6 +140,25 @@ export default function PrivacyPage() {
               our office can access.
             </li>
           </ul>
+          <FlowDiagram
+            id="privacy-flow"
+            heading="Who handles an enquiry"
+            caption="How an enquiry reaches us. Vercel also keeps standard server logs."
+            steps={[
+              {
+                label: 'You send an enquiry',
+                detail: 'Through the form on this website',
+              },
+              {
+                label: 'Resend sends it',
+                detail: 'To our office inbox and to you',
+              },
+              {
+                label: 'Supabase keeps a copy',
+                detail: 'Plus any photos, stored privately',
+              },
+            ]}
+          />
           <p className="et-body et-measure">
             Our website is hosted by{' '}
             <strong>

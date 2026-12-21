@@ -1,0 +1,53 @@
+.figure {
+  display: grid;
+  gap: var(--et-space-3);
+  margin: var(--et-space-6) 0 0;
+}
+
+.diagram {
+  display: block;
+  width: 100%;
+  max-width: 440px;
+  height: auto;
+  margin-inline: auto;
+}
+
+.box {
+  fill: var(--et-surface);
+  stroke: var(--et-border);
+  stroke-width: 1;
+}
+
+.number {
+  fill: var(--et-magenta-50);
+}
+
+.numberText {
+  fill: var(--et-text-accent);
+  font-family: var(--et-font);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.label {
+  fill: var(--et-text);
+  font-family: var(--et-font);
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.detail {
+  fill: var(--et-text-secondary);
+  font-family: var(--et-font);
+  font-size: 13px;
+}
+
+.connector {
+  fill: none;
+  stroke: var(--et-border-strong);
+  stroke-width: 2;
+}
+
+.arrow {
+  fill: var(--et-border-strong);
+}

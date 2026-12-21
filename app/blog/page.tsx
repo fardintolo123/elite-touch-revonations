@@ -2,9 +2,11 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { ContactSection } from '@/components/ContactSection'
 import { PageHero } from '@/components/PageHero'
+import { ProjectFigure } from '@/components/ProjectFigure'
 import { SchemaGraph } from '@/components/SchemaGraph'
 import { buildMetadata } from '@/lib/metadata'
 import { blogTopics } from '@/lib/blog'
+import { topicFigures } from '@/lib/guideFigures'
 import styles from './blog.module.css'
 
 export const metadata: Metadata = buildMetadata({
@@ -62,6 +64,17 @@ export default function BlogIndexPage() {
                   <h2 id={`${topic.id}-heading`} className={`et-h3 ${styles.topicHeading}`}>
                     {topic.category}
                   </h2>
+                  {topicFigures[topic.category] && (
+                    <div className={styles.topicFigure}>
+                      <ProjectFigure
+                        projectSlug={topicFigures[topic.category].projectSlug}
+                        photo={topicFigures[topic.category].photo}
+                        label="Project photo"
+                        variant="wide"
+                        sizes="(min-width: 768px) 600px, 100vw"
+                      />
+                    </div>
+                  )}
                   <ul className={styles.articleList}>
                     {topic.posts.map((post) => (
                       <li key={post.slug} className={styles.articleItem}>

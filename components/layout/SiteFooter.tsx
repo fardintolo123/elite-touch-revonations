@@ -26,7 +26,7 @@ export function SiteFooter() {
     <footer className="et-footer">
       <div className="et-container">
         <div className="et-grid et-grid-4">
-          <div>
+          <div className="et-footer-brand">
             {/* White-on-transparent variant of the owner's logo (D-79). */}
             <Image
               className="et-footer-logo"
@@ -43,8 +43,8 @@ export function SiteFooter() {
               {businessInfo.workmanshipWarrantyYears}-year workmanship warranty.
             </p>
             <p
-              className="et-body"
-              style={{ color: '#e6edf7', marginTop: 'var(--et-space-4)' }}
+              className="et-body et-footer-impact"
+              style={{ color: '#e6edf7' }}
             >
               We plant one tree for every project we complete, through{' '}
               <a
@@ -58,7 +58,7 @@ export function SiteFooter() {
             </p>
           </div>
 
-          <div>
+          <div className="et-footer-services">
             <p className="et-footer-heading">Services</p>
             <ul>
               {services.map((service) => (
@@ -71,7 +71,7 @@ export function SiteFooter() {
             </ul>
           </div>
 
-          <div>
+          <div className="et-footer-company">
             <p className="et-footer-heading">Company</p>
             <ul>
               <li>
@@ -98,7 +98,7 @@ export function SiteFooter() {
             </ul>
           </div>
 
-          <div>
+          <div className="et-footer-contact">
             <p className="et-footer-heading">Get in touch</p>
             <ul>
               <li>

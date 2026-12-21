@@ -4,6 +4,7 @@ import { businessInfo } from '@/lib/businessInfo'
 import { buildMetadata } from '@/lib/metadata'
 import { SchemaGraph } from '@/components/SchemaGraph'
 import { PageHero } from '@/components/PageHero'
+import { FlowDiagram } from '@/components/FlowDiagram'
 import { formatMonthYear } from '@/lib/dateLabels'
 
 /**
@@ -75,6 +76,29 @@ export default function TermsPage() {
             an offer. Your price is fixed in writing after a free on-site
             measure, in the building contract.
           </p>
+          <FlowDiagram
+            id="terms-flow"
+            heading="From starting price to a signed contract"
+            caption="A published starting price becomes your fixed written price only after the on-site measure."
+            steps={[
+              {
+                label: 'Starting price',
+                detail: 'Tied to a stated bathroom size',
+              },
+              {
+                label: 'Free on-site measure',
+                detail: 'We measure and discuss the work',
+              },
+              {
+                label: 'Written quote',
+                detail: 'Fixed in writing after the measure',
+              },
+              {
+                label: 'Building contract',
+                detail: 'The signed terms for the job',
+              },
+            ]}
+          />
           <p className="et-body et-measure">
             We work to keep the site accurate, but we cannot promise that every
             page is complete and current at all times. If a detail matters to

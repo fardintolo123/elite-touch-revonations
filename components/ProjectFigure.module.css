@@ -1,0 +1,35 @@
+.figure {
+  display: grid;
+  gap: var(--et-space-3);
+  margin: 0;
+}
+
+.compact {
+  max-width: 760px;
+}
+
+.media {
+  aspect-ratio: 3 / 2;
+  border-radius: var(--et-radius-lg);
+}
+
+.wide .media {
+  aspect-ratio: 16 / 9;
+}
+
+.portrait {
+  max-width: 360px;
+  margin-inline: auto;
+}
+
+.caption {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--et-space-1) var(--et-space-3);
+  align-items: baseline;
+  color: var(--et-text-secondary);
+}
+
+.onDark .caption {
+  color: var(--et-on-ink-muted);
+}

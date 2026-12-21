@@ -1818,6 +1818,49 @@ textarea:disabled {
   color: #dfe6ef;
 }
 
+@media (max-width: 1023px) {
+  .et-footer {
+    padding-block: var(--et-space-12) var(--et-space-8);
+  }
+  .et-footer .et-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--et-space-4);
+  }
+  .et-footer-brand,
+  .et-footer-contact {
+    grid-column: 1 / -1;
+  }
+  .et-footer .et-footer-logo {
+    height: 40px;
+    margin-bottom: var(--et-space-3);
+  }
+  .et-footer .et-footer-impact {
+    margin-top: var(--et-space-3);
+    font-size: var(--et-text-sm);
+    line-height: 1.55;
+  }
+  .et-footer-heading {
+    margin-bottom: var(--et-space-3);
+  }
+  .et-footer li + li {
+    margin-top: var(--et-space-2);
+  }
+  .et-footer li a {
+    display: inline-flex;
+    min-height: 24px;
+    align-items: center;
+  }
+  .et-footer-bottom {
+    margin-top: var(--et-space-8);
+    padding-top: var(--et-space-5);
+    gap: var(--et-space-2) var(--et-space-4);
+  }
+}
+
+.et-footer-impact {
+  margin-top: var(--et-space-4);
+}
+
 /* ==========================================================================
    Hero
    ========================================================================== */
@@ -1923,6 +1966,9 @@ textarea:disabled {
   display: grid;
   gap: var(--et-space-12);
   align-items: start;
+}
+.et-hero-grid > * {
+  min-width: 0;
 }
 @media (max-width: 1023px) {
   /* #139: on phones and tablets the copy comes first — the H1 is the page's first message, not the
@@ -2695,6 +2741,8 @@ form [role='status'] {
    ========================================================================== */
 
 .et-hero-media {
+  width: 100%;
+  min-width: 0;
   overflow: hidden;
   border-radius: var(--et-radius-xl);
   aspect-ratio: 4 / 3;
@@ -3211,6 +3259,7 @@ main > section.et-location-hero:first-of-type {
   isolation: isolate;
   overflow: hidden;
   display: grid;
+  min-width: 0;
   align-content: end;
   min-height: 520px;
   padding: var(--et-space-8);
@@ -3270,6 +3319,10 @@ main > section.et-location-hero:first-of-type {
 .et-closing-card .et-fact,
 .et-closing-card .et-body {
   color: rgba(255, 255, 255, 0.88);
+  overflow-wrap: anywhere;
+}
+.et-closing-card a {
+  overflow-wrap: anywhere;
 }
 .et-closing-card .et-fact strong {
   color: var(--et-on-photo);
@@ -3374,6 +3427,14 @@ main > section.et-location-hero:first-of-type {
 .et-contact-grid {
   align-items: stretch;
 }
+@media (max-width: 767px) {
+  .et-contact-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .et-contact-grid > * {
+    min-width: 0;
+  }
+}
 
 /* ---------- One-screen article heroes (owner, 2026-12-16) ----------
    The blog index and every blog/article hero fill the screen below the header. Content sits in
@@ -3390,6 +3451,22 @@ main > section.et-location-hero:first-of-type {
 .et-hero--full > .et-container {
   min-width: 0;
   width: 100%;
+}
+
+@media (max-width: 1023px) {
+  .et-hero--full {
+    padding-block: var(--et-space-6) var(--et-space-5);
+  }
+
+  .et-hero--full .et-hero-grid {
+    gap: var(--et-space-6);
+  }
+}
+
+@media (max-width: 767px) {
+  .et-hero--full .et-hero-media {
+    aspect-ratio: 3 / 2;
+  }
 }
 
 @media (min-width: 1024px) {

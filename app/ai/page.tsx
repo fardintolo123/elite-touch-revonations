@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { GoogleRating } from '@/components/GoogleRating'
 import { PageHero } from '@/components/PageHero'
+import { ProjectFigure } from '@/components/ProjectFigure'
 import { SchemaGraph } from '@/components/SchemaGraph'
 import { blogPosts } from '@/lib/blog'
 import { businessInfo, services } from '@/lib/businessInfo'
@@ -131,6 +132,15 @@ export default function AiFrontDoorPage() {
               </li>
             ))}
           </ul>
+          <div style={{ marginTop: 'var(--et-space-8)' }}>
+            <ProjectFigure
+              projectSlug="little-bay-bathroom"
+              photo="little-bay-bathroom/shower-vanity-mirror-wide.webp"
+              label="Project photo"
+              compact
+              sizes="(min-width: 768px) 760px, 100vw"
+            />
+          </div>
         </div>
       </section>
 
@@ -268,6 +278,16 @@ export default function AiFrontDoorPage() {
                 See completed projects
               </Link>
             </div>
+          </div>
+          <div style={{ marginTop: 'var(--et-space-8)' }}>
+            <ProjectFigure
+              projectSlug="bathroom-ryde"
+              photo="bathroom-ryde/shower-niche-detail.webp"
+              label="Project photo"
+              compact
+              onDark
+              sizes="(min-width: 768px) 760px, 100vw"
+            />
           </div>
         </div>
       </section>
