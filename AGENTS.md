@@ -1,5 +1,7 @@
 # Codex Project Instructions
 
+**Permanent design standard (D-211).** Apply the [9.5/10 review](design/REVIEW.md) to every UI change. Each of eight criteria must pass independently at 390×844 and 1440×900. Run the existing visual checks and `node scripts/check-design-review.mjs review.json` before design sign-off. A legacy score, sample or budget exception alone cannot pass a page. This augments every visual closure rule below, with no additional owner wait.
+
 This file is the OpenAI Codex adapter for the Elite Touch Renovations repository. The repository's
 main operating system is `CLAUDE.md`; read it first and treat it as authoritative for workflow,
 source-of-truth hierarchy, business rules, issue workflow, testing, browser verification, git safety,

@@ -123,18 +123,7 @@ actions use the secondary or ghost button variant.
 
 ## Scoring a page
 
-1. Take screenshots at **390×844** (mobile) and **1440×900** (desktop).
-2. Score each dimension 1–10. Record the score with a one-line justification.
-3. Calculate the total (max 60). Record any P0 (≤ 3) or P1 (4–5) findings.
-4. For any P0/P1, file a follow-up issue with the finding in the
-   `docs/DISTINCTIVE_DESIGN_CHECKLIST.md` §6 format.
-
-| Total | Rating |
-|---|---|
-| 48–60 | Excellent — ship it |
-| 36–47 | Good — address P1s in the next sprint |
-| 24–35 | Needs work — fix P0s and P1s before shipping |
-| < 24 | Redesign needed |
+Use the six local dimensions above for diagnosis. The [9.5/10 review](REVIEW.md) replaces the former 60-point shipping threshold. Record independent evidence for each criterion at both widths. File confirmed gaps using the project checklist.
 
 ---
 
@@ -155,5 +144,5 @@ actions use the secondary or ghost button variant.
 ## References
 
 The `references/` directory should contain 8–15 curated reference screenshots showing the
-design standard at its best — pages that score 48+ on the rubric. These are the visual north
+design standard at its best — pages verified under the [9.5/10 standard](REVIEW.md). These are the visual north
 star for future work.

@@ -5,8 +5,7 @@ Reference material for the Elite Touch Renovations design standard.
 ## Score baseline
 
 [`TASTE_SCORES.md`](TASTE_SCORES.md) contains the 2026-11-25 baseline rubric scores for all page
-classes. Pages scoring 47/60 (homepage, service pages, location pages, chrome) are the current
-visual north star.
+classes. Those scores are historical. Use the [9.5/10 standard](../REVIEW.md) for current design sign-off.
 
 ## Taking reference screenshots
 

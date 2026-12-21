@@ -1,5 +1,7 @@
 # CLAUDE.md — Elite Touch Renovations · AI Operating System
 
+**Permanent design standard (D-211).** Apply the [9.5/10 review](design/REVIEW.md) to every UI change. Each of eight criteria must pass independently at 390×844 and 1440×900. Run the existing visual checks and `node scripts/check-design-review.mjs review.json` before design sign-off. A legacy score, sample or budget exception alone cannot pass a page. This augments every visual closure rule below, with no additional owner wait.
+
 **Design taste guide:** [`design/TASTE.md`](design/TASTE.md) — read before any UI/visual work. Tokens: [`design/tokens.css`](design/tokens.css). Reference screenshots: `design/references/`.
 
 This file is the **entry point for every task** in this repo. It does **not** repeat what other docs

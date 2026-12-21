@@ -116,6 +116,7 @@ preferences.
 ## 7. What proves it is right (evidence beyond the agent's opinion)
 
 Required before a design change or audit issue is "done":
+- [ ] **Independent [9.5/10 review](../design/REVIEW.md) passes** for every affected URL on both devices. Attach the evidence and validator result alongside the existing visual gate. Both are required for closure.
 - [ ] **The rendered-page visual gate passes:** `npm run check:visual -- http://localhost:<port>` on a fresh
       production build measures the affected page classes against `design/visual-budgets.json` and
       writes `report.json` plus `contact-sheet.html`. Every remaining failure must already be in
