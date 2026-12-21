@@ -98,6 +98,16 @@ export const metadata: Metadata = {
   formatDetection: {
     telephone: true,
   },
+  /**
+   * Google Business Profile verification tag (owner-supplied 2026-12-21).
+   * Emitted sitewide from the root layout via Next's `other` field so the
+   * `<meta name="business-profile-verification" content="...">` tag appears
+   * in the served HTML of every page.
+   */
+  other: {
+    'business-profile-verification':
+      'fJWZ4AMx8n_odMSsgYRXgMqhEDW41uDcsvnT2i90C5w',
+  },
 }
 
 /**
