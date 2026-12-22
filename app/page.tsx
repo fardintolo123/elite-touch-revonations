@@ -324,19 +324,9 @@ export default function HomePage() {
                 Bathroom renovations near you in Sydney.
               </h1>
 
-              {/* #160 / D-207: the reel's rotating word, in the supporting line rather than the H1 (the H1
-                  keeps the D-200 head term). CSS only; every word is in the HTML, screen readers get
-                  the whole phrase, and reduced motion shows the first word. */}
               <p className="et-lead et-measure">
-                We measure on site, then put the work and price in writing for
-                your new{' '}
-                <span className="et-visually-hidden">bathroom, ensuite, powder room or laundry.</span>
-                <span className="et-rotator" aria-hidden="true">
-                  <span>bathroom.</span>
-                  <span>ensuite.</span>
-                  <span>powder room.</span>
-                  <span>laundry.</span>
-                </span>
+                We measure on site, then put the work and price in writing for your
+                new bathroom.
               </p>
             </div>
 
