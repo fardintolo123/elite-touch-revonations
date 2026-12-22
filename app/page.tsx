@@ -18,8 +18,6 @@ import { FaqList } from '@/components/FaqList'
 import { TrustMarquee } from '@/components/TrustMarquee'
 import { PackageSwitcher, type PackageView } from '@/components/PackageSwitcher'
 import { packageTiers } from '@/lib/packageStarts'
-import { XRayLens } from '@/components/XRayLens'
-import { THE_ROCKS_WINDOW } from '@/lib/beforeAfterPairs'
 import { projectBySlug } from '@/lib/projects'
 import styles from './page.module.css'
 
@@ -256,9 +254,14 @@ const HOME_FAQS = [
 const heroProject = projects.find((p) => p.slug === 'artarmon-bathroom')!
 const heroImage = heroProject.images[0]
 
-/* Then / now: The Rocks is the one pair whose window wall lines up between
-   the before and after photos (D-160). Facts come from lib/projects.ts. */
+/* Then / now: The Rocks has a genuine matched before/after pair (D-160).
+   The approved files and facts come from lib/projects.ts. The pair is shown
+   statically: the before photo was taken from a different spot and is B&W. */
 const theRocks = projectBySlug('the-rocks-bathroom')!
+const theRocksBefore = theRocks.images.find((image) => image.src.endsWith('/before.webp'))!
+const theRocksAfter = theRocks.images.find((image) =>
+  image.src.endsWith('/shower-window-tub-wide.webp'),
+)!
 
 /* Services photo: a real ensuite, named in its caption so it never reads as
    a photo of every service (there are no approved powder-room or laundry
@@ -363,8 +366,9 @@ export default function HomePage() {
       </section>
 
       {/* ---------------- Then / now ----------------
-          The one genuine before/after pair whose window wall lines up (D-160).
-          The copy and facts are server HTML; only the lens is a client island. */}
+          A real matched pair from The Rocks. The pair is static and
+          server-rendered; the before photo is labelled as supplied (B&W and
+          taken from a different spot). No pointer-following effect. */}
       <section className="et-section et-section--feature et-band-canvas" aria-labelledby="then-now-heading">
         <div className="et-container">
           <div className={styles.thenNow}>
@@ -379,9 +383,38 @@ export default function HomePage() {
               <p className="et-lead et-measure">{theRocks.blurb}</p>
             </div>
 
-            <div className={styles.thenNowLens}>
-              <XRayLens pair={THE_ROCKS_WINDOW} />
-            </div>
+            <figure className={styles.thenNowPair}>
+              <div className={styles.thenNowPhotos}>
+                <div className={styles.thenNowPhoto}>
+                  <div className={styles.thenNowFrame}>
+                    <Image
+                      src={theRocksBefore.src}
+                      alt={theRocksBefore.alt}
+                      width={theRocksBefore.width}
+                      height={theRocksBefore.height}
+                      sizes="(min-width: 1024px) 360px, (min-width: 768px) 45vw, 100vw"
+                    />
+                  </div>
+                  <p className={`et-caption ${styles.thenNowLabel}`}>Before</p>
+                </div>
+                <div className={styles.thenNowPhoto}>
+                  <div className={styles.thenNowFrame}>
+                    <Image
+                      src={theRocksAfter.src}
+                      alt={theRocksAfter.alt}
+                      width={theRocksAfter.width}
+                      height={theRocksAfter.height}
+                      sizes="(min-width: 1024px) 360px, (min-width: 768px) 45vw, 100vw"
+                    />
+                  </div>
+                  <p className={`et-caption ${styles.thenNowLabel}`}>After</p>
+                </div>
+              </div>
+              <figcaption className={`et-caption ${styles.thenNowNote}`}>
+                The before photo was supplied in black and white and taken from a
+                different spot.
+              </figcaption>
+            </figure>
 
             <div className={`et-stack ${styles.thenNowFacts}`}>
               <dl className={styles.ruled}>
