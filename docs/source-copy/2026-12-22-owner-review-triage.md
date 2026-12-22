@@ -60,3 +60,8 @@ at 390×844 and 1440×900, the native visual gate, and an independent 9.5/10 rev
 closure. The triage does not authorise removing core licence, waterproofing, insurance or
 warranty facts, and does not authorise deleting pre-session files. The XRayLens files and
 `HomeEnquiryStarter.tsx` are retained unused on disk; only their use was removed.
+
+**Independent review:** PASS at code revision `e984a90`. Reviewer `reviewer-189` checked
+7 affected route classes × 390×844 and 1440×900; all 14 rows score 9.5 on all eight criteria,
+with no blockers. Evidence: `docs/evidence/2026-12-22-owner-review/review.json` and
+`.impeccable/critique/2026-12-22-owner-review.md`.

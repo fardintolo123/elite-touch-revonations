@@ -48,10 +48,14 @@ Setup/triage commit: `7ef000e`.
 
 ## Independent review
 
-See `review.json` (validated by `scripts/check-design-review.mjs`) and
-`.impeccable/critique/2026-12-22-owner-review.md`. A reviewer independent of the
-implementer checked the seven affected route classes at 390×844 and 1440×900.
-The exact scores, evidence and any remaining findings are recorded there.
+**PASS.** An independent reviewer (`reviewer-189`, distinct from the implementer)
+reviewed revision `e984a908cdf713603824661751101466cdc61f39` and recorded 14 rows
+(7 routes × 390×844 and 1440×900). Every row scores 9.5 on all eight criteria, with
+no blockers and no P0/P1 findings. The validator reports
+`PASS: scoped review of 7 routes at both sizes at e984a90, all eight dimensions ≥9.5`.
+See `review.json`, the `.impeccable/critique/2026-12-22-owner-review.md` copy and
+`independent-review.md`. Pre-existing #138/#140/#187/#188 baseline items on the home
+page are recorded in the critique and are not cleared by this batch.
 
 ## Visual records
 
