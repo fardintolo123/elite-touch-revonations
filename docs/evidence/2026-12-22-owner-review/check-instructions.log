@@ -1,0 +1,7 @@
+
+> elite-touch-renovations@0.1.0 check:instructions
+> node scripts/check-instructions.mjs
+
+CLAUDE.md: 62570 / 65536 bytes (95.5%), 2966 bytes headroom [harness instruction budget]
+AGENTS.md: 6526 / 32768 bytes (19.9%), 26242 bytes headroom [Codex project_doc_max_bytes default]
+Instructions fit their caps.

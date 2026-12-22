@@ -308,7 +308,7 @@ The reference exposed a set of hard offset shadows (`6px 6px 0`, `12px 12px 50px
 
 ## 6. Motion
 
-**#148 additions.** A button lifts `translateY(-2px)` with the `float` shadow on hover, a project image zooms to `1.04` inside its frame, and a row arrow nudges `4px` — all inside `@media (hover: hover) and (pointer: fine)` and off under reduced motion. The homepage process line draws itself top-to-bottom with a scroll-driven animation (`animation-timeline: view()`), is drawn statically where that is unsupported, and is static under reduced motion.
+**#148 additions.** A button lifts `translateY(-2px)` with the `float` shadow on hover, a project image zooms to `1.04` inside its frame, and a row arrow nudges `4px` — all inside `@media (hover: hover) and (pointer: fine)` and off under reduced motion. The homepage process line is a static ruled track (D-212 removed its scroll-driven draw).
 
 Base: `200ms ease` (from the reference), formalized:
 
@@ -323,7 +323,7 @@ Base: `200ms ease` (from the reference), formalized:
 | `ease-out` | `cubic-bezier(0.16, 1, 0.3, 1)` | Entrances |
 | `ease-in` | `cubic-bezier(0.7, 0, 0.84, 0)` | Exits |
 
-**#148 additions.** A button lifts `translateY(-2px)` with the `float` shadow on hover, a project image zooms to `1.04` inside its frame, and a row arrow nudges `4px` — all inside `@media (hover: hover) and (pointer: fine)` and off under reduced motion. The homepage process line draws itself top-to-bottom with a scroll-driven animation (`animation-timeline: view()`), is drawn statically where that is unsupported, and is static under reduced motion.
+**#148 additions.** A button lifts `translateY(-2px)` with the `float` shadow on hover, a project image zooms to `1.04` inside its frame, and a row arrow nudges `4px` — all inside `@media (hover: hover) and (pointer: fine)` and off under reduced motion. The homepage process line is a static ruled track (D-212 removed its scroll-driven draw).
 
 **Rules**
 - Animate `transform` and `opacity` only. Never animate `width`, `height`, `top`, or `box-shadow` in a hover state.
@@ -486,7 +486,7 @@ A transparent header over the homepage photo hero was attempted and withdrawn: t
   card's bottom edge; a gap under it is a defect.
 - The closing card (`ContactSection`) is the same photo-card idea at the end of every page. Below
   1024px its photo keeps a 4:3 frame at the top of the card instead of stretching its full height.
-- Motion is CSS-only. The rotating word, the marquee and the planner pieces are static under
+- Motion is CSS-only. The marquee and the planner pieces are static under
   `prefers-reduced-motion`, and no section captures or pins scroll.
 
 ### 8.10 Footer

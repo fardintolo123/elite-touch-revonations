@@ -58,4 +58,5 @@ The accepted/rejected verdicts are also recorded in `DECISIONS.md` D-212.
 The batch branch is `design/owner-review-2026-12-22`. Every issue requires rendered evidence
 at 390×844 and 1440×900, the native visual gate, and an independent 9.5/10 review before
 closure. The triage does not authorise removing core licence, waterproofing, insurance or
-warranty facts.
+warranty facts, and does not authorise deleting pre-session files. The XRayLens files and
+`HomeEnquiryStarter.tsx` are retained unused on disk; only their use was removed.
