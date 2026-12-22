@@ -75,11 +75,6 @@ main > section.heroSection:global(.et-hero-backdrop):first-of-type {
 .heroAct {
   min-width: 0;
 }
-.heroAct :global(.et-label) {
-  color: rgba(255, 255, 255, 0.92);
-  font-size: var(--et-text-sm);
-  font-weight: 600;
-}
 .heroCaption {
   position: absolute;
   z-index: 1;
@@ -97,39 +92,6 @@ main > section.heroSection:global(.et-hero-backdrop):first-of-type {
 .heroCaption :global(.et-link) {
   color: var(--et-on-photo);
   text-decoration-color: rgba(255, 255, 255, 0.65);
-}
-.heroAct :global(.et-room-choices .et-btn-secondary) {
-  border-width: 1.5px;
-  border-color: rgba(255, 255, 255, 0.72);
-  color: var(--et-on-photo);
-  font-weight: 600;
-}
-/* #138: the call is a text link with a phone icon, not a sixth outlined pill —
-   the room group above it is the one primary action in the first screen. White
-   on the scrim, 44px target (DESIGN.md §10), underline as the affordance. */
-.heroCall {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--et-space-2);
-  min-height: 44px;
-  color: var(--et-on-photo);
-  font-size: var(--et-text-sm);
-  font-weight: 600;
-  text-decoration: underline;
-  text-decoration-color: rgba(255, 255, 255, 0.5);
-  text-underline-offset: 4px;
-}
-@media (hover: hover) and (pointer: fine) {
-  .heroCall:hover {
-  text-decoration-color: var(--et-on-photo);
-}
-}
-
-.heroCall :global(.et-nav-icon) {
-  /* The shared icon tile has a light ink background, which read as a blank white dot with the
-     white glyph on this dark hero; the phone icon is a bare line icon here. */
-  background: none;
-  color: var(--et-on-photo);
 }
 @media (max-width: 1023px) {
   .heroContainer {
@@ -211,9 +173,6 @@ main > section.heroSection:global(.et-hero-backdrop):first-of-type {
   .heroIntro :global(.et-display) {
     font-size: clamp(30px, 8.2vw, 34px);
     line-height: 1.08;
-  }
-  .heroAct :global(.et-facts) {
-    margin-top: 8px;
   }
 }
 

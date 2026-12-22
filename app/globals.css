@@ -1993,26 +1993,6 @@ textarea:disabled {
   scroll-margin-top: var(--et-space-40);
 }
 
-.et-room-starter {
-  display: grid;
-  gap: var(--et-space-3);
-  /* #138: one solid panel, so the room choice reads as a group with a single
-     primary action instead of six equal outlined pills. */
-  padding: var(--et-space-4);
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  border-radius: var(--et-radius-lg);
-  background: rgba(20, 20, 22, 0.6);
-}
-.et-room-choices {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--et-space-2);
-}
-.et-room-choices .et-btn {
-  white-space: normal;
-  line-height: 1.4;
-  padding: var(--et-space-3) var(--et-space-4);
-}
 #enquiry-form,
 form [role='status'] {
   scroll-margin-top: var(--et-space-40);

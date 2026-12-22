@@ -11,8 +11,7 @@ import { AreasServedLinks } from '@/components/AreasServedLinks'
 import { ProjectPhotoBand } from '@/components/ProjectPhotoBand'
 import { SchemaGraph } from '@/components/SchemaGraph'
 import { GoogleRating } from '@/components/GoogleRating'
-import { HomeEnquiryStarter } from '@/components/EnquiryForm'
-import { NavIcon, serviceIcon } from '@/components/layout/NavIcon'
+import { serviceIcon } from '@/components/layout/NavIcon'
 import { BathroomPlanner, type PlannerRoom } from '@/components/BathroomPlanner'
 import { FaqList } from '@/components/FaqList'
 import { TrustMarquee } from '@/components/TrustMarquee'
@@ -290,7 +289,8 @@ export default function HomePage() {
 
       {/* ---------------- Hero ----------------
           Full-bleed proof photo, held to the viewport below the sticky header.
-          Copy and all existing booking/proof actions stay in the first screen. */}
+          Two clear actions: the measure CTA and the services link. The room
+          choice now lives in the form and planner; the header keeps the call. */}
       <section className={`et-hero et-hero-backdrop ${styles.heroSection}`}>
         <div className={styles.heroMedia}>
           {/* LCP candidate: eager + high priority. This is our own, attributed
@@ -342,19 +342,20 @@ export default function HomePage() {
 
             <div className={`et-stack ${styles.heroAct}`}>
               <GoogleRating compact />
-
-              <HomeEnquiryStarter services={services.map((service) => service.title)} />
-
               <div className="et-hero-cta">
-                {/* A real tel: anchor, never a JS handler (D-33). #138: the call is a text link with
-                    a phone icon rather than a sixth outlined pill, so the room group above it is the
-                    one primary action in the first screen. */}
-                <a href={businessInfo.phone.href} className={styles.heroCall}>
-                  <NavIcon name="phone" />
-                  Call {businessInfo.phone.display}
-                </a>
+                <Link
+                  href="#enquiry-form"
+                  className="et-btn et-btn-lg et-btn-primary et-btn-block-mobile"
+                >
+                  Book a free on-site measure
+                </Link>
+                <Link
+                  href="/services/"
+                  className="et-btn et-btn-lg et-btn-secondary et-btn-block-mobile"
+                >
+                  See our services
+                </Link>
               </div>
-
             </div>
           </div>
         </div>
