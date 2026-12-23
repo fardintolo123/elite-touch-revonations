@@ -25,11 +25,12 @@ import { formatMonthYear } from '@/lib/dateLabels'
  *     optional photos (D-150) are compressed in the browser, uploaded to a
  *     private SUPABASE Storage bucket and attached to the office email only —
  *     never to the customer confirmation email.
- *   - `app/layout.tsx` — Google Tag Manager loads Google Analytics 4
- *     (D-112 / D-32). One measurement path, GTM → Google tag → GA4.
+ *   - `app/layout.tsx`, `lib/consent.ts` and `components/analytics/*` — the
+ *     first-party consent choice gates GTM/GA4 (D-112 / D-32) and the heatmap
+ *     collector. Analytics does not load before permission.
  *   - Hosting is VERCEL (D-68), which keeps standard request logs.
  * If any of those change, change this page and bump
- * `businessInfo.legalPagesUpdated`.
+ * `businessInfo.privacyUpdated`.
  *
  * Plain language on purpose: this page is in `scripts/check-readability.mjs`
  * and must pass Flesch ≥ 60 like every other page (D-109). Short sentences,
@@ -46,7 +47,7 @@ export const metadata: Metadata = buildMetadata({
     'How Elite Touch Renovations collects and uses the details you send through our enquiry form, who else handles them, and how to ask us to correct or delete them.',
 })
 
-const updated = formatMonthYear(businessInfo.legalPagesUpdated)
+const updated = formatMonthYear(businessInfo.privacyUpdated)
 
 export default function PrivacyPage() {
   return (
@@ -177,14 +178,39 @@ export default function PrivacyPage() {
         <div className="et-container et-container-narrow et-stack">
           <h2 className="et-h2 et-measure-tight">Analytics and cookies</h2>
           <p className="et-body et-measure">
-            This website uses Google Analytics, loaded through Google Tag
-            Manager, to count visits and see which pages people use. It sets
-            cookies in your browser and records things like the pages you view,
-            roughly where you are, and the type of device you use.
+            We use analytics only after you agree. If you allow it, we load
+            Google Analytics through Google Tag Manager. It counts visits and
+            records things like the pages you view, roughly where you are, your
+            device type and some interactions, and Google Analytics sets cookies
+            in your browser. If you do not allow it, Google Tag Manager and
+            Google Analytics do not load. If you withdraw permission later, we
+            stop measuring and reload the page so those tools are removed. You
+            can change your choice at any time from &ldquo;Cookie settings&rdquo;
+            in the footer.
           </p>
           <p className="et-body et-measure">
-            We use this to make the site better. We do not use it to work out who
-            you are by name. Your browser settings let you block or delete
+            We also keep a first-party heatmap. When you allow analytics, it
+            records the page you visited, the type of device, where you clicked
+            on the page, labels on selected controls, and how far you
+            scrolled, at 25%, 50%, 75% and 100%. It does not record your name,
+            email, phone number, form answers, typed text, search terms, query
+            strings, mouse movements, screenshots, visitor or session IDs, or
+            your IP address.
+          </p>
+          <p className="et-body et-measure">
+            The first-party events are stored in our Supabase database and
+            deleted after 90 days. To stop abuse, the server keeps a one-way
+            code derived from your connection address for rate limiting for up
+            to one day. It is not your address and is not linked to your heatmap
+            records. Your browser&apos;s Do Not Track
+            or Global Privacy Control signal, and automated browsers, stop the
+            heatmap and Google Analytics.
+          </p>
+          <p className="et-body et-measure">
+            Your choice is stored in a first-party cookie called
+            &ldquo;analytics_consent&rdquo; for 180 days. It contains only your
+            decision. The heatmap is first-party; we do not load a third-party
+            heatmap script. Your browser settings let you block or delete
             cookies at any time.
           </p>
         </div>

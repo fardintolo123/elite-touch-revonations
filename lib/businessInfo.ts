@@ -239,6 +239,13 @@ export const businessInfo = {
   legalPagesUpdated: '2026-10-29',
 
   /**
+   * "Last updated" date shown on `/privacy/` only. Updated 2026-12-23 for the
+   * analytics consent gate and the first-party heatmap disclosure. The terms
+   * page keeps its own `legalPagesUpdated` date.
+   */
+  privacyUpdated: '2026-12-23',
+
+  /**
    * RESOLVED 2026-08-19 (D-75) — settles the two conflicting durations.
    *
    * OWNER-CORRECTED 2026-08-20: a standard full renovation is **3–4 weeks**,

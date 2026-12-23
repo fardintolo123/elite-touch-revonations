@@ -77,6 +77,7 @@ export default function ServicesPage() {
                 key={service.slug}
                 href={`/services/${service.slug}/`}
                 className="et-card et-card-link"
+                data-heatmap-label={`Service - ${service.title} - services`}
               >
                 <NavIcon name={serviceIcon(service.slug)} size="lg" />
                 <h2 className="et-h3" style={{ marginTop: 'var(--et-space-5)' }}>

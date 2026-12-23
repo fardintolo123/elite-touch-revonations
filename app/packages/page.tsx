@@ -220,6 +220,7 @@ export default function PackagesPage() {
                 href={`/gallery/${heroProject.slug}/`}
                 className="et-body-sm et-link"
                 style={{ display: 'inline-flex', width: 'fit-content' }}
+                data-heatmap-label={`Project - ${heroProject.name} - packages`}
               >
                 See the {heroProject.name}
               </Link>
@@ -241,6 +242,7 @@ export default function PackagesPage() {
                 <Link
                   href="/contact-us/"
                   className="et-btn et-btn-lg et-btn-primary et-btn-block-mobile"
+                  data-heatmap-label="Get a quote - packages"
                 >
                   {businessInfo.offer.primaryCta}
                 </Link>
@@ -248,6 +250,7 @@ export default function PackagesPage() {
                 <a
                   href={businessInfo.phone.href}
                   className="et-btn et-btn-lg et-btn-secondary et-btn-block-mobile"
+                  data-heatmap-label="Call - packages"
                 >
                   Call {businessInfo.phone.display}
                 </a>

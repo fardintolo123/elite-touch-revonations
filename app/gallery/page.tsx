@@ -66,6 +66,7 @@ export default function GalleryPage() {
               href={`/gallery/${featuredProject.slug}/`}
               className="et-hero-media"
               style={{ display: 'block' }}
+              data-heatmap-label={`Project - ${featuredProject.name} - gallery hero`}
             >
               <Image
                 src={featuredCover.src}
@@ -90,6 +91,7 @@ export default function GalleryPage() {
                 <Link
                   href="/contact-us/"
                   className="et-btn et-btn-lg et-btn-primary et-btn-block-mobile"
+                  data-heatmap-label="Get a quote - gallery hero"
                 >
                   {businessInfo.offer.primaryCta}
                 </Link>
@@ -97,6 +99,7 @@ export default function GalleryPage() {
                 <a
                   href={businessInfo.phone.href}
                   className="et-btn et-btn-lg et-btn-secondary et-btn-block-mobile"
+                  data-heatmap-label="Call - gallery hero"
                 >
                   Call {businessInfo.phone.display}
                 </a>
@@ -106,6 +109,7 @@ export default function GalleryPage() {
                 href={`/gallery/${featuredProject.slug}/`}
                 className="et-body-sm et-link"
                 style={{ display: 'inline-flex', width: 'fit-content' }}
+                data-heatmap-label={`Project - ${featuredProject.name} - gallery hero`}
               >
                 See the {featuredProject.name}
               </Link>
@@ -130,6 +134,7 @@ export default function GalleryPage() {
                   key={project.slug}
                   href={`/gallery/${project.slug}/`}
                   className="et-card et-card-link et-media-card"
+                  data-heatmap-label={`Project - ${project.name} - gallery`}
                 >
                   <span className="et-media-frame">
                     <Image

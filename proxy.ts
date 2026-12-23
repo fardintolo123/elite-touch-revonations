@@ -1,4 +1,7 @@
-import type { NextRequest } from 'next/server'
+import { createServerClient, type CookieOptionsWithName } from '@supabase/ssr'
+import { NextResponse, type NextRequest } from 'next/server'
+
+type CookieToSet = { name: string; value: string; options?: CookieOptionsWithName }
 
 /**
  * Next.js 16 renamed the `middleware` file convention to `proxy`, and the
@@ -32,6 +35,8 @@ import type { NextRequest } from 'next/server'
 /** Path prefixes that are permanently gone. Compared without a trailing slash. */
 const GONE_PREFIXES = ['/elementor-hf'] as const
 
+const AUTH_REFRESH_PREFIXES = ['/admin', '/heatmap'] as const
+
 const GONE_BODY = [
   'HTTP 410 — Gone.',
   '',
@@ -41,7 +46,40 @@ const GONE_BODY = [
   'Elite Touch Renovations — https://www.elitetouchrenovations.au/',
 ].join('\n')
 
-export function proxy(request: NextRequest) {
+/**
+ * Refresh the Supabase session cookie on the owner routes. Server Components
+ * cannot persist refreshed cookies, so without this an owner can be logged out
+ * once the access token expires. The page-level OWNER_EMAILS check remains the
+ * authorization gate; this only keeps the verified session alive.
+ */
+async function refreshSupabaseSession(request: NextRequest): Promise<NextResponse | null> {
+  const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
+  if (!anonKey) return null
+
+  const url =
+    process.env.NEXT_PUBLIC_SUPABASE_URL ||
+    process.env.SUPABASE_URL ||
+    'https://isrrvsezqwhhjmfzmujw.supabase.co'
+  const response = NextResponse.next({ request })
+  const supabase = createServerClient(url, anonKey, {
+    cookies: {
+      getAll() {
+        return request.cookies.getAll()
+      },
+      setAll(cookiesToSet: CookieToSet[]) {
+        cookiesToSet.forEach(({ name, value }) => request.cookies.set(name, value))
+        cookiesToSet.forEach(({ name, value, options }) =>
+          response.cookies.set(name, value, options)
+        )
+      },
+    },
+  })
+
+  await supabase.auth.getUser()
+  return response
+}
+
+export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl
 
   // Normalise so `/elementor-hf/header` and `/elementor-hf/header/` behave the
@@ -68,11 +106,26 @@ export function proxy(request: NextRequest) {
     })
   }
 
+  const needsAuthRefresh = AUTH_REFRESH_PREFIXES.some(
+    (prefix) => normalised === prefix || normalised.startsWith(`${prefix}/`)
+  )
+  if (needsAuthRefresh) {
+    const authResponse = await refreshSupabaseSession(request)
+    if (authResponse) return authResponse
+  }
+
   // Everything else falls through to normal routing untouched.
 }
 
 export const config = {
   // Scope the proxy tightly. Without a matcher it runs on every request,
   // including static assets and image optimisation.
-  matcher: ['/elementor-hf', '/elementor-hf/:path*'],
+  matcher: [
+    '/elementor-hf',
+    '/elementor-hf/:path*',
+    '/admin',
+    '/admin/:path*',
+    '/heatmap',
+    '/heatmap/:path*',
+  ],
 }
