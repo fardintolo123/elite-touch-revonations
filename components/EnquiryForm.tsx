@@ -164,6 +164,9 @@ export function EnquiryForm() {
   const [step, setStep] = useState(1)
   const formRef = useRef<HTMLFormElement>(null)
   const statusRef = useRef<HTMLDivElement>(null)
+  const photoRequestRef = useRef(0)
+  const photoBusyRef = useRef(false)
+  const photoRecoveryRef = useRef(false)
 
   // Hydration flag. Until this runs, the form renders as one plain column and
   // the step CSS does nothing — see the TWO-STEP FLOW note above.
@@ -255,7 +258,7 @@ ${message.value}` : note
   }
 
   function handleFormSubmit(event: FormEvent<HTMLFormElement>) {
-    if (isPending || preparingPhotos || state.status === 'success') {
+    if (isPending || preparingPhotos || photoBusyRef.current || state.status === 'success') {
       event.preventDefault()
       return
     }
@@ -266,6 +269,26 @@ ${message.value}` : note
       setStep(step + 1)
       return
     }
+
+    // A failed preparation may leave the browser's original FileList in place
+    // if both the assignment and the clear threw. Try once more before sending;
+    // never let those rejected originals ride along silently.
+    if (photoRecoveryRef.current) {
+      const photoInput = formRef.current?.elements.namedItem('photos')
+      if (photoInput instanceof HTMLInputElement && (photoInput.files?.length ?? 0) > 0) {
+        try {
+          photoInput.value = ''
+        } catch {
+          event.preventDefault()
+          setPhotoNotice(
+            'We could not clear those photos. Please choose them again, or remove them before sending.'
+          )
+          return
+        }
+      }
+      photoRecoveryRef.current = false
+    }
+
     submittedRef.current = true
     trackEvent('form_submit_attempt')
   }
@@ -297,36 +320,68 @@ ${message.value}` : note
   async function handlePhotosChange(event: ChangeEvent<HTMLInputElement>) {
     const input = event.currentTarget
     const selected = Array.from(input.files ?? [])
+    const request = ++photoRequestRef.current
     if (selected.length === 0) {
+      photoBusyRef.current = false
+      photoRecoveryRef.current = false
+      setPreparingPhotos(false)
       setPhotoNotice(null)
       return
     }
 
+    photoBusyRef.current = true
+    photoRecoveryRef.current = false
     setPreparingPhotos(true)
+    setPhotoNotice(null)
     const capped = selected.slice(0, MAX_PHOTOS)
-    const compressed = await Promise.all(capped.map(compressPhoto))
-    const kept = compressed.filter((file): file is File => file !== null)
+    try {
+      const compressed = await Promise.all(capped.map(compressPhoto))
+      // A newer selection or clear owns the input now. Do not let this
+      // completion attach files, change the notice or release Send.
+      if (request !== photoRequestRef.current) return
 
-    const transfer = new DataTransfer()
-    kept.forEach((file) => transfer.items.add(file))
-    input.files = transfer.files
+      const kept = compressed.filter((file): file is File => file !== null)
 
-    const notices: string[] = []
-    if (selected.length > MAX_PHOTOS) {
-      notices.push(`Only the first ${MAX_PHOTOS} photos were kept.`)
-    }
-    if (kept.length < capped.length) {
-      notices.push(
-        'One or more photos were too large to attach and were left out.'
+      const transfer = new DataTransfer()
+      kept.forEach((file) => transfer.items.add(file))
+      input.files = transfer.files
+
+      const notices: string[] = []
+      if (selected.length > MAX_PHOTOS) {
+        notices.push(`Only the first ${MAX_PHOTOS} photos were kept.`)
+      }
+      if (kept.length < capped.length) {
+        notices.push(
+          'One or more photos were too large to attach and were left out.'
+        )
+      }
+      if (notices.length === 0 && kept.length > 0) {
+        notices.push(
+          `${kept.length} photo${kept.length > 1 ? 's' : ''} ready to send.`
+        )
+      }
+      setPhotoNotice(notices.length > 0 ? notices.join(' ') : null)
+      photoBusyRef.current = false
+      setPreparingPhotos(false)
+    } catch {
+      if (request !== photoRequestRef.current) return
+
+      // The original selection may still be in the input after a failed
+      // compression or FileList replacement. Clear it so it cannot hitch a
+      // ride on the enquiry; the visitor can retry or send without photos.
+      photoRecoveryRef.current = true
+      try {
+        input.value = ''
+      } catch {
+        // handleFormSubmit retries the clear and blocks if the browser still
+        // refuses, so a rejected original is never sent silently.
+      }
+      photoBusyRef.current = false
+      setPreparingPhotos(false)
+      setPhotoNotice(
+        'We could not prepare those photos. Please choose them again, or send the form without photos.'
       )
     }
-    if (notices.length === 0 && kept.length > 0) {
-      notices.push(
-        `${kept.length} photo${kept.length > 1 ? 's' : ''} ready to send.`
-      )
-    }
-    setPhotoNotice(notices.length > 0 ? notices.join(' ') : null)
-    setPreparingPhotos(false)
   }
 
   return (
@@ -586,6 +641,8 @@ ${message.value}` : note
             />
             {photoNotice && (
               <p
+                role="status"
+                aria-live="polite"
                 className="et-body"
                 style={{
                   marginTop: 'var(--et-space-2)',
