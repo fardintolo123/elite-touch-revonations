@@ -162,6 +162,7 @@ export function EnquiryForm() {
   const [photoNotice, setPhotoNotice] = useState<string | null>(null)
   const [enhanced, setEnhanced] = useState(false)
   const [step, setStep] = useState(1)
+  const [roomChoice, setRoomChoice] = useState<string | null>(null)
   const formRef = useRef<HTMLFormElement>(null)
   const statusRef = useRef<HTMLDivElement>(null)
   const photoRequestRef = useRef(0)
@@ -174,9 +175,18 @@ export function EnquiryForm() {
     setEnhanced(true)
   }, [])
 
-  /** Step 1: one tap records the room and moves on, exactly as 4EP's does. */
-  function handleRoomChoice() {
+  /** Step 1: one activation records the room and moves on once. */
+  function advanceFromRoom(service: string) {
+    if (isPending || photoBusyRef.current || state.status === 'success') return
+    setRoomChoice(service)
     trackEvent('form_step_complete', { step: 1, step_name: 'room' })
+    setStep(2)
+  }
+
+  /** Skipping records the existing "Not sure yet" value, not the old room. */
+  function skipRoom() {
+    if (isPending || photoBusyRef.current || state.status === 'success') return
+    setRoomChoice('')
     setStep(2)
   }
 
@@ -186,17 +196,11 @@ export function EnquiryForm() {
   }
 
   /**
-   * Pre-selects the radio that matches `service`. The hero's room chips call
-   * `startEnquiry(service)`, and before the two-step flow this wrote straight
-   * to the `<select>`'s value. The radios are uncontrolled for the same reason
-   * the rest of the form is (a validation error must not wipe the answers), so
-   * the DOM node is still what gets set.
+   * Pre-selects the matching radio. The room choice is React state so Back,
+   * Skip and the hero/planner hand-off all describe the same last choice.
    */
   function selectRoom(service: string) {
-    const input = formRef.current?.querySelector<HTMLInputElement>(
-      `input[name="service"][value="${CSS.escape(service)}"]`
-    )
-    if (input) input.checked = true
+    setRoomChoice(service)
   }
 
   /**
@@ -229,7 +233,7 @@ ${message.value}` : note
     if (!isPending && state.status !== 'success') {
       // The visitor already answered step 1 in the hero, so land them on the
       // contact step instead of asking the same question twice.
-      if (service) selectRoom(service)
+      selectRoom(service)
       applyPlannerAnswers(startTiming, note)
       setStep(2)
     }
@@ -266,6 +270,7 @@ ${message.value}` : note
     // a field, or a stray submit button) could post an empty contact step.
     if (enhanced && step < TOTAL_STEPS) {
       event.preventDefault()
+      if (step === 1 && roomChoice === null) setRoomChoice('')
       setStep(step + 1)
       return
     }
@@ -460,7 +465,14 @@ ${message.value}` : note
                     name="service"
                     type="radio"
                     value={choice.value}
-                    onChange={handleRoomChoice}
+                    checked={roomChoice === choice.value}
+                    onClick={(event) => advanceFromRoom(event.currentTarget.value)}
+                    onKeyDown={(event) => {
+                      if (event.repeat || (event.key !== ' ' && event.key !== 'Enter')) return
+                      event.preventDefault()
+                      advanceFromRoom(event.currentTarget.value)
+                    }}
+                    onChange={(event) => setRoomChoice(event.currentTarget.value)}
                   />
                   <label className={styles.timingChoiceLabel} htmlFor={id}>
                     {choice.label}
@@ -730,7 +742,7 @@ ${message.value}` : note
           <button
             type="button"
             className="et-btn et-btn-lg et-btn-primary et-btn-block-mobile"
-            onClick={() => setStep(step + 1)}
+            onClick={skipRoom}
           >
             Skip - I am not sure yet
           </button>
