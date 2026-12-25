@@ -1868,8 +1868,9 @@ textarea:disabled {
 .et-hero {
   background: var(--et-canvas);
   /* #139: the H1 has to start high enough to be the first thing read (§7 of the checklist), so the
-     hero's top padding is a block gap, not a section gap. */
-  padding-block: var(--et-space-10) var(--et-space-20);
+     hero's top padding is a block gap, not a section gap. #187: the mobile bottom gap drops from
+     80px to 48px so the before/after gallery hero (The Rocks) fits within 1.15 screens at 390. */
+  padding-block: var(--et-space-10) var(--et-space-12);
 }
 @media (min-width: 1024px) {
   .et-hero {
@@ -1904,6 +1905,23 @@ textarea:disabled {
   position: absolute;
   z-index: -2;
   inset: 0;
+}
+/* #187: a full-height portrait frame cropped a 4:3 project photo to a 0.30
+   strip on a phone and enlarged the 1126px originals on a 1440 screen. The
+   photo slot is bounded on small screens (top band, 66vw tall) and capped at
+   1240px wide on desktop, so the displayed photo stays inside the 0.55-1.8
+   crop range and under 1.15x its own pixels. Copy stays on the ink section. */
+@media (max-width: 1023px) {
+  .et-hero-backdrop-photo {
+    bottom: auto;
+    height: min(100%, 66vw);
+  }
+}
+@media (min-width: 1024px) {
+  .et-hero-backdrop-photo {
+    max-width: 1240px;
+    margin-inline: auto;
+  }
 }
 .et-hero-backdrop-photo img {
   object-fit: cover;
@@ -2014,6 +2032,22 @@ form [role='status'] {
   position: absolute;
   z-index: -2;
   inset: 0;
+}
+/* #187: the same bounded photo slot as the shared backdrop hero — a top band
+   on small screens so the crop stays inside 0.55-1.8, and a 1240px cap on
+   desktop so the original 1126-1180px photos are not enlarged. The ink section
+   stays full height behind the copy. */
+@media (max-width: 1023px) {
+  .et-location-hero-media {
+    bottom: auto;
+    height: min(100%, 66vw);
+  }
+}
+@media (min-width: 1024px) {
+  .et-location-hero-media {
+    max-width: 1240px;
+    margin-inline: auto;
+  }
 }
 .et-location-hero-media::after {
   content: '';
@@ -2591,6 +2625,22 @@ form [role='status'] {
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+
+/* #187: portrait detail photos (497x749, 493x747, 656x1002) used to sit in the
+   same 3:2 landscape frame as the wide room shots, which cropped them to a
+   narrow strip and enlarged some of them. A portrait frame keeps the whole
+   detail visible; the max-width keeps the displayed width under 1.15x of the
+   smallest portrait source (493px). */
+.et-photo--portrait {
+  aspect-ratio: 3 / 4;
+  align-self: start;
+}
+@media (min-width: 1024px) {
+  .et-photo--portrait {
+    max-width: 545px;
+    margin-inline: auto;
+  }
 }
 
 @media (min-width: 768px) {

@@ -271,7 +271,11 @@ export default async function ProjectPage({
             {remainingImages.map((image) => (
               <figure
                 key={image.src}
-                className="et-photo"
+                className={
+                  image.height > image.width
+                    ? 'et-photo et-photo--portrait'
+                    : 'et-photo'
+                }
               >
                 <Image
                   src={image.src}

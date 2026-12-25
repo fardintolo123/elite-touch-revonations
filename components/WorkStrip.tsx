@@ -57,7 +57,7 @@ export function WorkStrip({
                   alt={project.images[0].alt}
                   width={project.images[0].width}
                   height={project.images[0].height}
-                  sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
+                  sizes="(min-width: 1024px) 33vw, 100vw"
                   loading="lazy"
                 />
               </span>
