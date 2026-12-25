@@ -171,3 +171,12 @@ disclosed in the privacy policy. The collector event rows have no IP field.
 The digest is not a secret-salted identifier. The rate-limit key relies on
 Vercel overwriting `x-forwarded-for`; re-evaluate the header choice if the site
 stops running on Vercel.
+
+## Independent review and final gates — 2026-12-25
+
+An independent central-manager reviewer (did not implement the batch) read the diff, re-ran the gates on the final build at `997bb9a` and recorded the result in `independent-review.md` and `review.json` (scoped D-211 review: 17 routes × 390×844 and 1440×900 = 34 rows, all eight criteria 9.5; `check-design-review.mjs` PASS).
+
+- **Reviewer finding fixed at `997bb9a`:** a populated `/heatmap/` raised React error #418 on hydration at 390 and 1440. React 19 hoists a nested SVG `<title>` child to `<head>` on the server, leaving the click-density cell title empty in the server HTML. Replaced the `<title>` child with a per-cell `aria-label` (singular/plural handled). This is the only source change after `dc27c14`; the console is clean at both viewports after the fix.
+- **Final gates:** typecheck, build (131 static pages), readability 125/125, instructions, head terms, visual gate 39/39 rows with 49 recorded baseline flags and 0 unlisted failures, focus 15/15 (1,302 controls), landmarks 8/8, navigation 11/11, weekly health-check dry run, and the independent consent/DNT/GPC/GTM/owner-flow/API probes all pass. Full evidence paths are in `independent-review.md`.
+- **Pre-existing CI note:** GitHub's `check-design` is red on the unchanged `app/globals.css` because Linux checks out LF (30 hex hits vs the committed 24 baseline). The same LF count reproduces on base `27b9e0b` and on main runs; the Windows checkout passes. No baseline was raised and this is not a branch regression.
+- **Not done:** no merge, deploy, production migration, env or Auth user; #199 stays open for owner activation and manager sign-off.

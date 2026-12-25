@@ -37,8 +37,10 @@ Batch: #195 · milestone 18. Members: #196 (consent), #197 (collector), #198
   reduced-motion and consent/DNT/GPC browser tests; collect 390×844 and 1440×900 evidence.
 - [x] Independent code/security review; resolve P1/P2 findings; final visual gate and evidence
   refreshed; branch/PR reported to the central manager.
-- [ ] Formal D-211 9.5 design review/sign-off by an independent design reviewer and the manager
-  (owner/manager gate; not part of the code batch's merge authorization).
+- [x] Formal D-211 9.5 design review by an independent reviewer — `docs/evidence/2026-12-23-heatmap/review.json`
+  (scoped 17 routes × 390×844 / 1440×900 at revision 997bb9a; validator PASS, 2026-12-25). The review
+  found and fixed the populated-/heatmap React #418 hydration error; final visual gate 39/39 rows,
+  0 unlisted failures. Manager merge/deploy sign-off remains open with #199.
 
 ## Scope and constraints
 
