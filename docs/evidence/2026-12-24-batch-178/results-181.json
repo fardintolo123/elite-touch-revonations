@@ -1,0 +1,633 @@
+{
+  "base": "http://127.0.0.1:4337",
+  "checks": [
+    {
+      "name": "No red state while first typing",
+      "pass": true,
+      "detail": {
+        "name": {
+          "message": null,
+          "invalid": null,
+          "describedby": null
+        },
+        "phone": {
+          "message": null,
+          "invalid": null,
+          "describedby": null
+        },
+        "email": {
+          "message": null,
+          "invalid": null,
+          "describedby": "email-help"
+        },
+        "summary": null,
+        "summaryLinks": [],
+        "active": {
+          "id": "name",
+          "role": null
+        }
+      }
+    },
+    {
+      "name": "Name blur shows the server-matching message, aria-invalid and describedby",
+      "pass": true,
+      "detail": {
+        "message": "Please tell us your name.",
+        "invalid": "true",
+        "describedby": "name-error"
+      }
+    },
+    {
+      "name": "Blur alone does not add a summary or request",
+      "pass": true,
+      "detail": {
+        "posts": 0
+      }
+    },
+    {
+      "name": "An invalid edit keeps the message",
+      "pass": true,
+      "detail": {
+        "message": "Please tell us your name.",
+        "invalid": "true",
+        "describedby": "name-error"
+      }
+    },
+    {
+      "name": "A valid correction clears just the name error and keeps no request",
+      "pass": true,
+      "detail": {
+        "message": null,
+        "invalid": null,
+        "describedby": null
+      }
+    },
+    {
+      "name": "Name boundary \"  A  \" => Please tell us your name.",
+      "pass": true,
+      "detail": {
+        "message": "Please tell us your name."
+      }
+    },
+    {
+      "name": "Name boundary \"  Al  \" => valid",
+      "pass": true,
+      "detail": {
+        "message": null
+      }
+    },
+    {
+      "name": "Phone digit boundary \"1234567\"",
+      "pass": true,
+      "detail": {
+        "message": "Please give us a phone number we can reach you on."
+      }
+    },
+    {
+      "name": "Phone digit boundary \"12 34 56 7\"",
+      "pass": true,
+      "detail": {
+        "message": "Please give us a phone number we can reach you on."
+      }
+    },
+    {
+      "name": "Phone digit boundary \"12345678\"",
+      "pass": true,
+      "detail": {
+        "message": null
+      }
+    },
+    {
+      "name": "Phone digit boundary \"0400 000 000\"",
+      "pass": true,
+      "detail": {
+        "message": null
+      }
+    },
+    {
+      "name": "Email case \"\"",
+      "pass": true,
+      "detail": {
+        "message": "Please give us your email address."
+      }
+    },
+    {
+      "name": "Email case \"bad@\"",
+      "pass": true,
+      "detail": {
+        "message": "That email address does not look right."
+      }
+    },
+    {
+      "name": "Email case \"bad email@example.com\"",
+      "pass": true,
+      "detail": {
+        "message": "That email address does not look right."
+      }
+    },
+    {
+      "name": "Email case \"test@example.com\"",
+      "pass": true,
+      "detail": {
+        "message": null
+      }
+    },
+    {
+      "name": "Blocked attempt shows three inline messages and a linked summary",
+      "pass": true,
+      "detail": {
+        "name": {
+          "message": "Please tell us your name.",
+          "invalid": "true",
+          "describedby": "name-error"
+        },
+        "phone": {
+          "message": "Please give us a phone number we can reach you on.",
+          "invalid": "true",
+          "describedby": "phone-error"
+        },
+        "email": {
+          "message": "That email address does not look right.",
+          "invalid": "true",
+          "describedby": "email-help email-error"
+        },
+        "summary": "Please check the highlighted fields.Your name: Please tell us your name.Phone: Please give us a phone number we can reach you on.Email: That email address does not look right.",
+        "summaryLinks": [
+          {
+            "href": "#name",
+            "text": "Your name: Please tell us your name."
+          },
+          {
+            "href": "#phone",
+            "text": "Phone: Please give us a phone number we can reach you on."
+          },
+          {
+            "href": "#email",
+            "text": "Email: That email address does not look right."
+          }
+        ],
+        "active": {
+          "id": "",
+          "role": "alert"
+        }
+      }
+    },
+    {
+      "name": "Blocked attempt focuses the concise summary",
+      "pass": true,
+      "detail": {
+        "id": "",
+        "role": "alert"
+      }
+    },
+    {
+      "name": "Each summary link points to its own field and message",
+      "pass": true,
+      "detail": [
+        {
+          "href": "#name",
+          "text": "Your name: Please tell us your name."
+        },
+        {
+          "href": "#phone",
+          "text": "Phone: Please give us a phone number we can reach you on."
+        },
+        {
+          "href": "#email",
+          "text": "Email: That email address does not look right."
+        }
+      ]
+    },
+    {
+      "name": "Blocked attempt made zero server POSTs",
+      "pass": true,
+      "detail": {
+        "posts": 0
+      }
+    },
+    {
+      "name": "Blocked attempt fires one attempt and one sorted validation error code",
+      "pass": true,
+      "detail": {
+        "attempts": [
+          {
+            "event": "form_submit_attempt"
+          }
+        ],
+        "failures": [
+          {
+            "event": "form_submit_error",
+            "error_code": "validation_email_name_phone"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Summary link focuses the name field",
+      "pass": true,
+      "detail": "name"
+    },
+    {
+      "name": "Summary link focuses the phone field",
+      "pass": true,
+      "detail": "phone"
+    },
+    {
+      "name": "Summary link focuses the email field",
+      "pass": true,
+      "detail": "email"
+    },
+    {
+      "name": "Correcting one field removes its message and only its summary link",
+      "pass": true,
+      "detail": {
+        "name": {
+          "message": null,
+          "invalid": null,
+          "describedby": null
+        },
+        "phone": {
+          "message": "Please give us a phone number we can reach you on.",
+          "invalid": "true",
+          "describedby": "phone-error"
+        },
+        "email": {
+          "message": "That email address does not look right.",
+          "invalid": "true",
+          "describedby": "email-help email-error"
+        },
+        "summary": "Please check the highlighted fields.Phone: Please give us a phone number we can reach you on.Email: That email address does not look right.",
+        "summaryLinks": [
+          {
+            "href": "#phone",
+            "text": "Phone: Please give us a phone number we can reach you on."
+          },
+          {
+            "href": "#email",
+            "text": "Email: That email address does not look right."
+          }
+        ],
+        "active": {
+          "id": "name",
+          "role": null
+        }
+      }
+    },
+    {
+      "name": "Correction makes no server request",
+      "pass": true,
+      "detail": {
+        "posts": 0
+      }
+    },
+    {
+      "name": "At 200% zoom the summary stays inside the viewport and its links wrap",
+      "pass": true,
+      "detail": {
+        "left": 52,
+        "right": 143,
+        "innerWidth": 195,
+        "summaryScrollWidth": 91,
+        "summaryClientWidth": 91,
+        "summaryHeight": 865.75,
+        "summaryDisplay": "block",
+        "links": [
+          {
+            "left": 92,
+            "right": 121.109375,
+            "width": 29.109375
+          },
+          {
+            "left": 92,
+            "right": 121.171875,
+            "width": 29.171875
+          }
+        ]
+      }
+    },
+    {
+      "name": "Correcting the last fields removes the whole summary",
+      "pass": true,
+      "detail": {
+        "name": {
+          "message": null,
+          "invalid": null,
+          "describedby": null
+        },
+        "phone": {
+          "message": null,
+          "invalid": null,
+          "describedby": null
+        },
+        "email": {
+          "message": null,
+          "invalid": null,
+          "describedby": "email-help"
+        },
+        "summary": null,
+        "summaryLinks": [],
+        "active": {
+          "id": "email",
+          "role": null
+        }
+      }
+    },
+    {
+      "name": "Enter on an invalid step-2 field blocks, focuses the summary and makes no POST",
+      "pass": true,
+      "detail": {
+        "shown": {
+          "name": {
+            "message": "Please tell us your name.",
+            "invalid": "true",
+            "describedby": "name-error"
+          },
+          "phone": {
+            "message": "Please give us a phone number we can reach you on.",
+            "invalid": "true",
+            "describedby": "phone-error"
+          },
+          "email": {
+            "message": "That email address does not look right.",
+            "invalid": "true",
+            "describedby": "email-help email-error"
+          },
+          "summary": "Please check the highlighted fields.Your name: Please tell us your name.Phone: Please give us a phone number we can reach you on.Email: That email address does not look right.",
+          "summaryLinks": [
+            {
+              "href": "#name",
+              "text": "Your name: Please tell us your name."
+            },
+            {
+              "href": "#phone",
+              "text": "Phone: Please give us a phone number we can reach you on."
+            },
+            {
+              "href": "#email",
+              "text": "Email: That email address does not look right."
+            }
+          ],
+          "active": {
+            "id": "",
+            "role": "alert"
+          }
+        },
+        "posts": 0
+      }
+    },
+    {
+      "name": "Enter blocked attempt gets one attempt and one validation error",
+      "pass": true,
+      "detail": [
+        {
+          "event": "form_submit_attempt"
+        },
+        {
+          "event": "form_submit_error",
+          "error_code": "validation_email_name_phone"
+        }
+      ]
+    },
+    {
+      "name": "Fake server field error: exactly one POST, one attempt and one sorted validation code",
+      "pass": true,
+      "detail": {
+        "posts": 1,
+        "events": [
+          {
+            "event": "form_submit_attempt"
+          },
+          {
+            "event": "form_submit_error",
+            "error_code": "validation_email_name"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Fake server field errors are shown and focused",
+      "pass": true,
+      "detail": {
+        "name": {
+          "message": "Please tell us your name.",
+          "invalid": "true",
+          "describedby": "name-error"
+        },
+        "phone": {
+          "message": null,
+          "invalid": null,
+          "describedby": null
+        },
+        "email": {
+          "message": "That email address does not look right.",
+          "invalid": "true",
+          "describedby": "email-help email-error"
+        },
+        "summary": "Please check the highlighted fields.Your name: Please tell us your name.Email: That email address does not look right.",
+        "summaryLinks": [
+          {
+            "href": "#name",
+            "text": "Your name: Please tell us your name."
+          },
+          {
+            "href": "#email",
+            "text": "Email: That email address does not look right."
+          }
+        ],
+        "active": {
+          "id": "",
+          "role": "alert"
+        }
+      }
+    },
+    {
+      "name": "Fake server field error does not fire a lead",
+      "pass": true,
+      "detail": [
+        {
+          "event": "form_submit_attempt"
+        },
+        {
+          "event": "form_submit_error",
+          "error_code": "validation_email_name"
+        }
+      ]
+    },
+    {
+      "name": "A corrected server-errored field clears immediately",
+      "pass": true,
+      "detail": {
+        "name": {
+          "message": null,
+          "invalid": null,
+          "describedby": null
+        },
+        "phone": {
+          "message": null,
+          "invalid": null,
+          "describedby": null
+        },
+        "email": {
+          "message": "That email address does not look right.",
+          "invalid": "true",
+          "describedby": "email-help email-error"
+        },
+        "summary": "Please check the highlighted fields.Email: That email address does not look right.",
+        "summaryLinks": [
+          {
+            "href": "#email",
+            "text": "Email: That email address does not look right."
+          }
+        ],
+        "active": {
+          "id": "name",
+          "role": null
+        }
+      }
+    },
+    {
+      "name": "Clearing all server-errored fields removes the summary",
+      "pass": true,
+      "detail": {
+        "name": {
+          "message": null,
+          "invalid": null,
+          "describedby": null
+        },
+        "phone": {
+          "message": null,
+          "invalid": null,
+          "describedby": null
+        },
+        "email": {
+          "message": null,
+          "invalid": null,
+          "describedby": "email-help"
+        },
+        "summary": null,
+        "summaryLinks": [],
+        "active": {
+          "id": "email",
+          "role": null
+        }
+      }
+    },
+    {
+      "name": "Form is pending with the first action still in flight",
+      "pass": true,
+      "detail": {
+        "posts": 1
+      }
+    },
+    {
+      "name": "Stale name error does not re-mark the fixed name field",
+      "pass": true,
+      "detail": {
+        "message": null,
+        "invalid": null,
+        "describedby": null
+      }
+    },
+    {
+      "name": "Unchanged field still receives its server error, and summary links only that field",
+      "pass": true,
+      "detail": {
+        "name": {
+          "message": null,
+          "invalid": null,
+          "describedby": null
+        },
+        "phone": {
+          "message": null,
+          "invalid": null,
+          "describedby": null
+        },
+        "email": {
+          "message": "That email address does not look right.",
+          "invalid": "true",
+          "describedby": "email-help email-error"
+        },
+        "summary": "Please check the highlighted fields.Email: That email address does not look right.",
+        "summaryLinks": [
+          {
+            "href": "#email",
+            "text": "Email: That email address does not look right."
+          }
+        ],
+        "active": {
+          "id": "",
+          "role": "alert"
+        }
+      }
+    },
+    {
+      "name": "Server-only rejection status is focused and not mistaken for field errors",
+      "pass": true,
+      "detail": {
+        "role": "status",
+        "text": "This is a server-only rejection for testing."
+      }
+    },
+    {
+      "name": "Server-only rejection makes one attempt, one server_error code and no lead",
+      "pass": true,
+      "detail": [
+        {
+          "event": "form_submit_attempt"
+        },
+        {
+          "event": "form_submit_error",
+          "error_code": "server_error"
+        }
+      ]
+    },
+    {
+      "name": "Verified fake success: exactly one POST, one attempt, one generate_lead",
+      "pass": true,
+      "detail": {
+        "posts": 1,
+        "events": [
+          "form_submit_attempt",
+          "generate_lead"
+        ]
+      }
+    },
+    {
+      "name": "Success locks repeated submission and shows next steps",
+      "pass": true,
+      "detail": {
+        "button": "Request sent",
+        "disabled": true,
+        "nextSteps": true
+      }
+    },
+    {
+      "name": "No personal data appears in any analytics event payload",
+      "pass": true,
+      "detail": "[{\"event\":\"form_submit_attempt\"},{\"event\":\"generate_lead\"}]"
+    },
+    {
+      "name": "No-JS form is usable: all steps visible, button enabled and progressive action present",
+      "pass": true,
+      "detail": {
+        "forms": 1,
+        "enhanced": "false",
+        "nameVisible": true,
+        "phoneVisible": true,
+        "emailVisible": true,
+        "roomVisible": true,
+        "submitVisible": true,
+        "submitDisabled": false,
+        "action": "",
+        "actionScaffold": 4
+      }
+    },
+    {
+      "name": "With JS disabled, the native form still posts to the server",
+      "pass": true,
+      "detail": {
+        "posts": 1
+      }
+    }
+  ]
+}

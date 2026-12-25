@@ -1,0 +1,225 @@
+{
+  "base": "http://127.0.0.1:4337",
+  "checks": [
+    {
+      "name": "B pending: submit disabled and labelled Preparing photos",
+      "pass": true,
+      "detail": {
+        "files": [
+          "B.jpg"
+        ],
+        "notice": null,
+        "submitDisabled": true,
+        "submitText": "Preparing photos…",
+        "inputValue": "C:\\fakepath\\B.jpg"
+      }
+    },
+    {
+      "name": "Enter while latest photo pending makes no POST",
+      "pass": true,
+      "detail": {
+        "enterPosts": 0,
+        "submitEvents": 0
+      }
+    },
+    {
+      "name": "Programmatic submit activation while pending makes no POST",
+      "pass": true,
+      "detail": {
+        "posts": [
+          "http://127.0.0.1:4337/contact-us/"
+        ]
+      }
+    },
+    {
+      "name": "A finishing late cannot replace B",
+      "pass": true,
+      "detail": {
+        "files": [
+          "B.jpg"
+        ],
+        "notice": "1 photo ready to send.",
+        "submitDisabled": false,
+        "submitText": "Request my free measure",
+        "inputValue": "C:\\fakepath\\B.jpg"
+      }
+    },
+    {
+      "name": "Latest completion releases Send",
+      "pass": true,
+      "detail": {
+        "files": [
+          "B.jpg"
+        ],
+        "notice": "1 photo ready to send.",
+        "submitDisabled": false,
+        "submitText": "Request my free measure",
+        "inputValue": "C:\\fakepath\\B.jpg"
+      }
+    },
+    {
+      "name": "One final submit posts exactly B",
+      "pass": true,
+      "detail": {
+        "newPosts": 1,
+        "captured": {
+          "events": 1,
+          "files": [
+            "B.jpg"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Fast earlier selection A alone is usable",
+      "pass": true,
+      "detail": {
+        "files": [
+          "A.jpg"
+        ],
+        "notice": "1 photo ready to send.",
+        "submitDisabled": false,
+        "submitText": "Request my free measure",
+        "inputValue": "C:\\fakepath\\A.jpg"
+      }
+    },
+    {
+      "name": "After replacing A with pending B, Send is held until B finishes",
+      "pass": true,
+      "detail": {
+        "files": [
+          "B.jpg"
+        ],
+        "notice": null,
+        "submitDisabled": true,
+        "submitText": "Preparing photos…",
+        "inputValue": "C:\\fakepath\\B.jpg"
+      }
+    },
+    {
+      "name": "When B finishes last, final FormData holds only B",
+      "pass": true,
+      "detail": {
+        "files": [
+          "B.jpg"
+        ],
+        "notice": "1 photo ready to send.",
+        "submitDisabled": false,
+        "submitText": "Request my free measure",
+        "inputValue": "C:\\fakepath\\B.jpg"
+      }
+    },
+    {
+      "name": "A preparation shows busy state before clearing",
+      "pass": true,
+      "detail": {
+        "files": [
+          "A.jpg"
+        ],
+        "notice": null,
+        "submitDisabled": true,
+        "submitText": "Preparing photos…",
+        "inputValue": "C:\\fakepath\\A.jpg"
+      }
+    },
+    {
+      "name": "Clearing during preparation releases Send immediately",
+      "pass": true,
+      "detail": {
+        "files": [],
+        "notice": null,
+        "submitDisabled": false,
+        "submitText": "Request my free measure",
+        "inputValue": ""
+      }
+    },
+    {
+      "name": "Clearing removes the pending photo notice",
+      "pass": true,
+      "detail": {
+        "files": [],
+        "notice": null,
+        "submitDisabled": false,
+        "submitText": "Request my free measure",
+        "inputValue": ""
+      }
+    },
+    {
+      "name": "Late A completion cannot bring back file or notice after clear",
+      "pass": true,
+      "detail": {
+        "files": [],
+        "notice": null,
+        "submitDisabled": false,
+        "submitText": "Request my free measure",
+        "inputValue": ""
+      }
+    },
+    {
+      "name": "A fresh selection still works after clearing",
+      "pass": true,
+      "detail": {
+        "files": [
+          "C.jpg"
+        ],
+        "notice": "1 photo ready to send.",
+        "submitDisabled": false,
+        "submitText": "Request my free measure",
+        "inputValue": "C:\\fakepath\\C.jpg"
+      }
+    },
+    {
+      "name": "DataTransfer failure exits busy state",
+      "pass": true,
+      "detail": {
+        "files": [],
+        "notice": "We could not prepare those photos. Please choose them again, or send the form without photos.",
+        "submitDisabled": false,
+        "submitText": "Request my free measure",
+        "inputValue": ""
+      }
+    },
+    {
+      "name": "DataTransfer failure leaves no rejected original attached",
+      "pass": true,
+      "detail": {
+        "files": [],
+        "notice": "We could not prepare those photos. Please choose them again, or send the form without photos.",
+        "submitDisabled": false,
+        "submitText": "Request my free measure",
+        "inputValue": ""
+      }
+    },
+    {
+      "name": "DataTransfer failure announces safe recovery",
+      "pass": true,
+      "detail": {
+        "files": [],
+        "notice": "We could not prepare those photos. Please choose them again, or send the form without photos.",
+        "submitDisabled": false,
+        "submitText": "Request my free measure",
+        "inputValue": ""
+      }
+    },
+    {
+      "name": "After DataTransfer failure a new choice works",
+      "pass": true,
+      "detail": {
+        "files": [
+          "C.jpg"
+        ],
+        "notice": "1 photo ready to send.",
+        "submitDisabled": false,
+        "submitText": "Request my free measure",
+        "inputValue": "C:\\fakepath\\C.jpg"
+      }
+    },
+    {
+      "name": "After recovery one send attempt carries the new choice only",
+      "pass": true,
+      "detail": {
+        "newPosts": 1
+      }
+    }
+  ]
+}

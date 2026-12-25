@@ -1,0 +1,19 @@
+🎭 Playwright Skill - Universal Executor
+
+📄 Executing file: D:\tmp\etr-batch178-review\179-gaps.review.js
+🚀 Starting automation...
+
+PASS Stale-A probe starts with B pending — {"files":["B.jpg"],"notice":null,"submitDisabled":true,"submitText":"Preparing photos…","inputValue":"C:\\fakepath\\B.jpg"}
+PASS Stale A completion while B is still pending cannot unlock Send — {"files":["B.jpg"],"notice":null,"submitDisabled":true,"submitText":"Preparing photos…","inputValue":"C:\\fakepath\\B.jpg"}
+PASS B completion after stale A still releases Send with only B — {"files":["B.jpg"],"notice":"1 photo ready to send.","submitDisabled":false,"submitText":"Request my free measure","inputValue":"C:\\fakepath\\B.jpg"}
+PASS Stale-A probe made no POST or page error — {"posts":0,"pageErrors":[]}
+PASS DataTransfer recovery is ready to send without photos — {"files":[],"notice":"We could not prepare those photos. Please choose them again, or send the form without photos.","submitDisabled":false,"submitText":"Request my free measure","inputValue":""}
+PASS Send without photos after recovery makes one attempt and contains no rejected original — {"posts":1,"captured":{"name":"Test Visitor","photos":[]},"pageErrors":["Failed to fetch"]}
+PASS FileList replacement failure exits busy, announces recovery and leaves no rejected original — {"files":[],"notice":"We could not prepare those photos. Please choose them again, or send the form without photos.","submitDisabled":false,"submitText":"Request my free measure","inputValue":""}
+PASS Fresh choice after FileList replacement failure works — {"files":["C.jpg"],"notice":"1 photo ready to send.","submitDisabled":false,"submitText":"Request my free measure","inputValue":"C:\\fakepath\\C.jpg"}
+PASS FileList replacement probe made no POST or page error — {"posts":0,"pageErrors":[]}
+PASS Rejected compression batch exits busy, announces recovery and clears rejected original — {"files":[],"notice":"We could not prepare those photos. Please choose them again, or send the form without photos.","submitDisabled":false,"submitText":"Request my free measure","inputValue":""}
+PASS Fresh choice after compression rejection works — {"files":["C.jpg"],"notice":"1 photo ready to send.","submitDisabled":false,"submitText":"Request my free measure","inputValue":"C:\\fakepath\\C.jpg"}
+PASS Compression rejection probe made no POST or page error — {"posts":0,"pageErrors":[]}
+
+12/12 passed; wrote D:/tmp/etr-batch178-review/results-179-gaps.json

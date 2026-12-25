@@ -1,0 +1,141 @@
+{
+  "base": "http://127.0.0.1:4337",
+  "checks": [
+    {
+      "name": "Stale-A probe starts with B pending",
+      "pass": true,
+      "detail": {
+        "files": [
+          "B.jpg"
+        ],
+        "notice": null,
+        "submitDisabled": true,
+        "submitText": "Preparing photos…",
+        "inputValue": "C:\\fakepath\\B.jpg"
+      }
+    },
+    {
+      "name": "Stale A completion while B is still pending cannot unlock Send",
+      "pass": true,
+      "detail": {
+        "files": [
+          "B.jpg"
+        ],
+        "notice": null,
+        "submitDisabled": true,
+        "submitText": "Preparing photos…",
+        "inputValue": "C:\\fakepath\\B.jpg"
+      }
+    },
+    {
+      "name": "B completion after stale A still releases Send with only B",
+      "pass": true,
+      "detail": {
+        "files": [
+          "B.jpg"
+        ],
+        "notice": "1 photo ready to send.",
+        "submitDisabled": false,
+        "submitText": "Request my free measure",
+        "inputValue": "C:\\fakepath\\B.jpg"
+      }
+    },
+    {
+      "name": "Stale-A probe made no POST or page error",
+      "pass": true,
+      "detail": {
+        "posts": 0,
+        "pageErrors": []
+      }
+    },
+    {
+      "name": "DataTransfer recovery is ready to send without photos",
+      "pass": true,
+      "detail": {
+        "files": [],
+        "notice": "We could not prepare those photos. Please choose them again, or send the form without photos.",
+        "submitDisabled": false,
+        "submitText": "Request my free measure",
+        "inputValue": ""
+      }
+    },
+    {
+      "name": "Send without photos after recovery makes one attempt and contains no rejected original",
+      "pass": true,
+      "detail": {
+        "posts": 1,
+        "captured": {
+          "name": "Test Visitor",
+          "photos": []
+        },
+        "pageErrors": [
+          "Failed to fetch"
+        ]
+      }
+    },
+    {
+      "name": "FileList replacement failure exits busy, announces recovery and leaves no rejected original",
+      "pass": true,
+      "detail": {
+        "files": [],
+        "notice": "We could not prepare those photos. Please choose them again, or send the form without photos.",
+        "submitDisabled": false,
+        "submitText": "Request my free measure",
+        "inputValue": ""
+      }
+    },
+    {
+      "name": "Fresh choice after FileList replacement failure works",
+      "pass": true,
+      "detail": {
+        "files": [
+          "C.jpg"
+        ],
+        "notice": "1 photo ready to send.",
+        "submitDisabled": false,
+        "submitText": "Request my free measure",
+        "inputValue": "C:\\fakepath\\C.jpg"
+      }
+    },
+    {
+      "name": "FileList replacement probe made no POST or page error",
+      "pass": true,
+      "detail": {
+        "posts": 0,
+        "pageErrors": []
+      }
+    },
+    {
+      "name": "Rejected compression batch exits busy, announces recovery and clears rejected original",
+      "pass": true,
+      "detail": {
+        "files": [],
+        "notice": "We could not prepare those photos. Please choose them again, or send the form without photos.",
+        "submitDisabled": false,
+        "submitText": "Request my free measure",
+        "inputValue": ""
+      }
+    },
+    {
+      "name": "Fresh choice after compression rejection works",
+      "pass": true,
+      "detail": {
+        "files": [
+          "C.jpg"
+        ],
+        "notice": "1 photo ready to send.",
+        "submitDisabled": false,
+        "submitText": "Request my free measure",
+        "inputValue": "C:\\fakepath\\C.jpg"
+      }
+    },
+    {
+      "name": "Compression rejection probe made no POST or page error",
+      "pass": true,
+      "detail": {
+        "posts": 0,
+        "pageErrors": []
+      }
+    }
+  ]
+}

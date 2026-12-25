@@ -1,0 +1,51 @@
+🎭 Playwright Skill - Universal Executor
+
+📄 Executing file: D:\tmp\etr-batch178-review\181-validation.review.js
+🚀 Starting automation...
+
+PASS No red state while first typing — {"name":{"message":null,"invalid":null,"describedby":null},"phone":{"message":null,"invalid":null,"describedby":null},"email":{"message":null,"invalid":null,"describedby":"email-help"},"summary":null,"summaryLinks":[],"active":{"id":"name","role":null}}
+PASS Name blur shows the server-matching message, aria-invalid and describedby — {"message":"Please tell us your name.","invalid":"true","describedby":"name-error"}
+PASS Blur alone does not add a summary or request — {"posts":0}
+PASS An invalid edit keeps the message — {"message":"Please tell us your name.","invalid":"true","describedby":"name-error"}
+PASS A valid correction clears just the name error and keeps no request — {"message":null,"invalid":null,"describedby":null}
+PASS Name boundary "  A  " => Please tell us your name. — {"message":"Please tell us your name."}
+PASS Name boundary "  Al  " => valid — {"message":null}
+PASS Phone digit boundary "1234567" — {"message":"Please give us a phone number we can reach you on."}
+PASS Phone digit boundary "12 34 56 7" — {"message":"Please give us a phone number we can reach you on."}
+PASS Phone digit boundary "12345678" — {"message":null}
+PASS Phone digit boundary "0400 000 000" — {"message":null}
+PASS Email case "" — {"message":"Please give us your email address."}
+PASS Email case "bad@" — {"message":"That email address does not look right."}
+PASS Email case "bad email@example.com" — {"message":"That email address does not look right."}
+PASS Email case "test@example.com" — {"message":null}
+PASS Blocked attempt shows three inline messages and a linked summary — {"name":{"message":"Please tell us your name.","invalid":"true","describedby":"name-error"},"phone":{"message":"Please give us a phone number we can reach you on.","invalid":"true","describedby":"phone-error"},"email":{"message":"That email address does not look right.","invalid":"true","describedby":"email-help email-error"},"summary":"Please check the highlighted fields.Your name: Please tell us your name.Phone: Please give us a phone number we can reach you on.Email: That email address does not look right.","summaryLinks":[{"href":"#name","text":"Your name: Please tell us your name."},{"href":"#phone","text":"Phone: Please give us a phone number we can reach you on."},{"href":"#email","text":"Email: That email address does not look right."}],"active":{"id":"","role":"alert"}}
+PASS Blocked attempt focuses the concise summary — {"id":"","role":"alert"}
+PASS Each summary link points to its own field and message — [{"href":"#name","text":"Your name: Please tell us your name."},{"href":"#phone","text":"Phone: Please give us a phone number we can reach you on."},{"href":"#email","text":"Email: That email address does not look right."}]
+PASS Blocked attempt made zero server POSTs — {"posts":0}
+PASS Blocked attempt fires one attempt and one sorted validation error code — {"attempts":[{"event":"form_submit_attempt"}],"failures":[{"event":"form_submit_error","error_code":"validation_email_name_phone"}]}
+PASS Summary link focuses the name field — "name"
+PASS Summary link focuses the phone field — "phone"
+PASS Summary link focuses the email field — "email"
+PASS Correcting one field removes its message and only its summary link — {"name":{"message":null,"invalid":null,"describedby":null},"phone":{"message":"Please give us a phone number we can reach you on.","invalid":"true","describedby":"phone-error"},"email":{"message":"That email address does not look right.","invalid":"true","describedby":"email-help email-error"},"summary":"Please check the highlighted fields.Phone: Please give us a phone number we can reach you on.Email: That email address does not look right.","summaryLinks":[{"href":"#phone","text":"Phone: Please give us a phone number we can reach you on."},{"href":"#email","text":"Email: That email address does not look right."}],"active":{"id":"name","role":null}}
+PASS Correction makes no server request — {"posts":0}
+PASS At 200% zoom the summary stays inside the viewport and its links wrap — {"left":52,"right":143,"innerWidth":195,"summaryScrollWidth":91,"summaryClientWidth":91,"summaryHeight":865.75,"summaryDisplay":"block","links":[{"left":92,"right":121.109375,"width":29.109375},{"left":92,"right":121.171875,"width":29.171875}]}
+PASS Correcting the last fields removes the whole summary — {"name":{"message":null,"invalid":null,"describedby":null},"phone":{"message":null,"invalid":null,"describedby":null},"email":{"message":null,"invalid":null,"describedby":"email-help"},"summary":null,"summaryLinks":[],"active":{"id":"email","role":null}}
+PASS Enter on an invalid step-2 field blocks, focuses the summary and makes no POST — {"shown":{"name":{"message":"Please tell us your name.","invalid":"true","describedby":"name-error"},"phone":{"message":"Please give us a phone number we can reach you on.","invalid":"true","describedby":"phone-error"},"email":{"message":"That email address does not look right.","invalid":"true","describedby":"email-help email-error"},"summary":"Please check the highlighted fields.Your name: Please tell us your name.Phone: Please give us a phone number we can reach you on.Email: That email address does not look right.","summaryLinks":[{"href":"#name","text":"Your name: Please tell us your name."},{"href":"#phone","text":"Phone: Please give us a phone number we can reach you on."},{"href":"#email","text":"Email: That email address does not look right."}],"active":{"id":"","role":"alert"}},"posts":0}
+PASS Enter blocked attempt gets one attempt and one validation error — [{"event":"form_submit_attempt"},{"event":"form_submit_error","error_code":"validation_email_name_phone"}]
+PASS Fake server field error: exactly one POST, one attempt and one sorted validation code — {"posts":1,"events":[{"event":"form_submit_attempt"},{"event":"form_submit_error","error_code":"validation_email_name"}]}
+PASS Fake server field errors are shown and focused — {"name":{"message":"Please tell us your name.","invalid":"true","describedby":"name-error"},"phone":{"message":null,"invalid":null,"describedby":null},"email":{"message":"That email address does not look right.","invalid":"true","describedby":"email-help email-error"},"summary":"Please check the highlighted fields.Your name: Please tell us your name.Email: That email address does not look right.","summaryLinks":[{"href":"#name","text":"Your name: Please tell us your name."},{"href":"#email","text":"Email: That email address does not look right."}],"active":{"id":"","role":"alert"}}
+PASS Fake server field error does not fire a lead — [{"event":"form_submit_attempt"},{"event":"form_submit_error","error_code":"validation_email_name"}]
+PASS A corrected server-errored field clears immediately — {"name":{"message":null,"invalid":null,"describedby":null},"phone":{"message":null,"invalid":null,"describedby":null},"email":{"message":"That email address does not look right.","invalid":"true","describedby":"email-help email-error"},"summary":"Please check the highlighted fields.Email: That email address does not look right.","summaryLinks":[{"href":"#email","text":"Email: That email address does not look right."}],"active":{"id":"name","role":null}}
+PASS Clearing all server-errored fields removes the summary — {"name":{"message":null,"invalid":null,"describedby":null},"phone":{"message":null,"invalid":null,"describedby":null},"email":{"message":null,"invalid":null,"describedby":"email-help"},"summary":null,"summaryLinks":[],"active":{"id":"email","role":null}}
+PASS Form is pending with the first action still in flight — {"posts":1}
+PASS Stale name error does not re-mark the fixed name field — {"message":null,"invalid":null,"describedby":null}
+PASS Unchanged field still receives its server error, and summary links only that field — {"name":{"message":null,"invalid":null,"describedby":null},"phone":{"message":null,"invalid":null,"describedby":null},"email":{"message":"That email address does not look right.","invalid":"true","describedby":"email-help email-error"},"summary":"Please check the highlighted fields.Email: That email address does not look right.","summaryLinks":[{"href":"#email","text":"Email: That email address does not look right."}],"active":{"id":"","role":"alert"}}
+PASS Server-only rejection status is focused and not mistaken for field errors — {"role":"status","text":"This is a server-only rejection for testing."}
+PASS Server-only rejection makes one attempt, one server_error code and no lead — [{"event":"form_submit_attempt"},{"event":"form_submit_error","error_code":"server_error"}]
+PASS Verified fake success: exactly one POST, one attempt, one generate_lead — {"posts":1,"events":["form_submit_attempt","generate_lead"]}
+PASS Success locks repeated submission and shows next steps — {"button":"Request sent","disabled":true,"nextSteps":true}
+PASS No personal data appears in any analytics event payload — "[{\"event\":\"form_submit_attempt\"},{\"event\":\"generate_lead\"}]"
+PASS No-JS form is usable: all steps visible, button enabled and progressive action present — {"forms":1,"enhanced":"false","nameVisible":true,"phoneVisible":true,"emailVisible":true,"roomVisible":true,"submitVisible":true,"submitDisabled":false,"action":"","actionScaffold":4}
+PASS With JS disabled, the native form still posts to the server — {"posts":1}
+
+44/44 passed; wrote D:/tmp/etr-batch178-review/results-181.json
