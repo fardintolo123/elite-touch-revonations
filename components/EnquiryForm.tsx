@@ -134,6 +134,49 @@ const ROOM_CHOICES = [
   { value: '', label: 'Not sure yet' },
 ]
 
+const REQUIRED_FIELDS = ['name', 'phone', 'email'] as const
+type RequiredField = (typeof REQUIRED_FIELDS)[number]
+type RequiredFieldErrors = Partial<Record<RequiredField, string>>
+
+const REQUIRED_FIELD_LABELS: Record<RequiredField, string> = {
+  name: 'Your name',
+  phone: 'Phone',
+  email: 'Email',
+}
+
+function isRequiredField(value: string): value is RequiredField {
+  return (REQUIRED_FIELDS as readonly string[]).includes(value)
+}
+
+/**
+ * Keep these rules identical to the validation in lib/actions.ts. The server
+ * remains the authority; this copy only lets a visitor see a correction
+ * without waiting for another rate-limited round trip.
+ */
+function requiredFieldError(field: RequiredField, rawValue: string): string | undefined {
+  const value = rawValue.trim()
+  if (field === 'name' && value.length < 2) return 'Please tell us your name.'
+  if (field === 'phone' && value.replace(/\D/g, '').length < 8) {
+    return 'Please give us a phone number we can reach you on.'
+  }
+  if (field === 'email') {
+    if (value === '') return 'Please give us your email address.'
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) {
+      return 'That email address does not look right.'
+    }
+  }
+  return undefined
+}
+
+function readRequiredFieldValues(form: HTMLFormElement): Record<RequiredField, string> {
+  const data = new FormData(form)
+  return {
+    name: String(data.get('name') ?? ''),
+    phone: String(data.get('phone') ?? ''),
+    email: String(data.get('email') ?? ''),
+  }
+}
+
 function SubmitButton({ waitingOnPhotos, sent }: { waitingOnPhotos: boolean; sent: boolean }) {
   const { pending } = useFormStatus()
   return (
@@ -163,11 +206,16 @@ export function EnquiryForm() {
   const [enhanced, setEnhanced] = useState(false)
   const [step, setStep] = useState(1)
   const [roomChoice, setRoomChoice] = useState<string | null>(null)
+  const [fieldErrors, setFieldErrors] = useState<RequiredFieldErrors>({})
+  const [showErrorSummary, setShowErrorSummary] = useState(false)
   const formRef = useRef<HTMLFormElement>(null)
   const statusRef = useRef<HTMLDivElement>(null)
+  const errorSummaryRef = useRef<HTMLDivElement>(null)
+  const focusErrorSummaryRef = useRef(false)
   const photoRequestRef = useRef(0)
   const photoBusyRef = useRef(false)
   const photoRecoveryRef = useRef(false)
+  const submittedFieldValuesRef = useRef<Record<RequiredField, string> | null>(null)
 
   // Hydration flag. Until this runs, the form renders as one plain column and
   // the step CSS does nothing — see the TWO-STEP FLOW note above.
@@ -261,6 +309,43 @@ ${message.value}` : note
     }
   }
 
+  /**
+   * First pass: validate only on blur. Once a field has a message, recheck it
+   * on each edit so a valid correction clears just that field (and its summary
+   * link) without making a request.
+   */
+  function updateFieldError(field: RequiredField, value: string, onlyWhenPresent: boolean) {
+    setFieldErrors((previous) => {
+      if (onlyWhenPresent && !previous[field]) return previous
+      const message = requiredFieldError(field, value)
+      if (!message) {
+        if (!previous[field]) return previous
+        const next = { ...previous }
+        delete next[field]
+        return next
+      }
+      if (previous[field] === message) return previous
+      return { ...previous, [field]: message }
+    })
+  }
+
+  function handleRequiredFieldBlur(event: FocusEvent<HTMLInputElement>) {
+    if (!isRequiredField(event.currentTarget.name)) return
+    updateFieldError(event.currentTarget.name, event.currentTarget.value, false)
+  }
+
+  function handleRequiredFieldChange(event: ChangeEvent<HTMLInputElement>) {
+    if (!isRequiredField(event.currentTarget.name)) return
+    updateFieldError(event.currentTarget.name, event.currentTarget.value, true)
+  }
+
+  function focusRequiredField(field: RequiredField) {
+    const target = formRef.current?.elements.namedItem(field)
+    if (!(target instanceof HTMLElement)) return
+    target.focus()
+    target.scrollIntoView({ block: 'center' })
+  }
+
   function handleFormSubmit(event: FormEvent<HTMLFormElement>) {
     if (isPending || preparingPhotos || photoBusyRef.current || state.status === 'success') {
       event.preventDefault()
@@ -294,8 +379,29 @@ ${message.value}` : note
       photoRecoveryRef.current = false
     }
 
-    submittedRef.current = true
+    const values = readRequiredFieldValues(event.currentTarget)
+    const nextErrors: RequiredFieldErrors = {}
+    for (const field of REQUIRED_FIELDS) {
+      const message = requiredFieldError(field, values[field])
+      if (message) nextErrors[field] = message
+    }
+
     trackEvent('form_submit_attempt')
+
+    if (REQUIRED_FIELDS.some((field) => nextErrors[field])) {
+      event.preventDefault()
+      setFieldErrors(nextErrors)
+      setShowErrorSummary(true)
+      focusErrorSummaryRef.current = true
+      trackEvent('form_submit_error', {
+        error_code: `validation_${Object.keys(nextErrors).sort().join('_')}`,
+      })
+      return
+    }
+
+    setFieldErrors({})
+    submittedFieldValuesRef.current = values
+    submittedRef.current = true
   }
 
   // Fire generate_lead (success) or form_submit_error after the server action
@@ -314,6 +420,47 @@ ${message.value}` : note
           : 'server_error',
       })
       submittedRef.current = false
+    }
+  }, [state])
+
+  // Server field errors are merged into the local correction state only for
+  // fields whose current value is still the value that was posted. Anything
+  // the visitor fixed while the request was in flight stays fixed.
+  useEffect(() => {
+    if (state.status !== 'error' || !state.errors) return
+    const form = formRef.current
+    const submitted = submittedFieldValuesRef.current
+    if (!form || !submitted) return
+    const current = readRequiredFieldValues(form)
+    const fieldsToApply = REQUIRED_FIELDS.filter((field) => {
+      return Boolean(state.errors?.[field]) && current[field].trim() === submitted[field].trim()
+    })
+    if (fieldsToApply.length === 0) return
+    setFieldErrors((previous) => {
+      const next = { ...previous }
+      for (const field of fieldsToApply) {
+        const serverMessage = state.errors?.[field]
+        if (serverMessage) next[field] = serverMessage
+      }
+      return next
+    })
+    setShowErrorSummary(true)
+    focusErrorSummaryRef.current = true
+  }, [state])
+
+  useEffect(() => {
+    if (!focusErrorSummaryRef.current) return
+    if (!showErrorSummary || !errorSummaryRef.current) return
+    if (!REQUIRED_FIELDS.some((field) => fieldErrors[field])) return
+    errorSummaryRef.current.focus()
+    focusErrorSummaryRef.current = false
+  }, [showErrorSummary, fieldErrors])
+
+  // Rate-limit and configuration failures have no field to link to. Their
+  // server message is still the concise result of the blocked attempt.
+  useEffect(() => {
+    if (state.status === 'error' && state.message && !state.errors) {
+      statusRef.current?.focus()
     }
   }, [state])
 
@@ -485,6 +632,38 @@ ${message.value}` : note
       </div>
 
       <div className={styles.step} data-step="2">
+        {showErrorSummary && REQUIRED_FIELDS.some((field) => fieldErrors[field]) && (
+          <div
+            ref={errorSummaryRef}
+            tabIndex={-1}
+            role="alert"
+            aria-labelledby="enquiry-error-summary-title"
+            className={`et-body-sm ${styles.errorSummary}`}
+          >
+            <p id="enquiry-error-summary-title" className={styles.errorSummaryTitle}>
+              Please check the highlighted fields.
+            </p>
+            <ul className={styles.errorSummaryList}>
+              {REQUIRED_FIELDS.filter((field) => fieldErrors[field]).map((field) => (
+                <li key={field}>
+                  <a
+                    href={`#${field}`}
+                    className={styles.errorSummaryLink}
+                    onClick={(event) => {
+                      event.preventDefault()
+                      focusRequiredField(field)
+                    }}
+                  >
+                    <span className={styles.errorSummaryLabel}>
+                      {REQUIRED_FIELD_LABELS[field]}:
+                    </span>{' '}
+                    {fieldErrors[field]}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
 
       <div className="et-field">
         <label className="et-label" htmlFor="name">
@@ -496,10 +675,12 @@ ${message.value}` : note
           name="name"
           autoComplete="name"
           required
-          aria-describedby={state.errors?.name ? 'name-error' : undefined}
-          aria-invalid={state.errors?.name ? true : undefined}
+          aria-describedby={fieldErrors.name ? 'name-error' : undefined}
+          aria-invalid={fieldErrors.name ? true : undefined}
+          onBlur={handleRequiredFieldBlur}
+          onChange={handleRequiredFieldChange}
         />
-        {state.errors?.name && (
+        {fieldErrors.name && (
           <p
             id="name-error"
             className="et-body"
@@ -508,7 +689,7 @@ ${message.value}` : note
               marginTop: 'var(--et-space-2)',
             }}
           >
-            {state.errors.name}
+            {fieldErrors.name}
           </p>
         )}
       </div>
@@ -525,10 +706,12 @@ ${message.value}` : note
           inputMode="tel"
           autoComplete="tel"
           required
-          aria-describedby={state.errors?.phone ? 'phone-error' : undefined}
-          aria-invalid={state.errors?.phone ? true : undefined}
+          aria-describedby={fieldErrors.phone ? 'phone-error' : undefined}
+          aria-invalid={fieldErrors.phone ? true : undefined}
+          onBlur={handleRequiredFieldBlur}
+          onChange={handleRequiredFieldChange}
         />
-        {state.errors?.phone && (
+        {fieldErrors.phone && (
           <p
             id="phone-error"
             className="et-body"
@@ -537,7 +720,7 @@ ${message.value}` : note
               marginTop: 'var(--et-space-2)',
             }}
           >
-            {state.errors.phone}
+            {fieldErrors.phone}
           </p>
         )}
       </div>
@@ -554,9 +737,11 @@ ${message.value}` : note
           autoComplete="email"
           required
           aria-describedby={
-            state.errors?.email ? 'email-help email-error' : 'email-help'
+            fieldErrors.email ? 'email-help email-error' : 'email-help'
           }
-          aria-invalid={state.errors?.email ? true : undefined}
+          aria-invalid={fieldErrors.email ? true : undefined}
+          onBlur={handleRequiredFieldBlur}
+          onChange={handleRequiredFieldChange}
         />
         <p
           id="email-help"
@@ -564,7 +749,7 @@ ${message.value}` : note
         >
           We use this to reply and send your enquiry confirmation.
         </p>
-        {state.errors?.email && (
+        {fieldErrors.email && (
           <p
             id="email-error"
             className="et-body"
@@ -573,7 +758,7 @@ ${message.value}` : note
               marginTop: 'var(--et-space-2)',
             }}
           >
-            {state.errors.email}
+            {fieldErrors.email}
           </p>
         )}
       </div>
@@ -669,7 +854,9 @@ ${message.value}` : note
       </details>
       </div>
 
-      {state.status !== 'idle' && state.message && (
+      {state.status !== 'idle' &&
+        state.message &&
+        (state.status === 'success' || !state.errors) && (
         <div
           ref={statusRef}
           tabIndex={-1}
