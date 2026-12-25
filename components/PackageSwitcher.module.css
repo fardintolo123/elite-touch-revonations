@@ -1,4 +1,5 @@
-/* Package switcher (#160, D-207). One white card; the tabs are DESIGN.md §8.7 filter chips. */
+/* Package switcher (#160, D-207). The active panel is the shared paper card (#188); the tabs are
+   DESIGN.md §8.7 filter chips. */
 
 .switcher {
   display: grid;
@@ -42,8 +43,8 @@
 .panel {
   display: grid;
   gap: var(--et-space-6);
-  padding: var(--et-space-5);
-  border-radius: var(--et-radius-lg);
+  padding: var(--et-space-8);
+  border-radius: var(--et-radius-md);
   background: var(--et-surface);
   box-shadow: var(--et-shadow-card);
 }
@@ -55,7 +56,7 @@
     grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
     align-items: center;
     gap: var(--et-space-12);
-    padding: var(--et-space-6) var(--et-space-12) var(--et-space-6) var(--et-space-6);
+    padding: var(--et-space-10);
   }
 }
 

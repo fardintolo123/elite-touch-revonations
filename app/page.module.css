@@ -218,7 +218,6 @@ main > section.heroSection:global(.et-hero-backdrop):first-of-type {
   overflow: hidden;
   aspect-ratio: 4 / 3;
   border-radius: var(--et-radius-lg);
-  background: var(--et-ink-50);
 }
 .thenNowFrame img {
   display: block;
@@ -304,7 +303,6 @@ main > section.heroSection:global(.et-hero-backdrop):first-of-type {
   overflow: hidden;
   border-radius: var(--et-radius-xl);
   aspect-ratio: 3 / 2;
-  background: var(--et-ink-50);
 }
 .servicesPhoto img {
   display: block;

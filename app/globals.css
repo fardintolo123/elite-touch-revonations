@@ -721,7 +721,9 @@ textarea:disabled {
 .et-card-dark {
   background: var(--et-ink-800);
   color: var(--et-text-inverse);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 0;
+  border-radius: var(--et-radius-lg);
+  box-shadow: none;
 }
 .et-card-link {
   display: block;
@@ -2376,6 +2378,18 @@ form [role='status'] {
   .et-packages-hero-photo {
     order: 2;
   }
+  /* #188: this pricing hero carries the price row and two CTAs, so its copy and photo use the
+     tighter 20px rhythm and a 24px section inset. The complete first section fits the 1.15-screen
+     mobile budget without hiding the photo or dropping the proof row. */
+  .et-hero--packages {
+    padding-block: var(--et-space-6);
+  }
+  .et-hero--packages .et-hero-grid {
+    gap: var(--et-space-5);
+  }
+  .et-hero--packages .et-hero-copy > * + * {
+    margin-top: var(--et-space-5);
+  }
 }
 @media (min-width: 640px) {
   .et-tier-cards {
@@ -2483,8 +2497,13 @@ form [role='status'] {
    ========================================================================== */
 
 .et-media-card {
-  --et-media-card-padding: var(--et-space-5);
+  --et-media-card-padding: var(--et-space-8);
   padding: var(--et-media-card-padding);
+}
+@media (min-width: 1024px) {
+  .et-media-card {
+    --et-media-card-padding: var(--et-space-10);
+  }
 }
 
 .et-photo-frame {
@@ -2550,6 +2569,12 @@ form [role='status'] {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: var(--et-space-6);
   }
+}
+/* Gallery tiles are the compact exception to the paper-card rhythm: their denser padding keeps
+   more of each photograph visible in a three-up grid. */
+.et-tiles .et-media-card {
+  --et-media-card-padding: var(--et-space-5);
+  padding: var(--et-media-card-padding);
 }
 @media (max-width: 767px) {
   .et-tiles .et-media-card {
@@ -2617,7 +2642,6 @@ form [role='status'] {
   margin: 0;
   overflow: hidden;
   border-radius: var(--et-radius-xl);
-  background: var(--et-ink-50);
   aspect-ratio: 3 / 2;
 }
 
@@ -3238,7 +3262,7 @@ main > section.et-location-hero:first-of-type {
   min-height: 520px;
   padding: var(--et-space-8);
   border-radius: var(--et-radius-lg);
-  background: var(--et-ink-900);
+  background: var(--et-ink-800);
   color: var(--et-on-photo);
 }
 @media (min-width: 1024px) {

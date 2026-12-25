@@ -414,7 +414,11 @@ Labels sit above the field: `caption`, `ink-400`, 8px gap. Never rely on placeho
 
 ### 8.4 Card
 
-**One card look (#148):** white, one radius, no border, one soft shadow.
+**One paper look (#148, extended by #188):** white, `radius-md` (20px), no border, one soft
+shadow, 32px mobile / 40px desktop padding. `.et-card`, full-width `.et-media-card` cards
+(WorkStrip and location project cards), the homepage PackageSwitcher panel and the BathroomPlanner
+shell share this role. Compact `.et-tiles` gallery cards keep their denser 20px desktop / 12px
+mobile padding so the three-up photo grid is not squeezed.
 
 | Property | Value |
 |---|---|
@@ -426,10 +430,14 @@ Labels sit above the field: `caption`, `ink-400`, 8px gap. Never rely on placeho
 | Hover (interactive only) | `translateY(-2px)`, `duration-base` |
 
 Variants:
-- **Media card** — image at `radius-md` filling the top, `overflow: hidden`, content padded below. Image scales `1.04` on hover.
+- **Media card** — image at `radius-md` filling the top, `overflow: hidden`, content padded with the paper-card rhythm above. Compact gallery tiles are the denser exception. Image scales `1.04` on hover.
 - **Floating card** — the hero/band overhang. `surface`, `radius-xl`, `float` shadow, deliberately crossing the band edge by 40–80px.
 - **Tinted card** — `magenta-50` bg, `magenta-200` border, for testimonials and highlight callouts.
-- **Dark card** — `ink-800` on ink bands, white text, `1px rgba(255,255,255,0.08)` border.
+- **Dark card / closing card** — `.et-card-dark` and `.et-closing-card` share `ink-800`,
+  `radius-lg` (28px), no border and no shadow. The closing card is photo-led and uses a flush
+  0px outer padding on mobile. On desktop both measure as the same ink-card signature.
+- **Tabular surface** — `.et-table-wrap` stays a border-led comparison-table shell rather than
+  joining the rounded paper-card role.
 
 ### 8.5 Small uppercase label (the eyebrow chip is gone)
 
@@ -519,6 +527,8 @@ when it is the primary comparison aid.
 ## 9. Imagery
 
 - All imagery is rounded: `radius-xl` for feature images, `radius-md` inside cards, `radius-2xl` for hero/band blocks.
+- Photo frames carry no placeholder fill (`#188`): the photograph is the content, so a rounded
+  frame is not counted or styled as a card.
 - Full-bleed images carrying text need a scrim: `linear-gradient(to top, rgba(20,20,22,0.75), rgba(20,20,22,0.15) 60%, transparent)`. Test the text against the *lightest* point of the image, not the average.
 - Aspect ratios: `16/9` band, `4/3` feature, `3/2` card, `1/1` avatar/thumb. Always set `aspect-ratio` to prevent layout shift.
 - Logos in trust strips: grayscale, `opacity: 0.6`, uniform optical height (~28px), never uniform bounding-box height.

@@ -202,7 +202,7 @@ export default function PackagesPage() {
         faqs={FAQS}
         primaryImage={heroProject.images[1]}
       />
-      <section className="et-hero">
+      <section className="et-hero et-hero--packages">
         <div className="et-container">
           <div className="et-hero-grid">
             <div className="et-stack et-packages-hero-photo">
