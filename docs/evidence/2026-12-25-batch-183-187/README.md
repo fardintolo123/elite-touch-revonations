@@ -1,5 +1,9 @@
 # #187 image-framing fixes — ETR batch #183 — 2026-12-25
 
+> **Superseded for review:** the independent review of `7d324b5` returned FAIL (fitted pixels, hero
+> composition and Randwick grid). This file records the first attempt only. The corrective work and
+> fresh evidence are in `docs/evidence/2026-12-25-batch-183-187-remediation/`.
+
 Source branch: design/batch-183-2026-12-24 stacked on 6978b63. Local production build
 (131/131 pages), Node server port 3411. Chrome via scripts/visual-gate.mjs.
 

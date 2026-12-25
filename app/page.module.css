@@ -35,15 +35,6 @@ main > section.heroSection:global(.et-hero-backdrop):first-of-type {
   overflow: hidden;
   min-width: 0;
 }
-/* #187: on a phone the full-screen hero frame cropped the 4:3 project photo to
-   a 0.33 strip. Bound the photo slot to a 66vw top band; the hero keeps its
-   full-screen ink frame, copy and scrim, so the crop stays inside 0.55-1.8. */
-@media (max-width: 1023px) {
-  .heroMedia {
-    bottom: auto;
-    height: min(100%, 66vw);
-  }
-}
 .heroImage {
   object-fit: cover;
   /* #138: the Artarmon full room reads left-to-right (window, shelves, shower
@@ -182,6 +173,36 @@ main > section.heroSection:global(.et-hero-backdrop):first-of-type {
   .heroIntro :global(.et-display) {
     font-size: clamp(30px, 8.2vw, 34px);
     line-height: 1.08;
+  }
+}
+
+/* #187 remediation: on phone and tablet the homepage hero becomes a stacked ink card — copy
+   first, then the room photo in flow. The 4:3 photo fills its own frame, the caption and trust
+   strip still sit on its bottom edge, and there is no dark void below a short background band. */
+@media (max-width: 1023px) {
+  main > section.heroSection:global(.et-hero-backdrop):first-of-type {
+    display: flex;
+    flex-direction: column;
+    gap: var(--et-space-6);
+    min-height: 0;
+    padding-bottom: 0;
+  }
+  .heroMedia {
+    position: relative;
+    inset: auto;
+    z-index: 0;
+    order: 2;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+  }
+  .heroScrim {
+    display: none;
+  }
+  .heroContainer {
+    order: 1;
+    height: auto;
+    padding-bottom: var(--et-space-6);
   }
 }
 

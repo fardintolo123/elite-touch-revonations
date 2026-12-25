@@ -489,9 +489,12 @@ A transparent header over the homepage photo hero was attempted and withdrawn: t
   `magenta-400` is only 3.59:1 for the 15px logo word. The header wordmark therefore uses
   `magenta-300` (5.38:1 on the glass, and 5.3:1 when the glass sits over a white page), not `magenta-400`.
   `magenta-300` is not a text token on light surfaces.
-- On the full-bleed photo heroes (homepage, service backdrop, location) the first section is an inset
-  ink card pulled up under the bar, so the bar sits inside its top edge. The photo must reach the
-  card's bottom edge; a gap under it is a defect.
+- Photo heroes are inset ink cards pulled up under the bar. On desktop the homepage card stays
+  full-frame, while page-backdrop and location heroes are a centred card capped at 1280px and at
+  least 560px tall. Below 1024px the copy comes first and the photograph follows in normal flow
+  inside the same rounded card (3:2 for page backdrops, 16:10 for location heroes and 4:3 on the
+  homepage). The photo fills its frame and reaches the card's bottom edge; a short background band
+  with ink below it is a defect.
 - The closing card (`ContactSection`) is the same photo-card idea at the end of every page. Below
   1024px its photo keeps a 4:3 frame at the top of the card instead of stretching its full height.
 - Motion is CSS-only. The marquee and the planner pieces are static under

@@ -1,0 +1,235 @@
+{
+  "file": "D:\\tmp\\etr-b188b-final-audit-dpr2-1440\\measurements__final187dpr2__dpr2.json",
+  "measuredAt": "2026-12-25T13:32:35.601Z",
+  "base": "http://127.0.0.1:3412",
+  "dpr": 2,
+  "records": 16,
+  "images": 131,
+  "violations": 0,
+  "violationRows": [],
+  "violationsDetail": [],
+  "perRouteMaxFit": [
+    {
+      "route": "/services/",
+      "viewport": "1440",
+      "images": 6,
+      "maxFit": 1.14,
+      "overflowX": 0,
+      "hero": {
+        "section": {
+          "x": 80,
+          "y": 14,
+          "width": 1280,
+          "height": 575.31
+        },
+        "media": {
+          "x": 80,
+          "y": 14,
+          "width": 1280,
+          "height": 575.31
+        }
+      }
+    },
+    {
+      "route": "/services/ensuite-bathroom-renovations/",
+      "viewport": "1440",
+      "images": 8,
+      "maxFit": 1.14,
+      "overflowX": 0,
+      "hero": {
+        "section": {
+          "x": 80,
+          "y": 14,
+          "width": 1280,
+          "height": 560
+        },
+        "media": {
+          "x": 80,
+          "y": 14,
+          "width": 1280,
+          "height": 560
+        }
+      }
+    },
+    {
+      "route": "/services/bathroom-renovations/castle-hill/",
+      "viewport": "1440",
+      "images": 3,
+      "maxFit": 1.14,
+      "overflowX": 0,
+      "hero": {
+        "section": {
+          "x": 80,
+          "y": 14,
+          "width": 1280,
+          "height": 560
+        },
+        "media": {
+          "x": 80,
+          "y": 14,
+          "width": 1280,
+          "height": 560
+        }
+      }
+    },
+    {
+      "route": "/services/bathroom-renovations/",
+      "viewport": "1440",
+      "images": 8,
+      "maxFit": 1.13,
+      "overflowX": 0,
+      "hero": {
+        "section": {
+          "x": 80,
+          "y": 14,
+          "width": 1280,
+          "height": 575.31
+        },
+        "media": {
+          "x": 80,
+          "y": 14,
+          "width": 1280,
+          "height": 575.31
+        }
+      }
+    },
+    {
+      "route": "/gallery/randwick-bathroom/",
+      "viewport": "1440",
+      "images": 11,
+      "maxFit": 1.13,
+      "overflowX": 0,
+      "hero": {
+        "section": {
+          "x": 0,
+          "y": 98,
+          "width": 1440,
+          "height": 633.89
+        },
+        "media": null
+      }
+    },
+    {
+      "route": "/gallery/castle-hill-bathroom/",
+      "viewport": "1440",
+      "images": 13,
+      "maxFit": 1.11,
+      "overflowX": 0,
+      "hero": {
+        "section": {
+          "x": 0,
+          "y": 98,
+          "width": 1440,
+          "height": 633.89
+        },
+        "media": null
+      }
+    },
+    {
+      "route": "/services/bathroom-renovations/inner-west/",
+      "viewport": "1440",
+      "images": 8,
+      "maxFit": 1.08,
+      "overflowX": 0,
+      "hero": {
+        "section": {
+          "x": 80,
+          "y": 14,
+          "width": 1280,
+          "height": 588.95
+        },
+        "media": {
+          "x": 80,
+          "y": 14,
+          "width": 1280,
+          "height": 588.95
+        }
+      }
+    },
+    {
+      "route": "/",
+      "viewport": "1440",
+      "images": 10,
+      "maxFit": 1.05,
+      "overflowX": 0,
+      "hero": {
+        "section": {
+          "x": 12,
+          "y": 14,
+          "width": 1416,
+          "height": 876
+        },
+        "media": null
+      }
+    },
+    {
+      "route": "/ai/",
+      "viewport": "1440",
+      "images": 3,
+      "maxFit": 0.95,
+      "overflowX": 0,
+      "hero": {
+        "section": {
+          "x": 80,
+          "y": 14,
+          "width": 1280,
+          "height": 560
+        },
+        "media": {
+          "x": 80,
+          "y": 14,
+          "width": 1280,
+          "height": 560
+        }
+      }
+    },
+    {
+      "route": "/gallery/",
+      "viewport": "1440",
+      "images": 20,
+      "maxFit": 0.89,
+      "overflowX": 0,
+      "hero": {
+        "section": {
+          "x": 0,
+          "y": 98,
+          "width": 1440,
+          "height": 678.83
+        },
+        "media": null
+      }
+    },
+    {
+      "route": "/about-us/",
+      "viewport": "1440",
+      "images": 7,
+      "maxFit": 0.89,
+      "overflowX": 0,
+      "hero": {
+        "section": {
+          "x": 0,
+          "y": 98,
+          "width": 1440,
+          "height": 681.14
+        },
+        "media": null
+      }
+    },
+    {
+      "route": "/packages/",
+      "viewport": "1440",
+      "images": 7,
+      "maxFit": 0.89,
+      "overflowX": 0,
+      "hero": {
+        "section": {
+          "x": 0,
+          "y": 98,
+          "width": 1440,
+          "height": 781.47
+        },
+        "media": null
+      }
+    }
+  ]
+}

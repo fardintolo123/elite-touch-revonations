@@ -383,7 +383,7 @@ export default function HomePage() {
                       alt={theRocksBefore.alt}
                       width={theRocksBefore.width}
                       height={theRocksBefore.height}
-                      sizes="(min-width: 1024px) 360px, (min-width: 768px) 45vw, 100vw"
+                      sizes="(min-width: 1024px) 360px, (min-width: 768px) 480px, 100vw"
                     />
                   </div>
                   <p className={`et-caption ${styles.thenNowLabel}`}>Before</p>
@@ -395,7 +395,7 @@ export default function HomePage() {
                       alt={theRocksAfter.alt}
                       width={theRocksAfter.width}
                       height={theRocksAfter.height}
-                      sizes="(min-width: 1024px) 360px, (min-width: 768px) 45vw, 100vw"
+                      sizes="(min-width: 1024px) 360px, (min-width: 768px) 480px, 100vw"
                     />
                   </div>
                   <p className={`et-caption ${styles.thenNowLabel}`}>After</p>

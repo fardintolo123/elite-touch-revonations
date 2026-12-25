@@ -1908,23 +1908,6 @@ textarea:disabled {
   z-index: -2;
   inset: 0;
 }
-/* #187: a full-height portrait frame cropped a 4:3 project photo to a 0.30
-   strip on a phone and enlarged the 1126px originals on a 1440 screen. The
-   photo slot is bounded on small screens (top band, 66vw tall) and capped at
-   1240px wide on desktop, so the displayed photo stays inside the 0.55-1.8
-   crop range and under 1.15x its own pixels. Copy stays on the ink section. */
-@media (max-width: 1023px) {
-  .et-hero-backdrop-photo {
-    bottom: auto;
-    height: min(100%, 66vw);
-  }
-}
-@media (min-width: 1024px) {
-  .et-hero-backdrop-photo {
-    max-width: 1240px;
-    margin-inline: auto;
-  }
-}
 .et-hero-backdrop-photo img {
   object-fit: cover;
   object-position: center;
@@ -2034,22 +2017,6 @@ form [role='status'] {
   position: absolute;
   z-index: -2;
   inset: 0;
-}
-/* #187: the same bounded photo slot as the shared backdrop hero — a top band
-   on small screens so the crop stays inside 0.55-1.8, and a 1240px cap on
-   desktop so the original 1126-1180px photos are not enlarged. The ink section
-   stays full height behind the copy. */
-@media (max-width: 1023px) {
-  .et-location-hero-media {
-    bottom: auto;
-    height: min(100%, 66vw);
-  }
-}
-@media (min-width: 1024px) {
-  .et-location-hero-media {
-    max-width: 1240px;
-    margin-inline: auto;
-  }
 }
 .et-location-hero-media::after {
   content: '';
@@ -2666,6 +2633,29 @@ form [role='status'] {
     margin-inline: auto;
   }
 }
+/* #187 remediation: a pair of portrait details becomes a balanced diptych under any wide
+   landscape frames. Grid tracks stay shared (not centred per item), so the columns line up. */
+@media (min-width: 768px) {
+  .et-photo-grid--portrait-pair > .et-photo:not(.et-photo--portrait) {
+    grid-column: 1 / -1;
+  }
+  .et-photo-grid--portrait-pair > .et-photo--portrait {
+    width: 100%;
+    max-width: none;
+    margin-inline: 0;
+  }
+  .et-photo-grid:not(.et-photo-grid--portrait-pair) > .et-photo--portrait:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: 100%;
+    max-width: 545px;
+  }
+}
+@media (min-width: 1024px) {
+  .et-photo-grid--portrait-pair {
+    column-gap: 80px;
+  }
+}
 
 @media (min-width: 768px) {
   .et-photo-wide {
@@ -3084,6 +3074,68 @@ main > section.et-location-hero:first-of-type {
 @media (max-width: 767px) {
   main > section.et-location-hero:first-of-type {
     padding-top: calc(var(--et-header-flow-height) - var(--et-frame));
+  }
+}
+
+/* ---------- #187 remediation: bounded, composed photo heroes ----------
+   The original files stop around 1126-1180px wide. Below 1024px the photo now sits in flow below
+   the copy inside the same rounded ink card, so there is no short background band followed by an
+   ink void. At desktop the page-backdrop and location heroes become a centred 1280px card, at
+   least 560px tall and otherwise at their natural content height: the photo fills the card instead
+   of leaving dark side gutters, and the displayed pixels stay inside the 1.15x fitted budget. */
+@media (max-width: 1023px) {
+  main > section.et-hero-backdrop--bounded:first-of-type,
+  main > section.et-location-hero:first-of-type {
+    min-height: 0;
+  }
+  .et-hero-backdrop--bounded,
+  .et-location-hero {
+    display: flex;
+    flex-direction: column;
+    gap: var(--et-space-6);
+    min-height: 0;
+    padding-bottom: 0;
+  }
+  .et-hero-backdrop--bounded .et-hero-backdrop-photo,
+  .et-location-hero-media {
+    position: relative;
+    inset: auto;
+    order: 2;
+    z-index: auto;
+    width: 100%;
+    height: auto;
+  }
+  .et-hero-backdrop--bounded .et-hero-backdrop-photo {
+    aspect-ratio: 3 / 2;
+  }
+  .et-location-hero-media {
+    aspect-ratio: 16 / 10;
+  }
+  .et-hero-backdrop--bounded .et-hero-backdrop-content,
+  .et-location-hero-content {
+    order: 1;
+  }
+  .et-hero-backdrop--bounded .et-hero-backdrop-scrim,
+  .et-location-hero-media::after {
+    display: none;
+  }
+  .et-hero-backdrop--bounded .et-hero-backdrop-photo img,
+  .et-location-hero-media img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+@media (min-width: 1024px) {
+  main > section.et-hero-backdrop--bounded:first-of-type,
+  main > section.et-location-hero:first-of-type {
+    width: min(var(--et-container-max), 100%);
+    min-height: 560px;
+    margin-inline: auto;
+  }
+  .et-location-hero-content {
+    margin-inline: var(--et-gutter);
   }
 }
 

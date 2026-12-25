@@ -1,0 +1,732 @@
+{
+  "file": "D:\\tmp\\etr-b188-audit-before187fix\\measurements__current188__dpr1.json",
+  "measuredAt": "2026-12-25T12:39:10.837Z",
+  "base": "http://127.0.0.1:3412",
+  "dpr": 1,
+  "records": 48,
+  "images": 393,
+  "violations": 22,
+  "violationRows": [
+    "/services/bathroom-renovations/inner-west/ @390",
+    "/ @768",
+    "/services/ @1440",
+    "/services/bathroom-renovations/ @1440",
+    "/services/ensuite-bathroom-renovations/ @1440",
+    "/services/bathroom-renovations/castle-hill/ @1440",
+    "/services/bathroom-renovations/inner-west/ @1440",
+    "/gallery/ @1440",
+    "/gallery/randwick-bathroom/ @1440",
+    "/gallery/castle-hill-bathroom/ @1440",
+    "/gallery/artarmon-bathroom/ @1440",
+    "/gallery/the-rocks-bathroom/ @1440",
+    "/about-us/ @1440",
+    "/packages/ @1440",
+    "/contact-us/ @1440",
+    "/blog/bathroom-renovation-cost-sydney/ @1440"
+  ],
+  "violationsDetail": [
+    {
+      "route": "/services/bathroom-renovations/inner-west/",
+      "viewport": "390",
+      "fittedScale": 1.19,
+      "cropRatio": 0.77,
+      "box": {
+        "x": 20,
+        "y": 1801.89,
+        "viewportY": 1799.89,
+        "width": 350,
+        "height": 262.5
+      },
+      "natural": {
+        "width": 384,
+        "height": 221
+      },
+      "media": "et-photo",
+      "alt": "Dark timber tall storage cabinet beside a matching wall-hung vanity wi",
+      "src": "%2Fimages%2Fprojects%2Fbalmain-bathroom%2Fvanity-storage-cabinet.webp&w=384&q=75",
+      "fitBad": true,
+      "cropBad": false
+    },
+    {
+      "route": "/",
+      "viewport": "768",
+      "fittedScale": 1.17,
+      "cropRatio": 0.77,
+      "box": {
+        "x": 392,
+        "y": 1373.3,
+        "viewportY": 1371.3,
+        "width": 344,
+        "height": 258
+      },
+      "natural": {
+        "width": 384,
+        "height": 221
+      },
+      "media": "",
+      "alt": "Bathroom with frameless glass shower, patterned floor tiles, original ",
+      "src": "Fimages%2Fprojects%2Fthe-rocks-bathroom%2Fshower-window-tub-wide.webp&w=384&q=75",
+      "fitBad": true,
+      "cropBad": false
+    },
+    {
+      "route": "/services/",
+      "viewport": "1440",
+      "fittedScale": 1.17,
+      "cropRatio": 0.94,
+      "box": {
+        "x": 100,
+        "y": 14,
+        "viewportY": 12,
+        "width": 1240,
+        "height": 876
+      },
+      "natural": {
+        "width": 1126,
+        "height": 748
+      },
+      "media": "et-hero-backdrop-photo",
+      "alt": "Bathroom with white marble-look tiles, black gloss wall-hung vanity, w",
+      "src": "ges%2Fprojects%2Fhornsby-bathroom%2Fvanity-marble-storage-tower.webp&w=1920&q=75",
+      "fitBad": true,
+      "cropBad": false
+    },
+    {
+      "route": "/services/",
+      "viewport": "1440",
+      "fittedScale": 1.43,
+      "cropRatio": 0.64,
+      "box": {
+        "x": 120,
+        "y": 4193.2,
+        "viewportY": 4191.2,
+        "width": 588,
+        "height": 675.58
+      },
+      "natural": {
+        "width": 640,
+        "height": 472
+      },
+      "media": "et-closing-card-photo",
+      "alt": "Bathroom in sandy beige stone-look tiles, with a walk-in shower behind",
+      "src": "Fimages%2Fprojects%2Fartarmon-bathroom%2Ffull-room-shower-toilet.webp&w=640&q=75",
+      "fitBad": true,
+      "cropBad": false
+    },
+    {
+      "route": "/services/bathroom-renovations/",
+      "viewport": "1440",
+      "fittedScale": 1.17,
+      "cropRatio": 0.94,
+      "box": {
+        "x": 100,
+        "y": 14,
+        "viewportY": 12,
+        "width": 1240,
+        "height": 876
+      },
+      "natural": {
+        "width": 1128,
+        "height": 750
+      },
+      "media": "et-hero-backdrop-photo",
+      "alt": "White freestanding bath with a matte black wall-mounted spout beneath ",
+      "src": "mages%2Fprojects%2Frandwick-bathroom%2Ffreestanding-bath-vanity.webp&w=1920&q=75",
+      "fitBad": true,
+      "cropBad": false
+    },
+    {
+      "route": "/services/bathroom-renovations/",
+      "viewport": "1440",
+      "fittedScale": 1.43,
+      "cropRatio": 0.64,
+      "box": {
+        "x": 120,
+        "y": 7949.73,
+        "viewportY": 7947.73,
+        "width": 588,
+        "height": 675.58
+      },
+      "natural": {
+        "width": 640,
+        "height": 472
+      },
+      "media": "et-closing-card-photo",
+      "alt": "Bathroom in sandy beige stone-look tiles, with a walk-in shower behind",
+      "src": "Fimages%2Fprojects%2Fartarmon-bathroom%2Ffull-room-shower-toilet.webp&w=640&q=75",
+      "fitBad": true,
+      "cropBad": false
+    },
+    {
+      "route": "/services/ensuite-bathroom-renovations/",
+      "viewport": "1440",
+      "fittedScale": 1.17,
+      "cropRatio": 0.94,
+      "box": {
+        "x": 100,
+        "y": 14,
+        "viewportY": 12,
+        "width": 1240,
+        "height": 876
+      },
+      "natural": {
+        "width": 1125,
+        "height": 748
+      },
+      "media": "et-hero-backdrop-photo",
+      "alt": "Ensuite with white marble-look tiles, black gloss wall-hung vanity, tw",
+      "src": "%2Fimages%2Fprojects%2Fhornsby-ensuite%2Fvanity-window-greenery.webp&w=1920&q=75",
+      "fitBad": true,
+      "cropBad": false
+    },
+    {
+      "route": "/services/ensuite-bathroom-renovations/",
+      "viewport": "1440",
+      "fittedScale": 1.43,
+      "cropRatio": 0.64,
+      "box": {
+        "x": 120,
+        "y": 7918.89,
+        "viewportY": 7916.89,
+        "width": 588,
+        "height": 675.58
+      },
+      "natural": {
+        "width": 640,
+        "height": 472
+      },
+      "media": "et-closing-card-photo",
+      "alt": "Bathroom in sandy beige stone-look tiles, with a walk-in shower behind",
+      "src": "Fimages%2Fprojects%2Fartarmon-bathroom%2Ffull-room-shower-toilet.webp&w=640&q=75",
+      "fitBad": true,
+      "cropBad": false
+    },
+    {
+      "route": "/services/bathroom-renovations/castle-hill/",
+      "viewport": "1440",
+      "fittedScale": 1.17,
+      "cropRatio": 0.94,
+      "box": {
+        "x": 100,
+        "y": 14,
+        "viewportY": 12,
+        "width": 1240,
+        "height": 876
+      },
+      "natural": {
+        "width": 1127,
+        "height": 750
+      },
+      "media": "et-location-hero-media",
+      "alt": "Light oak wall-hung double vanity with white stone top, two round vess",
+      "src": "es%2Fprojects%2Fcastle-hill-bathroom%2Fdouble-vanity-led-mirror.webp&w=1920&q=75",
+      "fitBad": true,
+      "cropBad": false
+    },
+    {
+      "route": "/services/bathroom-renovations/castle-hill/",
+      "viewport": "1440",
+      "fittedScale": 1.43,
+      "cropRatio": 0.64,
+      "box": {
+        "x": 120,
+        "y": 3745.06,
+        "viewportY": 3743.06,
+        "width": 588,
+        "height": 675.58
+      },
+      "natural": {
+        "width": 640,
+        "height": 472
+      },
+      "media": "et-closing-card-photo",
+      "alt": "Bathroom in sandy beige stone-look tiles, with a walk-in shower behind",
+      "src": "Fimages%2Fprojects%2Fartarmon-bathroom%2Ffull-room-shower-toilet.webp&w=640&q=75",
+      "fitBad": true,
+      "cropBad": false
+    },
+    {
+      "route": "/services/bathroom-renovations/inner-west/",
+      "viewport": "1440",
+      "fittedScale": 1.29,
+      "cropRatio": 0.82,
+      "box": {
+        "x": 100,
+        "y": 14,
+        "viewportY": 12,
+        "width": 1240,
+        "height": 876
+      },
+      "natural": {
+        "width": 1180,
+        "height": 680
+      },
+      "media": "et-location-hero-media",
+      "alt": "Bathroom with grey concrete-look wall tiles, timber-look floor tiles, ",
+      "src": "rl=%2Fimages%2Fprojects%2Fbalmain-bathroom%2Fvanity-bath-window.webp&w=1920&q=75",
+      "fitBad": true,
+      "cropBad": false
+    },
+    {
+      "route": "/services/bathroom-renovations/inner-west/",
+      "viewport": "1440",
+      "fittedScale": 1.2,
+      "cropRatio": 0.77,
+      "box": {
+        "x": 732,
+        "y": 1792.14,
+        "viewportY": 1790.14,
+        "width": 588,
+        "height": 441
+      },
+      "natural": {
+        "width": 640,
+        "height": 369
+      },
+      "media": "et-photo",
+      "alt": "Dark timber tall storage cabinet beside a matching wall-hung vanity wi",
+      "src": "%2Fimages%2Fprojects%2Fbalmain-bathroom%2Fvanity-storage-cabinet.webp&w=640&q=75",
+      "fitBad": true,
+      "cropBad": false
+    },
+    {
+      "route": "/services/bathroom-renovations/inner-west/",
+      "viewport": "1440",
+      "fittedScale": 1.43,
+      "cropRatio": 0.64,
+      "box": {
+        "x": 120,
+        "y": 9645.58,
+        "viewportY": 9643.58,
+        "width": 588,
+        "height": 675.58
+      },
+      "natural": {
+        "width": 640,
+        "height": 472
+      },
+      "media": "et-closing-card-photo",
+      "alt": "Bathroom in sandy beige stone-look tiles, with a walk-in shower behind",
+      "src": "Fimages%2Fprojects%2Fartarmon-bathroom%2Ffull-room-shower-toilet.webp&w=640&q=75",
+      "fitBad": true,
+      "cropBad": false
+    },
+    {
+      "route": "/gallery/",
+      "viewport": "1440",
+      "fittedScale": 1.22,
+      "cropRatio": 0.64,
+      "box": {
+        "x": 120,
+        "y": 6636.94,
+        "viewportY": 6636.94,
+        "width": 588,
+        "height": 675.58
+      },
+      "natural": {
+        "width": 750,
+        "height": 554
+      },
+      "media": "et-closing-card-photo",
+      "alt": "Bathroom in sandy beige stone-look tiles, with a walk-in shower behind",
+      "src": "Fimages%2Fprojects%2Fartarmon-bathroom%2Ffull-room-shower-toilet.webp&w=750&q=75",
+      "fitBad": true,
+      "cropBad": false
+    },
+    {
+      "route": "/gallery/randwick-bathroom/",
+      "viewport": "1440",
+      "fittedScale": 1.43,
+      "cropRatio": 0.64,
+      "box": {
+        "x": 120,
+        "y": 4755.66,
+        "viewportY": 4755.66,
+        "width": 588,
+        "height": 675.58
+      },
+      "natural": {
+        "width": 640,
+        "height": 472
+      },
+      "media": "et-closing-card-photo",
+      "alt": "Bathroom in sandy beige stone-look tiles, with a walk-in shower behind",
+      "src": "Fimages%2Fprojects%2Fartarmon-bathroom%2Ffull-room-shower-toilet.webp&w=640&q=75",
+      "fitBad": true,
+      "cropBad": false
+    },
+    {
+      "route": "/gallery/castle-hill-bathroom/",
+      "viewport": "1440",
+      "fittedScale": 1.43,
+      "cropRatio": 0.64,
+      "box": {
+        "x": 120,
+        "y": 4951.16,
+        "viewportY": 4951.16,
+        "width": 588,
+        "height": 675.58
+      },
+      "natural": {
+        "width": 640,
+        "height": 472
+      },
+      "media": "et-closing-card-photo",
+      "alt": "Bathroom in sandy beige stone-look tiles, with a walk-in shower behind",
+      "src": "Fimages%2Fprojects%2Fartarmon-bathroom%2Ffull-room-shower-toilet.webp&w=640&q=75",
+      "fitBad": true,
+      "cropBad": false
+    },
+    {
+      "route": "/gallery/artarmon-bathroom/",
+      "viewport": "1440",
+      "fittedScale": 1.22,
+      "cropRatio": 0.64,
+      "box": {
+        "x": 120,
+        "y": 5104.28,
+        "viewportY": 5104.28,
+        "width": 588,
+        "height": 675.58
+      },
+      "natural": {
+        "width": 750,
+        "height": 554
+      },
+      "media": "et-closing-card-photo",
+      "alt": "Bathroom in sandy beige stone-look tiles, with a walk-in shower behind",
+      "src": "Fimages%2Fprojects%2Fartarmon-bathroom%2Ffull-room-shower-toilet.webp&w=750&q=75",
+      "fitBad": true,
+      "cropBad": false
+    },
+    {
+      "route": "/gallery/the-rocks-bathroom/",
+      "viewport": "1440",
+      "fittedScale": 1.43,
+      "cropRatio": 0.64,
+      "box": {
+        "x": 120,
+        "y": 3886.94,
+        "viewportY": 3886.94,
+        "width": 588,
+        "height": 675.58
+      },
+      "natural": {
+        "width": 640,
+        "height": 472
+      },
+      "media": "et-closing-card-photo",
+      "alt": "Bathroom in sandy beige stone-look tiles, with a walk-in shower behind",
+      "src": "Fimages%2Fprojects%2Fartarmon-bathroom%2Ffull-room-shower-toilet.webp&w=640&q=75",
+      "fitBad": true,
+      "cropBad": false
+    },
+    {
+      "route": "/about-us/",
+      "viewport": "1440",
+      "fittedScale": 1.43,
+      "cropRatio": 0.64,
+      "box": {
+        "x": 120,
+        "y": 7921.56,
+        "viewportY": 7921.56,
+        "width": 588,
+        "height": 675.58
+      },
+      "natural": {
+        "width": 640,
+        "height": 472
+      },
+      "media": "et-closing-card-photo",
+      "alt": "Bathroom in sandy beige stone-look tiles, with a walk-in shower behind",
+      "src": "Fimages%2Fprojects%2Fartarmon-bathroom%2Ffull-room-shower-toilet.webp&w=640&q=75",
+      "fitBad": true,
+      "cropBad": false
+    },
+    {
+      "route": "/packages/",
+      "viewport": "1440",
+      "fittedScale": 1.43,
+      "cropRatio": 0.64,
+      "box": {
+        "x": 120,
+        "y": 6616.09,
+        "viewportY": 6577.09,
+        "width": 588,
+        "height": 675.58
+      },
+      "natural": {
+        "width": 640,
+        "height": 472
+      },
+      "media": "et-closing-card-photo",
+      "alt": "Bathroom in sandy beige stone-look tiles, with a walk-in shower behind",
+      "src": "Fimages%2Fprojects%2Fartarmon-bathroom%2Ffull-room-shower-toilet.webp&w=640&q=75",
+      "fitBad": true,
+      "cropBad": false
+    },
+    {
+      "route": "/contact-us/",
+      "viewport": "1440",
+      "fittedScale": 1.43,
+      "cropRatio": 0.64,
+      "box": {
+        "x": 120,
+        "y": 1292.45,
+        "viewportY": 1292.45,
+        "width": 588,
+        "height": 675.58
+      },
+      "natural": {
+        "width": 640,
+        "height": 472
+      },
+      "media": "et-closing-card-photo",
+      "alt": "Bathroom in sandy beige stone-look tiles, with a walk-in shower behind",
+      "src": "Fimages%2Fprojects%2Fartarmon-bathroom%2Ffull-room-shower-toilet.webp&w=640&q=75",
+      "fitBad": true,
+      "cropBad": false
+    },
+    {
+      "route": "/blog/bathroom-renovation-cost-sydney/",
+      "viewport": "1440",
+      "fittedScale": 1.43,
+      "cropRatio": 0.64,
+      "box": {
+        "x": 120,
+        "y": 5291.86,
+        "viewportY": 128.86,
+        "width": 588,
+        "height": 675.58
+      },
+      "natural": {
+        "width": 640,
+        "height": 472
+      },
+      "media": "et-closing-card-photo",
+      "alt": "Bathroom in sandy beige stone-look tiles, with a walk-in shower behind",
+      "src": "Fimages%2Fprojects%2Fartarmon-bathroom%2Ffull-room-shower-toilet.webp&w=640&q=75",
+      "fitBad": true,
+      "cropBad": false
+    }
+  ],
+  "perRouteMaxFit": [
+    {
+      "route": "/services/",
+      "viewport": "1440",
+      "images": 6,
+      "maxFit": 1.43,
+      "overflowX": 0,
+      "hero": {
+        "section": {
+          "x": 12,
+          "y": 14,
+          "width": 1416,
+          "height": 876
+        },
+        "media": {
+          "x": 100,
+          "y": 14,
+          "width": 1240,
+          "height": 876
+        }
+      }
+    },
+    {
+      "route": "/services/bathroom-renovations/",
+      "viewport": "1440",
+      "images": 8,
+      "maxFit": 1.43,
+      "overflowX": 0,
+      "hero": {
+        "section": {
+          "x": 12,
+          "y": 14,
+          "width": 1416,
+          "height": 876
+        },
+        "media": {
+          "x": 100,
+          "y": 14,
+          "width": 1240,
+          "height": 876
+        }
+      }
+    },
+    {
+      "route": "/services/ensuite-bathroom-renovations/",
+      "viewport": "1440",
+      "images": 8,
+      "maxFit": 1.43,
+      "overflowX": 0,
+      "hero": {
+        "section": {
+          "x": 12,
+          "y": 14,
+          "width": 1416,
+          "height": 876
+        },
+        "media": {
+          "x": 100,
+          "y": 14,
+          "width": 1240,
+          "height": 876
+        }
+      }
+    },
+    {
+      "route": "/services/bathroom-renovations/castle-hill/",
+      "viewport": "1440",
+      "images": 3,
+      "maxFit": 1.43,
+      "overflowX": 0,
+      "hero": {
+        "section": {
+          "x": 12,
+          "y": 14,
+          "width": 1416,
+          "height": 876
+        },
+        "media": {
+          "x": 100,
+          "y": 14,
+          "width": 1240,
+          "height": 876
+        }
+      }
+    },
+    {
+      "route": "/services/bathroom-renovations/inner-west/",
+      "viewport": "1440",
+      "images": 8,
+      "maxFit": 1.43,
+      "overflowX": 0,
+      "hero": {
+        "section": {
+          "x": 12,
+          "y": 14,
+          "width": 1416,
+          "height": 876
+        },
+        "media": {
+          "x": 100,
+          "y": 14,
+          "width": 1240,
+          "height": 876
+        }
+      }
+    },
+    {
+      "route": "/gallery/randwick-bathroom/",
+      "viewport": "1440",
+      "images": 11,
+      "maxFit": 1.43,
+      "overflowX": 0,
+      "hero": {
+        "section": {
+          "x": 0,
+          "y": 98,
+          "width": 1440,
+          "height": 633.89
+        },
+        "media": null
+      }
+    },
+    {
+      "route": "/gallery/castle-hill-bathroom/",
+      "viewport": "1440",
+      "images": 13,
+      "maxFit": 1.43,
+      "overflowX": 0,
+      "hero": {
+        "section": {
+          "x": 0,
+          "y": 98,
+          "width": 1440,
+          "height": 633.89
+        },
+        "media": null
+      }
+    },
+    {
+      "route": "/gallery/the-rocks-bathroom/",
+      "viewport": "1440",
+      "images": 11,
+      "maxFit": 1.43,
+      "overflowX": 0,
+      "hero": {
+        "section": {
+          "x": 0,
+          "y": 98,
+          "width": 1440,
+          "height": 686.31
+        },
+        "media": null
+      }
+    },
+    {
+      "route": "/about-us/",
+      "viewport": "1440",
+      "images": 7,
+      "maxFit": 1.43,
+      "overflowX": 0,
+      "hero": {
+        "section": {
+          "x": 0,
+          "y": 98,
+          "width": 1440,
+          "height": 681.14
+        },
+        "media": null
+      }
+    },
+    {
+      "route": "/packages/",
+      "viewport": "1440",
+      "images": 7,
+      "maxFit": 1.43,
+      "overflowX": 0,
+      "hero": {
+        "section": {
+          "x": 0,
+          "y": 98,
+          "width": 1440,
+          "height": 781.47
+        },
+        "media": null
+      }
+    },
+    {
+      "route": "/contact-us/",
+      "viewport": "1440",
+      "images": 1,
+      "maxFit": 1.43,
+      "overflowX": 0,
+      "hero": {
+        "section": {
+          "x": 0,
+          "y": 98,
+          "width": 1440,
+          "height": 523.31
+        },
+        "media": null
+      }
+    },
+    {
+      "route": "/blog/bathroom-renovation-cost-sydney/",
+      "viewport": "1440",
+      "images": 2,
+      "maxFit": 1.43,
+      "overflowX": 0,
+      "hero": {
+        "section": {
+          "x": 0,
+          "y": 5195.86,
+          "width": 1440,
+          "height": 867.58
+        },
+        "media": null
+      }
+    }
+  ]
+}

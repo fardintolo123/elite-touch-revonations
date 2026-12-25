@@ -133,6 +133,14 @@ export default async function ProjectPage({
   const remainingImages = project.images.filter(
     (image) => image !== leadImage && image !== beforeImage
   )
+  const isPortraitPhoto = (image: { width: number; height: number }) =>
+    image.height > image.width
+  const hasPortraitPair = remainingImages.some(
+    (image, index) =>
+      isPortraitPhoto(image) &&
+      Boolean(remainingImages[index + 1]) &&
+      isPortraitPhoto(remainingImages[index + 1])
+  )
   const projectRegion = publishedRegionForSuburb(project.suburb)
   const projectSuburb = publishedSuburbForName(project.suburb)
   const serviceHref = projectSuburb
@@ -267,7 +275,13 @@ export default async function ProjectPage({
 
       <section className="et-section et-band-canvas">
         <div className="et-container">
-          <div className="et-photo-grid">
+          <div
+            className={
+              hasPortraitPair
+                ? 'et-photo-grid et-photo-grid--portrait-pair'
+                : 'et-photo-grid'
+            }
+          >
             {remainingImages.map((image) => (
               <figure
                 key={image.src}
@@ -282,11 +296,14 @@ export default async function ProjectPage({
                   alt={image.alt}
                   width={image.width}
                   height={image.height}
-                  /* Measured rendered width live (Playwright, issue #27):
-                     wide (index 0, LCP): 390→350, 768→704, 1024+→1200
-                     (caps at the container max, doesn't stay 100vw).
-                     grid (index 1+): 390→350, 768→340, 1024+→588. */
-                  sizes="(min-width: 768px) 588px, 100vw"
+                  /* Measured rendered widths: grid tiles are 390→350, 768→340,
+                     1024+→588. A landscape in a portrait-pair gallery spans
+                     the full 1200px container at desktop; its hint follows. */
+                  sizes={
+                    hasPortraitPair && !isPortraitPhoto(image)
+                      ? '(min-width: 1280px) 1200px, 100vw'
+                      : '(min-width: 768px) 588px, 100vw'
+                  }
                   loading="lazy"
                 />
               </figure>
