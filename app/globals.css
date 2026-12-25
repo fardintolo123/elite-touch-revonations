@@ -2492,7 +2492,6 @@ form [role='status'] {
     0px,
     calc(var(--et-radius-md) - var(--et-media-card-padding, var(--et-space-5)))
   );
-  background: var(--et-ink-50);
   aspect-ratio: 3 / 2;
   margin-bottom: var(--et-space-5);
 }
@@ -3314,7 +3313,7 @@ main > section.et-location-hero:first-of-type {
   min-height: 520px;
   padding: var(--et-space-8);
   border-radius: var(--et-radius-lg);
-  background: var(--et-ink-800);
+  background: var(--et-ink-900);
   color: var(--et-on-photo);
 }
 @media (min-width: 1024px) {

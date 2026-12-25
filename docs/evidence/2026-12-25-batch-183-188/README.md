@@ -1,5 +1,10 @@
 # #188 card-role consolidation and packages hero trim — 2026-12-25
 
+> **Review remediation:** the independent review of `6d9dacf` returned FAIL on the PackageSwitcher
+> mobile label size and the unscoped closing-card tone change. This file records the first attempt;
+> the corrective work and final evidence are in
+> `docs/evidence/2026-12-25-batch-183-188-remediation/`.
+
 Branch `design/batch-183-2026-12-24`, stacked on `6978b63`. Before this work the branch was
 `7d324b5` (#187); this commit is separate and changes only the #188 surface rules listed below.
 No merge, deploy, PR change or budget/baseline edit was made.

@@ -203,7 +203,7 @@ The reference stops at 40; steps above are our extension for section rhythm. Bel
 | Token | Value | Use |
 |---|---|---|
 | `space-1` … `space-10` | 4 → 40px | Inside components |
-| `space-12` | 48px | Card padding (desktop), gap between cards |
+| `space-12` | 48px | Large section/block gap; paper cards use 40px desktop padding (§8.4) |
 | `space-16` | 64px | Gap between blocks within a section |
 | `space-20` | 80px | Section padding (mobile) |
 | `space-24` | 96px | Section padding (tablet) |
@@ -433,9 +433,10 @@ Variants:
 - **Media card** — image at `radius-md` filling the top, `overflow: hidden`, content padded with the paper-card rhythm above. Compact gallery tiles are the denser exception. Image scales `1.04` on hover.
 - **Floating card** — the hero/band overhang. `surface`, `radius-xl`, `float` shadow, deliberately crossing the band edge by 40–80px.
 - **Tinted card** — `magenta-50` bg, `magenta-200` border, for testimonials and highlight callouts.
-- **Dark card / closing card** — `.et-card-dark` and `.et-closing-card` share `ink-800`,
-  `radius-lg` (28px), no border and no shadow. The closing card is photo-led and uses a flush
-  0px outer padding on mobile. On desktop both measure as the same ink-card signature.
+- **Dark proof card** — `.et-card-dark` uses `ink-800`, `radius-lg` (28px), no border and no
+  shadow. The closing photo card keeps the parent `ink-900` surface, `radius-lg` and its
+  photo-led composition (flush 0px outer padding on mobile). Both remain inside the three-role
+  budget on the home page without changing the closing card on any other route.
 - **Tabular surface** — `.et-table-wrap` stays a border-led comparison-table shell rather than
   joining the rounded paper-card role.
 
@@ -530,8 +531,8 @@ when it is the primary comparison aid.
 ## 9. Imagery
 
 - All imagery is rounded: `radius-xl` for feature images, `radius-md` inside cards, `radius-2xl` for hero/band blocks.
-- Photo frames carry no placeholder fill (`#188`): the photograph is the content, so a rounded
-  frame is not counted or styled as a card.
+- Rounded photo frames carry no placeholder fill (`#188`): the photograph is the content, so a
+  frame is not counted or styled as a card. The inline `.et-media-frame` is also fill-free.
 - Full-bleed images carrying text need a scrim: `linear-gradient(to top, rgba(20,20,22,0.75), rgba(20,20,22,0.15) 60%, transparent)`. Test the text against the *lightest* point of the image, not the average.
 - Aspect ratios: `16/9` band, `4/3` feature, `3/2` card, `1/1` avatar/thumb. Always set `aspect-ratio` to prevent layout shift.
 - Logos in trust strips: grayscale, `opacity: 0.6`, uniform optical height (~28px), never uniform bounding-box height.

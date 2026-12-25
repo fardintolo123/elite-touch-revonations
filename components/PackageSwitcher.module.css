@@ -62,9 +62,6 @@
 
 .drawing {
   margin: 0;
-  padding: var(--et-space-4);
-  border-radius: var(--et-radius-md);
-  background: var(--et-canvas);
 }
 .plan {
   display: block;
