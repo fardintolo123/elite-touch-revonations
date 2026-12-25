@@ -343,6 +343,6 @@ export async function submitEnquiry(
 
   return {
     status: 'success',
-    message: 'Thanks — we have your enquiry.',
+    message: 'Thanks, we have your enquiry.',
   }
 }

@@ -211,7 +211,7 @@ export const blogPosts: BlogPost[] = [
         paragraphs: [
           'Ask for a brief update at the end of each day or stage: what was done, what happens next, and whether anything needs your decision before the next trade can start.',
           'Expect a check between each major trade. The waterproofing membrane is inspected before tiling starts. Plumbing and electrical rough-in are checked before linings close them up. These sign-offs protect the finished result.',
-          'If something unexpected is found during demolition — old plumbing, water damage, asbestos — ask for the scope of the extra work, the cost and the timing effect before the work proceeds. A clear variation process keeps a surprise from becoming a dispute.',
+          'If something unexpected is found during demolition, such as old plumbing, water damage or asbestos, ask for the scope of the extra work, the cost and the timing effect before the work proceeds. A clear variation process keeps a surprise from becoming a dispute.',
           'Do not add or change selections mid-build unless the variation is agreed in writing first. A verbal change on site is the fastest way to lose track of cost and timing.',
         ],
       },
@@ -403,7 +403,7 @@ export const blogPosts: BlogPost[] = [
       {
         heading: 'Tile and finish choices that help',
         paragraphs: [
-          'A consistent tile colour on the floor and lower walls reduces visual breaks and makes the room read as one surface. Fewer grout lines — from larger tiles — have the same effect. A 300 by 600 tile is a practical middle ground: large enough to reduce grout lines, small enough to cut around a tight space without excessive waste.',
+          'A consistent tile colour on the floor and lower walls reduces visual breaks and makes the room read as one surface. Fewer grout lines from larger tiles have the same effect. A 300 by 600 tile is a practical middle ground: large enough to reduce grout lines, small enough to cut around a tight space without excessive waste.',
           'Light, neutral tones reflect more light and make the room feel open. A single feature wall or a niche with a contrasting tile adds interest without competing with the rest of the surfaces.',
         ],
       },
@@ -473,21 +473,21 @@ export const blogPosts: BlogPost[] = [
       {
         heading: 'The short answer',
         paragraphs: [
-          'In NSW, a DIY bathroom reno only makes sense for the finish work — paint, towel rails, mirrors and similar tasks that do not touch plumbing, wiring or sealing. The trades that carry licence rules need licensed pros, and the risk of getting those wrong sits with the homeowner.',
-          'The real question is not whether you can do some of it yourself, but whether running the full sequence — demo, plumbing, <a href="/blog/bathroom-renovation-electrical-work/" class="et-link">wiring</a>, sealing, tiling and fit-off — is something you want to manage. A bathroom reno is a chain of linked stages, not a list of weekend tasks.',
+          'In NSW, a DIY bathroom reno only makes sense for the finish work: paint, towel rails, mirrors and similar tasks that do not touch plumbing, wiring or sealing. The trades that carry licence rules need licensed pros, and the risk of getting those wrong sits with the homeowner.',
+          'The real question is not whether you can do some of it yourself, but whether running the full sequence (demo, plumbing, <a href="/blog/bathroom-renovation-electrical-work/" class="et-link">wiring</a>, sealing, tiling and fit-off) is something you want to manage. A bathroom reno is a chain of linked stages, not a list of weekend tasks.',
         ],
       },
       {
         heading: 'What requires a licensed professional in NSW',
         paragraphs: [
-          'Plumbing and wiring must be done by licensed trades in NSW. This is not optional — it is law no matter the job value. Sealing work valued at more than $5,000 in labour and materials (with GST) also needs a licensed builder. Check the current <a href="https://www.nsw.gov.au/housing-and-construction/building-or-renovating-a-home" class="et-link">NSW Government rules</a> for the latest figures, because these rules change from time to time.',
+          'Plumbing and wiring must be done by licensed trades in NSW. This is not optional. It is law no matter the job value. Sealing work valued at more than $5,000 in labour and materials (with GST) also needs a licensed builder. Check the current <a href="https://www.nsw.gov.au/housing-and-construction/building-or-renovating-a-home" class="et-link">NSW Government rules</a> for the latest figures, because these rules change from time to time.',
           'In practice, most bathroom renos cross the $5,000 mark quickly once plumbing, wiring, sealing and tiling are combined. The licence rule exists to protect you: licensed work comes with insurance, compliance papers and a defined complaints path through NSW Fair Trading.',
         ],
       },
       {
         heading: 'What a homeowner can safely do',
         paragraphs: [
-          'Paint walls and ceilings after the wet trades are done. Put up towel rails, toilet roll holders, hooks, robe hooks and shelf brackets. Hang a mirror (not a hardwired lit mirror — that is wiring work). Apply silicone on non-structural joints after the tiler has finished. Clean and prep the room before and after trade work.',
+          'Paint walls and ceilings after the wet trades are done. Put up towel rails, toilet roll holders, hooks, robe hooks and shelf brackets. Hang a mirror (not a hardwired lit mirror, which is wiring work). Apply silicone on non-structural joints after the tiler has finished. Clean and prep the room before and after trade work.',
           'These tasks sit at the end of the sequence and do not affect the sealing, plumbing or wiring. They are the safe, simple parts of a reno that can cut cost without adding risk.',
         ],
       },
@@ -525,7 +525,7 @@ export const blogPosts: BlogPost[] = [
         heading: 'How ETR works',
         paragraphs: [
           'ETR handles the full sequence under one scope: measure, written quote, selections, trade booking, sealing to AS 3740, compliance papers and handover. Adam Dawood manages the trades with over 25 years of hands-on experience, and households get daily updates during the build.',
-          'Every bathroom is carried out under NSW Builder Licence 475204C, with a 10-year workmanship warranty. A free on-site measure anywhere in Sydney is the starting point — call 0411 752 334.',
+          'Every bathroom is carried out under NSW Builder Licence 475204C, with a 10-year workmanship warranty. A free on-site measure anywhere in Sydney is the starting point. Call 0411 752 334.',
         ],
       },
     ],
@@ -728,7 +728,7 @@ export const blogPosts: BlogPost[] = [
     slug: 'bathroom-lighting-ideas',
     title: 'Bathroom lighting ideas that improve function and mood',
     metaTitle: 'Bathroom Lighting Ideas',
-    description: 'Three layers — task at the mirror, ambient for the room, accent for evenings — make a bathroom work at every hour. Plan positions before the rough-in.',
+    description: 'Three layers (task at the mirror, ambient for the room, accent for evenings) make a bathroom work at every hour. Plan positions before the rough-in.',
     published: '2026-09-12',
     updated: '2026-09-27',
     readTime: '4 min read',
@@ -6046,7 +6046,7 @@ export const blogPosts: BlogPost[] = [
         heading: 'When is a renovation the right answer instead of another repair?',
         paragraphs: [
           'A single repair is cheaper than a renovation. But when the same problem returns after each fix, the cost of repeated repairs adds up while the underlying cause stays. The trigger is usually a combination: a leak that reappears, grout that fails again within a year or two, mould that cleaning cannot stop, and tiles that are coming loose in more than one spot.',
-          'A renovation to AS 3740 standard addresses the causes together: new waterproofing, correct drainage falls, proper ventilation and a sound substrate for the tiles. Elite Touch Renovations waterproofs bathroom renovation work to AS 3740 and supplies a <a href="/blog/bathroom-waterproofing-certificate-sydney/" class="et-link">waterproofing certificate</a> for the work. That certificate is a record you keep — it shows the standard was met, not just promised.',
+          'A renovation to AS 3740 standard addresses the causes together: new waterproofing, correct drainage falls, proper ventilation and a sound substrate for the tiles. Elite Touch Renovations waterproofs bathroom renovation work to AS 3740 and supplies a <a href="/blog/bathroom-waterproofing-certificate-sydney/" class="et-link">waterproofing certificate</a> for the work. That certificate is a record you keep. It shows the standard was met, not just promised.',
         ],
       },
       {

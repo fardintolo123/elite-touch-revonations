@@ -11,15 +11,12 @@ import { AreasServedLinks } from '@/components/AreasServedLinks'
 import { ProjectPhotoBand } from '@/components/ProjectPhotoBand'
 import { SchemaGraph } from '@/components/SchemaGraph'
 import { GoogleRating } from '@/components/GoogleRating'
-import { HomeEnquiryStarter } from '@/components/EnquiryForm'
-import { NavIcon, serviceIcon } from '@/components/layout/NavIcon'
+import { serviceIcon } from '@/components/layout/NavIcon'
 import { BathroomPlanner, type PlannerRoom } from '@/components/BathroomPlanner'
 import { FaqList } from '@/components/FaqList'
 import { TrustMarquee } from '@/components/TrustMarquee'
 import { PackageSwitcher, type PackageView } from '@/components/PackageSwitcher'
 import { packageTiers } from '@/lib/packageStarts'
-import { XRayLens } from '@/components/XRayLens'
-import { THE_ROCKS_WINDOW } from '@/lib/beforeAfterPairs'
 import { projectBySlug } from '@/lib/projects'
 import styles from './page.module.css'
 
@@ -256,9 +253,14 @@ const HOME_FAQS = [
 const heroProject = projects.find((p) => p.slug === 'artarmon-bathroom')!
 const heroImage = heroProject.images[0]
 
-/* Then / now: The Rocks is the one pair whose window wall lines up between
-   the before and after photos (D-160). Facts come from lib/projects.ts. */
+/* Then / now: The Rocks has a genuine matched before/after pair (D-160).
+   The approved files and facts come from lib/projects.ts. The pair is shown
+   statically: the before photo was taken from a different spot and is B&W. */
 const theRocks = projectBySlug('the-rocks-bathroom')!
+const theRocksBefore = theRocks.images.find((image) => image.src.endsWith('/before.webp'))!
+const theRocksAfter = theRocks.images.find((image) =>
+  image.src.endsWith('/shower-window-tub-wide.webp'),
+)!
 
 /* Services photo: a real ensuite, named in its caption so it never reads as
    a photo of every service (there are no approved powder-room or laundry
@@ -287,7 +289,8 @@ export default function HomePage() {
 
       {/* ---------------- Hero ----------------
           Full-bleed proof photo, held to the viewport below the sticky header.
-          Copy and all existing booking/proof actions stay in the first screen. */}
+          Two clear actions: the measure CTA and the services link. The room
+          choice now lives in the form and planner; the header keeps the call. */}
       <section className={`et-hero et-hero-backdrop ${styles.heroSection}`}>
         <div className={styles.heroMedia}>
           {/* LCP candidate: eager + high priority. This is our own, attributed
@@ -321,37 +324,28 @@ export default function HomePage() {
                 Bathroom renovations near you in Sydney.
               </h1>
 
-              {/* #160 / D-207: the reel's rotating word, in the supporting line rather than the H1 (the H1
-                  keeps the D-200 head term). CSS only; every word is in the HTML, screen readers get
-                  the whole phrase, and reduced motion shows the first word. */}
               <p className="et-lead et-measure">
-                We measure on site, then put the work and price in writing for
-                your new{' '}
-                <span className="et-visually-hidden">bathroom, ensuite, powder room or laundry.</span>
-                <span className="et-rotator" aria-hidden="true">
-                  <span>bathroom.</span>
-                  <span>ensuite.</span>
-                  <span>powder room.</span>
-                  <span>laundry.</span>
-                </span>
+                We measure on site, then put the work and price in writing for your
+                new bathroom.
               </p>
             </div>
 
             <div className={`et-stack ${styles.heroAct}`}>
               <GoogleRating compact />
-
-              <HomeEnquiryStarter services={services.map((service) => service.title)} />
-
               <div className="et-hero-cta">
-                {/* A real tel: anchor, never a JS handler (D-33). #138: the call is a text link with
-                    a phone icon rather than a sixth outlined pill, so the room group above it is the
-                    one primary action in the first screen. */}
-                <a href={businessInfo.phone.href} className={styles.heroCall}>
-                  <NavIcon name="phone" />
-                  Call {businessInfo.phone.display}
-                </a>
+                <Link
+                  href="#enquiry-form"
+                  className="et-btn et-btn-lg et-btn-primary et-btn-block-mobile"
+                >
+                  Book a free on-site measure
+                </Link>
+                <Link
+                  href="/services/"
+                  className="et-btn et-btn-lg et-btn-secondary et-btn-block-mobile"
+                >
+                  See our services
+                </Link>
               </div>
-
             </div>
           </div>
         </div>
@@ -363,8 +357,9 @@ export default function HomePage() {
       </section>
 
       {/* ---------------- Then / now ----------------
-          The one genuine before/after pair whose window wall lines up (D-160).
-          The copy and facts are server HTML; only the lens is a client island. */}
+          A real matched pair from The Rocks. The pair is static and
+          server-rendered; the before photo is labelled as supplied (B&W and
+          taken from a different spot). No pointer-following effect. */}
       <section className="et-section et-section--feature et-band-canvas" aria-labelledby="then-now-heading">
         <div className="et-container">
           <div className={styles.thenNow}>
@@ -379,9 +374,38 @@ export default function HomePage() {
               <p className="et-lead et-measure">{theRocks.blurb}</p>
             </div>
 
-            <div className={styles.thenNowLens}>
-              <XRayLens pair={THE_ROCKS_WINDOW} />
-            </div>
+            <figure className={styles.thenNowPair}>
+              <div className={styles.thenNowPhotos}>
+                <div className={styles.thenNowPhoto}>
+                  <div className={styles.thenNowFrame}>
+                    <Image
+                      src={theRocksBefore.src}
+                      alt={theRocksBefore.alt}
+                      width={theRocksBefore.width}
+                      height={theRocksBefore.height}
+                      sizes="(min-width: 1024px) 360px, (min-width: 768px) 45vw, 100vw"
+                    />
+                  </div>
+                  <p className={`et-caption ${styles.thenNowLabel}`}>Before</p>
+                </div>
+                <div className={styles.thenNowPhoto}>
+                  <div className={styles.thenNowFrame}>
+                    <Image
+                      src={theRocksAfter.src}
+                      alt={theRocksAfter.alt}
+                      width={theRocksAfter.width}
+                      height={theRocksAfter.height}
+                      sizes="(min-width: 1024px) 360px, (min-width: 768px) 45vw, 100vw"
+                    />
+                  </div>
+                  <p className={`et-caption ${styles.thenNowLabel}`}>After</p>
+                </div>
+              </div>
+              <figcaption className={`et-caption ${styles.thenNowNote}`}>
+                The before photo was supplied in black and white and taken from a
+                different spot.
+              </figcaption>
+            </figure>
 
             <div className={`et-stack ${styles.thenNowFacts}`}>
               <dl className={styles.ruled}>
@@ -401,7 +425,7 @@ export default function HomePage() {
                 <div>
                   {/* Only the year is recorded, so it reads "Completed by", as on the project page. */}
                   <dt>Completed by</dt>
-                  <dd>{theRocks.completedByYear ?? "—"}</dd>
+                  <dd>{theRocks.completedByYear ?? 'Not recorded'}</dd>
                 </div>
                 <div>
                   <dt>Waterproofing</dt>

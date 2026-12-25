@@ -1993,26 +1993,6 @@ textarea:disabled {
   scroll-margin-top: var(--et-space-40);
 }
 
-.et-room-starter {
-  display: grid;
-  gap: var(--et-space-3);
-  /* #138: one solid panel, so the room choice reads as a group with a single
-     primary action instead of six equal outlined pills. */
-  padding: var(--et-space-4);
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  border-radius: var(--et-radius-lg);
-  background: rgba(20, 20, 22, 0.6);
-}
-.et-room-choices {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--et-space-2);
-}
-.et-room-choices .et-btn {
-  white-space: normal;
-  line-height: 1.4;
-  padding: var(--et-space-3) var(--et-space-4);
-}
 #enquiry-form,
 form [role='status'] {
   scroll-margin-top: var(--et-space-40);
@@ -2394,8 +2374,7 @@ form [role='status'] {
 }
 
 /* Numbered process row */
-/* #148: the process line. A thin track behind the step numbers, filled by a scroll-driven animation
-   where the browser supports it and drawn statically everywhere else (and always under reduced motion). */
+/* #148 / D-212: the process line is a static ruled track behind the step numbers. */
 .et-process-track {
   position: relative;
 }
@@ -2416,30 +2395,6 @@ form [role='status'] {
 .et-process-track::after {
   height: calc(100% - 20px);
   background: var(--et-text-accent);
-  transform-origin: top;
-  animation: et-process-draw linear both;
-  animation-timeline: view();
-  animation-range: entry 10% cover 55%;
-}
-@keyframes et-process-draw {
-  from {
-    transform: scaleY(0);
-  }
-  to {
-    transform: scaleY(1);
-  }
-}
-@supports not (animation-timeline: view()) {
-  .et-process-track::after {
-    animation: none;
-    transform: scaleY(1);
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .et-process-track::after {
-    animation: none;
-    transform: scaleY(1);
-  }
 }
 
 .et-step {
@@ -2940,7 +2895,7 @@ form [role='status'] {
 
 /* ==========================================================================
    Reel look (#160, D-207): a floating dark header bar, an inset hero card the
-   header sits inside, a trust marquee, a rotating room word, numbered FAQ cards,
+   header sits inside, a trust marquee, numbered FAQ cards,
    a closing photo card and an inset footer. Magenta stays the only accent; no
    scroll is ever captured, and motion stops under prefers-reduced-motion.
    ========================================================================== */
@@ -3149,37 +3104,6 @@ main > section.et-location-hero:first-of-type {
   }
   .et-marquee-toggle {
     display: none;
-  }
-}
-
-/* ---------- Rotating room word ----------
-   Every word is in the HTML; they share one grid cell so the line never changes width. Screen
-   readers get the full phrase from a visually hidden span. */
-.et-rotator {
-  display: inline-grid;
-  vertical-align: bottom;
-}
-.et-rotator > span {
-  grid-area: 1 / 1;
-  font-weight: 600;
-  color: var(--et-magenta-400);
-  opacity: 0;
-  animation: et-rotate 12s var(--et-ease-standard) infinite;
-}
-.et-rotator > span:nth-child(2) { animation-delay: 3s; }
-.et-rotator > span:nth-child(3) { animation-delay: 6s; }
-.et-rotator > span:nth-child(4) { animation-delay: 9s; }
-@keyframes et-rotate {
-  0% { opacity: 0; transform: translateY(0.35em); filter: blur(6px); }
-  4%, 22% { opacity: 1; transform: none; filter: blur(0); }
-  26%, 100% { opacity: 0; transform: translateY(-0.35em); filter: blur(6px); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .et-rotator > span {
-    animation: none;
-  }
-  .et-rotator > span:first-child {
-    opacity: 1;
   }
 }
 

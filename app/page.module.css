@@ -75,11 +75,6 @@ main > section.heroSection:global(.et-hero-backdrop):first-of-type {
 .heroAct {
   min-width: 0;
 }
-.heroAct :global(.et-label) {
-  color: rgba(255, 255, 255, 0.92);
-  font-size: var(--et-text-sm);
-  font-weight: 600;
-}
 .heroCaption {
   position: absolute;
   z-index: 1;
@@ -97,39 +92,6 @@ main > section.heroSection:global(.et-hero-backdrop):first-of-type {
 .heroCaption :global(.et-link) {
   color: var(--et-on-photo);
   text-decoration-color: rgba(255, 255, 255, 0.65);
-}
-.heroAct :global(.et-room-choices .et-btn-secondary) {
-  border-width: 1.5px;
-  border-color: rgba(255, 255, 255, 0.72);
-  color: var(--et-on-photo);
-  font-weight: 600;
-}
-/* #138: the call is a text link with a phone icon, not a sixth outlined pill —
-   the room group above it is the one primary action in the first screen. White
-   on the scrim, 44px target (DESIGN.md §10), underline as the affordance. */
-.heroCall {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--et-space-2);
-  min-height: 44px;
-  color: var(--et-on-photo);
-  font-size: var(--et-text-sm);
-  font-weight: 600;
-  text-decoration: underline;
-  text-decoration-color: rgba(255, 255, 255, 0.5);
-  text-underline-offset: 4px;
-}
-@media (hover: hover) and (pointer: fine) {
-  .heroCall:hover {
-  text-decoration-color: var(--et-on-photo);
-}
-}
-
-.heroCall :global(.et-nav-icon) {
-  /* The shared icon tile has a light ink background, which read as a blank white dot with the
-     white glyph on this dark hero; the phone icon is a bare line icon here. */
-  background: none;
-  color: var(--et-on-photo);
 }
 @media (max-width: 1023px) {
   .heroContainer {
@@ -212,26 +174,57 @@ main > section.heroSection:global(.et-hero-backdrop):first-of-type {
     font-size: clamp(30px, 8.2vw, 34px);
     line-height: 1.08;
   }
-  .heroAct :global(.et-facts) {
-    margin-top: 8px;
-  }
 }
 
-/* ---------- Then / now: lens beside the project facts ---------- */
+/* ---------- Then / now: the real before/after pair beside the project facts ---------- */
 .thenNow {
   display: grid;
   gap: var(--et-space-8);
   grid-template-areas:
     'copy'
-    'lens'
+    'photos'
     'facts';
 }
 .thenNowCopy {
   grid-area: copy;
 }
-.thenNowLens {
-  grid-area: lens;
+.thenNowPair {
+  grid-area: photos;
+  display: grid;
+  gap: var(--et-space-3);
   min-width: 0;
+  margin: 0;
+}
+.thenNowPhotos {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--et-space-4);
+}
+.thenNowPhoto {
+  display: grid;
+  gap: var(--et-space-2);
+  min-width: 0;
+}
+.thenNowFrame {
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--et-radius-lg);
+  background: var(--et-ink-50);
+}
+.thenNowFrame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.thenNowLabel {
+  margin: 0;
+  font-weight: 600;
+  color: var(--et-text);
+}
+.thenNowNote {
+  margin: 0;
+  color: var(--et-text-secondary);
 }
 .thenNowFacts {
   grid-area: facts;
@@ -240,11 +233,19 @@ main > section.heroSection:global(.et-hero-backdrop):first-of-type {
   .thenNow {
     grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
     grid-template-areas:
-      'lens copy'
-      'lens facts';
+      'photos copy'
+      'photos facts';
     grid-template-rows: auto 1fr;
     column-gap: var(--et-space-16);
     align-items: start;
+  }
+  .thenNowPair {
+    align-self: center;
+  }
+}
+@media (min-width: 768px) {
+  .thenNowPhotos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 

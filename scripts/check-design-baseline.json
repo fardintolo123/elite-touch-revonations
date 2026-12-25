@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "reason": "#160 D-207 reel look: glass header, marquee, rotator, planner, closing-card scrim",
+  "reason": "#160 D-207 baseline; 2026-12-22 batch 189 removes the rotator/scroll-line motion but retains the now-unused XRayLens files per manager compliance (no owner approval to delete pre-session files). No new rendered use.",
   "patterns": {
     "backdrop-filter": {
       "app/globals.css": 2
@@ -38,7 +38,7 @@
       "components/XRayLens.module.css": 1
     },
     "motion": {
-      "app/globals.css": 18,
+      "app/globals.css": 11,
       "components/BathroomPlanner.module.css": 3
     }
   }
