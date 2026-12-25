@@ -1,0 +1,21 @@
+.settings {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--et-on-ink-muted);
+  font: inherit;
+  font-size: var(--et-text-sm);
+  line-height: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .settings:hover {
+    color: var(--et-on-photo);
+  }
+}

@@ -374,6 +374,43 @@ remains unpushed; the earlier performance gate is still open.
   corners and fixtures fixed to the wall make good points. Keep `wall` inside the before photo's
   coverage: map its edges through the homography first.
 
+### First-party heatmap and consent (batch 195, D-213)
+
+- **Consent first.** `lib/consent.ts` stores `analytics_consent=v1.granted|denied` for 180
+  days. `ConsentBanner` shows the first-visit choice and `ConsentSettingsLink` in the footer
+  reopens it. GTM, GA4, the heatmap and `trackEvent` all fail closed without a grant, and
+  DNT/GPC and `navigator.webdriver` suppress them even with a stored grant. The root layout
+  carries default-denied Consent Mode; the GTM container itself is loaded by
+  `components/analytics/GoogleTagManager.tsx` only after a grant (no pre-consent container,
+  no noscript container). A withdrawal reloads the page so a live container is not left behind;
+  same-origin tabs communicate the change and focus/visibility checks catch other tab changes.
+  This intentionally changes the previous unconditional GTM load.
+- **Collector.** `components/analytics/SiteHeatmap.tsx` is one client component for the root
+  layout. It batches page views, labelled click coordinates and 25/50/75/100% scroll
+  milestones (24 events / 12 seconds, same-origin POST), excludes `/admin`, `/api`, `/mcp`,
+  `/heatmap` and `/portal`, drops clicks on editable controls and their labels, and stores no viewer IDs,
+  query strings, form values, clicked text, pointer paths or screenshots. The API
+  `app/api/heatmap/route.ts` validates events, requires the consent cookie before hashing or
+  writing, and uses only the server-side service-role client.
+- **Storage and limits.** `supabase/migrations/20261223090000_site_heatmap.sql`,
+  `20261223090100_heatmap_rate_limit.sql` and `20261223090200_heatmap_scroll_depth.sql`
+  create the RLS-denied event table, 90-day purge, rate-limit table/function with a one-day
+  retention (hourly cleanup with a 23-hour cutoff), and the scroll-depth column. The rate limit stores only a SHA-256 digest of the
+  client address, never the raw address; the event rows have no IP field. These are
+  owner-applied production migrations. Exact steps: `docs/heatmap-setup.md`.
+- **Owner surface.** `/admin/login` signs an owner in through Supabase Auth; `/heatmap` is
+  noindex, `force-dynamic`, and requires a session email in server-only `OWNER_EMAILS`.
+  `@supabase/ssr` is the only new dependency, isolated to those owner routes. The dashboard
+  reads 90 days through the service-role client only after that check and shows setup,
+  empty, truncated and scroll-unavailable states. `proxy.ts` refreshes the Supabase session
+  cookie for `/admin` and `/heatmap` before the page-level check, so an owner session survives
+  access-token expiry. No page exposes an `/admin` index.
+- **Owner activation.** The owner must enable `pg_cron`, run the three migrations, set
+  `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`
+  and `OWNER_EMAILS`, create the owner Supabase Auth user, and verify sign-in and consented
+  collection. Batch #195 tracks the code; #199 tracks that owner step. No merge or deploy
+  without manager sign-off.
+
 ### Things that will bite you
 
 1. **`trailingSlash: true` is load-bearing** (D-41). Every canonical, every sitemap entry and every
@@ -434,16 +471,20 @@ remains unpushed; the earlier performance gate is still open.
    - **Native click triggers (from v2):** Click - Phone Call (Just Links, tel:) · Click - Email
      (Just Links, mailto:)
    - **Variables:** DLV - error_code (Data Layer Variable, key `error_code`) + built-ins
-   GTM snippet is in `app/layout.tsx` (Script strategy="afterInteractive" + noscript iframe).
-   Container ID is configured as `NEXT_PUBLIC_GTM_ID`. All call CTAs are real `tel:` anchors
-   (D-33). `lib/analytics.ts` exports `trackEvent(name, params)` — the only helper for dataLayer
-   pushes. `components/EnquiryForm.tsx` pushes form_start, form_submit_attempt, form_submit_error,
-   generate_lead. Validation failures use deterministic field-level codes built only from sorted
-   error keys (for example, `validation_phone` or `validation_email_name_phone`); typed values are
-   never sent. Delivery/configuration failures remain `server_error`. `app/layout.tsx` (commit
-   43c2933) also pushes phone_call_click and email_click
-   via a delegated click listener — these pushes are currently inert in GTM (no Custom Event trigger
-   exists for them); the native click triggers remain the active path for phone/email tracking.
+   GTM is loaded by `components/analytics/GoogleTagManager.tsx` only after analytics permission
+   is granted (D-213). The root layout carries a default-denied Consent Mode script and mounts
+   the consent banner; there is no unconditional GTM noscript iframe. Container ID is configured
+   as `NEXT_PUBLIC_GTM_ID`. All call CTAs are real `tel:` anchors (D-33). `lib/analytics.ts`
+   exports `trackEvent(name, params)` — the only helper for dataLayer pushes, now gated by the
+   first-party consent cookie, DNT/GPC and automated-browser checks. `components/EnquiryForm.tsx`
+   pushes form_start, form_submit_attempt, form_submit_error, generate_lead. Validation failures
+   use deterministic field-level codes built only from sorted error keys (for example,
+   `validation_phone` or `validation_email_name_phone`); typed values are never sent.
+   Delivery/configuration failures remain `server_error`.
+   `components/analytics/ConversionTracking.tsx` replaces the inline delegated click listener and
+   pushes phone_call_click and email_click through the same consent gate — these custom pushes are
+   currently inert in GTM (no Custom Event trigger exists for them); the native click triggers
+   remain the active path for phone/email tracking.
    **Pending owner actions (GA4 editor access required):**
    - Create custom dimension: Admin → Data display → Custom definitions → name `error_code`,
      scope Event, parameter `error_code`. Register before real traffic builds up — not backfilled.

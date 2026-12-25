@@ -141,6 +141,7 @@ function SubmitButton({ waitingOnPhotos, sent }: { waitingOnPhotos: boolean; sen
       type="submit"
       className="et-btn et-btn-lg et-btn-primary et-btn-block-mobile"
       disabled={pending || waitingOnPhotos || sent}
+      data-heatmap-label="Form - request my free measure"
     >
       {pending
         ? 'Sending…'
@@ -550,7 +551,7 @@ ${message.value}` : note
       </fieldset>
 
       <details className="et-form-details">
-        <summary>
+        <summary data-heatmap-label="Form - add notes or photos">
           <span>Add notes or photos</span>
           <span className="et-form-details-note">Optional</span>
         </summary>
@@ -649,6 +650,7 @@ ${message.value}` : note
                 className="et-btn et-btn-md et-btn-secondary et-btn-block-mobile"
                 href={businessInfo.phone.href}
                 style={{ marginTop: 'var(--et-space-4)' }}
+                data-heatmap-label="Call - form"
               >
                 Call {businessInfo.phone.display}
               </a>
@@ -665,6 +667,7 @@ ${message.value}` : note
             type="button"
             className="et-btn et-btn-lg et-btn-secondary"
             onClick={goBack}
+            data-heatmap-label="Form - back"
           >
             Back
           </button>
@@ -674,6 +677,7 @@ ${message.value}` : note
             type="button"
             className="et-btn et-btn-lg et-btn-primary et-btn-block-mobile"
             onClick={() => setStep(step + 1)}
+            data-heatmap-label="Form - skip"
           >
             Skip - I am not sure yet
           </button>

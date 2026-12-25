@@ -55,7 +55,11 @@ export function ContactSection() {
                 paragraph, so the readability gate measures the page's prose only. */}
             <div className="et-closing-card-credit">
               {contactProject.name} ·{' '}
-              <Link href={`/gallery/${contactProject.slug}/`} className="et-link">
+              <Link
+                href={`/gallery/${contactProject.slug}/`}
+                className="et-link"
+                data-heatmap-label={`Project - ${contactProject.name} - contact`}
+              >
                 See this project
               </Link>
             </div>
@@ -71,6 +75,7 @@ export function ContactSection() {
                 href={businessInfo.phone.href}
                 className="et-btn et-btn-lg et-btn-primary et-btn-block-mobile"
                 style={{ alignSelf: 'flex-start' }}
+                data-heatmap-label="Call - contact"
               >
                 Call {businessInfo.phone.display}
               </a>
@@ -94,6 +99,7 @@ export function ContactSection() {
                 <a
                   href={`mailto:${businessInfo.email.primary}`}
                   className="et-link"
+                  data-heatmap-label="Email - contact"
                 >
                   {businessInfo.email.primary}
                 </a>
@@ -134,7 +140,11 @@ export function ContactSection() {
             >
               We use your details only to arrange your measure and reply to your
               enquiry. See our{' '}
-              <Link className="et-link" href="/privacy/">
+              <Link
+                className="et-link"
+                href="/privacy/"
+                data-heatmap-label="Privacy - contact"
+              >
                 privacy policy
               </Link>
               .

@@ -206,7 +206,11 @@ export default async function BlogPostPage({
                     </div>
                     <p className="et-body">{post.quickAnswer.note}</p>
                     <p>
-                      <Link href={post.quickAnswer.cta.href} className="et-btn et-btn-primary et-btn-md">
+                      <Link
+                        href={post.quickAnswer.cta.href}
+                        className="et-btn et-btn-primary et-btn-md"
+                        data-heatmap-label="Blog - quick answer CTA"
+                      >
                         {post.quickAnswer.cta.label}
                       </Link>
                     </p>
@@ -263,9 +267,19 @@ export default async function BlogPostPage({
                   </p>
                   <p className="et-body">
                     {`We write these guides from the work we do. First published ${formatDayMonthYear(post.published)}.${post.updated ? ` Last revised ${formatDayMonthYear(post.updated)}.` : ''} `}
-                    <Link href="/about-us/" className="et-link">Meet the team</Link>
+                    <Link
+                      href="/about-us/"
+                      className="et-link"
+                      data-heatmap-label="About - blog article"
+                    >
+                      Meet the team
+                    </Link>
                     {' or call us on '}
-                    <a href={businessInfo.phone.href} className="et-link">
+                    <a
+                      href={businessInfo.phone.href}
+                      className="et-link"
+                      data-heatmap-label="Call - blog article"
+                    >
                       {businessInfo.phone.display}
                     </a>
                     .

@@ -5,8 +5,9 @@ name: Health checks
 # Runbook: docs/recurring-tasks.md. Issue: #117.
 #
 # Daily:  every sitemap URL is 200 with no Cloudflare challenge, and the enquiry form renders.
-# Weekly: the CSP still allows GA4 and GTM still loads, Cloudflare email obfuscation has not returned,
-#         and the published rating snapshot is under 60 days old.
+# Weekly: the CSP still allows GA4, unconsented HTML has the default-denied consent gate and no GTM
+#         loader, Cloudflare email obfuscation has not returned, and the published rating snapshot is
+#         under 60 days old.
 #
 # Manual:
 #   gh workflow run health-checks.yml --field checks=daily

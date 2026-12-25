@@ -4,6 +4,10 @@ import Script from 'next/script'
 import { SiteHeader } from '@/components/layout/SiteHeader'
 import { ScrollToTop } from '@/components/layout/ScrollToTop'
 import { SiteFooter } from '@/components/layout/SiteFooter'
+import { ConsentBanner } from '@/components/analytics/ConsentBanner'
+import { ConversionTracking } from '@/components/analytics/ConversionTracking'
+import { GoogleTagManager } from '@/components/analytics/GoogleTagManager'
+import { SiteHeatmap } from '@/components/analytics/SiteHeatmap'
 import { businessInfo } from '@/lib/businessInfo'
 import './globals.css'
 
@@ -126,28 +130,25 @@ export default function RootLayout({
     <html lang="en-AU" className={jost.variable}>
       <body>
         <ScrollToTop />
-        {/* GTM noscript fallback — must be first child of body (D-32) */}
-        <noscript>
-          <iframe
-            src={`https://www.googletagmanager.com/ns.html?id=${process.env.NEXT_PUBLIC_GTM_ID}`}
-            height="0"
-            width="0"
-            style={{ display: 'none', visibility: 'hidden' }}
-          />
-        </noscript>
-        {/*
-         * GTM loader. afterInteractive = lazy, fires after hydration.
-         * One measurement path: Website → GTM → Google tag → GA4 (D-32).
-         * The standalone Google tag (GT-MBNT4TKH) is NOT installed —
-         * installing both would double-count every event.
-         */}
-        <Script id="gtm-script" strategy="afterInteractive">
-          {`(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','${process.env.NEXT_PUBLIC_GTM_ID}');`}
+        <Script id="consent-default" strategy="beforeInteractive">
+          {`window.dataLayer = window.dataLayer || [];
+window.dataLayer.push(['consent', 'default', {
+  analytics_storage: 'denied',
+  ad_storage: 'denied',
+  ad_user_data: 'denied',
+  ad_personalization: 'denied',
+  wait_for_update: 500
+}]);`}
         </Script>
+        {/*
+         * GTM/GA4 are loaded only after analytics permission is granted. The
+         * container is not fetched on first load, and DNT/GPC plus automated
+         * browsers suppress it even if a grant is stored. The default above
+         * keeps Google Consent Mode denied until an explicit choice arrives.
+         */}
+        <GoogleTagManager />
+        <ConversionTracking />
+        <SiteHeatmap />
         {/*
          * Browsers restore the pre-reload scroll position by default
          * (`history.scrollRestoration === 'auto'`), so an F5 on a page the
@@ -176,25 +177,6 @@ document.addEventListener('visibilitychange', function () {
   } else {
     clearInterval(titleInterval);
     document.title = originalTitle;
-  }
-});`}
-        </Script>
-        {/*
-         * Single delegated listener for tel: and mailto: anchors — fires
-         * phone_call_click / email_click once per click, no per-element
-         * handlers, no double-count risk (D-33 / CLAUDE.md Conversion Rules).
-         * Must live here, not in a per-page component, so every call CTA on
-         * every route is covered from one place.
-         */}
-        <Script id="click-tracking" strategy="afterInteractive">
-          {`document.addEventListener('click', function(e) {
-  var a = e.target && e.target.closest ? e.target.closest('a') : null;
-  if (!a || !a.href) return;
-  window.dataLayer = window.dataLayer || [];
-  if (a.href.startsWith('tel:')) {
-    window.dataLayer.push({ event: 'phone_call_click' });
-  } else if (a.href.startsWith('mailto:')) {
-    window.dataLayer.push({ event: 'email_click' });
   }
 });`}
         </Script>
@@ -240,6 +222,7 @@ document.addEventListener('visibilitychange', function () {
         <SiteHeader />
         <main id="main">{children}</main>
         <SiteFooter />
+        <ConsentBanner />
       </body>
     </html>
   )

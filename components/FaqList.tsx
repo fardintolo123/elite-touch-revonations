@@ -37,13 +37,17 @@ export function FaqList({ items }: { items: readonly FaqItem[] }) {
     <div className="et-faq">
       {items.map((item) => (
         <details key={item.question} className="et-faq-item">
-          <summary className="et-faq-question">
+          <summary className="et-faq-question" data-heatmap-label="FAQ - open answer">
             <span>{item.question}</span>
           </summary>
           <p className="et-faq-answer">{item.answer}</p>
           {item.link && (
             <p className="et-faq-link">
-              <Link href={item.link.href} className="et-link">
+              <Link
+                href={item.link.href}
+                className="et-link"
+                data-heatmap-label={`FAQ link - ${item.link.label}`}
+              >
                 {item.link.label}
               </Link>
             </p>

@@ -41,7 +41,11 @@ export function ProjectPhotoBand({
           </div>
           <figcaption className="et-caption">
             {caption ?? 'Recent work'} · {project.name} ·{' '}
-            <Link href={`/gallery/${project.slug}/`} className="et-link">
+            <Link
+              href={`/gallery/${project.slug}/`}
+              className="et-link"
+              data-heatmap-label={`Project - ${project.name} - photo band`}
+            >
               See this project
             </Link>
           </figcaption>

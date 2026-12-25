@@ -1,0 +1,895 @@
+{
+  "revision": "997bb9a960da05d5c5aa019b3a9f271f8d0ad98f",
+  "implementer": "ETR heatmap implementation session — original draft PR #200 author (DeepSeek, commit dc27c14)",
+  "reviewer": "central-manager reviewer — independent DeepSeek review worker (did not implement batch #195)",
+  "visualGate": {
+    "passed": true,
+    "evidence": "Independent final-build run at 997bb9a on local production server :4341. D:/tmp/etr-heatmap-review-2026-12-25/gate-final/report.json — 13 design/visual-routes routes at 390×844, 768×1024 and 1440×900 = 39 rows; exit 0; 49 over-budget values all matched recorded design/visual-baseline.json entries, 0 unlisted failures; fresh-context screenshots include the consent banner. Supplemental reviewer measurements/screenshots: D:/tmp/etr-heatmap-review-2026-12-25/extra-measure.json, owner-flow-results.json, review-checks-results.json and shots/. Static gates: typecheck pass; build pass (131 static pages); check:readability 125/125 ≥60; check:instructions pass; check:head-terms pass; audit:focus 15/15, 1302 controls, 0 rendered findings; audit:landmarks 8/8; audit:navigation 11/11; weekly health-check dry run pass. CI check-design on the unchanged app/globals.css is a pre-existing LF/CRLF main failure (30 vs baseline 24); local Windows check:design passes and no baseline was raised. Scope is a scoped D-211 review of the 13 gate route classes + /ai + /privacy + /admin/login + /heatmap (34 rows, 17 routes × two viewports); other generated slugs share the same rendered components and receive only invisible data-heatmap-label additions plus the shared consent banner."
+  },
+  "pages": [
+    {
+      "route": "/",
+      "width": 390,
+      "height": 844,
+      "blockers": [],
+      "scores": {
+        "impression": 9.5,
+        "type": 9.5,
+        "composition": 9.5,
+        "identity": 9.5,
+        "interaction": 9.5,
+        "responsive": 9.5,
+        "conversion": 9.5,
+        "performance": 9.5
+      },
+      "evidence": {
+        "impression": "Home at 390×844: 0.98/0.97-screen hero with the room picker, 5.0/20 Google proof and Call visible; H1 top 99/125. First visit shows the new 352px consent banner (352×191 at (22, 637)); its box does not intersect the header call. No GTM/GA/heatmap network request and empty analytics cookie before choice; dataLayer holds only the default-denied consent entry.",
+        "type": "Existing Jost heading/body hierarchy unchanged; readable at 390px; the consent banner uses 16px heading / 14px body copy on the site's surface/text tokens with no clipped copy; overflowX 0.",
+        "composition": "Page 17.58 screens at 390×844 with the existing section rhythm and footer; banner is a non-modal fixed overlay, not a layout block, with a 16–24px gutter; no horizontal overflow (0).",
+        "identity": "Existing real photographs, reviews, brand facts and typography remain; the banner only uses existing surface/text/accent tokens and adds no icon, library or new visual language. Only invisible data-heatmap-label attributes changed on this page's controls.",
+        "interaction": "Verified at final commit: fresh banner appears once; \"No thanks\" writes analytics_consent=v1.denied and persists after reload; footer \"Cookie settings\" reopens it with \"You previously chose no\"; grant writes v1.granted and Consent Mode updates to granted; withdrawal stops the harness. Captured consented batch: page_view /, scroll 25/50/75/100, labelled click \"Cookie settings\" (x 0.644, y 0.962), allowed keys only, no query/hash, no visitor id. Banner actions are 44px-minimum native buttons with the site's 3px focus-visible ring. No console errors.",
+        "responsive": "390: overflowX 0, 17.58 screens, banner box x22,y636.7,w352,h191.3; 1440: overflowX 0, 12.86 screens, banner x1064,y636.7,w352,h239.3; measured header-call rects do not intersect the banner at either size; 768 row passes; no horizontal scroll.",
+        "conversion": "Existing call, quote and enquiry paths remain visible and uncontested; the banner action targets are at least 44px high and it does not cover the header call; declining keeps the page and forms fully usable.",
+        "performance": "Final visual gate: 39/39 rows pass with 49 recorded baseline flags and 0 unlisted. Fresh 390 load: zero requests to googletagmanager/google-analytics//api/heatmap before consent; after grant, GTM (synthetic id) loads exactly once only in the mock build and none before. Home first-load 167.1 kB gzip ≤230; shared baseline 148.2 kB ≤150; no new image or font."
+      }
+    },
+    {
+      "route": "/",
+      "width": 1440,
+      "height": 900,
+      "blockers": [],
+      "scores": {
+        "impression": 9.5,
+        "type": 9.5,
+        "composition": 9.5,
+        "identity": 9.5,
+        "interaction": 9.5,
+        "responsive": 9.5,
+        "conversion": 9.5,
+        "performance": 9.5
+      },
+      "evidence": {
+        "impression": "Home at 1440×900: 0.98/0.97-screen hero with the room picker, 5.0/20 Google proof and Call visible; H1 top 99/125. First visit shows the new 352px consent banner (352×239 at (1064, 637)); its box does not intersect the header call. No GTM/GA/heatmap network request and empty analytics cookie before choice; dataLayer holds only the default-denied consent entry.",
+        "type": "Existing Jost heading/body hierarchy unchanged; readable at 1440px; the consent banner uses 16px heading / 14px body copy on the site's surface/text tokens with no clipped copy; overflowX 0.",
+        "composition": "Page 12.86 screens at 1440×900 with the existing section rhythm and footer; banner is a non-modal fixed overlay, not a layout block, with a 16–24px gutter; no horizontal overflow (0).",
+        "identity": "Existing real photographs, reviews, brand facts and typography remain; the banner only uses existing surface/text/accent tokens and adds no icon, library or new visual language. Only invisible data-heatmap-label attributes changed on this page's controls.",
+        "interaction": "Verified at final commit: fresh banner appears once; \"No thanks\" writes analytics_consent=v1.denied and persists after reload; footer \"Cookie settings\" reopens it with \"You previously chose no\"; grant writes v1.granted and Consent Mode updates to granted; withdrawal stops the harness. Captured consented batch: page_view /, scroll 25/50/75/100, labelled click \"Cookie settings\" (x 0.644, y 0.962), allowed keys only, no query/hash, no visitor id. Banner actions are 44px-minimum native buttons with the site's 3px focus-visible ring. No console errors.",
+        "responsive": "390: overflowX 0, 17.58 screens, banner box x22,y636.7,w352,h191.3; 1440: overflowX 0, 12.86 screens, banner x1064,y636.7,w352,h239.3; measured header-call rects do not intersect the banner at either size; 768 row passes; no horizontal scroll.",
+        "conversion": "Existing call, quote and enquiry paths remain visible and uncontested; the banner action targets are at least 44px high and it does not cover the header call; declining keeps the page and forms fully usable.",
+        "performance": "Final visual gate: 39/39 rows pass with 49 recorded baseline flags and 0 unlisted. Fresh 390 load: zero requests to googletagmanager/google-analytics//api/heatmap before consent; after grant, GTM (synthetic id) loads exactly once only in the mock build and none before. Home first-load 167.1 kB gzip ≤230; shared baseline 148.2 kB ≤150; no new image or font."
+      }
+    },
+    {
+      "route": "/services",
+      "width": 390,
+      "height": 844,
+      "blockers": [],
+      "scores": {
+        "impression": 9.5,
+        "type": 9.5,
+        "composition": 9.5,
+        "identity": 9.5,
+        "interaction": 9.5,
+        "responsive": 9.5,
+        "conversion": 9.5,
+        "performance": 9.5
+      },
+      "evidence": {
+        "impression": "/services at 390×844: existing first-screen composition is unchanged (hero 0.98 screens; H1 top 122px). The only new visible surface is the shared consent banner, fixed bottom-right at 352px wide; measured against the header call at both widths it does not overlap.",
+        "type": "Existing Jost heading/body hierarchy unchanged; readable at 390px; the consent banner uses 16px heading / 14px body copy on the site's surface/text tokens with no clipped copy; overflowX 0.",
+        "composition": "Page 8.58 screens at 390×844 with the existing section rhythm and footer; banner is a non-modal fixed overlay, not a layout block, with a 16–24px gutter; no horizontal overflow (0).",
+        "identity": "Existing real photographs, reviews, brand facts and typography remain; the banner only uses existing surface/text/accent tokens and adds no icon, library or new visual language. Only invisible data-heatmap-label attributes changed on this page's controls.",
+        "interaction": "Shared consent flow verified on the final build: keyboard-reachable native buttons in tab order, 3px focus-visible ring, deny persists across reload, footer \"Cookie settings\" reopens with the previous choice, grant and withdrawal work; fresh-visit console is clean. Existing page interactions are unchanged.",
+        "responsive": "390×844: overflowX 0, page 8.58 screens; banner 352px wide at 390 with a 16px gutter, 352px at 1440 bottom-right; no overlap with the header call; the 768×1024 gate row also passes.",
+        "conversion": "Existing call, quote and enquiry paths remain visible and uncontested; the banner action targets are at least 44px high and it does not cover the header call; declining keeps the page and forms fully usable.",
+        "performance": "Rendered visual gate on the final build: no unlisted budget failure at this row (all 49 flagged values are recorded baseline entries, 0 unlisted). No new image/font; the shared consent + collector components stay within the 148.2 kB gzip shared baseline and ≤230 kB route budget; no fresh-visit GTM/GA/heatmap request before permission."
+      }
+    },
+    {
+      "route": "/services",
+      "width": 1440,
+      "height": 900,
+      "blockers": [],
+      "scores": {
+        "impression": 9.5,
+        "type": 9.5,
+        "composition": 9.5,
+        "identity": 9.5,
+        "interaction": 9.5,
+        "responsive": 9.5,
+        "conversion": 9.5,
+        "performance": 9.5
+      },
+      "evidence": {
+        "impression": "/services at 1440×900: existing first-screen composition is unchanged (hero 0.97 screens; H1 top 146px). The only new visible surface is the shared consent banner, fixed bottom-right at 352px wide; measured against the header call at both widths it does not overlap.",
+        "type": "Existing Jost heading/body hierarchy unchanged; readable at 1440px; the consent banner uses 16px heading / 14px body copy on the site's surface/text tokens with no clipped copy; overflowX 0.",
+        "composition": "Page 6.21 screens at 1440×900 with the existing section rhythm and footer; banner is a non-modal fixed overlay, not a layout block, with a 16–24px gutter; no horizontal overflow (0).",
+        "identity": "Existing real photographs, reviews, brand facts and typography remain; the banner only uses existing surface/text/accent tokens and adds no icon, library or new visual language. Only invisible data-heatmap-label attributes changed on this page's controls.",
+        "interaction": "Shared consent flow verified on the final build: keyboard-reachable native buttons in tab order, 3px focus-visible ring, deny persists across reload, footer \"Cookie settings\" reopens with the previous choice, grant and withdrawal work; fresh-visit console is clean. Existing page interactions are unchanged.",
+        "responsive": "1440×900: overflowX 0, page 6.21 screens; banner 352px wide at 390 with a 16px gutter, 352px at 1440 bottom-right; no overlap with the header call; the 768×1024 gate row also passes.",
+        "conversion": "Existing call, quote and enquiry paths remain visible and uncontested; the banner action targets are at least 44px high and it does not cover the header call; declining keeps the page and forms fully usable.",
+        "performance": "Rendered visual gate on the final build: no unlisted budget failure at this row (all 49 flagged values are recorded baseline entries, 0 unlisted). No new image/font; the shared consent + collector components stay within the 148.2 kB gzip shared baseline and ≤230 kB route budget; no fresh-visit GTM/GA/heatmap request before permission."
+      }
+    },
+    {
+      "route": "/services/bathroom-renovations",
+      "width": 390,
+      "height": 844,
+      "blockers": [],
+      "scores": {
+        "impression": 9.5,
+        "type": 9.5,
+        "composition": 9.5,
+        "identity": 9.5,
+        "interaction": 9.5,
+        "responsive": 9.5,
+        "conversion": 9.5,
+        "performance": 9.5
+      },
+      "evidence": {
+        "impression": "/services/bathroom-renovations at 390×844: existing first-screen composition is unchanged (hero 0.98 screens; H1 top 122px). The only new visible surface is the shared consent banner, fixed bottom-right at 352px wide; measured against the header call at both widths it does not overlap.",
+        "type": "Existing Jost heading/body hierarchy unchanged; readable at 390px; the consent banner uses 16px heading / 14px body copy on the site's surface/text tokens with no clipped copy; overflowX 0.",
+        "composition": "Page 12.2 screens at 390×844 with the existing section rhythm and footer; banner is a non-modal fixed overlay, not a layout block, with a 16–24px gutter; no horizontal overflow (0).",
+        "identity": "Existing real photographs, reviews, brand facts and typography remain; the banner only uses existing surface/text/accent tokens and adds no icon, library or new visual language. Only invisible data-heatmap-label attributes changed on this page's controls.",
+        "interaction": "Shared consent flow verified on the final build: keyboard-reachable native buttons in tab order, 3px focus-visible ring, deny persists across reload, footer \"Cookie settings\" reopens with the previous choice, grant and withdrawal work; fresh-visit console is clean. Existing page interactions are unchanged.",
+        "responsive": "390×844: overflowX 0, page 12.2 screens; banner 352px wide at 390 with a 16px gutter, 352px at 1440 bottom-right; no overlap with the header call; the 768×1024 gate row also passes.",
+        "conversion": "Existing call, quote and enquiry paths remain visible and uncontested; the banner action targets are at least 44px high and it does not cover the header call; declining keeps the page and forms fully usable.",
+        "performance": "Rendered visual gate on the final build: no unlisted budget failure at this row (all 49 flagged values are recorded baseline entries, 0 unlisted). No new image/font; the shared consent + collector components stay within the 148.2 kB gzip shared baseline and ≤230 kB route budget; no fresh-visit GTM/GA/heatmap request before permission."
+      }
+    },
+    {
+      "route": "/services/bathroom-renovations",
+      "width": 1440,
+      "height": 900,
+      "blockers": [],
+      "scores": {
+        "impression": 9.5,
+        "type": 9.5,
+        "composition": 9.5,
+        "identity": 9.5,
+        "interaction": 9.5,
+        "responsive": 9.5,
+        "conversion": 9.5,
+        "performance": 9.5
+      },
+      "evidence": {
+        "impression": "/services/bathroom-renovations at 1440×900: existing first-screen composition is unchanged (hero 0.97 screens; H1 top 146px). The only new visible surface is the shared consent banner, fixed bottom-right at 352px wide; measured against the header call at both widths it does not overlap.",
+        "type": "Existing Jost heading/body hierarchy unchanged; readable at 1440px; the consent banner uses 16px heading / 14px body copy on the site's surface/text tokens with no clipped copy; overflowX 0.",
+        "composition": "Page 10.39 screens at 1440×900 with the existing section rhythm and footer; banner is a non-modal fixed overlay, not a layout block, with a 16–24px gutter; no horizontal overflow (0).",
+        "identity": "Existing real photographs, reviews, brand facts and typography remain; the banner only uses existing surface/text/accent tokens and adds no icon, library or new visual language. Only invisible data-heatmap-label attributes changed on this page's controls.",
+        "interaction": "Shared consent flow verified on the final build: keyboard-reachable native buttons in tab order, 3px focus-visible ring, deny persists across reload, footer \"Cookie settings\" reopens with the previous choice, grant and withdrawal work; fresh-visit console is clean. Existing page interactions are unchanged.",
+        "responsive": "1440×900: overflowX 0, page 10.39 screens; banner 352px wide at 390 with a 16px gutter, 352px at 1440 bottom-right; no overlap with the header call; the 768×1024 gate row also passes.",
+        "conversion": "Existing call, quote and enquiry paths remain visible and uncontested; the banner action targets are at least 44px high and it does not cover the header call; declining keeps the page and forms fully usable.",
+        "performance": "Rendered visual gate on the final build: no unlisted budget failure at this row (all 49 flagged values are recorded baseline entries, 0 unlisted). No new image/font; the shared consent + collector components stay within the 148.2 kB gzip shared baseline and ≤230 kB route budget; no fresh-visit GTM/GA/heatmap request before permission."
+      }
+    },
+    {
+      "route": "/services/laundry-renovations",
+      "width": 390,
+      "height": 844,
+      "blockers": [],
+      "scores": {
+        "impression": 9.5,
+        "type": 9.5,
+        "composition": 9.5,
+        "identity": 9.5,
+        "interaction": 9.5,
+        "responsive": 9.5,
+        "conversion": 9.5,
+        "performance": 9.5
+      },
+      "evidence": {
+        "impression": "/services/laundry-renovations at 390×844: existing first-screen composition is unchanged (hero 0.59 screens; H1 top 122px). The only new visible surface is the shared consent banner, fixed bottom-right at 352px wide; measured against the header call at both widths it does not overlap.",
+        "type": "Existing Jost heading/body hierarchy unchanged; readable at 390px; the consent banner uses 16px heading / 14px body copy on the site's surface/text tokens with no clipped copy; overflowX 0.",
+        "composition": "Page 11.05 screens at 390×844 with the existing section rhythm and footer; banner is a non-modal fixed overlay, not a layout block, with a 16–24px gutter; no horizontal overflow (0).",
+        "identity": "Existing real photographs, reviews, brand facts and typography remain; the banner only uses existing surface/text/accent tokens and adds no icon, library or new visual language. Only invisible data-heatmap-label attributes changed on this page's controls.",
+        "interaction": "Shared consent flow verified on the final build: keyboard-reachable native buttons in tab order, 3px focus-visible ring, deny persists across reload, footer \"Cookie settings\" reopens with the previous choice, grant and withdrawal work; fresh-visit console is clean. Existing page interactions are unchanged.",
+        "responsive": "390×844: overflowX 0, page 11.05 screens; banner 352px wide at 390 with a 16px gutter, 352px at 1440 bottom-right; no overlap with the header call; the 768×1024 gate row also passes.",
+        "conversion": "Existing call, quote and enquiry paths remain visible and uncontested; the banner action targets are at least 44px high and it does not cover the header call; declining keeps the page and forms fully usable.",
+        "performance": "Rendered visual gate on the final build: no unlisted budget failure at this row (all 49 flagged values are recorded baseline entries, 0 unlisted). No new image/font; the shared consent + collector components stay within the 148.2 kB gzip shared baseline and ≤230 kB route budget; no fresh-visit GTM/GA/heatmap request before permission."
+      }
+    },
+    {
+      "route": "/services/laundry-renovations",
+      "width": 1440,
+      "height": 900,
+      "blockers": [],
+      "scores": {
+        "impression": 9.5,
+        "type": 9.5,
+        "composition": 9.5,
+        "identity": 9.5,
+        "interaction": 9.5,
+        "responsive": 9.5,
+        "conversion": 9.5,
+        "performance": 9.5
+      },
+      "evidence": {
+        "impression": "/services/laundry-renovations at 1440×900: existing first-screen composition is unchanged (hero 0.53 screens; H1 top 146px). The only new visible surface is the shared consent banner, fixed bottom-right at 352px wide; measured against the header call at both widths it does not overlap.",
+        "type": "Existing Jost heading/body hierarchy unchanged; readable at 1440px; the consent banner uses 16px heading / 14px body copy on the site's surface/text tokens with no clipped copy; overflowX 0.",
+        "composition": "Page 9.27 screens at 1440×900 with the existing section rhythm and footer; banner is a non-modal fixed overlay, not a layout block, with a 16–24px gutter; no horizontal overflow (0).",
+        "identity": "Existing real photographs, reviews, brand facts and typography remain; the banner only uses existing surface/text/accent tokens and adds no icon, library or new visual language. Only invisible data-heatmap-label attributes changed on this page's controls.",
+        "interaction": "Shared consent flow verified on the final build: keyboard-reachable native buttons in tab order, 3px focus-visible ring, deny persists across reload, footer \"Cookie settings\" reopens with the previous choice, grant and withdrawal work; fresh-visit console is clean. Existing page interactions are unchanged.",
+        "responsive": "1440×900: overflowX 0, page 9.27 screens; banner 352px wide at 390 with a 16px gutter, 352px at 1440 bottom-right; no overlap with the header call; the 768×1024 gate row also passes.",
+        "conversion": "Existing call, quote and enquiry paths remain visible and uncontested; the banner action targets are at least 44px high and it does not cover the header call; declining keeps the page and forms fully usable.",
+        "performance": "Rendered visual gate on the final build: no unlisted budget failure at this row (all 49 flagged values are recorded baseline entries, 0 unlisted). No new image/font; the shared consent + collector components stay within the 148.2 kB gzip shared baseline and ≤230 kB route budget; no fresh-visit GTM/GA/heatmap request before permission."
+      }
+    },
+    {
+      "route": "/services/bathroom-renovations/inner-west",
+      "width": 390,
+      "height": 844,
+      "blockers": [],
+      "scores": {
+        "impression": 9.5,
+        "type": 9.5,
+        "composition": 9.5,
+        "identity": 9.5,
+        "interaction": 9.5,
+        "responsive": 9.5,
+        "conversion": 9.5,
+        "performance": 9.5
+      },
+      "evidence": {
+        "impression": "/services/bathroom-renovations/inner-west at 390×844: existing first-screen composition is unchanged (hero 0.98 screens; H1 top 126px). The only new visible surface is the shared consent banner, fixed bottom-right at 352px wide; measured against the header call at both widths it does not overlap.",
+        "type": "Existing Jost heading/body hierarchy unchanged; readable at 390px; the consent banner uses 16px heading / 14px body copy on the site's surface/text tokens with no clipped copy; overflowX 0.",
+        "composition": "Page 13.9 screens at 390×844 with the existing section rhythm and footer; banner is a non-modal fixed overlay, not a layout block, with a 16–24px gutter; no horizontal overflow (0).",
+        "identity": "Existing real photographs, reviews, brand facts and typography remain; the banner only uses existing surface/text/accent tokens and adds no icon, library or new visual language. Only invisible data-heatmap-label attributes changed on this page's controls.",
+        "interaction": "Shared consent flow verified on the final build: keyboard-reachable native buttons in tab order, 3px focus-visible ring, deny persists across reload, footer \"Cookie settings\" reopens with the previous choice, grant and withdrawal work; fresh-visit console is clean. Existing page interactions are unchanged.",
+        "responsive": "390×844: overflowX 0, page 13.9 screens; banner 352px wide at 390 with a 16px gutter, 352px at 1440 bottom-right; no overlap with the header call; the 768×1024 gate row also passes.",
+        "conversion": "Existing call, quote and enquiry paths remain visible and uncontested; the banner action targets are at least 44px high and it does not cover the header call; declining keeps the page and forms fully usable.",
+        "performance": "Rendered visual gate on the final build: no unlisted budget failure at this row (all 49 flagged values are recorded baseline entries, 0 unlisted). No new image/font; the shared consent + collector components stay within the 148.2 kB gzip shared baseline and ≤230 kB route budget; no fresh-visit GTM/GA/heatmap request before permission."
+      }
+    },
+    {
+      "route": "/services/bathroom-renovations/inner-west",
+      "width": 1440,
+      "height": 900,
+      "blockers": [],
+      "scores": {
+        "impression": 9.5,
+        "type": 9.5,
+        "composition": 9.5,
+        "identity": 9.5,
+        "interaction": 9.5,
+        "responsive": 9.5,
+        "conversion": 9.5,
+        "performance": 9.5
+      },
+      "evidence": {
+        "impression": "/services/bathroom-renovations/inner-west at 1440×900: existing first-screen composition is unchanged (hero 0.97 screens; H1 top 182px). The only new visible surface is the shared consent banner, fixed bottom-right at 352px wide; measured against the header call at both widths it does not overlap.",
+        "type": "Existing Jost heading/body hierarchy unchanged; readable at 1440px; the consent banner uses 16px heading / 14px body copy on the site's surface/text tokens with no clipped copy; overflowX 0.",
+        "composition": "Page 12.27 screens at 1440×900 with the existing section rhythm and footer; banner is a non-modal fixed overlay, not a layout block, with a 16–24px gutter; no horizontal overflow (0).",
+        "identity": "Existing real photographs, reviews, brand facts and typography remain; the banner only uses existing surface/text/accent tokens and adds no icon, library or new visual language. Only invisible data-heatmap-label attributes changed on this page's controls.",
+        "interaction": "Shared consent flow verified on the final build: keyboard-reachable native buttons in tab order, 3px focus-visible ring, deny persists across reload, footer \"Cookie settings\" reopens with the previous choice, grant and withdrawal work; fresh-visit console is clean. Existing page interactions are unchanged.",
+        "responsive": "1440×900: overflowX 0, page 12.27 screens; banner 352px wide at 390 with a 16px gutter, 352px at 1440 bottom-right; no overlap with the header call; the 768×1024 gate row also passes.",
+        "conversion": "Existing call, quote and enquiry paths remain visible and uncontested; the banner action targets are at least 44px high and it does not cover the header call; declining keeps the page and forms fully usable.",
+        "performance": "Rendered visual gate on the final build: no unlisted budget failure at this row (all 49 flagged values are recorded baseline entries, 0 unlisted). No new image/font; the shared consent + collector components stay within the 148.2 kB gzip shared baseline and ≤230 kB route budget; no fresh-visit GTM/GA/heatmap request before permission."
+      }
+    },
+    {
+      "route": "/services/bathroom-renovations/castle-hill",
+      "width": 390,
+      "height": 844,
+      "blockers": [],
+      "scores": {
+        "impression": 9.5,
+        "type": 9.5,
+        "composition": 9.5,
+        "identity": 9.5,
+        "interaction": 9.5,
+        "responsive": 9.5,
+        "conversion": 9.5,
+        "performance": 9.5
+      },
+      "evidence": {
+        "impression": "/services/bathroom-renovations/castle-hill at 390×844: existing first-screen composition is unchanged (hero 0.98 screens; H1 top 126px). The only new visible surface is the shared consent banner, fixed bottom-right at 352px wide; measured against the header call at both widths it does not overlap.",
+        "type": "Existing Jost heading/body hierarchy unchanged; readable at 390px; the consent banner uses 16px heading / 14px body copy on the site's surface/text tokens with no clipped copy; overflowX 0.",
+        "composition": "Page 8.26 screens at 390×844 with the existing section rhythm and footer; banner is a non-modal fixed overlay, not a layout block, with a 16–24px gutter; no horizontal overflow (0).",
+        "identity": "Existing real photographs, reviews, brand facts and typography remain; the banner only uses existing surface/text/accent tokens and adds no icon, library or new visual language. Only invisible data-heatmap-label attributes changed on this page's controls.",
+        "interaction": "Shared consent flow verified on the final build: keyboard-reachable native buttons in tab order, 3px focus-visible ring, deny persists across reload, footer \"Cookie settings\" reopens with the previous choice, grant and withdrawal work; fresh-visit console is clean. Existing page interactions are unchanged.",
+        "responsive": "390×844: overflowX 0, page 8.26 screens; banner 352px wide at 390 with a 16px gutter, 352px at 1440 bottom-right; no overlap with the header call; the 768×1024 gate row also passes.",
+        "conversion": "Existing call, quote and enquiry paths remain visible and uncontested; the banner action targets are at least 44px high and it does not cover the header call; declining keeps the page and forms fully usable.",
+        "performance": "Rendered visual gate on the final build: no unlisted budget failure at this row (all 49 flagged values are recorded baseline entries, 0 unlisted). No new image/font; the shared consent + collector components stay within the 148.2 kB gzip shared baseline and ≤230 kB route budget; no fresh-visit GTM/GA/heatmap request before permission."
+      }
+    },
+    {
+      "route": "/services/bathroom-renovations/castle-hill",
+      "width": 1440,
+      "height": 900,
+      "blockers": [],
+      "scores": {
+        "impression": 9.5,
+        "type": 9.5,
+        "composition": 9.5,
+        "identity": 9.5,
+        "interaction": 9.5,
+        "responsive": 9.5,
+        "conversion": 9.5,
+        "performance": 9.5
+      },
+      "evidence": {
+        "impression": "/services/bathroom-renovations/castle-hill at 1440×900: existing first-screen composition is unchanged (hero 0.97 screens; H1 top 182px). The only new visible surface is the shared consent banner, fixed bottom-right at 352px wide; measured against the header call at both widths it does not overlap.",
+        "type": "Existing Jost heading/body hierarchy unchanged; readable at 1440px; the consent banner uses 16px heading / 14px body copy on the site's surface/text tokens with no clipped copy; overflowX 0.",
+        "composition": "Page 5.73 screens at 1440×900 with the existing section rhythm and footer; banner is a non-modal fixed overlay, not a layout block, with a 16–24px gutter; no horizontal overflow (0).",
+        "identity": "Existing real photographs, reviews, brand facts and typography remain; the banner only uses existing surface/text/accent tokens and adds no icon, library or new visual language. Only invisible data-heatmap-label attributes changed on this page's controls.",
+        "interaction": "Shared consent flow verified on the final build: keyboard-reachable native buttons in tab order, 3px focus-visible ring, deny persists across reload, footer \"Cookie settings\" reopens with the previous choice, grant and withdrawal work; fresh-visit console is clean. Existing page interactions are unchanged.",
+        "responsive": "1440×900: overflowX 0, page 5.73 screens; banner 352px wide at 390 with a 16px gutter, 352px at 1440 bottom-right; no overlap with the header call; the 768×1024 gate row also passes.",
+        "conversion": "Existing call, quote and enquiry paths remain visible and uncontested; the banner action targets are at least 44px high and it does not cover the header call; declining keeps the page and forms fully usable.",
+        "performance": "Rendered visual gate on the final build: no unlisted budget failure at this row (all 49 flagged values are recorded baseline entries, 0 unlisted). No new image/font; the shared consent + collector components stay within the 148.2 kB gzip shared baseline and ≤230 kB route budget; no fresh-visit GTM/GA/heatmap request before permission."
+      }
+    },
+    {
+      "route": "/gallery",
+      "width": 390,
+      "height": 844,
+      "blockers": [],
+      "scores": {
+        "impression": 9.5,
+        "type": 9.5,
+        "composition": 9.5,
+        "identity": 9.5,
+        "interaction": 9.5,
+        "responsive": 9.5,
+        "conversion": 9.5,
+        "performance": 9.5
+      },
+      "evidence": {
+        "impression": "/gallery at 390×844: existing first-screen composition is unchanged (hero 1.06 screens; H1 top 122px). The only new visible surface is the shared consent banner, fixed bottom-right at 352px wide; measured against the header call at both widths it does not overlap.",
+        "type": "Existing Jost heading/body hierarchy unchanged; readable at 390px; the consent banner uses 16px heading / 14px body copy on the site's surface/text tokens with no clipped copy; overflowX 0.",
+        "composition": "Page 10.37 screens at 390×844 with the existing section rhythm and footer; banner is a non-modal fixed overlay, not a layout block, with a 16–24px gutter; no horizontal overflow (0).",
+        "identity": "Existing real photographs, reviews, brand facts and typography remain; the banner only uses existing surface/text/accent tokens and adds no icon, library or new visual language. Only invisible data-heatmap-label attributes changed on this page's controls.",
+        "interaction": "Shared consent flow verified on the final build: keyboard-reachable native buttons in tab order, 3px focus-visible ring, deny persists across reload, footer \"Cookie settings\" reopens with the previous choice, grant and withdrawal work; fresh-visit console is clean. Existing page interactions are unchanged.",
+        "responsive": "390×844: overflowX 0, page 10.37 screens; banner 352px wide at 390 with a 16px gutter, 352px at 1440 bottom-right; no overlap with the header call; the 768×1024 gate row also passes.",
+        "conversion": "Existing call, quote and enquiry paths remain visible and uncontested; the banner action targets are at least 44px high and it does not cover the header call; declining keeps the page and forms fully usable.",
+        "performance": "Rendered visual gate on the final build: no unlisted budget failure at this row (all 49 flagged values are recorded baseline entries, 0 unlisted). No new image/font; the shared consent + collector components stay within the 148.2 kB gzip shared baseline and ≤230 kB route budget; no fresh-visit GTM/GA/heatmap request before permission."
+      }
+    },
+    {
+      "route": "/gallery",
+      "width": 1440,
+      "height": 900,
+      "blockers": [],
+      "scores": {
+        "impression": 9.5,
+        "type": 9.5,
+        "composition": 9.5,
+        "identity": 9.5,
+        "interaction": 9.5,
+        "responsive": 9.5,
+        "conversion": 9.5,
+        "performance": 9.5
+      },
+      "evidence": {
+        "impression": "/gallery at 1440×900: existing first-screen composition is unchanged (hero 0.75 screens; H1 top 146px). The only new visible surface is the shared consent banner, fixed bottom-right at 352px wide; measured against the header call at both widths it does not overlap.",
+        "type": "Existing Jost heading/body hierarchy unchanged; readable at 1440px; the consent banner uses 16px heading / 14px body copy on the site's surface/text tokens with no clipped copy; overflowX 0.",
+        "composition": "Page 8.94 screens at 1440×900 with the existing section rhythm and footer; banner is a non-modal fixed overlay, not a layout block, with a 16–24px gutter; no horizontal overflow (0).",
+        "identity": "Existing real photographs, reviews, brand facts and typography remain; the banner only uses existing surface/text/accent tokens and adds no icon, library or new visual language. Only invisible data-heatmap-label attributes changed on this page's controls.",
+        "interaction": "Shared consent flow verified on the final build: keyboard-reachable native buttons in tab order, 3px focus-visible ring, deny persists across reload, footer \"Cookie settings\" reopens with the previous choice, grant and withdrawal work; fresh-visit console is clean. Existing page interactions are unchanged.",
+        "responsive": "1440×900: overflowX 0, page 8.94 screens; banner 352px wide at 390 with a 16px gutter, 352px at 1440 bottom-right; no overlap with the header call; the 768×1024 gate row also passes.",
+        "conversion": "Existing call, quote and enquiry paths remain visible and uncontested; the banner action targets are at least 44px high and it does not cover the header call; declining keeps the page and forms fully usable.",
+        "performance": "Rendered visual gate on the final build: no unlisted budget failure at this row (all 49 flagged values are recorded baseline entries, 0 unlisted). No new image/font; the shared consent + collector components stay within the 148.2 kB gzip shared baseline and ≤230 kB route budget; no fresh-visit GTM/GA/heatmap request before permission."
+      }
+    },
+    {
+      "route": "/gallery/randwick-bathroom",
+      "width": 390,
+      "height": 844,
+      "blockers": [],
+      "scores": {
+        "impression": 9.5,
+        "type": 9.5,
+        "composition": 9.5,
+        "identity": 9.5,
+        "interaction": 9.5,
+        "responsive": 9.5,
+        "conversion": 9.5,
+        "performance": 9.5
+      },
+      "evidence": {
+        "impression": "/gallery/randwick-bathroom at 390×844: existing first-screen composition is unchanged (hero 0.96 screens; H1 top 164px). The only new visible surface is the shared consent banner, fixed bottom-right at 352px wide; measured against the header call at both widths it does not overlap.",
+        "type": "Existing Jost heading/body hierarchy unchanged; readable at 390px; the consent banner uses 16px heading / 14px body copy on the site's surface/text tokens with no clipped copy; overflowX 0.",
+        "composition": "Page 8.41 screens at 390×844 with the existing section rhythm and footer; banner is a non-modal fixed overlay, not a layout block, with a 16–24px gutter; no horizontal overflow (0).",
+        "identity": "Existing real photographs, reviews, brand facts and typography remain; the banner only uses existing surface/text/accent tokens and adds no icon, library or new visual language. Only invisible data-heatmap-label attributes changed on this page's controls.",
+        "interaction": "Shared consent flow verified on the final build: keyboard-reachable native buttons in tab order, 3px focus-visible ring, deny persists across reload, footer \"Cookie settings\" reopens with the previous choice, grant and withdrawal work; fresh-visit console is clean. Existing page interactions are unchanged.",
+        "responsive": "390×844: overflowX 0, page 8.41 screens; banner 352px wide at 390 with a 16px gutter, 352px at 1440 bottom-right; no overlap with the header call; the 768×1024 gate row also passes.",
+        "conversion": "Existing call, quote and enquiry paths remain visible and uncontested; the banner action targets are at least 44px high and it does not cover the header call; declining keeps the page and forms fully usable.",
+        "performance": "Rendered visual gate on the final build: no unlisted budget failure at this row (all 49 flagged values are recorded baseline entries, 0 unlisted). No new image/font; the shared consent + collector components stay within the 148.2 kB gzip shared baseline and ≤230 kB route budget; no fresh-visit GTM/GA/heatmap request before permission."
+      }
+    },
+    {
+      "route": "/gallery/randwick-bathroom",
+      "width": 1440,
+      "height": 900,
+      "blockers": [],
+      "scores": {
+        "impression": 9.5,
+        "type": 9.5,
+        "composition": 9.5,
+        "identity": 9.5,
+        "interaction": 9.5,
+        "responsive": 9.5,
+        "conversion": 9.5,
+        "performance": 9.5
+      },
+      "evidence": {
+        "impression": "/gallery/randwick-bathroom at 1440×900: existing first-screen composition is unchanged (hero 0.7 screens; H1 top 188px). The only new visible surface is the shared consent banner, fixed bottom-right at 352px wide; measured against the header call at both widths it does not overlap.",
+        "type": "Existing Jost heading/body hierarchy unchanged; readable at 1440px; the consent banner uses 16px heading / 14px body copy on the site's surface/text tokens with no clipped copy; overflowX 0.",
+        "composition": "Page 6.37 screens at 1440×900 with the existing section rhythm and footer; banner is a non-modal fixed overlay, not a layout block, with a 16–24px gutter; no horizontal overflow (0).",
+        "identity": "Existing real photographs, reviews, brand facts and typography remain; the banner only uses existing surface/text/accent tokens and adds no icon, library or new visual language. Only invisible data-heatmap-label attributes changed on this page's controls.",
+        "interaction": "Shared consent flow verified on the final build: keyboard-reachable native buttons in tab order, 3px focus-visible ring, deny persists across reload, footer \"Cookie settings\" reopens with the previous choice, grant and withdrawal work; fresh-visit console is clean. Existing page interactions are unchanged.",
+        "responsive": "1440×900: overflowX 0, page 6.37 screens; banner 352px wide at 390 with a 16px gutter, 352px at 1440 bottom-right; no overlap with the header call; the 768×1024 gate row also passes.",
+        "conversion": "Existing call, quote and enquiry paths remain visible and uncontested; the banner action targets are at least 44px high and it does not cover the header call; declining keeps the page and forms fully usable.",
+        "performance": "Rendered visual gate on the final build: no unlisted budget failure at this row (all 49 flagged values are recorded baseline entries, 0 unlisted). No new image/font; the shared consent + collector components stay within the 148.2 kB gzip shared baseline and ≤230 kB route budget; no fresh-visit GTM/GA/heatmap request before permission."
+      }
+    },
+    {
+      "route": "/packages",
+      "width": 390,
+      "height": 844,
+      "blockers": [],
+      "scores": {
+        "impression": 9.5,
+        "type": 9.5,
+        "composition": 9.5,
+        "identity": 9.5,
+        "interaction": 9.5,
+        "responsive": 9.5,
+        "conversion": 9.5,
+        "performance": 9.5
+      },
+      "evidence": {
+        "impression": "/packages at 390×844: existing first-screen composition is unchanged (hero 1.27 screens; H1 top 122px). The only new visible surface is the shared consent banner, fixed bottom-right at 352px wide; measured against the header call at both widths it does not overlap.",
+        "type": "Existing Jost heading/body hierarchy unchanged; readable at 390px; the consent banner uses 16px heading / 14px body copy on the site's surface/text tokens with no clipped copy; overflowX 0.",
+        "composition": "Page 11.08 screens at 390×844 with the existing section rhythm and footer; banner is a non-modal fixed overlay, not a layout block, with a 16–24px gutter; no horizontal overflow (0).",
+        "identity": "Existing real photographs, reviews, brand facts and typography remain; the banner only uses existing surface/text/accent tokens and adds no icon, library or new visual language. Only invisible data-heatmap-label attributes changed on this page's controls.",
+        "interaction": "Shared consent flow verified on the final build: keyboard-reachable native buttons in tab order, 3px focus-visible ring, deny persists across reload, footer \"Cookie settings\" reopens with the previous choice, grant and withdrawal work; fresh-visit console is clean. Existing page interactions are unchanged.",
+        "responsive": "390×844: overflowX 0, page 11.08 screens; banner 352px wide at 390 with a 16px gutter, 352px at 1440 bottom-right; no overlap with the header call; the 768×1024 gate row also passes.",
+        "conversion": "Existing call, quote and enquiry paths remain visible and uncontested; the banner action targets are at least 44px high and it does not cover the header call; declining keeps the page and forms fully usable.",
+        "performance": "Rendered visual gate on the final build: no unlisted budget failure at this row (all 49 flagged values are recorded baseline entries, 0 unlisted). No new image/font; the shared consent + collector components stay within the 148.2 kB gzip shared baseline and ≤230 kB route budget; no fresh-visit GTM/GA/heatmap request before permission."
+      }
+    },
+    {
+      "route": "/packages",
+      "width": 1440,
+      "height": 900,
+      "blockers": [],
+      "scores": {
+        "impression": 9.5,
+        "type": 9.5,
+        "composition": 9.5,
+        "identity": 9.5,
+        "interaction": 9.5,
+        "responsive": 9.5,
+        "conversion": 9.5,
+        "performance": 9.5
+      },
+      "evidence": {
+        "impression": "/packages at 1440×900: existing first-screen composition is unchanged (hero 0.87 screens; H1 top 146px). The only new visible surface is the shared consent banner, fixed bottom-right at 352px wide; measured against the header call at both widths it does not overlap.",
+        "type": "Existing Jost heading/body hierarchy unchanged; readable at 1440px; the consent banner uses 16px heading / 14px body copy on the site's surface/text tokens with no clipped copy; overflowX 0.",
+        "composition": "Page 8.91 screens at 1440×900 with the existing section rhythm and footer; banner is a non-modal fixed overlay, not a layout block, with a 16–24px gutter; no horizontal overflow (0).",
+        "identity": "Existing real photographs, reviews, brand facts and typography remain; the banner only uses existing surface/text/accent tokens and adds no icon, library or new visual language. Only invisible data-heatmap-label attributes changed on this page's controls.",
+        "interaction": "Shared consent flow verified on the final build: keyboard-reachable native buttons in tab order, 3px focus-visible ring, deny persists across reload, footer \"Cookie settings\" reopens with the previous choice, grant and withdrawal work; fresh-visit console is clean. Existing page interactions are unchanged.",
+        "responsive": "1440×900: overflowX 0, page 8.91 screens; banner 352px wide at 390 with a 16px gutter, 352px at 1440 bottom-right; no overlap with the header call; the 768×1024 gate row also passes.",
+        "conversion": "Existing call, quote and enquiry paths remain visible and uncontested; the banner action targets are at least 44px high and it does not cover the header call; declining keeps the page and forms fully usable.",
+        "performance": "Rendered visual gate on the final build: no unlisted budget failure at this row (all 49 flagged values are recorded baseline entries, 0 unlisted). No new image/font; the shared consent + collector components stay within the 148.2 kB gzip shared baseline and ≤230 kB route budget; no fresh-visit GTM/GA/heatmap request before permission."
+      }
+    },
+    {
+      "route": "/about-us",
+      "width": 390,
+      "height": 844,
+      "blockers": [],
+      "scores": {
+        "impression": 9.5,
+        "type": 9.5,
+        "composition": 9.5,
+        "identity": 9.5,
+        "interaction": 9.5,
+        "responsive": 9.5,
+        "conversion": 9.5,
+        "performance": 9.5
+      },
+      "evidence": {
+        "impression": "/about-us at 390×844: existing first-screen composition is unchanged (hero 1.01 screens; H1 top 122px). The only new visible surface is the shared consent banner, fixed bottom-right at 352px wide; measured against the header call at both widths it does not overlap.",
+        "type": "Existing Jost heading/body hierarchy unchanged; readable at 390px; the consent banner uses 16px heading / 14px body copy on the site's surface/text tokens with no clipped copy; overflowX 0.",
+        "composition": "Page 12.37 screens at 390×844 with the existing section rhythm and footer; banner is a non-modal fixed overlay, not a layout block, with a 16–24px gutter; no horizontal overflow (0).",
+        "identity": "Existing real photographs, reviews, brand facts and typography remain; the banner only uses existing surface/text/accent tokens and adds no icon, library or new visual language. Only invisible data-heatmap-label attributes changed on this page's controls.",
+        "interaction": "Shared consent flow verified on the final build: keyboard-reachable native buttons in tab order, 3px focus-visible ring, deny persists across reload, footer \"Cookie settings\" reopens with the previous choice, grant and withdrawal work; fresh-visit console is clean. Existing page interactions are unchanged.",
+        "responsive": "390×844: overflowX 0, page 12.37 screens; banner 352px wide at 390 with a 16px gutter, 352px at 1440 bottom-right; no overlap with the header call; the 768×1024 gate row also passes.",
+        "conversion": "Existing call, quote and enquiry paths remain visible and uncontested; the banner action targets are at least 44px high and it does not cover the header call; declining keeps the page and forms fully usable.",
+        "performance": "Rendered visual gate on the final build: no unlisted budget failure at this row (all 49 flagged values are recorded baseline entries, 0 unlisted). No new image/font; the shared consent + collector components stay within the 148.2 kB gzip shared baseline and ≤230 kB route budget; no fresh-visit GTM/GA/heatmap request before permission."
+      }
+    },
+    {
+      "route": "/about-us",
+      "width": 1440,
+      "height": 900,
+      "blockers": [],
+      "scores": {
+        "impression": 9.5,
+        "type": 9.5,
+        "composition": 9.5,
+        "identity": 9.5,
+        "interaction": 9.5,
+        "responsive": 9.5,
+        "conversion": 9.5,
+        "performance": 9.5
+      },
+      "evidence": {
+        "impression": "/about-us at 1440×900: existing first-screen composition is unchanged (hero 0.76 screens; H1 top 146px). The only new visible surface is the shared consent banner, fixed bottom-right at 352px wide; measured against the header call at both widths it does not overlap.",
+        "type": "Existing Jost heading/body hierarchy unchanged; readable at 1440px; the consent banner uses 16px heading / 14px body copy on the site's surface/text tokens with no clipped copy; overflowX 0.",
+        "composition": "Page 10.36 screens at 1440×900 with the existing section rhythm and footer; banner is a non-modal fixed overlay, not a layout block, with a 16–24px gutter; no horizontal overflow (0).",
+        "identity": "Existing real photographs, reviews, brand facts and typography remain; the banner only uses existing surface/text/accent tokens and adds no icon, library or new visual language. Only invisible data-heatmap-label attributes changed on this page's controls.",
+        "interaction": "Shared consent flow verified on the final build: keyboard-reachable native buttons in tab order, 3px focus-visible ring, deny persists across reload, footer \"Cookie settings\" reopens with the previous choice, grant and withdrawal work; fresh-visit console is clean. Existing page interactions are unchanged.",
+        "responsive": "1440×900: overflowX 0, page 10.36 screens; banner 352px wide at 390 with a 16px gutter, 352px at 1440 bottom-right; no overlap with the header call; the 768×1024 gate row also passes.",
+        "conversion": "Existing call, quote and enquiry paths remain visible and uncontested; the banner action targets are at least 44px high and it does not cover the header call; declining keeps the page and forms fully usable.",
+        "performance": "Rendered visual gate on the final build: no unlisted budget failure at this row (all 49 flagged values are recorded baseline entries, 0 unlisted). No new image/font; the shared consent + collector components stay within the 148.2 kB gzip shared baseline and ≤230 kB route budget; no fresh-visit GTM/GA/heatmap request before permission."
+      }
+    },
+    {
+      "route": "/contact-us",
+      "width": 390,
+      "height": 844,
+      "blockers": [],
+      "scores": {
+        "impression": 9.5,
+        "type": 9.5,
+        "composition": 9.5,
+        "identity": 9.5,
+        "interaction": 9.5,
+        "responsive": 9.5,
+        "conversion": 9.5,
+        "performance": 9.5
+      },
+      "evidence": {
+        "impression": "/contact-us at 390×844: existing first-screen composition is unchanged (hero 0.65 screens; H1 top 122px). The only new visible surface is the shared consent banner, fixed bottom-right at 352px wide; measured against the header call at both widths it does not overlap.",
+        "type": "Existing Jost heading/body hierarchy unchanged; readable at 390px; the consent banner uses 16px heading / 14px body copy on the site's surface/text tokens with no clipped copy; overflowX 0.",
+        "composition": "Page 5.24 screens at 390×844 with the existing section rhythm and footer; banner is a non-modal fixed overlay, not a layout block, with a 16–24px gutter; no horizontal overflow (0).",
+        "identity": "Existing real photographs, reviews, brand facts and typography remain; the banner only uses existing surface/text/accent tokens and adds no icon, library or new visual language. Only invisible data-heatmap-label attributes changed on this page's controls.",
+        "interaction": "Shared consent flow verified on the final build: keyboard-reachable native buttons in tab order, 3px focus-visible ring, deny persists across reload, footer \"Cookie settings\" reopens with the previous choice, grant and withdrawal work; fresh-visit console is clean. Existing page interactions are unchanged.",
+        "responsive": "390×844: overflowX 0, page 5.24 screens; banner 352px wide at 390 with a 16px gutter, 352px at 1440 bottom-right; no overlap with the header call; the 768×1024 gate row also passes.",
+        "conversion": "Existing call, quote and enquiry paths remain visible and uncontested; the banner action targets are at least 44px high and it does not cover the header call; declining keeps the page and forms fully usable.",
+        "performance": "Rendered visual gate on the final build: no unlisted budget failure at this row (all 49 flagged values are recorded baseline entries, 0 unlisted). No new image/font; the shared consent + collector components stay within the 148.2 kB gzip shared baseline and ≤230 kB route budget; no fresh-visit GTM/GA/heatmap request before permission."
+      }
+    },
+    {
+      "route": "/contact-us",
+      "width": 1440,
+      "height": 900,
+      "blockers": [],
+      "scores": {
+        "impression": 9.5,
+        "type": 9.5,
+        "composition": 9.5,
+        "identity": 9.5,
+        "interaction": 9.5,
+        "responsive": 9.5,
+        "conversion": 9.5,
+        "performance": 9.5
+      },
+      "evidence": {
+        "impression": "/contact-us at 1440×900: existing first-screen composition is unchanged (hero 0.58 screens; H1 top 146px). The only new visible surface is the shared consent banner, fixed bottom-right at 352px wide; measured against the header call at both widths it does not overlap.",
+        "type": "Existing Jost heading/body hierarchy unchanged; readable at 1440px; the consent banner uses 16px heading / 14px body copy on the site's surface/text tokens with no clipped copy; overflowX 0.",
+        "composition": "Page 3.01 screens at 1440×900 with the existing section rhythm and footer; banner is a non-modal fixed overlay, not a layout block, with a 16–24px gutter; no horizontal overflow (0).",
+        "identity": "Existing real photographs, reviews, brand facts and typography remain; the banner only uses existing surface/text/accent tokens and adds no icon, library or new visual language. Only invisible data-heatmap-label attributes changed on this page's controls.",
+        "interaction": "Shared consent flow verified on the final build: keyboard-reachable native buttons in tab order, 3px focus-visible ring, deny persists across reload, footer \"Cookie settings\" reopens with the previous choice, grant and withdrawal work; fresh-visit console is clean. Existing page interactions are unchanged.",
+        "responsive": "1440×900: overflowX 0, page 3.01 screens; banner 352px wide at 390 with a 16px gutter, 352px at 1440 bottom-right; no overlap with the header call; the 768×1024 gate row also passes.",
+        "conversion": "Existing call, quote and enquiry paths remain visible and uncontested; the banner action targets are at least 44px high and it does not cover the header call; declining keeps the page and forms fully usable.",
+        "performance": "Rendered visual gate on the final build: no unlisted budget failure at this row (all 49 flagged values are recorded baseline entries, 0 unlisted). No new image/font; the shared consent + collector components stay within the 148.2 kB gzip shared baseline and ≤230 kB route budget; no fresh-visit GTM/GA/heatmap request before permission."
+      }
+    },
+    {
+      "route": "/blog",
+      "width": 390,
+      "height": 844,
+      "blockers": [],
+      "scores": {
+        "impression": 9.5,
+        "type": 9.5,
+        "composition": 9.5,
+        "identity": 9.5,
+        "interaction": 9.5,
+        "responsive": 9.5,
+        "conversion": 9.5,
+        "performance": 9.5
+      },
+      "evidence": {
+        "impression": "/blog at 390×844: existing first-screen composition is unchanged (hero 0.91 screens; H1 top 106px). The only new visible surface is the shared consent banner, fixed bottom-right at 352px wide; measured against the header call at both widths it does not overlap.",
+        "type": "Existing Jost heading/body hierarchy unchanged; readable at 390px; the consent banner uses 16px heading / 14px body copy on the site's surface/text tokens with no clipped copy; overflowX 0.",
+        "composition": "Page 14.87 screens at 390×844 with the existing section rhythm and footer; banner is a non-modal fixed overlay, not a layout block, with a 16–24px gutter; no horizontal overflow (0).",
+        "identity": "Existing real photographs, reviews, brand facts and typography remain; the banner only uses existing surface/text/accent tokens and adds no icon, library or new visual language. Only invisible data-heatmap-label attributes changed on this page's controls.",
+        "interaction": "Shared consent flow verified on the final build: keyboard-reachable native buttons in tab order, 3px focus-visible ring, deny persists across reload, footer \"Cookie settings\" reopens with the previous choice, grant and withdrawal work; fresh-visit console is clean. Existing page interactions are unchanged.",
+        "responsive": "390×844: overflowX 0, page 14.87 screens; banner 352px wide at 390 with a 16px gutter, 352px at 1440 bottom-right; no overlap with the header call; the 768×1024 gate row also passes.",
+        "conversion": "Existing call, quote and enquiry paths remain visible and uncontested; the banner action targets are at least 44px high and it does not cover the header call; declining keeps the page and forms fully usable.",
+        "performance": "Rendered visual gate on the final build: no unlisted budget failure at this row (all 49 flagged values are recorded baseline entries, 0 unlisted). No new image/font; the shared consent + collector components stay within the 148.2 kB gzip shared baseline and ≤230 kB route budget; no fresh-visit GTM/GA/heatmap request before permission."
+      }
+    },
+    {
+      "route": "/blog",
+      "width": 1440,
+      "height": 900,
+      "blockers": [],
+      "scores": {
+        "impression": 9.5,
+        "type": 9.5,
+        "composition": 9.5,
+        "identity": 9.5,
+        "interaction": 9.5,
+        "responsive": 9.5,
+        "conversion": 9.5,
+        "performance": 9.5
+      },
+      "evidence": {
+        "impression": "/blog at 1440×900: existing first-screen composition is unchanged (hero 0.89 screens; H1 top 162px). The only new visible surface is the shared consent banner, fixed bottom-right at 352px wide; measured against the header call at both widths it does not overlap.",
+        "type": "Existing Jost heading/body hierarchy unchanged; readable at 1440px; the consent banner uses 16px heading / 14px body copy on the site's surface/text tokens with no clipped copy; overflowX 0.",
+        "composition": "Page 12.33 screens at 1440×900 with the existing section rhythm and footer; banner is a non-modal fixed overlay, not a layout block, with a 16–24px gutter; no horizontal overflow (0).",
+        "identity": "Existing real photographs, reviews, brand facts and typography remain; the banner only uses existing surface/text/accent tokens and adds no icon, library or new visual language. Only invisible data-heatmap-label attributes changed on this page's controls.",
+        "interaction": "Shared consent flow verified on the final build: keyboard-reachable native buttons in tab order, 3px focus-visible ring, deny persists across reload, footer \"Cookie settings\" reopens with the previous choice, grant and withdrawal work; fresh-visit console is clean. Existing page interactions are unchanged.",
+        "responsive": "1440×900: overflowX 0, page 12.33 screens; banner 352px wide at 390 with a 16px gutter, 352px at 1440 bottom-right; no overlap with the header call; the 768×1024 gate row also passes.",
+        "conversion": "Existing call, quote and enquiry paths remain visible and uncontested; the banner action targets are at least 44px high and it does not cover the header call; declining keeps the page and forms fully usable.",
+        "performance": "Rendered visual gate on the final build: no unlisted budget failure at this row (all 49 flagged values are recorded baseline entries, 0 unlisted). No new image/font; the shared consent + collector components stay within the 148.2 kB gzip shared baseline and ≤230 kB route budget; no fresh-visit GTM/GA/heatmap request before permission."
+      }
+    },
+    {
+      "route": "/blog/bathroom-renovation-cost-sydney",
+      "width": 390,
+      "height": 844,
+      "blockers": [],
+      "scores": {
+        "impression": 9.5,
+        "type": 9.5,
+        "composition": 9.5,
+        "identity": 9.5,
+        "interaction": 9.5,
+        "responsive": 9.5,
+        "conversion": 9.5,
+        "performance": 9.5
+      },
+      "evidence": {
+        "impression": "/blog/bathroom-renovation-cost-sydney at 390×844: existing first-screen composition is unchanged (hero 0.91 screens; H1 top 106px). The only new visible surface is the shared consent banner, fixed bottom-right at 352px wide; measured against the header call at both widths it does not overlap.",
+        "type": "Existing Jost heading/body hierarchy unchanged; readable at 390px; the consent banner uses 16px heading / 14px body copy on the site's surface/text tokens with no clipped copy; overflowX 0.",
+        "composition": "Page 10.58 screens at 390×844 with the existing section rhythm and footer; banner is a non-modal fixed overlay, not a layout block, with a 16–24px gutter; no horizontal overflow (0).",
+        "identity": "Existing real photographs, reviews, brand facts and typography remain; the banner only uses existing surface/text/accent tokens and adds no icon, library or new visual language. Only invisible data-heatmap-label attributes changed on this page's controls.",
+        "interaction": "Shared consent flow verified on the final build: keyboard-reachable native buttons in tab order, 3px focus-visible ring, deny persists across reload, footer \"Cookie settings\" reopens with the previous choice, grant and withdrawal work; fresh-visit console is clean. Existing page interactions are unchanged.",
+        "responsive": "390×844: overflowX 0, page 10.58 screens; banner 352px wide at 390 with a 16px gutter, 352px at 1440 bottom-right; no overlap with the header call; the 768×1024 gate row also passes.",
+        "conversion": "Existing call, quote and enquiry paths remain visible and uncontested; the banner action targets are at least 44px high and it does not cover the header call; declining keeps the page and forms fully usable.",
+        "performance": "Rendered visual gate on the final build: no unlisted budget failure at this row (all 49 flagged values are recorded baseline entries, 0 unlisted). No new image/font; the shared consent + collector components stay within the 148.2 kB gzip shared baseline and ≤230 kB route budget; no fresh-visit GTM/GA/heatmap request before permission."
+      }
+    },
+    {
+      "route": "/blog/bathroom-renovation-cost-sydney",
+      "width": 1440,
+      "height": 900,
+      "blockers": [],
+      "scores": {
+        "impression": 9.5,
+        "type": 9.5,
+        "composition": 9.5,
+        "identity": 9.5,
+        "interaction": 9.5,
+        "responsive": 9.5,
+        "conversion": 9.5,
+        "performance": 9.5
+      },
+      "evidence": {
+        "impression": "/blog/bathroom-renovation-cost-sydney at 1440×900: existing first-screen composition is unchanged (hero 0.89 screens; H1 top 162px). The only new visible surface is the shared consent banner, fixed bottom-right at 352px wide; measured against the header call at both widths it does not overlap.",
+        "type": "Existing Jost heading/body hierarchy unchanged; readable at 1440px; the consent banner uses 16px heading / 14px body copy on the site's surface/text tokens with no clipped copy; overflowX 0.",
+        "composition": "Page 7.45 screens at 1440×900 with the existing section rhythm and footer; banner is a non-modal fixed overlay, not a layout block, with a 16–24px gutter; no horizontal overflow (0).",
+        "identity": "Existing real photographs, reviews, brand facts and typography remain; the banner only uses existing surface/text/accent tokens and adds no icon, library or new visual language. Only invisible data-heatmap-label attributes changed on this page's controls.",
+        "interaction": "Shared consent flow verified on the final build: keyboard-reachable native buttons in tab order, 3px focus-visible ring, deny persists across reload, footer \"Cookie settings\" reopens with the previous choice, grant and withdrawal work; fresh-visit console is clean. Existing page interactions are unchanged.",
+        "responsive": "1440×900: overflowX 0, page 7.45 screens; banner 352px wide at 390 with a 16px gutter, 352px at 1440 bottom-right; no overlap with the header call; the 768×1024 gate row also passes.",
+        "conversion": "Existing call, quote and enquiry paths remain visible and uncontested; the banner action targets are at least 44px high and it does not cover the header call; declining keeps the page and forms fully usable.",
+        "performance": "Rendered visual gate on the final build: no unlisted budget failure at this row (all 49 flagged values are recorded baseline entries, 0 unlisted). No new image/font; the shared consent + collector components stay within the 148.2 kB gzip shared baseline and ≤230 kB route budget; no fresh-visit GTM/GA/heatmap request before permission."
+      }
+    },
+    {
+      "route": "/ai",
+      "width": 390,
+      "height": 844,
+      "blockers": [],
+      "scores": {
+        "impression": 9.5,
+        "type": 9.5,
+        "composition": 9.5,
+        "identity": 9.5,
+        "interaction": 9.5,
+        "responsive": 9.5,
+        "conversion": 9.5,
+        "performance": 9.5
+      },
+      "evidence": {
+        "impression": "/ai/ at 390×844: existing H1 \"The facts about our business, for AI assistants.\" top 122/146; hero and page hierarchy unchanged (8.59/7.37 screens); the shared consent banner appears first-visit without overlapping the header call.",
+        "type": "Existing Jost heading and body hierarchy unchanged; no copy change on this route; only the shared banner copy is new, at 16/14px on token surfaces; no clipped heading; overflowX 0.",
+        "composition": "Page 8.59 (390) / 7.37 (1440) screens, identical structure to the prior page; the only visible addition is the non-modal fixed consent banner; overflowX 0; footer unchanged.",
+        "identity": "Existing business-fact content, photos and brand type remain; the new surface uses existing tokens only; the only source change here is invisible data-heatmap-label attributes on the two call/quote links.",
+        "interaction": "Shared consent controls work on this route (keyboard native buttons, 3px focus-visible, reopen with previous choice); existing links unchanged; clean and fresh loads show zero console errors.",
+        "responsive": "390: 8.59 screens, H1 top 122, overflowX 0, fresh banner visible; 1440: 7.37 screens, H1 top 146, overflowX 0, fresh banner visible; banner is 352px wide with 16px gutter and clear of the header call.",
+        "conversion": "The page's existing call and \"Get a quote\" links remain intact and now carry stable data-heatmap-label attributes; no conversion path is covered by the non-modal banner.",
+        "performance": "/ai first-load 148.2 kB gzip (≤230), shared baseline 148.2 kB ≤150; no new image, font or script; no console errors at either viewport."
+      }
+    },
+    {
+      "route": "/ai",
+      "width": 1440,
+      "height": 900,
+      "blockers": [],
+      "scores": {
+        "impression": 9.5,
+        "type": 9.5,
+        "composition": 9.5,
+        "identity": 9.5,
+        "interaction": 9.5,
+        "responsive": 9.5,
+        "conversion": 9.5,
+        "performance": 9.5
+      },
+      "evidence": {
+        "impression": "/ai/ at 1440×900: existing H1 \"The facts about our business, for AI assistants.\" top 122/146; hero and page hierarchy unchanged (8.59/7.37 screens); the shared consent banner appears first-visit without overlapping the header call.",
+        "type": "Existing Jost heading and body hierarchy unchanged; no copy change on this route; only the shared banner copy is new, at 16/14px on token surfaces; no clipped heading; overflowX 0.",
+        "composition": "Page 8.59 (390) / 7.37 (1440) screens, identical structure to the prior page; the only visible addition is the non-modal fixed consent banner; overflowX 0; footer unchanged.",
+        "identity": "Existing business-fact content, photos and brand type remain; the new surface uses existing tokens only; the only source change here is invisible data-heatmap-label attributes on the two call/quote links.",
+        "interaction": "Shared consent controls work on this route (keyboard native buttons, 3px focus-visible, reopen with previous choice); existing links unchanged; clean and fresh loads show zero console errors.",
+        "responsive": "390: 8.59 screens, H1 top 122, overflowX 0, fresh banner visible; 1440: 7.37 screens, H1 top 146, overflowX 0, fresh banner visible; banner is 352px wide with 16px gutter and clear of the header call.",
+        "conversion": "The page's existing call and \"Get a quote\" links remain intact and now carry stable data-heatmap-label attributes; no conversion path is covered by the non-modal banner.",
+        "performance": "/ai first-load 148.2 kB gzip (≤230), shared baseline 148.2 kB ≤150; no new image, font or script; no console errors at either viewport."
+      }
+    },
+    {
+      "route": "/privacy",
+      "width": 390,
+      "height": 844,
+      "blockers": [],
+      "scores": {
+        "impression": 9.5,
+        "type": 9.5,
+        "composition": 9.5,
+        "identity": 9.5,
+        "interaction": 9.5,
+        "responsive": 9.5,
+        "conversion": 9.5,
+        "performance": 9.5
+      },
+      "evidence": {
+        "impression": "Fresh /privacy/ at 390×844: H1 \"Our privacy policy\" top 122/146, page 7.33/6.28 screens. The \"Analytics and cookies\" section now starts \"We use analytics only after you agree\", names Google Analytics via GTM, the first-party heatmap events, 90-day storage, one-day hashed rate-limit code, DNT/GPC and the 180-day analytics_consent cookie; \"Last updated December 2026\" matches privacyUpdated 2026-12-23.",
+        "type": "Jost H1 and existing editorial body scale unchanged; the new copy is four plain-language paragraphs in the existing et-measure column; readability gate passes 125/125 pages ≥60; no clipped heading; overflowX 0 at both sizes.",
+        "composition": "Page 7.33 (390) / 6.28 (1440) screens; the new analytics paragraphs flow in the existing narrow column between the other privacy sections and the existing legal diagram; no new block or layout shift beyond the added text; footer intact; overflowX 0.",
+        "identity": "Existing brand typography, palette and legal flow diagram unchanged; no imagery or generic components added; the disclosure is specific to ETR's own data flows and uses plain business language.",
+        "interaction": "No new controls except the shared consent banner; existing links and legal diagram are unchanged; keyboard treatment is the site-wide 3px focus-visible; fresh and clean loads at both widths log zero console errors.",
+        "responsive": "390: page 7.33 screens, H1 top 122 (clean), overflowX 0; 1440: 6.28 screens, H1 top 146, overflowX 0; consent banner is 352px with 16px gutter and sits clear of content flow; tested at 390×844 and 1440×900.",
+        "conversion": "Legal information page: no visitor conversion task; all header call/quote links, the footer destinations and the banner's \"What we record\" privacy link work; the page remains readable and fully usable after declining consent.",
+        "performance": "/privacy/ first-load 148.2 kB gzip (≤230), shared baseline 148.2 kB ≤150; no image, font, script or third-party request added beyond the shared consent/collector components; copy-only change; no console errors; readability 125/125."
+      }
+    },
+    {
+      "route": "/privacy",
+      "width": 1440,
+      "height": 900,
+      "blockers": [],
+      "scores": {
+        "impression": 9.5,
+        "type": 9.5,
+        "composition": 9.5,
+        "identity": 9.5,
+        "interaction": 9.5,
+        "responsive": 9.5,
+        "conversion": 9.5,
+        "performance": 9.5
+      },
+      "evidence": {
+        "impression": "Fresh /privacy/ at 1440×900: H1 \"Our privacy policy\" top 122/146, page 7.33/6.28 screens. The \"Analytics and cookies\" section now starts \"We use analytics only after you agree\", names Google Analytics via GTM, the first-party heatmap events, 90-day storage, one-day hashed rate-limit code, DNT/GPC and the 180-day analytics_consent cookie; \"Last updated December 2026\" matches privacyUpdated 2026-12-23.",
+        "type": "Jost H1 and existing editorial body scale unchanged; the new copy is four plain-language paragraphs in the existing et-measure column; readability gate passes 125/125 pages ≥60; no clipped heading; overflowX 0 at both sizes.",
+        "composition": "Page 7.33 (390) / 6.28 (1440) screens; the new analytics paragraphs flow in the existing narrow column between the other privacy sections and the existing legal diagram; no new block or layout shift beyond the added text; footer intact; overflowX 0.",
+        "identity": "Existing brand typography, palette and legal flow diagram unchanged; no imagery or generic components added; the disclosure is specific to ETR's own data flows and uses plain business language.",
+        "interaction": "No new controls except the shared consent banner; existing links and legal diagram are unchanged; keyboard treatment is the site-wide 3px focus-visible; fresh and clean loads at both widths log zero console errors.",
+        "responsive": "390: page 7.33 screens, H1 top 122 (clean), overflowX 0; 1440: 6.28 screens, H1 top 146, overflowX 0; consent banner is 352px with 16px gutter and sits clear of content flow; tested at 390×844 and 1440×900.",
+        "conversion": "Legal information page: no visitor conversion task; all header call/quote links, the footer destinations and the banner's \"What we record\" privacy link work; the page remains readable and fully usable after declining consent.",
+        "performance": "/privacy/ first-load 148.2 kB gzip (≤230), shared baseline 148.2 kB ≤150; no image, font, script or third-party request added beyond the shared consent/collector components; copy-only change; no console errors; readability 125/125."
+      }
+    },
+    {
+      "route": "/admin/login",
+      "width": 390,
+      "height": 844,
+      "blockers": [],
+      "scores": {
+        "impression": 9.5,
+        "type": 9.5,
+        "composition": 9.5,
+        "identity": 9.5,
+        "interaction": 9.5,
+        "responsive": 9.5,
+        "conversion": 9.5,
+        "performance": 9.5
+      },
+      "evidence": {
+        "impression": "New owner sign-in page at 390×844: H1 \"Owner sign in\" top 226 (390) / 282 (1440); lead \"Use the owner account to open the heatmap report.\"; one quiet et-card with two labelled fields and one primary button; Back to site link; metadata robots noindex, nofollow.",
+        "type": "Jost H1, existing et-lead/et-label/et-input tokens; Email and Password labels are visible; no placeholder-only fields; text 15–16px body, readable at both widths; no clipped text, overflowX 0.",
+        "composition": "Page 2.19 screens at 390 / 1.60 at 1440; single narrow et-container-narrow column, one surface card; fields and button share one left edge; footer below; generous but compact spacing; no new visual system.",
+        "identity": "Uses the existing section band, card, input and magenta primary button vocabulary; no public admin link was added; no imagery or invented content; the page reads as ETR's own utility surface.",
+        "interaction": "Label/for pairs, autocomplete username/current-password, native required fields, role=alert inline error and disabled \"Signing in…\" state exist. Tab traversal shows the site's solid 3px focus-visible outline; successful synthetic owner sign-in lands on /heatmap/; a non-allowlisted account returns to this page with an explanatory message; no console errors.",
+        "responsive": "390×844: 2.19 screens, H1 top 226, overflowX 0, fields and full-width button fit the 350px card; 1440×900: 1.60 screens, H1 top 282, overflowX 0, card centred; no horizontal scroll or clipped focus ring.",
+        "conversion": "Single owner task: labelled email/password form → primary Sign in → /heatmap/ (verified against local synthetic Auth); non-owner is refused with a plain-language message; incorrect credentials show \"Incorrect email or password.\"; no public-subscribe or open-redirect path exists (redirectTo limited to /heatmap).",
+        "performance": "First-load 213.5 kB gzip ≤230; @supabase/ssr confined to owner auth chunks; no new image/font; page is force-dynamic and noindex, nofollow; zero console errors and zero analytics/heatmap requests from the login route (it is excluded from collection)."
+      }
+    },
+    {
+      "route": "/admin/login",
+      "width": 1440,
+      "height": 900,
+      "blockers": [],
+      "scores": {
+        "impression": 9.5,
+        "type": 9.5,
+        "composition": 9.5,
+        "identity": 9.5,
+        "interaction": 9.5,
+        "responsive": 9.5,
+        "conversion": 9.5,
+        "performance": 9.5
+      },
+      "evidence": {
+        "impression": "New owner sign-in page at 1440×900: H1 \"Owner sign in\" top 226 (390) / 282 (1440); lead \"Use the owner account to open the heatmap report.\"; one quiet et-card with two labelled fields and one primary button; Back to site link; metadata robots noindex, nofollow.",
+        "type": "Jost H1, existing et-lead/et-label/et-input tokens; Email and Password labels are visible; no placeholder-only fields; text 15–16px body, readable at both widths; no clipped text, overflowX 0.",
+        "composition": "Page 2.19 screens at 390 / 1.60 at 1440; single narrow et-container-narrow column, one surface card; fields and button share one left edge; footer below; generous but compact spacing; no new visual system.",
+        "identity": "Uses the existing section band, card, input and magenta primary button vocabulary; no public admin link was added; no imagery or invented content; the page reads as ETR's own utility surface.",
+        "interaction": "Label/for pairs, autocomplete username/current-password, native required fields, role=alert inline error and disabled \"Signing in…\" state exist. Tab traversal shows the site's solid 3px focus-visible outline; successful synthetic owner sign-in lands on /heatmap/; a non-allowlisted account returns to this page with an explanatory message; no console errors.",
+        "responsive": "390×844: 2.19 screens, H1 top 226, overflowX 0, fields and full-width button fit the 350px card; 1440×900: 1.60 screens, H1 top 282, overflowX 0, card centred; no horizontal scroll or clipped focus ring.",
+        "conversion": "Single owner task: labelled email/password form → primary Sign in → /heatmap/ (verified against local synthetic Auth); non-owner is refused with a plain-language message; incorrect credentials show \"Incorrect email or password.\"; no public-subscribe or open-redirect path exists (redirectTo limited to /heatmap).",
+        "performance": "First-load 213.5 kB gzip ≤230; @supabase/ssr confined to owner auth chunks; no new image/font; page is force-dynamic and noindex, nofollow; zero console errors and zero analytics/heatmap requests from the login route (it is excluded from collection)."
+      }
+    },
+    {
+      "route": "/heatmap",
+      "width": 390,
+      "height": 844,
+      "blockers": [],
+      "scores": {
+        "impression": 9.5,
+        "type": 9.5,
+        "composition": 9.5,
+        "identity": 9.5,
+        "interaction": 9.5,
+        "responsive": 9.5,
+        "conversion": 9.5,
+        "performance": 9.5
+      },
+      "evidence": {
+        "impression": "Authenticated /heatmap/ at 390×844 (synthetic 152-row fixture): H1 \"Heatmap\" top 182/230, lead \"See which pages people visit and where they click.\"; unauth visitors redirect to /admin/login/?redirectTo=%2Fheatmap; robots noindex, nofollow; first screen states the privacy boundary and activity totals.",
+        "type": "Jost heading scale; stat values in large tabular figures; labels at caption size; body 15–16px; visible Period/Device/Page select labels; long paths truncate in list rows; no clipped text; select font 15px; overflowX 0.",
+        "composition": "Page 5.09 (390) / 3.06 (1440) screens; single-column stacked panels at 390, 1.55fr + 0.85fr two-column layout at 1440; panels, stats and filters align to the existing container; zero horizontal overflow at both.",
+        "identity": "Built only from the existing surface/card/border/magenta tokens; no third-party heatmap chrome, screenshots or invented imagery; the plain-language data-boundary notice is specific to this product and matches the privacy copy.",
+        "interaction": "Verified: labelled Period/Device/Page selects update the report (device=Mobile changed totals to 25 page views / 16 clicks); Pages buttons use aria-pressed and switch the page; select/button focus shows the 3px outline; Sign out returns to login and /heatmap/ is protected again; no console errors after 997bb9a (React #418 hydration error found and fixed).",
+        "responsive": "390×844: 5.09 screens, H1 top 182, single column, overflowX 0; 1440×900: 3.06 screens, H1 top 230, two-column density/side panels, overflowX 0; filter row fits 390; stat cards 2-up mobile and 5-up desktop; no horizontal scroll.",
+        "conversion": "Owner task completes: sign in → populated report → filters → sign out. Empty \"No activity in this period\", truncation, scroll-unavailable and setup/unavailable states exist in the component and the secure redirect/non-owner refusal was verified. Synthetic fixture is clearly not production data.",
+        "performance": "First-load 216.4 kB gzip ≤230; force-dynamic server read is bounded to 10,000 rows in 1,000-row pages (fixture 152 events); no images, fonts or third-party scripts on the report; server-only service-role key; console clean at 390 and 1440 after the hydration fix."
+      }
+    },
+    {
+      "route": "/heatmap",
+      "width": 1440,
+      "height": 900,
+      "blockers": [],
+      "scores": {
+        "impression": 9.5,
+        "type": 9.5,
+        "composition": 9.5,
+        "identity": 9.5,
+        "interaction": 9.5,
+        "responsive": 9.5,
+        "conversion": 9.5,
+        "performance": 9.5
+      },
+      "evidence": {
+        "impression": "Authenticated /heatmap/ at 1440×900 (synthetic 152-row fixture): H1 \"Heatmap\" top 182/230, lead \"See which pages people visit and where they click.\"; unauth visitors redirect to /admin/login/?redirectTo=%2Fheatmap; robots noindex, nofollow; first screen states the privacy boundary and activity totals.",
+        "type": "Jost heading scale; stat values in large tabular figures; labels at caption size; body 15–16px; visible Period/Device/Page select labels; long paths truncate in list rows; no clipped text; select font 15px; overflowX 0.",
+        "composition": "Page 5.09 (390) / 3.06 (1440) screens; single-column stacked panels at 390, 1.55fr + 0.85fr two-column layout at 1440; panels, stats and filters align to the existing container; zero horizontal overflow at both.",
+        "identity": "Built only from the existing surface/card/border/magenta tokens; no third-party heatmap chrome, screenshots or invented imagery; the plain-language data-boundary notice is specific to this product and matches the privacy copy.",
+        "interaction": "Verified: labelled Period/Device/Page selects update the report (device=Mobile changed totals to 25 page views / 16 clicks); Pages buttons use aria-pressed and switch the page; select/button focus shows the 3px outline; Sign out returns to login and /heatmap/ is protected again; no console errors after 997bb9a (React #418 hydration error found and fixed).",
+        "responsive": "390×844: 5.09 screens, H1 top 182, single column, overflowX 0; 1440×900: 3.06 screens, H1 top 230, two-column density/side panels, overflowX 0; filter row fits 390; stat cards 2-up mobile and 5-up desktop; no horizontal scroll.",
+        "conversion": "Owner task completes: sign in → populated report → filters → sign out. Empty \"No activity in this period\", truncation, scroll-unavailable and setup/unavailable states exist in the component and the secure redirect/non-owner refusal was verified. Synthetic fixture is clearly not production data.",
+        "performance": "First-load 216.4 kB gzip ≤230; force-dynamic server read is bounded to 10,000 rows in 1,000-row pages (fixture 152 events); no images, fonts or third-party scripts on the report; server-only service-role key; console clean at 390 and 1440 after the hydration fix."
+      }
+    }
+  ]
+}

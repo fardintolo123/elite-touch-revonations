@@ -22,9 +22,11 @@
         "audit:landmarks": "node scripts/landmark_regions_audit.mjs",
         "audit:navigation": "node scripts/navigation_smoke_audit.mjs",
         "audit:money-keywords": "node scripts/gsc-money-keywords.mjs",
-        "generate:money-terms": "node scripts/generate-money-terms.mjs"
+        "generate:money-terms": "node scripts/generate-money-terms.mjs",
+        "admin:create-owner": "node scripts/create_owner_user.js"
     },
     "dependencies": {
+        "@supabase/ssr": "^0.10.3",
         "@supabase/supabase-js": "^2.112.3",
         "next": "16.5.1",
         "react": "19.2.0",

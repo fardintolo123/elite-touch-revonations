@@ -50,7 +50,11 @@ function ServicesPanel() {
   return (
     <div className="et-nav-panel et-nav-panel-services">
       <div className="et-nav-panel-services-main">
-        <Link href="/services/" className="et-nav-panel-index et-nav-link-icon">
+        <Link
+          href="/services/"
+          className="et-nav-panel-index et-nav-link-icon"
+          data-heatmap-label="All services - menu"
+        >
           <NavIcon name="grid" />
           All services
         </Link>
@@ -60,6 +64,7 @@ function ServicesPanel() {
               key={service.slug}
               href={`/services/${service.slug}/`}
               className="et-nav-link-icon"
+              data-heatmap-label={`Service - ${service.title} - menu`}
             >
               <NavIcon name={serviceIcon(service.slug)} />
               {service.title}
@@ -73,13 +78,16 @@ function ServicesPanel() {
         <div className="et-nav-panel-regions">
           {regions.map((region) => (
             <div key={region.slug} className="et-nav-panel-group">
-              <Link href={`${region.hubUrl}/`}>{region.name}</Link>
+              <Link href={`${region.hubUrl}/`} data-heatmap-label={`Service area - ${region.name}`}>
+                {region.name}
+              </Link>
               <div className="et-nav-panel-suburbs">
                 {publishedSuburbs(region).map((suburb) => (
                   <Link
                     key={suburb.slug}
                     href={`/services/bathroom-renovations/${suburb.slug}/`}
                     className="et-nav-panel-child"
+                    data-heatmap-label={`Suburb - ${suburb.name}`}
                   >
                     {suburb.name}
                   </Link>
@@ -95,7 +103,11 @@ function ServicesPanel() {
 
 function ServicesMenu() {
   return (
-    <details className="et-nav-menu" name="primary-nav">
+    <details
+      className="et-nav-menu"
+      name="primary-nav"
+      data-heatmap-label="Menu - Services - mobile"
+    >
       <summary>Services</summary>
       <ServicesPanel />
     </details>
@@ -113,15 +125,15 @@ function ServicesHoverMenu() {
 function AboutPanel() {
   return (
     <div className="et-nav-panel et-nav-panel-compact">
-      <Link href="/about-us/" className="et-nav-link-icon">
+      <Link href="/about-us/" className="et-nav-link-icon" data-heatmap-label="About us - menu">
         <NavIcon name="people" />
         About us
       </Link>
-      <Link href="/privacy/" className="et-nav-link-icon">
+      <Link href="/privacy/" className="et-nav-link-icon" data-heatmap-label="Privacy - menu">
         <NavIcon name="lock" />
         Privacy policy
       </Link>
-      <Link href="/terms/" className="et-nav-link-icon">
+      <Link href="/terms/" className="et-nav-link-icon" data-heatmap-label="Terms - menu">
         <NavIcon name="scales" />
         Terms of use
       </Link>
@@ -131,7 +143,11 @@ function AboutPanel() {
 
 function AboutMenu() {
   return (
-    <details className="et-nav-menu" name="primary-nav">
+    <details
+      className="et-nav-menu"
+      name="primary-nav"
+      data-heatmap-label="Menu - About - mobile"
+    >
       <summary>About</summary>
       <AboutPanel />
     </details>
@@ -159,12 +175,21 @@ function AboutHoverMenu() {
 function BlogsPanel() {
   return (
     <div className="et-nav-panel et-nav-panel-blogs">
-      <Link href="/blog/" className="et-nav-panel-index et-nav-link-icon">
+      <Link
+        href="/blog/"
+        className="et-nav-panel-index et-nav-link-icon"
+        data-heatmap-label="All guides - menu"
+      >
         <NavIcon name="book" />
         <span className="et-nav-panel-label">All guides</span>
       </Link>
       {blogTopics.map((topic) => (
-        <Link key={topic.id} href={`/blog/#${topic.id}`} className="et-nav-link-icon">
+        <Link
+          key={topic.id}
+          href={`/blog/#${topic.id}`}
+          className="et-nav-link-icon"
+          data-heatmap-label={`Blog topic - ${topic.category} - menu`}
+        >
           <NavIcon name={topicIcon(topic.category)} />
           <span className="et-nav-panel-label">{topic.category}</span>
           <span className="et-nav-panel-count">{topic.posts.length}</span>
@@ -176,7 +201,11 @@ function BlogsPanel() {
 
 function BlogsMenu() {
   return (
-    <details className="et-nav-menu" name="primary-nav">
+    <details
+      className="et-nav-menu"
+      name="primary-nav"
+      data-heatmap-label="Menu - Blogs - mobile"
+    >
       <summary>Blogs</summary>
       <BlogsPanel />
     </details>
@@ -225,7 +254,12 @@ export function SiteHeader() {
     <header className="et-header">
       <div className="et-container">
         <div className="et-header-inner">
-          <Link href="/" className="et-logo" aria-label={`${businessInfo.name} - home`}>
+          <Link
+            href="/"
+            className="et-logo"
+            aria-label={`${businessInfo.name} - home`}
+            data-heatmap-label="Home - header logo"
+          >
             <Image
               className="et-logo-mark"
               src="/brand/etr-mark-light.webp"
@@ -250,7 +284,7 @@ export function SiteHeader() {
                 <details> disclosure is unchanged, and every link stays in the
                 served HTML. */}
             <MobileNavMenu>
-              <summary>
+              <summary data-heatmap-label="Open navigation menu">
                 <span className="et-visually-hidden">Menu</span>
                 <svg
                   width="20"
@@ -278,6 +312,7 @@ export function SiteHeader() {
             <a
               className="et-btn et-btn-md et-btn-primary"
               href={businessInfo.phone.href}
+              data-heatmap-label="Call - header"
             >
               <span aria-hidden="true">Call</span>
               <span className="et-visually-hidden">

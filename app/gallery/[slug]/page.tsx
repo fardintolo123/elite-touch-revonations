@@ -246,6 +246,7 @@ export default async function ProjectPage({
                 <Link
                   href="/contact-us/"
                   className="et-btn et-btn-lg et-btn-primary et-btn-block-mobile"
+                  data-heatmap-label="Get a quote - project page"
                 >
                   {businessInfo.offer.primaryCta}
                 </Link>

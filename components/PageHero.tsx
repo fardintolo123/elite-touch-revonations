@@ -80,6 +80,7 @@ export function PageHero({
           <Link
             href="/contact-us/"
             className="et-btn et-btn-lg et-btn-primary et-btn-block-mobile"
+            data-heatmap-label="Get a quote - hero"
           >
             {businessInfo.offer.primaryCta}
           </Link>
@@ -87,6 +88,7 @@ export function PageHero({
           <a
             href={businessInfo.phone.href}
             className="et-btn et-btn-lg et-btn-secondary et-btn-block-mobile"
+            data-heatmap-label="Call - hero"
           >
             Call {businessInfo.phone.display}
           </a>
@@ -132,7 +134,11 @@ export function PageHero({
         <div className="et-container et-hero-backdrop-content">
           {copy}
           <p className="et-body et-hero-backdrop-credit">
-            <Link href={`/gallery/${image.project.slug}/`} className="et-link">
+            <Link
+              href={`/gallery/${image.project.slug}/`}
+              className="et-link"
+              data-heatmap-label={`Project - ${image.project.name} - hero`}
+            >
               See the {image.project.name}
             </Link>
           </p>
@@ -164,6 +170,7 @@ export function PageHero({
               href={`/gallery/${image.project.slug}/`}
               className="et-body-sm et-link"
               style={{ display: 'inline-flex', width: 'fit-content' }}
+              data-heatmap-label={`Project - ${image.project.name} - hero`}
             >
               See the {image.project.name}
             </Link>

@@ -313,7 +313,12 @@ export function BathroomPlanner({ rooms }: { rooms: PlannerRoom[] }) {
                 ))}
             </div>
             {step > 0 && (
-              <button type="button" className={styles.back} onClick={() => setStep(step - 1)}>
+              <button
+                type="button"
+                className={styles.back}
+                onClick={() => setStep(step - 1)}
+                data-heatmap-label="Planner - back"
+              >
                 Back
               </button>
             )}
@@ -325,14 +330,23 @@ export function BathroomPlanner({ rooms }: { rooms: PlannerRoom[] }) {
               We will put your answers into the form below. Add your name and number, and we call to
               arrange the free on-site measure.
             </p>
-            <a href="#enquiry-form" className="et-btn et-btn-lg et-btn-primary" onClick={(event) => {
+            <a
+              href="#enquiry-form"
+              className="et-btn et-btn-lg et-btn-primary"
+              data-heatmap-label="Planner - add my details"
+              onClick={(event) => {
               if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
               event.preventDefault()
               send()
             }}>
               Add my details
             </a>
-            <button type="button" className={styles.back} onClick={() => setStep(0)}>
+            <button
+              type="button"
+              className={styles.back}
+              onClick={() => setStep(0)}
+              data-heatmap-label="Planner - change my answers"
+            >
               Change my answers
             </button>
           </div>
