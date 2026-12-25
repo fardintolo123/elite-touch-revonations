@@ -134,6 +134,49 @@ const ROOM_CHOICES = [
   { value: '', label: 'Not sure yet' },
 ]
 
+const REQUIRED_FIELDS = ['name', 'phone', 'email'] as const
+type RequiredField = (typeof REQUIRED_FIELDS)[number]
+type RequiredFieldErrors = Partial<Record<RequiredField, string>>
+
+const REQUIRED_FIELD_LABELS: Record<RequiredField, string> = {
+  name: 'Your name',
+  phone: 'Phone',
+  email: 'Email',
+}
+
+function isRequiredField(value: string): value is RequiredField {
+  return (REQUIRED_FIELDS as readonly string[]).includes(value)
+}
+
+/**
+ * Keep these rules identical to the validation in lib/actions.ts. The server
+ * remains the authority; this copy only lets a visitor see a correction
+ * without waiting for another rate-limited round trip.
+ */
+function requiredFieldError(field: RequiredField, rawValue: string): string | undefined {
+  const value = rawValue.trim()
+  if (field === 'name' && value.length < 2) return 'Please tell us your name.'
+  if (field === 'phone' && value.replace(/\D/g, '').length < 8) {
+    return 'Please give us a phone number we can reach you on.'
+  }
+  if (field === 'email') {
+    if (value === '') return 'Please give us your email address.'
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) {
+      return 'That email address does not look right.'
+    }
+  }
+  return undefined
+}
+
+function readRequiredFieldValues(form: HTMLFormElement): Record<RequiredField, string> {
+  const data = new FormData(form)
+  return {
+    name: String(data.get('name') ?? ''),
+    phone: String(data.get('phone') ?? ''),
+    email: String(data.get('email') ?? ''),
+  }
+}
+
 function SubmitButton({ waitingOnPhotos, sent }: { waitingOnPhotos: boolean; sent: boolean }) {
   const { pending } = useFormStatus()
   return (
@@ -162,8 +205,17 @@ export function EnquiryForm() {
   const [photoNotice, setPhotoNotice] = useState<string | null>(null)
   const [enhanced, setEnhanced] = useState(false)
   const [step, setStep] = useState(1)
+  const [roomChoice, setRoomChoice] = useState<string | null>(null)
+  const [fieldErrors, setFieldErrors] = useState<RequiredFieldErrors>({})
+  const [showErrorSummary, setShowErrorSummary] = useState(false)
   const formRef = useRef<HTMLFormElement>(null)
   const statusRef = useRef<HTMLDivElement>(null)
+  const errorSummaryRef = useRef<HTMLDivElement>(null)
+  const focusErrorSummaryRef = useRef(false)
+  const photoRequestRef = useRef(0)
+  const photoBusyRef = useRef(false)
+  const photoRecoveryRef = useRef(false)
+  const submittedFieldValuesRef = useRef<Record<RequiredField, string> | null>(null)
 
   // Hydration flag. Until this runs, the form renders as one plain column and
   // the step CSS does nothing — see the TWO-STEP FLOW note above.
@@ -171,9 +223,18 @@ export function EnquiryForm() {
     setEnhanced(true)
   }, [])
 
-  /** Step 1: one tap records the room and moves on, exactly as 4EP's does. */
-  function handleRoomChoice() {
+  /** Step 1: one activation records the room and moves on once. */
+  function advanceFromRoom(service: string) {
+    if (isPending || photoBusyRef.current || state.status === 'success') return
+    setRoomChoice(service)
     trackEvent('form_step_complete', { step: 1, step_name: 'room' })
+    setStep(2)
+  }
+
+  /** Skipping records the existing "Not sure yet" value, not the old room. */
+  function skipRoom() {
+    if (isPending || photoBusyRef.current || state.status === 'success') return
+    setRoomChoice('')
     setStep(2)
   }
 
@@ -183,17 +244,11 @@ export function EnquiryForm() {
   }
 
   /**
-   * Pre-selects the radio that matches `service`. The hero's room chips call
-   * `startEnquiry(service)`, and before the two-step flow this wrote straight
-   * to the `<select>`'s value. The radios are uncontrolled for the same reason
-   * the rest of the form is (a validation error must not wipe the answers), so
-   * the DOM node is still what gets set.
+   * Pre-selects the matching radio. The room choice is React state so Back,
+   * Skip and the hero/planner hand-off all describe the same last choice.
    */
   function selectRoom(service: string) {
-    const input = formRef.current?.querySelector<HTMLInputElement>(
-      `input[name="service"][value="${CSS.escape(service)}"]`
-    )
-    if (input) input.checked = true
+    setRoomChoice(service)
   }
 
   /**
@@ -226,7 +281,7 @@ ${message.value}` : note
     if (!isPending && state.status !== 'success') {
       // The visitor already answered step 1 in the hero, so land them on the
       // contact step instead of asking the same question twice.
-      if (service) selectRoom(service)
+      selectRoom(service)
       applyPlannerAnswers(startTiming, note)
       setStep(2)
     }
@@ -254,8 +309,45 @@ ${message.value}` : note
     }
   }
 
+  /**
+   * First pass: validate only on blur. Once a field has a message, recheck it
+   * on each edit so a valid correction clears just that field (and its summary
+   * link) without making a request.
+   */
+  function updateFieldError(field: RequiredField, value: string, onlyWhenPresent: boolean) {
+    setFieldErrors((previous) => {
+      if (onlyWhenPresent && !previous[field]) return previous
+      const message = requiredFieldError(field, value)
+      if (!message) {
+        if (!previous[field]) return previous
+        const next = { ...previous }
+        delete next[field]
+        return next
+      }
+      if (previous[field] === message) return previous
+      return { ...previous, [field]: message }
+    })
+  }
+
+  function handleRequiredFieldBlur(event: FocusEvent<HTMLInputElement>) {
+    if (!isRequiredField(event.currentTarget.name)) return
+    updateFieldError(event.currentTarget.name, event.currentTarget.value, false)
+  }
+
+  function handleRequiredFieldChange(event: ChangeEvent<HTMLInputElement>) {
+    if (!isRequiredField(event.currentTarget.name)) return
+    updateFieldError(event.currentTarget.name, event.currentTarget.value, true)
+  }
+
+  function focusRequiredField(field: RequiredField) {
+    const target = formRef.current?.elements.namedItem(field)
+    if (!(target instanceof HTMLElement)) return
+    target.focus()
+    target.scrollIntoView({ block: 'center' })
+  }
+
   function handleFormSubmit(event: FormEvent<HTMLFormElement>) {
-    if (isPending || preparingPhotos || state.status === 'success') {
+    if (isPending || preparingPhotos || photoBusyRef.current || state.status === 'success') {
       event.preventDefault()
       return
     }
@@ -263,11 +355,53 @@ ${message.value}` : note
     // a field, or a stray submit button) could post an empty contact step.
     if (enhanced && step < TOTAL_STEPS) {
       event.preventDefault()
+      if (step === 1 && roomChoice === null) setRoomChoice('')
       setStep(step + 1)
       return
     }
-    submittedRef.current = true
+
+    // A failed preparation may leave the browser's original FileList in place
+    // if both the assignment and the clear threw. Try once more before sending;
+    // never let those rejected originals ride along silently.
+    if (photoRecoveryRef.current) {
+      const photoInput = formRef.current?.elements.namedItem('photos')
+      if (photoInput instanceof HTMLInputElement && (photoInput.files?.length ?? 0) > 0) {
+        try {
+          photoInput.value = ''
+        } catch {
+          event.preventDefault()
+          setPhotoNotice(
+            'We could not clear those photos. Please choose them again, or remove them before sending.'
+          )
+          return
+        }
+      }
+      photoRecoveryRef.current = false
+    }
+
+    const values = readRequiredFieldValues(event.currentTarget)
+    const nextErrors: RequiredFieldErrors = {}
+    for (const field of REQUIRED_FIELDS) {
+      const message = requiredFieldError(field, values[field])
+      if (message) nextErrors[field] = message
+    }
+
     trackEvent('form_submit_attempt')
+
+    if (REQUIRED_FIELDS.some((field) => nextErrors[field])) {
+      event.preventDefault()
+      setFieldErrors(nextErrors)
+      setShowErrorSummary(true)
+      focusErrorSummaryRef.current = true
+      trackEvent('form_submit_error', {
+        error_code: `validation_${Object.keys(nextErrors).sort().join('_')}`,
+      })
+      return
+    }
+
+    setFieldErrors({})
+    submittedFieldValuesRef.current = values
+    submittedRef.current = true
   }
 
   // Fire generate_lead (success) or form_submit_error after the server action
@@ -289,6 +423,47 @@ ${message.value}` : note
     }
   }, [state])
 
+  // Server field errors are merged into the local correction state only for
+  // fields whose current value is still the value that was posted. Anything
+  // the visitor fixed while the request was in flight stays fixed.
+  useEffect(() => {
+    if (state.status !== 'error' || !state.errors) return
+    const form = formRef.current
+    const submitted = submittedFieldValuesRef.current
+    if (!form || !submitted) return
+    const current = readRequiredFieldValues(form)
+    const fieldsToApply = REQUIRED_FIELDS.filter((field) => {
+      return Boolean(state.errors?.[field]) && current[field].trim() === submitted[field].trim()
+    })
+    if (fieldsToApply.length === 0) return
+    setFieldErrors((previous) => {
+      const next = { ...previous }
+      for (const field of fieldsToApply) {
+        const serverMessage = state.errors?.[field]
+        if (serverMessage) next[field] = serverMessage
+      }
+      return next
+    })
+    setShowErrorSummary(true)
+    focusErrorSummaryRef.current = true
+  }, [state])
+
+  useEffect(() => {
+    if (!focusErrorSummaryRef.current) return
+    if (!showErrorSummary || !errorSummaryRef.current) return
+    if (!REQUIRED_FIELDS.some((field) => fieldErrors[field])) return
+    errorSummaryRef.current.focus()
+    focusErrorSummaryRef.current = false
+  }, [showErrorSummary, fieldErrors])
+
+  // Rate-limit and configuration failures have no field to link to. Their
+  // server message is still the concise result of the blocked attempt.
+  useEffect(() => {
+    if (state.status === 'error' && state.message && !state.errors) {
+      statusRef.current?.focus()
+    }
+  }, [state])
+
   // Replaces the file input's own FileList with compressed versions before
   // the form ever submits, via the DataTransfer API — so the native form
   // action (and useActionState's progressive enhancement) needs no changes
@@ -297,36 +472,68 @@ ${message.value}` : note
   async function handlePhotosChange(event: ChangeEvent<HTMLInputElement>) {
     const input = event.currentTarget
     const selected = Array.from(input.files ?? [])
+    const request = ++photoRequestRef.current
     if (selected.length === 0) {
+      photoBusyRef.current = false
+      photoRecoveryRef.current = false
+      setPreparingPhotos(false)
       setPhotoNotice(null)
       return
     }
 
+    photoBusyRef.current = true
+    photoRecoveryRef.current = false
     setPreparingPhotos(true)
+    setPhotoNotice(null)
     const capped = selected.slice(0, MAX_PHOTOS)
-    const compressed = await Promise.all(capped.map(compressPhoto))
-    const kept = compressed.filter((file): file is File => file !== null)
+    try {
+      const compressed = await Promise.all(capped.map(compressPhoto))
+      // A newer selection or clear owns the input now. Do not let this
+      // completion attach files, change the notice or release Send.
+      if (request !== photoRequestRef.current) return
 
-    const transfer = new DataTransfer()
-    kept.forEach((file) => transfer.items.add(file))
-    input.files = transfer.files
+      const kept = compressed.filter((file): file is File => file !== null)
 
-    const notices: string[] = []
-    if (selected.length > MAX_PHOTOS) {
-      notices.push(`Only the first ${MAX_PHOTOS} photos were kept.`)
-    }
-    if (kept.length < capped.length) {
-      notices.push(
-        'One or more photos were too large to attach and were left out.'
+      const transfer = new DataTransfer()
+      kept.forEach((file) => transfer.items.add(file))
+      input.files = transfer.files
+
+      const notices: string[] = []
+      if (selected.length > MAX_PHOTOS) {
+        notices.push(`Only the first ${MAX_PHOTOS} photos were kept.`)
+      }
+      if (kept.length < capped.length) {
+        notices.push(
+          'One or more photos were too large to attach and were left out.'
+        )
+      }
+      if (notices.length === 0 && kept.length > 0) {
+        notices.push(
+          `${kept.length} photo${kept.length > 1 ? 's' : ''} ready to send.`
+        )
+      }
+      setPhotoNotice(notices.length > 0 ? notices.join(' ') : null)
+      photoBusyRef.current = false
+      setPreparingPhotos(false)
+    } catch {
+      if (request !== photoRequestRef.current) return
+
+      // The original selection may still be in the input after a failed
+      // compression or FileList replacement. Clear it so it cannot hitch a
+      // ride on the enquiry; the visitor can retry or send without photos.
+      photoRecoveryRef.current = true
+      try {
+        input.value = ''
+      } catch {
+        // handleFormSubmit retries the clear and blocks if the browser still
+        // refuses, so a rejected original is never sent silently.
+      }
+      photoBusyRef.current = false
+      setPreparingPhotos(false)
+      setPhotoNotice(
+        'We could not prepare those photos. Please choose them again, or send the form without photos.'
       )
     }
-    if (notices.length === 0 && kept.length > 0) {
-      notices.push(
-        `${kept.length} photo${kept.length > 1 ? 's' : ''} ready to send.`
-      )
-    }
-    setPhotoNotice(notices.length > 0 ? notices.join(' ') : null)
-    setPreparingPhotos(false)
   }
 
   return (
@@ -405,7 +612,14 @@ ${message.value}` : note
                     name="service"
                     type="radio"
                     value={choice.value}
-                    onChange={handleRoomChoice}
+                    checked={roomChoice === choice.value}
+                    onClick={(event) => advanceFromRoom(event.currentTarget.value)}
+                    onKeyDown={(event) => {
+                      if (event.repeat || (event.key !== ' ' && event.key !== 'Enter')) return
+                      event.preventDefault()
+                      advanceFromRoom(event.currentTarget.value)
+                    }}
+                    onChange={(event) => setRoomChoice(event.currentTarget.value)}
                   />
                   <label className={styles.timingChoiceLabel} htmlFor={id}>
                     {choice.label}
@@ -418,6 +632,38 @@ ${message.value}` : note
       </div>
 
       <div className={styles.step} data-step="2">
+        {showErrorSummary && REQUIRED_FIELDS.some((field) => fieldErrors[field]) && (
+          <div
+            ref={errorSummaryRef}
+            tabIndex={-1}
+            role="alert"
+            aria-labelledby="enquiry-error-summary-title"
+            className={`et-body-sm ${styles.errorSummary}`}
+          >
+            <p id="enquiry-error-summary-title" className={styles.errorSummaryTitle}>
+              Please check the highlighted fields.
+            </p>
+            <ul className={styles.errorSummaryList}>
+              {REQUIRED_FIELDS.filter((field) => fieldErrors[field]).map((field) => (
+                <li key={field}>
+                  <a
+                    href={`#${field}`}
+                    className={styles.errorSummaryLink}
+                    onClick={(event) => {
+                      event.preventDefault()
+                      focusRequiredField(field)
+                    }}
+                  >
+                    <span className={styles.errorSummaryLabel}>
+                      {REQUIRED_FIELD_LABELS[field]}:
+                    </span>{' '}
+                    {fieldErrors[field]}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
 
       <div className="et-field">
         <label className="et-label" htmlFor="name">
@@ -429,10 +675,12 @@ ${message.value}` : note
           name="name"
           autoComplete="name"
           required
-          aria-describedby={state.errors?.name ? 'name-error' : undefined}
-          aria-invalid={state.errors?.name ? true : undefined}
+          aria-describedby={fieldErrors.name ? 'name-error' : undefined}
+          aria-invalid={fieldErrors.name ? true : undefined}
+          onBlur={handleRequiredFieldBlur}
+          onChange={handleRequiredFieldChange}
         />
-        {state.errors?.name && (
+        {fieldErrors.name && (
           <p
             id="name-error"
             className="et-body"
@@ -441,7 +689,7 @@ ${message.value}` : note
               marginTop: 'var(--et-space-2)',
             }}
           >
-            {state.errors.name}
+            {fieldErrors.name}
           </p>
         )}
       </div>
@@ -458,10 +706,12 @@ ${message.value}` : note
           inputMode="tel"
           autoComplete="tel"
           required
-          aria-describedby={state.errors?.phone ? 'phone-error' : undefined}
-          aria-invalid={state.errors?.phone ? true : undefined}
+          aria-describedby={fieldErrors.phone ? 'phone-error' : undefined}
+          aria-invalid={fieldErrors.phone ? true : undefined}
+          onBlur={handleRequiredFieldBlur}
+          onChange={handleRequiredFieldChange}
         />
-        {state.errors?.phone && (
+        {fieldErrors.phone && (
           <p
             id="phone-error"
             className="et-body"
@@ -470,7 +720,7 @@ ${message.value}` : note
               marginTop: 'var(--et-space-2)',
             }}
           >
-            {state.errors.phone}
+            {fieldErrors.phone}
           </p>
         )}
       </div>
@@ -487,9 +737,11 @@ ${message.value}` : note
           autoComplete="email"
           required
           aria-describedby={
-            state.errors?.email ? 'email-help email-error' : 'email-help'
+            fieldErrors.email ? 'email-help email-error' : 'email-help'
           }
-          aria-invalid={state.errors?.email ? true : undefined}
+          aria-invalid={fieldErrors.email ? true : undefined}
+          onBlur={handleRequiredFieldBlur}
+          onChange={handleRequiredFieldChange}
         />
         <p
           id="email-help"
@@ -497,7 +749,7 @@ ${message.value}` : note
         >
           We use this to reply and send your enquiry confirmation.
         </p>
-        {state.errors?.email && (
+        {fieldErrors.email && (
           <p
             id="email-error"
             className="et-body"
@@ -506,7 +758,7 @@ ${message.value}` : note
               marginTop: 'var(--et-space-2)',
             }}
           >
-            {state.errors.email}
+            {fieldErrors.email}
           </p>
         )}
       </div>
@@ -586,6 +838,8 @@ ${message.value}` : note
             />
             {photoNotice && (
               <p
+                role="status"
+                aria-live="polite"
                 className="et-body"
                 style={{
                   marginTop: 'var(--et-space-2)',
@@ -600,7 +854,9 @@ ${message.value}` : note
       </details>
       </div>
 
-      {state.status !== 'idle' && state.message && (
+      {state.status !== 'idle' &&
+        state.message &&
+        (state.status === 'success' || !state.errors) && (
         <div
           ref={statusRef}
           tabIndex={-1}
@@ -673,7 +929,7 @@ ${message.value}` : note
           <button
             type="button"
             className="et-btn et-btn-lg et-btn-primary et-btn-block-mobile"
-            onClick={() => setStep(step + 1)}
+            onClick={skipRoom}
           >
             Skip - I am not sure yet
           </button>

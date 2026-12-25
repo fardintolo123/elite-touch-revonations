@@ -1,0 +1,112 @@
+{
+  "base": "http://127.0.0.1:4338",
+  "observedAt": "2026-12-25T10:49:26.564Z",
+  "observations": [
+    {
+      "name": "#179: A (slow) then B (fast), after both settle",
+      "observed": {
+        "files": [
+          "A.jpg"
+        ],
+        "submitDisabled": false,
+        "submitText": "Request my free measure"
+      },
+      "expectedAfter": {
+        "files": [
+          "B.jpg"
+        ],
+        "submitDisabled": false
+      }
+    },
+    {
+      "name": "#179: clear during A preparation, after stale A settles",
+      "observed": {
+        "files": [
+          "A.jpg"
+        ],
+        "submitDisabled": false,
+        "submitText": "Request my free measure"
+      },
+      "expectedAfter": {
+        "files": [],
+        "submitDisabled": false
+      }
+    },
+    {
+      "name": "#179: DataTransfer failure during photo preparation",
+      "observed": {
+        "files": [
+          "A.jpg"
+        ],
+        "submitDisabled": true,
+        "submitText": "Preparing photos…",
+        "notice": null
+      },
+      "expectedAfter": {
+        "files": [],
+        "submitDisabled": false,
+        "notice": "safe recovery announced"
+      }
+    },
+    {
+      "name": "#180: chosen room, Back, then Skip",
+      "observed": {
+        "chosen": {
+          "step": "2",
+          "service": "Bathroom Renovations",
+          "checkedService": "Bathroom Renovations"
+        },
+        "skipped": {
+          "step": "2",
+          "service": "Bathroom Renovations",
+          "checkedService": "Bathroom Renovations"
+        }
+      },
+      "expectedAfter": {
+        "skipped": {
+          "step": "2",
+          "service": "",
+          "checkedService": ""
+        }
+      }
+    },
+    {
+      "name": "#180: Back, then click the already selected room again",
+      "observed": {
+        "step": "1"
+      },
+      "expectedAfter": {
+        "step": "2"
+      }
+    },
+    {
+      "name": "#181: blur invalid name before submitting",
+      "observed": {
+        "nameError": null,
+        "ariaInvalid": null,
+        "summary": false
+      },
+      "expectedAfter": {
+        "nameError": "Please tell us your name.",
+        "ariaInvalid": "true"
+      }
+    },
+    {
+      "name": "#181: invalid submit after blur with no server response",
+      "observed": {
+        "afterAttempt": {
+          "nameError": null,
+          "phoneError": null,
+          "emailError": null,
+          "summary": false,
+          "activeRole": null
+        },
+        "posts": 1
+      },
+      "expectedAfter": {
+        "clientBlocked": true,
+        "summary": true
+      }
+    }
+  ]
+}
