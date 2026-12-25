@@ -297,6 +297,9 @@ export function SiteHeatmapDashboard({
                     <line x1="3" y1="225" x2="97" y2="225" className={styles.mapGuide} />
                     {cells.map((cell) => {
                       const opacity = 0.16 + 0.76 * (cell.count / maxCellCount)
+                      // Use an aria-label for the per-cell count. React 19 hoists a
+                      // nested SVG `<title>` child to <head> on the server, leaving it
+                      // empty in the report HTML and causing a hydration error.
                       return (
                         <rect
                           key={`${cell.column}:${cell.row}`}
@@ -311,9 +314,8 @@ export function SiteHeatmapDashboard({
                               : styles.heatCell
                           }
                           opacity={opacity}
-                        >
-                          <title>{formatCount(cell.count)} clicks</title>
-                        </rect>
+                          aria-label={`${formatCount(cell.count)} ${cell.count === 1 ? 'click' : 'clicks'}`}
+                        />
                       )
                     })}
                   </svg>
