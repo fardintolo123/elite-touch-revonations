@@ -87,3 +87,13 @@ Gate logs and the raw result files are in this folder:
   defect; reviewer reran all three suites plus 12 extra #179 gap checks). No
   merge or deploy has been performed.
 - Draft PR **#209** is open against `main` for manager sign-off.
+
+### GitHub CI note
+
+GitHub `check-design` fails on PR #209 with `app/globals.css` hard-coded-hex
+count 30 against baseline 24. The same workflow fails on `main` at `1522dda`
+(run `51640220914`, 2026-12-24), without this branch. These commits do not touch
+`app/globals.css` or the baseline, and the local Windows `check:design` prints
+PASS; the failure is pre-existing at the PR base and needs a separate
+owner-approved fix. No baseline was raised. `check-head-terms` and the Vercel
+preview check pass.
