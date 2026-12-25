@@ -86,3 +86,4 @@ Gate logs and the raw result files are in this folder:
   noted test-evidence residuals only** for #180 and #181 (no P0/P1/P2 code
   defect; reviewer reran all three suites plus 12 extra #179 gap checks). No
   merge or deploy has been performed.
+- Draft PR **#209** is open against `main` for manager sign-off.

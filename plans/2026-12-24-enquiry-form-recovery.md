@@ -4,8 +4,9 @@
 
 The three implementation members are committed on a fresh branch from `origin/main`
 `27b9e0b`; independent review is complete (no code defects; two test-evidence
-residuals noted). The shared owner checkout was not
-modified. PR #194 and PR #200 were not touched. Nothing has been merged or deployed.
+residuals noted). Draft PR **#209** is open for manager sign-off. The shared
+owner checkout was not modified. PR #194 and PR #200 were not touched. Nothing
+has been merged or deployed.
 
 - Branch/worktree: `conversion/enquiry-form-recovery-2026-12-24` ·
   `D:\tmp\etr-batch178-2026-12-24`
@@ -32,7 +33,7 @@ modified. PR #194 and PR #200 were not touched. Nothing has been merged or deplo
       baseline has been invented. Do not merge a mixed pre/post comparison
       window. Resume only after the #111 baseline is recorded and the conversion
       measurement window is agreed.
-- [x] Ready for manager sign-off; nothing merged or deployed here.
+- [x] Draft PR #209 opened for manager sign-off; nothing merged or deployed here.
 
 ## Files and gates
 
