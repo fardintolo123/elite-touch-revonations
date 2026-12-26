@@ -69,7 +69,9 @@
   max-width: 440px;
   height: auto;
   margin-inline: auto;
-  aspect-ratio: 360 / 340;
+  /* Match the square viewBox: the old 360/340 box height-limited the plan (286×270 at 390)
+     and shrank the drawing, so the SVG text no longer scaled with the panel width. */
+  aspect-ratio: 1 / 1;
 }
 .caption {
   margin-top: var(--et-space-2);
@@ -123,9 +125,16 @@
 }
 .label {
   fill: var(--et-text-secondary);
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 500;
   text-anchor: middle;
+}
+/* The Basic frame is 268 units around a 180-unit room, so it scales up at 390 and its
+   12-unit labels already clear the floor; 14 units would make "600 mm vanity" cross the
+   shower screen. The 328-unit Standard/Premium frames render at 0.872, so they need 14 units
+   to put the rendered labels above 12px (14 × 0.872 = 12.21px). */
+.planCompact .label {
+  font-size: 12px;
 }
 /* The vanity label sits at the room's right edge; anchoring it to the end keeps it inside the wall. */
 .labelEnd {
@@ -138,9 +147,12 @@
 }
 .dimText {
   fill: var(--et-text);
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 600;
   text-anchor: middle;
+}
+.planCompact .dimText {
+  font-size: 13px;
 }
 
 .detail {

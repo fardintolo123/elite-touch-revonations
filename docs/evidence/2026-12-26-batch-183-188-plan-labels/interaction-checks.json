@@ -1,0 +1,785 @@
+{
+  "base": "http://127.0.0.1:3413",
+  "measuredAt": "2026-12-26T07:39:05.977Z",
+  "checks": [
+    {
+      "name": "desktop_skip_link_first_focus_visible",
+      "passed": true,
+      "detail": {
+        "tag": "A",
+        "text": "Skip to content",
+        "className": "et-skip-link",
+        "outlineStyle": "solid",
+        "outlineWidth": "3px",
+        "rect": {
+          "x": 16,
+          "y": 16,
+          "w": 149,
+          "h": 48
+        }
+      }
+    },
+    {
+      "name": "desktop_services_menu_opens_from_keyboard_focus",
+      "passed": true,
+      "detail": {
+        "dataOpen": "true",
+        "expanded": "true",
+        "panel": {
+          "w": 820,
+          "h": 311,
+          "x": 165,
+          "y": 95
+        }
+      }
+    },
+    {
+      "name": "desktop_services_menu_escape_returns_focus",
+      "passed": true,
+      "detail": {
+        "tag": "A",
+        "text": "Services",
+        "expanded": "false",
+        "dataOpen": "false"
+      }
+    },
+    {
+      "name": "planner_choice_order_preserved",
+      "passed": true,
+      "detail": [
+        "Bathroom",
+        "Ensuite",
+        "Bathroom + laundry",
+        "Powder room"
+      ]
+    },
+    {
+      "name": "planner_keyboard_focus_ring_visible",
+      "passed": true,
+      "detail": {
+        "inputFocusVisible": true,
+        "outlineStyle": "solid",
+        "outlineWidth": "3px",
+        "outlineColor": "color(srgb 0.866667 0.0313726 0.501961 / 0.55)"
+      }
+    },
+    {
+      "name": "planner_keyboard_select_room_advances",
+      "passed": true,
+      "detail": {
+        "legend": "Roughly how big is it?",
+        "step": "1",
+        "labels": [
+          "Small",
+          "Mid-size",
+          "Large",
+          "Not sure yet"
+        ],
+        "summary": "Your plan: Ensuite",
+        "checked": [],
+        "focusId": null,
+        "focusTag": "BODY",
+        "activeStepForm": "1"
+      }
+    },
+    {
+      "name": "planner_keyboard_select_size_advances",
+      "passed": true,
+      "detail": {
+        "legend": "When would you like to start?",
+        "step": "2",
+        "labels": [
+          "Within 3 months",
+          "3–6 months",
+          "6+ months",
+          "Just researching"
+        ],
+        "summary": "Your plan: Ensuite · about 1.8 × 2.4 m",
+        "checked": [],
+        "focusId": null,
+        "focusTag": "BODY",
+        "activeStepForm": "1"
+      }
+    },
+    {
+      "name": "planner_keyboard_completes_with_summary",
+      "passed": true,
+      "detail": {
+        "legend": null,
+        "step": "3",
+        "labels": [],
+        "summary": "Your plan: Ensuite · about 1.8 × 2.4 m · Within 3 months",
+        "checked": [],
+        "focusId": null,
+        "focusTag": "BODY",
+        "activeStepForm": "1"
+      }
+    },
+    {
+      "name": "planner_keyboard_handoff_populates_form",
+      "passed": true,
+      "detail": {
+        "hash": "",
+        "activeId": "enquiry-form",
+        "scrollY": 10006,
+        "targetRect": {
+          "top": 160,
+          "bottom": 195,
+          "h": 35
+        },
+        "service": "Ensuite Renovations",
+        "startTiming": "within-3-months",
+        "message": "Rough size from the planner: about 1.8 × 2.4 m.",
+        "formStep": "2",
+        "detailsOpen": true
+      }
+    },
+    {
+      "name": "home_page_no_uncaught_errors",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "phone_links_use_real_tel_anchor",
+      "passed": true,
+      "detail": [
+        {
+          "href": "tel:+61411752334",
+          "text": "Call Call Elite Touch Renovations on 0411 752 334"
+        },
+        {
+          "href": "tel:+61411752334",
+          "text": "Call 0411 752 334"
+        },
+        {
+          "href": "tel:+61411752334",
+          "text": "0411 752 334"
+        }
+      ]
+    },
+    {
+      "name": "desktop_header_phone_target",
+      "passed": true,
+      "detail": {
+        "x": 1210,
+        "y": 21,
+        "w": 193,
+        "h": 49
+      }
+    },
+    {
+      "name": "phone_click_emits_exactly_one_event_desktop",
+      "passed": true,
+      "detail": {
+        "before": 0,
+        "after": 1,
+        "emailBefore": 0,
+        "emailAfter": 0
+      }
+    },
+    {
+      "name": "planner_back_returns_to_size_preserving_room",
+      "passed": true,
+      "detail": {
+        "legend": "Roughly how big is it?",
+        "step": "1",
+        "labels": [
+          "Small",
+          "Mid-size",
+          "Large",
+          "Not sure yet"
+        ],
+        "summary": "Your plan: Ensuite · about 1.8 × 2.4 m",
+        "checked": [
+          {
+            "id": "planner-size-mid",
+            "value": "mid"
+          }
+        ],
+        "focusId": null,
+        "focusTag": "BUTTON",
+        "activeStepForm": "1"
+      }
+    },
+    {
+      "name": "package_tabs_arrow_right_selects_standard",
+      "passed": true,
+      "detail": {
+        "focused": "package-tab-1",
+        "selected": "Standard",
+        "visibleCount": 1,
+        "panelText": "Shower\n900 mm vanity\n2.4 m\n1.8 m\nDrawn to the Standard size basis. Fixture positions are illustrative; your room is measured on site.\nStandard\n\nFrom $25,000\n\nPriced for a bathroom of approx. 1.8 m × 2.4 m × 2.4 m\n\n900 mm vanity\nCustom-made ",
+        "controls": [
+          {
+            "id": "package-tab-0",
+            "selected": "false",
+            "tabIndex": -1,
+            "h": 44
+          },
+          {
+            "id": "package-tab-1",
+            "selected": "true",
+            "tabIndex": 0,
+            "h": 44
+          },
+          {
+            "id": "package-tab-2",
+            "selected": "false",
+            "tabIndex": -1,
+            "h": 44
+          }
+        ]
+      }
+    },
+    {
+      "name": "package_tabs_end_selects_premium",
+      "passed": true,
+      "detail": {
+        "focused": "package-tab-2",
+        "selected": "Premium",
+        "visibleText": "Shower\n900 mm vanity\nFreestanding bath\n2.4 m\n2.4 m\nDrawn to the Premium size basis. Fixture position"
+      }
+    },
+    {
+      "name": "package_tabs_home_selects_basic",
+      "passed": true,
+      "detail": {
+        "focused": "package-tab-0",
+        "selected": "Basic",
+        "visibleText": "Shower\n600 mm vanity\n1.8 m\n1.5 m\nDrawn to the Basic size basis. Fixture positions are illustrative; "
+      }
+    },
+    {
+      "name": "packages_390_three_tier_cards_with_truthful_prices",
+      "passed": true,
+      "detail": {
+        "width": 390,
+        "tableVisible": false,
+        "cardsVisible": 3,
+        "caption": "Elite Touch bathroom renovation package comparison. All prices are starting prices and are fixed in writing after a free on-site measure.",
+        "tableBodyRows": 4,
+        "tableHeadings": [
+          "What changes",
+          "Basic",
+          "Standard",
+          "Premium"
+        ],
+        "tableFirstColHeaders": [
+          "Starting price and size basis",
+          "Tiling",
+          "Electrical",
+          "Fittings included"
+        ],
+        "prices": [
+          {
+            "price": "$18,000",
+            "present": true
+          },
+          {
+            "price": "$25,000",
+            "present": true
+          },
+          {
+            "price": "$30,000",
+            "present": true
+          }
+        ],
+        "sizeBases": [
+          {
+            "size": "approx. 1.5 m × 1.8 m × 2.4 m",
+            "present": true
+          },
+          {
+            "size": "approx. 1.8 m × 2.4 m × 2.4 m",
+            "present": true
+          },
+          {
+            "size": "approx. 2.4 m × 2.4 m × 2.4 m",
+            "present": true
+          }
+        ],
+        "overflowX": 0,
+        "heroScreens": 1.138,
+        "heroText": "See the Castle Hill bathroom renovation Bathroom renovation packages in Sydney. Three bathroom renovation packages for Sydney homeowners, from demolition to final clean. BASIC From $18,000 1.5 × 1.8 × 2.4 m STANDARD From $25,000 1.8 × 2.4 × 2.4 m PREMIUM From $30,000 2.4 × 2.4 × 2.4 m Starting prices, each for the approximate room size shown. Your price is firm after the free on-site measure. Book a free on-site measure Call 0411 752 334 Elite Touch Renovations Google rating: 5.0 out of 5 on Goo",
+        "cards": [
+          {
+            "display": "grid",
+            "h": 316
+          },
+          {
+            "display": "grid",
+            "h": 316
+          },
+          {
+            "display": "grid",
+            "h": 340
+          }
+        ],
+        "details": {
+          "summary": "Fittings included (8)",
+          "items": 8
+        }
+      }
+    },
+    {
+      "name": "packages_390_fitting_details_open_on_tap",
+      "passed": true,
+      "detail": {
+        "open": true,
+        "visibleItems": 8
+      }
+    },
+    {
+      "name": "packages_cta_destination_390",
+      "passed": true,
+      "detail": {
+        "before": {
+          "text": "Book a free on-site measure",
+          "href": "/contact-us/",
+          "h": 58
+        },
+        "after": {
+          "url": "/contact-us/"
+        }
+      }
+    },
+    {
+      "name": "packages_browser_back_returns_390",
+      "passed": true,
+      "detail": {
+        "url": "http://127.0.0.1:3413/packages/"
+      }
+    },
+    {
+      "name": "packages_no_uncaught_errors_390",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "packages_1440_table_present_with_full_comparison",
+      "passed": true,
+      "detail": {
+        "width": 1440,
+        "tableVisible": true,
+        "cardsVisible": 0,
+        "caption": "Elite Touch bathroom renovation package comparison. All prices are starting prices and are fixed in writing after a free on-site measure.",
+        "tableBodyRows": 4,
+        "tableHeadings": [
+          "What changes",
+          "Basic",
+          "Standard",
+          "Premium"
+        ],
+        "tableFirstColHeaders": [
+          "Starting price and size basis",
+          "Tiling",
+          "Electrical",
+          "Fittings included"
+        ],
+        "prices": [
+          {
+            "price": "$18,000",
+            "present": true
+          },
+          {
+            "price": "$25,000",
+            "present": true
+          },
+          {
+            "price": "$30,000",
+            "present": true
+          }
+        ],
+        "sizeBases": [
+          {
+            "size": "approx. 1.5 m × 1.8 m × 2.4 m",
+            "present": true
+          },
+          {
+            "size": "approx. 1.8 m × 2.4 m × 2.4 m",
+            "present": true
+          },
+          {
+            "size": "approx. 2.4 m × 2.4 m × 2.4 m",
+            "present": true
+          }
+        ],
+        "overflowX": 0,
+        "heroScreens": 0.868,
+        "heroText": "See the Castle Hill bathroom renovation Bathroom renovation packages in Sydney. Three bathroom renovation packages for Sydney homeowners, from demolition to final clean. BASIC From $18,000 1.5 × 1.8 × 2.4 m STANDARD From $25,000 1.8 × 2.4 × 2.4 m PREMIUM From $30,000 2.4 × 2.4 × 2.4 m Starting prices, each for the approximate room size shown. Your price is firm after the free on-site measure. Book a free on-site measure Call 0411 752 334 Elite Touch Renovations Google rating: 5.0 out of 5 on Goo",
+        "cards": [
+          {
+            "display": "grid",
+            "h": 0
+          },
+          {
+            "display": "grid",
+            "h": 0
+          },
+          {
+            "display": "grid",
+            "h": 0
+          }
+        ],
+        "details": {
+          "summary": "Fittings included (8)",
+          "items": 8
+        }
+      }
+    },
+    {
+      "name": "packages_cta_destination_1440",
+      "passed": true,
+      "detail": {
+        "before": {
+          "text": "Book a free on-site measure",
+          "href": "/contact-us/",
+          "h": 58
+        },
+        "after": {
+          "url": "/contact-us/"
+        }
+      }
+    },
+    {
+      "name": "packages_browser_back_returns_1440",
+      "passed": true,
+      "detail": {
+        "url": "http://127.0.0.1:3413/packages/"
+      }
+    },
+    {
+      "name": "packages_no_uncaught_errors_1440",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "mobile_key_touch_targets_at_least_44px",
+      "passed": true,
+      "detail": {
+        "summary": {
+          "w": 48,
+          "h": 48,
+          "x": 148,
+          "y": 25
+        },
+        "headerTel": {
+          "w": 161,
+          "h": 48,
+          "x": 204,
+          "y": 25
+        },
+        "heroPrimary": {
+          "w": 334,
+          "h": 58,
+          "x": 28,
+          "y": 357
+        },
+        "tabs": [
+          {
+            "text": "Basic",
+            "w": 83,
+            "h": 44,
+            "x": 24,
+            "y": 2493
+          },
+          {
+            "text": "Standard",
+            "w": 109,
+            "h": 44,
+            "x": 111,
+            "y": 2493
+          },
+          {
+            "text": "Premium",
+            "w": 107,
+            "h": 44,
+            "x": 225,
+            "y": 2493
+          }
+        ],
+        "roomLabels": [
+          {
+            "id": "planner-room-ensuite",
+            "w": 137,
+            "h": 114,
+            "x": 201,
+            "y": 11623
+          }
+        ],
+        "h1Rect": {
+          "w": 334,
+          "h": 130,
+          "x": 28,
+          "y": 99
+        },
+        "headerRect": {
+          "w": 358,
+          "h": 66,
+          "x": 16,
+          "y": 16
+        }
+      }
+    },
+    {
+      "name": "mobile_details_menu_opens_with_touch",
+      "passed": true,
+      "detail": {
+        "open": true,
+        "panelHeight": 851,
+        "links": 31
+      }
+    },
+    {
+      "name": "mobile_details_menu_closes_with_touch",
+      "passed": true,
+      "detail": {
+        "open": false
+      }
+    },
+    {
+      "name": "package_tabs_touch_selects_standard",
+      "passed": true,
+      "detail": {
+        "selected": "Standard",
+        "panelVisible": true,
+        "text": "Shower\n900 mm vanity\n2.4 m\n1.8 m\nDrawn to the Standard size basis. Fixture positions are illustrative; your room is measured on site.\nStandard\n\nFrom $25,000\n\nPriced for a bathroom of approx. 1.8 m × 2.4 m × 2.4 m\n\n900 mm vanity\nCustom-made ",
+        "tabH": 44
+      }
+    },
+    {
+      "name": "planner_touch_room_labels_at_least_44px",
+      "passed": true,
+      "detail": [
+        "Bathroom",
+        "Ensuite",
+        "Bathroom + laundry",
+        "Powder room"
+      ]
+    },
+    {
+      "name": "planner_touch_back_returns_to_size",
+      "passed": true,
+      "detail": {
+        "legend": "Roughly how big is it?",
+        "step": "1",
+        "labels": [
+          "Small",
+          "Mid-size",
+          "Large",
+          "Not sure yet"
+        ],
+        "summary": "Your plan: Ensuite · about 1.8 × 2.4 m",
+        "checked": [
+          {
+            "id": "planner-size-mid",
+            "value": "mid"
+          }
+        ],
+        "focusId": null,
+        "focusTag": "BUTTON",
+        "activeStepForm": "1"
+      }
+    },
+    {
+      "name": "planner_touch_completes_with_summary",
+      "passed": true,
+      "detail": {
+        "legend": null,
+        "step": "3",
+        "labels": [],
+        "summary": "Your plan: Ensuite · about 1.8 × 2.4 m · Within 3 months",
+        "checked": [],
+        "focusId": null,
+        "focusTag": "BODY",
+        "activeStepForm": "1"
+      }
+    },
+    {
+      "name": "planner_touch_handoff_populates_form",
+      "passed": true,
+      "detail": {
+        "hash": "",
+        "activeId": "enquiry-form",
+        "scrollY": 12809,
+        "targetRect": {
+          "top": 160,
+          "bottom": 189,
+          "h": 29
+        },
+        "service": "Ensuite Renovations",
+        "startTiming": "within-3-months",
+        "message": "Rough size from the planner: about 1.8 × 2.4 m.",
+        "formStep": "2",
+        "detailsOpen": true
+      }
+    },
+    {
+      "name": "phone_click_emits_exactly_one_event_mobile",
+      "passed": true,
+      "detail": {
+        "before": 0,
+        "after": 1
+      }
+    },
+    {
+      "name": "home_mobile_no_uncaught_errors",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "reduced_motion_hero_cta_anchor_390",
+      "passed": true,
+      "detail": {
+        "hash": "#enquiry-form",
+        "scrollY": 12818,
+        "top": 160,
+        "activeId": null
+      }
+    },
+    {
+      "name": "reduced_motion_static_pieces_390",
+      "passed": true,
+      "detail": {
+        "before": {
+          "matches": true,
+          "htmlScrollBehavior": "auto",
+          "pieceExists": false,
+          "pieceAnimationName": null,
+          "overflowX": 0
+        },
+        "after": {
+          "pieces": 4,
+          "animations": [
+            "none"
+          ],
+          "opacity": [
+            "1",
+            "1",
+            "1",
+            "1"
+          ]
+        }
+      }
+    },
+    {
+      "name": "reduced_motion_hero_cta_anchor_1440",
+      "passed": true,
+      "detail": {
+        "hash": "#enquiry-form",
+        "scrollY": 10058,
+        "top": 160,
+        "activeId": null
+      }
+    },
+    {
+      "name": "reduced_motion_static_pieces_1440",
+      "passed": true,
+      "detail": {
+        "before": {
+          "matches": true,
+          "htmlScrollBehavior": "auto",
+          "pieceExists": false,
+          "pieceAnimationName": null,
+          "overflowX": 0
+        },
+        "after": {
+          "pieces": 4,
+          "animations": [
+            "none"
+          ],
+          "opacity": [
+            "1",
+            "1",
+            "1",
+            "1"
+          ]
+        }
+      }
+    }
+  ],
+  "failures": [],
+  "observations": {
+    "planLabels1440Standard": {
+      "svgWidth": 440,
+      "viewBox": "0 0 328 328",
+      "ctmScale": 1.3415,
+      "labels": [
+        {
+          "text": "Shower",
+          "cssFont": "14px",
+          "effectivePx": 18.78,
+          "width": 62.54
+        },
+        {
+          "text": "900 mm vanity",
+          "cssFont": "14px",
+          "effectivePx": 18.78,
+          "width": 124.87
+        },
+        {
+          "text": "2.4 m",
+          "cssFont": "15px",
+          "effectivePx": 20.12,
+          "width": 54.63
+        },
+        {
+          "text": "1.8 m",
+          "cssFont": "15px",
+          "effectivePx": 20.12,
+          "width": 30
+        }
+      ],
+      "figure": {
+        "style": "",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "padding": "0px",
+        "radius": "0px",
+        "rect": {
+          "w": 589.59,
+          "h": 467.5
+        }
+      }
+    },
+    "planLabels390Standard": {
+      "svgWidth": 286,
+      "viewBox": "0 0 328 328",
+      "ctmScale": 0.872,
+      "labels": [
+        {
+          "text": "Shower",
+          "cssFont": "14px",
+          "effectivePx": 12.21,
+          "width": 40.43
+        },
+        {
+          "text": "900 mm vanity",
+          "cssFont": "14px",
+          "effectivePx": 12.21,
+          "width": 81.62
+        },
+        {
+          "text": "2.4 m",
+          "cssFont": "15px",
+          "effectivePx": 13.08,
+          "width": 35.48
+        },
+        {
+          "text": "1.8 m",
+          "cssFont": "15px",
+          "effectivePx": 13.08,
+          "width": 19
+        }
+      ],
+      "figure": {
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "padding": "0px",
+        "radius": "0px",
+        "rect": {
+          "w": 286,
+          "h": 333
+        }
+      }
+    }
+  }
+}

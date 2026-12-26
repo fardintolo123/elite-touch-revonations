@@ -1,5 +1,17 @@
 # #188 review remediation — PackageSwitcher mobile labels and closing-card coverage — 2026-12-25
 
+> **CORRECTION (2026-12-26).** The effective-label figures recorded below for `f9630fe` were
+> computed as width ÷ viewBox width. That ignores the 360/340 height limit: the `.plan` box rendered
+> 286×270.11, so Chromium's real `getScreenCTM()` scale was 1.007871 (Basic) and 0.823504
+> (Standard/Premium) at 390 — not 1.067 / 0.872 — and 1.550548 / 1.266911 at 1440. The actual
+> effective 12px labels at `f9630fe` were **12.09 / 9.88 / 9.88px at 390** and **18.61 / 15.20 /
+> 15.20px at 1440**; the width-based figures in this file were wrong and the typography blocker was
+> not cleared. The round-2 review (comment 8070484816) found the same. The corrected sizing is
+> measured with `getScreenCTM()` in
+> [`../2026-12-26-batch-183-188-plan-labels/`](../2026-12-26-batch-183-188-plan-labels/README.md),
+> and `recheck-188.json` here now keeps the old numbers as `widthRatioLabelPx` beside the true
+> `ctmScale` / `effectiveLabelPx` values.
+
 Follow-up to the independent FAIL of `6d9dacf` (#188 issue comment 8067285615). This commit is
 separate from the preceding #187 remediation (`ac4921e`) and leaves both earlier commits intact.
 No merge, deploy, PR change, budget or baseline change.
@@ -10,11 +22,14 @@ No merge, deploy, PR change, budget or baseline change.
   `padding:16px`, `border-radius:20px` and `background:canvas`, the last leftover of the old
   nested-card treatment (BathroomPlanner's stage is already plain). The plan now uses the paper
   panel's own padding directly, like the planner drawing. At 390 the plan width is **286px** across
-  all three tabs, up from **254px** after `6d9dacf` and above the **278px** parent width. The 12px SVG
-  labels now resolve at **10.46–12.81px effectively** (Basic 12.81; Standard/Premium 10.46),
-  instead of 8.78px. At 1440 the plan remains 440px wide and its labels 16.1–19.7px. Caption height
-  is 39px at 390 and 19.5px at 1440. All three tabs were measured after clicking/tapping each one;
-  `recheck-188.json` records raw widths/viewBoxes and `panels/` has all six tab captures.
+  all three tabs, up from **254px** after `6d9dacf` and above the **278px** parent width. **Corrected
+  (see the notice above):** this width did not produce 10.46–12.81px effective labels, because the
+  360/340 box still height-limited the square viewBox to 286×270.11. By `getScreenCTM()` the
+  `f9630fe` labels were **12.09px Basic and 9.88px Standard/Premium at 390** (dimension text 13.10 /
+  10.71px), and **18.61 / 15.20 / 15.20px at 1440** (dimensions 20.16 / 16.47px) — so the 390
+  Standard/Premium labels stayed below the 12px floor. Caption height is 39px at 390 and 19.5px at
+  1440. All three tabs were measured after clicking/tapping each one; `recheck-188.json` records
+  raw widths/viewBoxes plus the corrected CTM fields and `panels/` has all six tab captures.
 - **Closing-card coverage gap closed by reverting the global change.** `.et-closing-card` is back on
   `--et-ink-900` (`rgb(20,20,22)`) on every route, exactly as before #188. Its #188 background
   change is gone, so routes outside the 41-route gate surface cannot be affected. `.et-card-dark`
@@ -47,8 +62,9 @@ No merge, deploy, PR change, budget or baseline change.
   the required focus ring is visible, package tabs work, comparison table/cards retain all three
   prices, CTA `/contact-us/` and browser Back work, and one tel activation produces exactly one
   `phone_call_click`. Reduced-motion planner completes with animations off.
-- The independent reviewer's remaining #188 criterion was typography at `/ @390`; the verified
-  typography inputs are the measured plan width and effective labels above. The #187 remediation
+- The independent reviewer's remaining #188 criterion was typography at `/ @390`. **At `f9630fe` it
+  was still failing** (the corrected numbers are in the notice above); the fix landed in the next
+  commit and is evidenced in `../2026-12-26-batch-183-188-plan-labels/`. The #187 remediation
   preceding this commit separately re-runs full/scoped gates and fitted-photo audits (22→0
   violations DPR1, 0 DPR2 desktop).
 

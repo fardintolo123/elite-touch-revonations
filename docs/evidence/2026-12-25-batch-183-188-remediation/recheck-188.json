@@ -1,4 +1,58 @@
 {
+  "correction": {
+    "recordedAt": "2026-12-26",
+    "status": "SUPERSEDED - the effective-label figures in tabs below were wrong at f9630fe",
+    "note": "effectiveLabelPx originally used width / viewBoxWidth and ignored that the 360/340 .plan box height-limited the square viewBox to 270.11px at 390 (415.55px at 1440). Chromium getScreenCTM() gives the real scale. The width-based numbers are kept as widthRatioLabelPx; effectiveLabelPx is now the getScreenCTM() value. Full method and fixed-build evidence: ../2026-12-26-batch-183-188-plan-labels/",
+    "actualAtF9630fe": {
+      "390": {
+        "Basic": {
+          "planWidth": 286,
+          "planHeight": 270.11,
+          "ctmScale": 1.007871,
+          "labelEffectivePx": 12.09,
+          "dimensionTextEffectivePx": 13.1
+        },
+        "Standard": {
+          "planWidth": 286,
+          "planHeight": 270.11,
+          "ctmScale": 0.823504,
+          "labelEffectivePx": 9.88,
+          "dimensionTextEffectivePx": 10.71
+        },
+        "Premium": {
+          "planWidth": 286,
+          "planHeight": 270.11,
+          "ctmScale": 0.823504,
+          "labelEffectivePx": 9.88,
+          "dimensionTextEffectivePx": 10.71
+        }
+      },
+      "1440": {
+        "Basic": {
+          "planWidth": 440,
+          "planHeight": 415.55,
+          "ctmScale": 1.550548,
+          "labelEffectivePx": 18.61,
+          "dimensionTextEffectivePx": 20.16
+        },
+        "Standard": {
+          "planWidth": 440,
+          "planHeight": 415.55,
+          "ctmScale": 1.266911,
+          "labelEffectivePx": 15.2,
+          "dimensionTextEffectivePx": 16.47
+        },
+        "Premium": {
+          "planWidth": 440,
+          "planHeight": 415.55,
+          "ctmScale": 1.266911,
+          "labelEffectivePx": 15.2,
+          "dimensionTextEffectivePx": 16.47
+        }
+      }
+    },
+    "fixedEvidence": "../2026-12-26-batch-183-188-plan-labels/recheck-188.json"
+  },
   "base": "http://127.0.0.1:3412",
   "measuredAt": "2026-12-25T14:19:23.846Z",
   "tabs": {
@@ -8,7 +62,7 @@
         "planWidth": 286,
         "viewBoxWidth": 268,
         "labelFontSize": 12,
-        "effectiveLabelPx": 12.81,
+        "effectiveLabelPx": 12.09,
         "drawingBackground": "rgba(0, 0, 0, 0)",
         "drawingPadding": "0px",
         "drawingRadius": "0px",
@@ -24,14 +78,20 @@
           "darkBg": "rgb(28, 28, 32)",
           "cardDarkRadius": "28px",
           "cardDarkBorder": "0px"
-        }
+        },
+        "widthRatioLabelPx": 12.81,
+        "ctmScale": 1.007871,
+        "dimensionTextEffectivePx": 13.1,
+        "planHeight": 270.11,
+        "viewBoxHeight": 268,
+        "measurementMethod": "getScreenCTM"
       },
       {
         "name": "Standard",
         "planWidth": 286,
         "viewBoxWidth": 328,
         "labelFontSize": 12,
-        "effectiveLabelPx": 10.46,
+        "effectiveLabelPx": 9.88,
         "drawingBackground": "rgba(0, 0, 0, 0)",
         "drawingPadding": "0px",
         "drawingRadius": "0px",
@@ -40,14 +100,20 @@
         "panelRadius": "20px",
         "panelPadding": "32px",
         "panelBg": "rgb(255, 255, 255)",
-        "cardShadow": true
+        "cardShadow": true,
+        "widthRatioLabelPx": 10.46,
+        "ctmScale": 0.823504,
+        "dimensionTextEffectivePx": 10.71,
+        "planHeight": 270.11,
+        "viewBoxHeight": 328,
+        "measurementMethod": "getScreenCTM"
       },
       {
         "name": "Premium",
         "planWidth": 286,
         "viewBoxWidth": 328,
         "labelFontSize": 12,
-        "effectiveLabelPx": 10.46,
+        "effectiveLabelPx": 9.88,
         "drawingBackground": "rgba(0, 0, 0, 0)",
         "drawingPadding": "0px",
         "drawingRadius": "0px",
@@ -56,7 +122,13 @@
         "panelRadius": "20px",
         "panelPadding": "32px",
         "panelBg": "rgb(255, 255, 255)",
-        "cardShadow": true
+        "cardShadow": true,
+        "widthRatioLabelPx": 10.46,
+        "ctmScale": 0.823504,
+        "dimensionTextEffectivePx": 10.71,
+        "planHeight": 270.11,
+        "viewBoxHeight": 328,
+        "measurementMethod": "getScreenCTM"
       }
     ],
     "1440": [
@@ -65,7 +137,7 @@
         "planWidth": 440,
         "viewBoxWidth": 268,
         "labelFontSize": 12,
-        "effectiveLabelPx": 19.7,
+        "effectiveLabelPx": 18.61,
         "drawingBackground": "rgba(0, 0, 0, 0)",
         "drawingPadding": "0px",
         "drawingRadius": "0px",
@@ -81,14 +153,20 @@
           "darkBg": "rgb(28, 28, 32)",
           "cardDarkRadius": "28px",
           "cardDarkBorder": "0px"
-        }
+        },
+        "widthRatioLabelPx": 19.7,
+        "ctmScale": 1.550548,
+        "dimensionTextEffectivePx": 20.16,
+        "planHeight": 415.55,
+        "viewBoxHeight": 268,
+        "measurementMethod": "getScreenCTM"
       },
       {
         "name": "Standard",
         "planWidth": 440,
         "viewBoxWidth": 328,
         "labelFontSize": 12,
-        "effectiveLabelPx": 16.1,
+        "effectiveLabelPx": 15.2,
         "drawingBackground": "rgba(0, 0, 0, 0)",
         "drawingPadding": "0px",
         "drawingRadius": "0px",
@@ -97,14 +175,20 @@
         "panelRadius": "20px",
         "panelPadding": "40px",
         "panelBg": "rgb(255, 255, 255)",
-        "cardShadow": true
+        "cardShadow": true,
+        "widthRatioLabelPx": 16.1,
+        "ctmScale": 1.266911,
+        "dimensionTextEffectivePx": 16.47,
+        "planHeight": 415.55,
+        "viewBoxHeight": 328,
+        "measurementMethod": "getScreenCTM"
       },
       {
         "name": "Premium",
         "planWidth": 440,
         "viewBoxWidth": 328,
         "labelFontSize": 12,
-        "effectiveLabelPx": 16.1,
+        "effectiveLabelPx": 15.2,
         "drawingBackground": "rgba(0, 0, 0, 0)",
         "drawingPadding": "0px",
         "drawingRadius": "0px",
@@ -113,7 +197,13 @@
         "panelRadius": "20px",
         "panelPadding": "40px",
         "panelBg": "rgb(255, 255, 255)",
-        "cardShadow": true
+        "cardShadow": true,
+        "widthRatioLabelPx": 16.1,
+        "ctmScale": 1.266911,
+        "dimensionTextEffectivePx": 16.47,
+        "planHeight": 415.55,
+        "viewBoxHeight": 328,
+        "measurementMethod": "getScreenCTM"
       }
     ]
   },

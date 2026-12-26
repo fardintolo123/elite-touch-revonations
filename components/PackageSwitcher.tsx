@@ -48,14 +48,18 @@ function Plan({ view }: { view: PackageView }) {
   const bath = { x: 0.15 * SCALE, y: D - 0.95 * SCALE, w: 1.5 * SCALE, d: 0.75 * SCALE }
 
   /* One square frame for every tier, sized to the largest room dimension and centred, so the Basic
-     plan does not float in the corner of a 360×340 box and the drawing fills the panel. */
+     plan does not float in the corner and the drawing fills the panel. `.plan` is square too
+     (1 / 1), matching this viewBox so the frame is never height-limited. */
   const span = Math.max(W, D)
   const ox = PAD + (span - W) / 2
   const oy = PAD + (span - D) / 2
+  /* Basic's 268-unit frame scales up at 390 (12-unit labels = 12.81px); the 328-unit
+     Standard/Premium frames scale down, so those labels use 14 units (12.21px at 390). */
+  const compact = span < 240
 
   return (
     <svg
-      className={styles.plan}
+      className={compact ? `${styles.plan} ${styles.planCompact}` : styles.plan}
       viewBox={`0 0 ${span + PAD * 2} ${span + PAD * 2}`}
       role="img"
       aria-label={`${view.name} floor plan, ${view.size}. Illustrative layout.`}
