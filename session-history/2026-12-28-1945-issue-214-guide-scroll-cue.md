@@ -1,0 +1,21 @@
+<!-- session-checkpoint:v1 -->
+# Session checkpoint
+
+- Repository / issue: fardintolo123/elite-touch-revonations #214 — [Navigation] Make the mobile In-this-guide links visibly scrollable (batch #211, milestone "Batch: Website review follow-ups (2026-12-28)")
+- Observed at: 2026-12-28 19:45 +04:30
+- Session: DeepSeek Harness scheduled worker in a fresh ETR-rooted isolated worktree
+- Mode requested / work performed: implement and verify #214; checkpoint only, left open for independent review and manager sign-off
+- Ownership: released for review. Files owned: `.heroGuideLinks` block in `app/blog/blog.module.css`, hero guide nav in `app/blog/[slug]/page.tsx`, `docs/evidence/2026-12-28-issue-214-guide-scroll-cue/`, this handoff. Shared checkout `D:\1\elite-touch-revonations` untouched. #212/#213 not started.
+- GitHub state / closure reason / work status: #214 **OPEN** — branch/commit checkpoint posted; independent 9.5 review and manager sign-off pending; no closure requested. Tracker #211 untouched.
+- Code: branch `design/issue-214-guide-scroll-cue-2026-12-28` from `origin/main` `1522dda` · code commit `159e08c0f873bb6d6b4a9c09009aad9f61f28546` · evidence commit is the next commit on the branch · worktree `D:\tmp\etr-issue214-2026-12-28`
+- Publication: branch pushed to `origin/design/issue-214-guide-scroll-cue-2026-12-28` only — **not merged, not deployed**
+- Recovery: published branch + `docs/evidence/2026-12-28-issue-214-guide-scroll-cue/` (8.9 MB: before/after shots and measurements, 83-route sweeps, keyboard/touch/AX logs, scoped before/after gates, default gate report). Local scratch: `D:\tmp\etr-214-evidence\`.
+- Completed / takeaways:
+  - Added a compact **"Scroll for more →"** cue on the existing "In this guide" caption line, shown only at **≤597 px**. The 83-row sweep measured 558 px minimum content width, so all 83 rows overflow below 598 px; at 640/767 only 80/78 overflow, and at 768+ the row wraps. Hero height is unchanged (764 px below the header at 390, 720 at 360, 944 at 768, 804 at 1440); nav stays 78.2 px; list stays 350/2044 at 390; page overflow 0; CLS 0; all link text/hrefs/rects identical before/after.
+  - The list keeps `aria-describedby` pointing at the cue: Chromium exposes list description **"Scroll for more"** at 390/360 and the cue paragraph in the accessibility tree; arrow is `aria-hidden`; no link names duplicated. Cue is `display:none` and not in the tree at 768/1440.
+  - Keyboard (390): 7/7 links tabbed in order with `:focus-visible` 3 px ring; browser scrolls row to 402/737/1284 px; ArrowRight/Left scroll 0→40→0; Enter on last link lands its heading 21.5 px below the header. Touch: real touch drags reach maxScroll at 390 (0→1694) and 360 (0→1724); end of last link visible; anchor taps work from first and last link.
+  - Gates: `npm run build --ignore-scripts` PASS (131→131 static pages); `npx tsc --noEmit` PASS; `check:design` PASS; `check:readability` 125/125; audits focus/landmarks/navigation 15/15, 8/8, 11/11 source; scoped visual gate before/after 12/12 rows 0 unlisted; default visual gate 39/39 rows 0 unlisted, exit 0.
+- Remaining / blocker: **independent 9.5/10 design review at 390×844 and 1440×900 plus manager sign-off**. No owner decision needed. Residual note in the evidence README: at ≥598 px Chromium still computes the list description from the hidden referenced cue paragraph (same hidden-hint pattern as the packages comparison table); the visible cue and paragraph are absent there. Not a closure blocker in the task's acceptance criteria; reviewer may weigh it.
+- Next action: independent reviewer reads `docs/evidence/2026-12-28-issue-214-guide-scroll-cue/README.md` and `git diff origin/main...design/issue-214-guide-scroll-cue-2026-12-28` on the pushed branch; manager then decides merge (this session does not merge or deploy). If a fix is requested, the cue markup is in `app/blog/[slug]/page.tsx` and the 597 px rule is in `app/blog/blog.module.css`.
+- Approval: no owner approval required for this small design change (D-208); the explicit task asked to leave #214 open for independent review and manager sign-off, and to not merge or deploy.
+- GitHub sync: #214 session checkpoint comment posted after branch push; manager session `session-524c8f3d-e5cf-4789-8245-85c4905edca5` notified.

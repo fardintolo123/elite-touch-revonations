@@ -1,0 +1,36 @@
+{
+  "first": {
+    "href": "#section-the-short-answer",
+    "pre": {
+      "scrollLeft": 0,
+      "scrollY": 0
+    },
+    "post": {
+      "found": true,
+      "hash": "#section-the-short-answer",
+      "expected": "#section-the-short-answer",
+      "belowHeader": true,
+      "targetTop": 96,
+      "headerBottom": 74,
+      "scrollY": 2096
+    },
+    "ok": true
+  },
+  "last": {
+    "href": "#section-how-should-you-plan-around-the-bathroom-being-out-of-action",
+    "pre": {
+      "scrollLeft": 1654,
+      "scrollY": 0
+    },
+    "post": {
+      "found": true,
+      "hash": "#section-how-should-you-plan-around-the-bathroom-being-out-of-action",
+      "expected": "#section-how-should-you-plan-around-the-bathroom-being-out-of-action",
+      "belowHeader": true,
+      "targetTop": 96,
+      "headerBottom": 74,
+      "scrollY": 4814
+    },
+    "ok": true
+  }
+}
