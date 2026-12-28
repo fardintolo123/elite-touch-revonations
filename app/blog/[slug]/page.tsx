@@ -149,8 +149,19 @@ export default async function BlogPostPage({
         >
           {post.sections.length > 0 && (
             <nav aria-label="In this guide" style={{ marginTop: 'var(--et-space-6)' }}>
-              <p className="et-caption">In this guide</p>
-              <ul className={styles.heroGuideLinks}>
+              <div className={styles.heroGuideHead}>
+                <p className="et-caption">In this guide</p>
+                <p
+                  id="hero-guide-scroll-hint"
+                  className={`et-caption ${styles.heroGuideCue}`}
+                >
+                  Scroll for more <span aria-hidden="true">→</span>
+                </p>
+              </div>
+              <ul
+                className={styles.heroGuideLinks}
+                aria-describedby="hero-guide-scroll-hint"
+              >
                 {post.sections.map((section) => (
                   <li key={section.heading}>
                     <Link
