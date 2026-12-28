@@ -1,0 +1,289 @@
+{
+  "360": {
+    "rows": 83,
+    "cueVisible": 83,
+    "overflows": 83,
+    "ariaDescribedBy": 0,
+    "anyAriaDescribedBy": 0,
+    "listDescriptions": 0,
+    "nodesWithDescriptionMentioningScroll": 0,
+    "hasScrollStaticText": 83,
+    "staticTextHasArrow": 0,
+    "pageOverflowMax": 0,
+    "heroHeights": [
+      720,
+      896.8,
+      944.9
+    ],
+    "linkCounts": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "widths": [
+      {
+        "clientWidth": 320,
+        "scrollWidth": 2205,
+        "overflowX": "auto",
+        "flexWrap": "nowrap"
+      }
+    ],
+    "cueTextExposureMatchesVisibility": true
+  },
+  "390": {
+    "rows": 83,
+    "cueVisible": 83,
+    "overflows": 83,
+    "ariaDescribedBy": 0,
+    "anyAriaDescribedBy": 0,
+    "listDescriptions": 0,
+    "nodesWithDescriptionMentioningScroll": 0,
+    "hasScrollStaticText": 83,
+    "staticTextHasArrow": 0,
+    "pageOverflowMax": 0,
+    "heroHeights": [
+      764,
+      877.7,
+      964.9
+    ],
+    "linkCounts": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "widths": [
+      {
+        "clientWidth": 350,
+        "scrollWidth": 2205,
+        "overflowX": "auto",
+        "flexWrap": "nowrap"
+      }
+    ],
+    "cueTextExposureMatchesVisibility": true
+  },
+  "597": {
+    "rows": 83,
+    "cueVisible": 83,
+    "overflows": 82,
+    "ariaDescribedBy": 0,
+    "anyAriaDescribedBy": 0,
+    "listDescriptions": 0,
+    "nodesWithDescriptionMentioningScroll": 0,
+    "hasScrollStaticText": 83,
+    "staticTextHasArrow": 0,
+    "pageOverflowMax": 0,
+    "heroHeights": [
+      764,
+      953.2,
+      1014.9
+    ],
+    "linkCounts": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "widths": [
+      {
+        "clientWidth": 557,
+        "scrollWidth": 2205,
+        "overflowX": "auto",
+        "flexWrap": "nowrap"
+      }
+    ],
+    "cueTextExposureMatchesVisibility": true
+  },
+  "598": {
+    "rows": 83,
+    "cueVisible": 0,
+    "overflows": 82,
+    "ariaDescribedBy": 0,
+    "anyAriaDescribedBy": 0,
+    "listDescriptions": 0,
+    "nodesWithDescriptionMentioningScroll": 0,
+    "hasScrollStaticText": 0,
+    "staticTextHasArrow": 0,
+    "pageOverflowMax": 0,
+    "heroHeights": [
+      764,
+      953.9,
+      988.4
+    ],
+    "linkCounts": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "widths": [
+      {
+        "clientWidth": 558,
+        "scrollWidth": 2205,
+        "overflowX": "auto",
+        "flexWrap": "nowrap"
+      }
+    ],
+    "cueTextExposureMatchesVisibility": true
+  },
+  "640": {
+    "rows": 83,
+    "cueVisible": 0,
+    "overflows": 80,
+    "ariaDescribedBy": 0,
+    "anyAriaDescribedBy": 0,
+    "listDescriptions": 0,
+    "nodesWithDescriptionMentioningScroll": 0,
+    "hasScrollStaticText": 0,
+    "staticTextHasArrow": 0,
+    "pageOverflowMax": 0,
+    "heroHeights": [
+      820,
+      984.3,
+      1018.8
+    ],
+    "linkCounts": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "widths": [
+      {
+        "clientWidth": 600,
+        "scrollWidth": 2205,
+        "overflowX": "auto",
+        "flexWrap": "nowrap"
+      }
+    ],
+    "cueTextExposureMatchesVisibility": true
+  },
+  "767": {
+    "rows": 83,
+    "cueVisible": 0,
+    "overflows": 78,
+    "ariaDescribedBy": 0,
+    "anyAriaDescribedBy": 0,
+    "listDescriptions": 0,
+    "nodesWithDescriptionMentioningScroll": 0,
+    "hasScrollStaticText": 0,
+    "staticTextHasArrow": 0,
+    "pageOverflowMax": 0,
+    "heroHeights": [
+      944,
+      1048.3,
+      1076
+    ],
+    "linkCounts": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "widths": [
+      {
+        "clientWidth": 727,
+        "scrollWidth": 2205,
+        "overflowX": "auto",
+        "flexWrap": "nowrap"
+      }
+    ],
+    "cueTextExposureMatchesVisibility": true
+  },
+  "768": {
+    "rows": 83,
+    "cueVisible": 0,
+    "overflows": 0,
+    "ariaDescribedBy": 0,
+    "anyAriaDescribedBy": 0,
+    "listDescriptions": 0,
+    "nodesWithDescriptionMentioningScroll": 0,
+    "hasScrollStaticText": 0,
+    "staticTextHasArrow": 0,
+    "pageOverflowMax": 0,
+    "heroHeights": [
+      944,
+      1101.4,
+      1177.7
+    ],
+    "linkCounts": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "widths": [
+      {
+        "clientWidth": 704,
+        "scrollWidth": 704,
+        "overflowX": "visible",
+        "flexWrap": "wrap"
+      }
+    ],
+    "cueTextExposureMatchesVisibility": true
+  },
+  "1440": {
+    "rows": 83,
+    "cueVisible": 0,
+    "overflows": 0,
+    "ariaDescribedBy": 0,
+    "anyAriaDescribedBy": 0,
+    "listDescriptions": 0,
+    "nodesWithDescriptionMentioningScroll": 0,
+    "hasScrollStaticText": 0,
+    "staticTextHasArrow": 0,
+    "pageOverflowMax": 0,
+    "heroHeights": [
+      804,
+      839.9
+    ],
+    "linkCounts": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "widths": [
+      {
+        "clientWidth": 1200,
+        "scrollWidth": 1200,
+        "overflowX": "visible",
+        "flexWrap": "wrap"
+      }
+    ],
+    "cueTextExposureMatchesVisibility": true
+  }
+}

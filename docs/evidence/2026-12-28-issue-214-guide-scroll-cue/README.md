@@ -2,7 +2,7 @@
 
 **Base:** `origin/main` `1522dda7f90be37283002c3446c4fed1747fc072` (fresh isolated worktree)
 **Branch:** `design/issue-214-guide-scroll-cue-2026-12-28`
-**Status:** implemented and locally verified · **open for independent review and manager sign-off** (not merged, not deployed)
+**Status:** round-1 review at `d31e8ce` failed one P1 (the hidden hint was still announced at ≥598 px); fixed in `90830d3` · **awaiting independent re-review and manager sign-off** (not merged, not deployed)
 
 Scope: `.heroGuideLinks` rules in `app/blog/blog.module.css` plus the minimal markup in
 `app/blog/[slug]/page.tsx`. No article copy, link label, destination or anchor changed.
@@ -20,12 +20,30 @@ Scope: `.heroGuideLinks` rules in `app/blog/blog.module.css` plus the minimal ma
   (3 links, 558–586 px) fit from a 598 px viewport, so a cue shown up to 767 px would falsely
   claim there is more to scroll on those guides. At 768 px and above the existing `flex-wrap`
   wraps the row and the cue is `display:none` (desktop layout unchanged).
-- The arrow is `aria-hidden`; the words are real text in the `<nav>` accessibility tree.
-  The scroll list carries `aria-describedby="hero-guide-scroll-hint"`, so at phone widths its
-  Chromium accessibility description is **"Scroll for more"** (the arrow is not included).
-  No link label is duplicated.
+- The arrow is `aria-hidden`; the words are real text in the `<nav>` accessibility tree and
+  precede the list in reading order. There is **no `aria-describedby`** association: CSS hides
+  the cue above 597 px and the row wraps from 768 px, and a static reference would keep computing
+  "Scroll for more →" from the hidden hint where no scroll exists (round-1 review P1, fixed in
+  `90830d3`). The cue text is exposed to assistive tech only at widths where it is visible; the
+  list's accessible description is empty at every width. No link label is duplicated.
 - No gradient, mask, animation, JavaScript, new dependency or new token. The list's
   `flex-wrap`, `overflow-x`, gap, padding, 44 px link targets and DOM order are unchanged.
+
+## Round 2 — accessibility fix (after independent review)
+
+- Independent review of `d31e8ce` (comment 8156166193) passed the visual, layout, keyboard,
+  touch and gate checks but failed 1440×900 Smooth interactions (9.0): the unconditional
+  `aria-describedby` still gave all 83 guide lists the description "Scroll for more →" at
+  1440/768, where the cue is hidden and the row no longer scrolls — and on short rows at
+  598–767 that fit.
+- Fix commit `90830d3b9e3c6cbc039ae95da82ce41998dfa5e4`: removed `aria-describedby` from the
+  guide list. The cue remains real text before the list in reading order. No CSS, layout or
+  visual change. Full post-fix audit: `round2/README.md`.
+- Post-fix, all **83 articles × 8 widths** (360–1440, 664 rows): **0** elements with
+  `aria-describedby`, **0** lists with any description, 0 accessibility nodes mentioning
+  "scroll"; the cue text "Scroll for more" is in the accessibility tree exactly when the cue is
+  visible (83/83 at 360/390/597, 0/83 at 598/640/767/768/1440); the arrow is never exposed;
+  page overflow is 0 at every width.
 
 ## Before / after measurements
 
@@ -94,12 +112,15 @@ Minimum content width is 558 px (`bathroom-renovation-essential-upgrades`), so w
 - Tap checks (`touch-activation-after.json`): tapping the first and last guide links sets the
   expected anchor hash and lands the section 22 px under the header. Same result before.
 
-**Accessibility tree at 390** (`after/390-aria.txt`, Chromium AX tree):
+**Accessibility tree at 390** (`round2/after/390-aria.txt`, Chromium AX tree):
 - navigation "In this guide" → paragraph "In this guide" → paragraph "Scroll for more" → list
   of the same 7 links with the same names/URLs as before.
-- Chromium list description: **"Scroll for more"** (the arrow is excluded). At 1440 the cue
-  paragraph is `display:none` and absent from the tree; the list keeps its 7 visible links.
-- `before/390-aria.txt` shows no extra paragraph and no described-by text.
+- The cue text reads "Scroll for more" without the arrow (the arrow span is `aria-hidden`).
+  The list's accessible description is **empty**; there is no `aria-describedby` at any width.
+- At 768/1440 the cue paragraph is `display:none` and absent from the tree; the list keeps its
+  7 visible links and its description is empty. `round2/aria-audit.json` confirms this on all
+  83 articles × 8 widths (664 rows). `before/390-aria.txt` shows the baseline has no cue
+  paragraph.
 
 ## Visual gate and other checks
 
@@ -110,12 +131,15 @@ Minimum content width is 558 px (`bathroom-renovation-essential-upgrades`), so w
 | default `node scripts/visual-gate.mjs http://127.0.0.1:3487` — 13 routes × 3 viewports | **39/39 rows**, 0 unlisted failures, exit 0 (`gate-default-after/report.json`; 49 pre-existing recorded-baseline items unchanged) |
 | `node scripts/check-design.mjs` | PASS — no mechanical pattern count above baseline |
 | `npm run check:readability` | PASS — 125/125 pages ≥ 60 |
-| `npm run audit:focus` / `audit:landmarks` / `audit:navigation` | exit 0 · 15/15, 8/8, 11/11 source checks (rendered checks skipped without a base URL) |
+| `npm run audit:focus` / `audit:landmarks` / `audit:navigation` | after round-2 fix, run with the base URL: exit 0 · 15/15 + 20 pages / 1222 controls · 8/8 + 20 pages · 11/11 + 20 pages · **0 rendered findings** (`round2/audit-*.log`) |
 
 Scoped gate routes: `/blog/bathroom-renovation-timeline-sydney/` (issue example),
 `/blog/bathroom-renovation-essential-upgrades/` (shortest guide),
 `/blog/bathroom-renovation-cost-sydney/` (default gate's guide route),
 `/blog/bathroom-lighting-ideas/` (long guide with cover). No visual or budget number changed.
+Round-2 re-run after the accessibility fix: scoped gate **12/12 rows**, default gate **39/39
+rows**, 0 unlisted failures; build 131→131 pages; readability 125/125; design scan PASS
+(`round2/gate-scoped/report.json`, `round2/gate-default/report.json`, `round2/*.log`).
 
 ## Files in this pack
 
@@ -131,6 +155,10 @@ Scoped gate routes: `/blog/bathroom-renovation-timeline-sydney/` (issue example)
 - `touch-activation-before.json` · `touch-activation-after.json` — touch tap on anchors.
 - `gate-before/` · `gate-after/` — scoped before/after visual-gate reports, contact sheets, shots.
 - `gate-default-after/report.json` — default 39-row visual-gate report.
+- `round2/` — post-fix evidence: `README.md`, recaptured `after/` (same geometry and pixels),
+  `aria-audit.json` + `aria-audit-summary.json` (83×8), `sweep-after.json`,
+  `interaction-after.json`, `touch-activation-after.json`, `audit-*.log`, `readability.log`,
+  `gate-scoped/report.json`, `gate-default/report.json` and their logs.
 
 ## Notes for the independent reviewer / manager
 
@@ -139,9 +167,9 @@ Scoped gate routes: `/blog/bathroom-renovation-timeline-sydney/` (issue example)
 - The cue is intentionally restricted to ≤597 px because all 83 guides genuinely overflow
   there. At 598–767 px the row can still scroll for most guides, but no cue is shown because
   the three shortest rows fit — the same behavior those widths had before #214.
-- Independent 9.5/10 design review on 390×844 and 1440×900, and manager sign-off, are still
-  to be done. No owner decision is needed.
-- Residual note: `aria-describedby` points at the cue paragraph. Chromium still exposes its
-  text as the list description at ≥598 px, where the paragraph itself is `display:none`; this
-  is the same hidden-hint pattern the site already uses for the packages comparison table.
-  The visible cue and its paragraph are absent from the accessibility tree at 768/1440.
+- Round 1 independent review of `d31e8ce` failed only the P1 fixed above. Independent re-review
+  of `90830d3` on 390×844 and 1440×900, and manager sign-off, remain. No owner decision is needed.
+- Round 2 (fix commit `90830d3`): the round-1 `aria-describedby` association was removed. The
+  cue paragraph is still in reading order at phone widths and is absent from the accessibility
+  tree when hidden; the list accessible description is empty at all widths. Awaiting
+  independent re-review and manager sign-off.

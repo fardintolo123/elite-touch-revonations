@@ -1,0 +1,488 @@
+{
+  "base": "http://127.0.0.1:3487",
+  "route": "/blog/bathroom-renovation-timeline-sydney/",
+  "capturedAt": "2026-12-28T16:14:15.426Z",
+  "keyboard390": {
+    "tabs": 14,
+    "sawNav": true,
+    "leftNav": true,
+    "steps": [
+      {
+        "tab": 7,
+        "activeTag": "A",
+        "activeText": "The short answer",
+        "activeInNav": true,
+        "activeIsGuideLink": true,
+        "activeHref": "#section-the-short-answer",
+        "scrollLeft": 0,
+        "maxScroll": 1694,
+        "linkCount": 7,
+        "activeRect": {
+          "x": 20,
+          "right": 135.1,
+          "y": 587.2,
+          "bottom": 631.2
+        },
+        "listRect": {
+          "x": 20,
+          "right": 370,
+          "y": 587.2,
+          "bottom": 635.2
+        },
+        "activeFullyInsideList": true,
+        "activePartiallyVisible": true,
+        "focusVisible": true,
+        "outline": "color(srgb 0.866667 0.0313726 0.501961 / 0.55) solid 3px"
+      },
+      {
+        "tab": 8,
+        "activeTag": "A",
+        "activeText": "The stages that shape the programme",
+        "activeInNav": true,
+        "activeIsGuideLink": true,
+        "activeHref": "#section-the-stages-that-shape-the-programme",
+        "scrollLeft": 0,
+        "maxScroll": 1694,
+        "linkCount": 7,
+        "activeRect": {
+          "x": 159.1,
+          "right": 413.5,
+          "y": 587.2,
+          "bottom": 631.2
+        },
+        "listRect": {
+          "x": 20,
+          "right": 370,
+          "y": 587.2,
+          "bottom": 635.2
+        },
+        "activeFullyInsideList": false,
+        "activePartiallyVisible": true,
+        "focusVisible": true,
+        "outline": "color(srgb 0.866667 0.0313726 0.501961 / 0.55) solid 3px"
+      },
+      {
+        "tab": 9,
+        "activeTag": "A",
+        "activeText": "Why do some renovations drag on for months?",
+        "activeInNav": true,
+        "activeIsGuideLink": true,
+        "activeHref": "#section-why-do-some-renovations-drag-on-for-months",
+        "scrollLeft": 402,
+        "maxScroll": 1694,
+        "linkCount": 7,
+        "activeRect": {
+          "x": 35.5,
+          "right": 355.4,
+          "y": 587.2,
+          "bottom": 631.2
+        },
+        "listRect": {
+          "x": 20,
+          "right": 370,
+          "y": 587.2,
+          "bottom": 635.2
+        },
+        "activeFullyInsideList": true,
+        "activePartiallyVisible": true,
+        "focusVisible": true,
+        "outline": "color(srgb 0.866667 0.0313726 0.501961 / 0.55) solid 3px"
+      },
+      {
+        "tab": 10,
+        "activeTag": "A",
+        "activeText": "What should be decided before demolition?",
+        "activeInNav": true,
+        "activeIsGuideLink": true,
+        "activeHref": "#section-what-should-be-decided-before-demolition",
+        "scrollLeft": 737,
+        "maxScroll": 1694,
+        "linkCount": 7,
+        "activeRect": {
+          "x": 44.4,
+          "right": 345.9,
+          "y": 587.2,
+          "bottom": 631.2
+        },
+        "listRect": {
+          "x": 20,
+          "right": 370,
+          "y": 587.2,
+          "bottom": 635.2
+        },
+        "activeFullyInsideList": true,
+        "activePartiallyVisible": true,
+        "focusVisible": true,
+        "outline": "color(srgb 0.866667 0.0313726 0.501961 / 0.55) solid 3px"
+      },
+      {
+        "tab": 11,
+        "activeTag": "A",
+        "activeText": "How to reduce avoidable delays",
+        "activeInNav": true,
+        "activeIsGuideLink": true,
+        "activeHref": "#section-how-to-reduce-avoidable-delays",
+        "scrollLeft": 737,
+        "maxScroll": 1694,
+        "linkCount": 7,
+        "activeRect": {
+          "x": 369.9,
+          "right": 587.7,
+          "y": 587.2,
+          "bottom": 631.2
+        },
+        "listRect": {
+          "x": 20,
+          "right": 370,
+          "y": 587.2,
+          "bottom": 635.2
+        },
+        "activeFullyInsideList": false,
+        "activePartiallyVisible": true,
+        "focusVisible": true,
+        "outline": "color(srgb 0.866667 0.0313726 0.501961 / 0.55) solid 3px"
+      },
+      {
+        "tab": 12,
+        "activeTag": "A",
+        "activeText": "What should your renovator give you?",
+        "activeInNav": true,
+        "activeIsGuideLink": true,
+        "activeHref": "#section-what-should-your-renovator-give-you",
+        "scrollLeft": 1284,
+        "maxScroll": 1694,
+        "linkCount": 7,
+        "activeRect": {
+          "x": 64.7,
+          "right": 325.2,
+          "y": 587.2,
+          "bottom": 631.2
+        },
+        "listRect": {
+          "x": 20,
+          "right": 370,
+          "y": 587.2,
+          "bottom": 635.2
+        },
+        "activeFullyInsideList": true,
+        "activePartiallyVisible": true,
+        "focusVisible": true,
+        "outline": "color(srgb 0.866667 0.0313726 0.501961 / 0.55) solid 3px"
+      },
+      {
+        "tab": 13,
+        "activeTag": "A",
+        "activeText": "How should you plan around the bathroom being out of action?",
+        "activeInNav": true,
+        "activeIsGuideLink": true,
+        "activeHref": "#section-how-should-you-plan-around-the-bathroom-being-out-of-action",
+        "scrollLeft": 1284,
+        "maxScroll": 1694,
+        "linkCount": 7,
+        "activeRect": {
+          "x": 349.2,
+          "right": 780.3,
+          "y": 587.2,
+          "bottom": 631.2
+        },
+        "listRect": {
+          "x": 20,
+          "right": 370,
+          "y": 587.2,
+          "bottom": 635.2
+        },
+        "activeFullyInsideList": false,
+        "activePartiallyVisible": true,
+        "focusVisible": true,
+        "outline": "color(srgb 0.866667 0.0313726 0.501961 / 0.55) solid 3px"
+      }
+    ],
+    "focusedLinks": [
+      "The short answer",
+      "The stages that shape the programme",
+      "Why do some renovations drag on for months?",
+      "What should be decided before demolition?",
+      "How to reduce avoidable delays",
+      "What should your renovator give you?",
+      "How should you plan around the bathroom being out of action?"
+    ],
+    "linkCount": 7,
+    "arrow": {
+      "before": 0,
+      "afterRight": 40,
+      "afterLeft": 0
+    },
+    "anchor": {
+      "found": true,
+      "hash": "#section-how-should-you-plan-around-the-bathroom-being-out-of-action",
+      "expected": "#section-how-should-you-plan-around-the-bathroom-being-out-of-action",
+      "targetTag": "SECTION",
+      "targetTop": 95.5,
+      "headerBottom": 74,
+      "belowHeader": true,
+      "gap": 21.5
+    },
+    "pass": {
+      "allLinksTabbed": true,
+      "everyTabbedLinkFocusVisible": true,
+      "everyTabbedLinkAtLeastPartiallyVisible": true,
+      "everyTabbedLinkFullyInsideList": false,
+      "arrowRightScrolls": true,
+      "arrowLeftScrollsBack": true,
+      "lastLinkAnchorLandsBelowHeader": true
+    }
+  },
+  "touch390": {
+    "viewport": {
+      "id": "390",
+      "w": 390,
+      "h": 844
+    },
+    "start": {
+      "scrollLeft": 0,
+      "maxScroll": 1694,
+      "x": 195,
+      "y": 611,
+      "clientWidth": 350,
+      "scrollWidth": 2044
+    },
+    "swipes": [
+      {
+        "scrollLeft": 245,
+        "maxScroll": 1694,
+        "lastFullyVisible": false,
+        "lastEndVisible": false,
+        "lastLeft": 1388.2,
+        "lastRight": 1819.3,
+        "lastWidth": 431.1,
+        "listLeft": 20,
+        "listRight": 370,
+        "pageScrollY": 0
+      },
+      {
+        "scrollLeft": 490,
+        "maxScroll": 1694,
+        "lastFullyVisible": false,
+        "lastEndVisible": false,
+        "lastLeft": 1143.2,
+        "lastRight": 1574.3,
+        "lastWidth": 431.1,
+        "listLeft": 20,
+        "listRight": 370,
+        "pageScrollY": 0
+      },
+      {
+        "scrollLeft": 735,
+        "maxScroll": 1694,
+        "lastFullyVisible": false,
+        "lastEndVisible": false,
+        "lastLeft": 898.2,
+        "lastRight": 1329.3,
+        "lastWidth": 431.1,
+        "listLeft": 20,
+        "listRight": 370,
+        "pageScrollY": 0
+      },
+      {
+        "scrollLeft": 980,
+        "maxScroll": 1694,
+        "lastFullyVisible": false,
+        "lastEndVisible": false,
+        "lastLeft": 653.2,
+        "lastRight": 1084.3,
+        "lastWidth": 431.1,
+        "listLeft": 20,
+        "listRight": 370,
+        "pageScrollY": 0
+      },
+      {
+        "scrollLeft": 1225,
+        "maxScroll": 1694,
+        "lastFullyVisible": false,
+        "lastEndVisible": false,
+        "lastLeft": 408.2,
+        "lastRight": 839.3,
+        "lastWidth": 431.1,
+        "listLeft": 20,
+        "listRight": 370,
+        "pageScrollY": 0
+      },
+      {
+        "scrollLeft": 1470,
+        "maxScroll": 1694,
+        "lastFullyVisible": false,
+        "lastEndVisible": false,
+        "lastLeft": 163.2,
+        "lastRight": 594.3,
+        "lastWidth": 431.1,
+        "listLeft": 20,
+        "listRight": 370,
+        "pageScrollY": 0
+      },
+      {
+        "scrollLeft": 1694,
+        "maxScroll": 1694,
+        "lastFullyVisible": false,
+        "lastEndVisible": true,
+        "lastLeft": -60.8,
+        "lastRight": 370.3,
+        "lastWidth": 431.1,
+        "listLeft": 20,
+        "listRight": 370,
+        "pageScrollY": 0
+      }
+    ],
+    "lastAtEnd": {
+      "scrollLeft": 1694,
+      "maxScroll": 1694,
+      "lastFullyVisible": false,
+      "lastEndVisible": true,
+      "lastLeft": -60.8,
+      "lastRight": 370.3,
+      "lastWidth": 431.1,
+      "listLeft": 20,
+      "listRight": 370,
+      "pageScrollY": 0
+    },
+    "pass": {
+      "startsAtZero": true,
+      "wasScrollable": true,
+      "touchSwipeReachesEnd": true,
+      "lastLinkEndVisibleByTouch": true,
+      "noHorizontalPageOverflowAfterSwipe": true
+    }
+  },
+  "touch360": {
+    "viewport": {
+      "id": "360",
+      "w": 360,
+      "h": 800
+    },
+    "start": {
+      "scrollLeft": 0,
+      "maxScroll": 1724,
+      "x": 180,
+      "y": 611,
+      "clientWidth": 320,
+      "scrollWidth": 2044
+    },
+    "swipes": [
+      {
+        "scrollLeft": 245,
+        "maxScroll": 1724,
+        "lastFullyVisible": false,
+        "lastEndVisible": false,
+        "lastLeft": 1388.2,
+        "lastRight": 1819.3,
+        "lastWidth": 431.1,
+        "listLeft": 20,
+        "listRight": 340,
+        "pageScrollY": 0
+      },
+      {
+        "scrollLeft": 490,
+        "maxScroll": 1724,
+        "lastFullyVisible": false,
+        "lastEndVisible": false,
+        "lastLeft": 1143.2,
+        "lastRight": 1574.3,
+        "lastWidth": 431.1,
+        "listLeft": 20,
+        "listRight": 340,
+        "pageScrollY": 0
+      },
+      {
+        "scrollLeft": 735,
+        "maxScroll": 1724,
+        "lastFullyVisible": false,
+        "lastEndVisible": false,
+        "lastLeft": 898.2,
+        "lastRight": 1329.3,
+        "lastWidth": 431.1,
+        "listLeft": 20,
+        "listRight": 340,
+        "pageScrollY": 0
+      },
+      {
+        "scrollLeft": 980,
+        "maxScroll": 1724,
+        "lastFullyVisible": false,
+        "lastEndVisible": false,
+        "lastLeft": 653.2,
+        "lastRight": 1084.3,
+        "lastWidth": 431.1,
+        "listLeft": 20,
+        "listRight": 340,
+        "pageScrollY": 0
+      },
+      {
+        "scrollLeft": 1225,
+        "maxScroll": 1724,
+        "lastFullyVisible": false,
+        "lastEndVisible": false,
+        "lastLeft": 408.2,
+        "lastRight": 839.3,
+        "lastWidth": 431.1,
+        "listLeft": 20,
+        "listRight": 340,
+        "pageScrollY": 0
+      },
+      {
+        "scrollLeft": 1470,
+        "maxScroll": 1724,
+        "lastFullyVisible": false,
+        "lastEndVisible": false,
+        "lastLeft": 163.2,
+        "lastRight": 594.3,
+        "lastWidth": 431.1,
+        "listLeft": 20,
+        "listRight": 340,
+        "pageScrollY": 0
+      },
+      {
+        "scrollLeft": 1715,
+        "maxScroll": 1724,
+        "lastFullyVisible": false,
+        "lastEndVisible": false,
+        "lastLeft": -81.8,
+        "lastRight": 349.3,
+        "lastWidth": 431.1,
+        "listLeft": 20,
+        "listRight": 340,
+        "pageScrollY": 0
+      },
+      {
+        "scrollLeft": 1724,
+        "maxScroll": 1724,
+        "lastFullyVisible": false,
+        "lastEndVisible": true,
+        "lastLeft": -90.8,
+        "lastRight": 340.3,
+        "lastWidth": 431.1,
+        "listLeft": 20,
+        "listRight": 340,
+        "pageScrollY": 0
+      }
+    ],
+    "lastAtEnd": {
+      "scrollLeft": 1724,
+      "maxScroll": 1724,
+      "lastFullyVisible": false,
+      "lastEndVisible": true,
+      "lastLeft": -90.8,
+      "lastRight": 340.3,
+      "lastWidth": 431.1,
+      "listLeft": 20,
+      "listRight": 340,
+      "pageScrollY": 0
+    },
+    "pass": {
+      "startsAtZero": true,
+      "wasScrollable": true,
+      "touchSwipeReachesEnd": true,
+      "lastLinkEndVisibleByTouch": true,
+      "noHorizontalPageOverflowAfterSwipe": true
+    }
+  },
+  "pageErrors": []
+}

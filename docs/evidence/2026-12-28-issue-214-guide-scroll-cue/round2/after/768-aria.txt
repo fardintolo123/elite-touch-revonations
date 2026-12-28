@@ -1,0 +1,33 @@
+- navigation "In this guide":
+  - paragraph: In this guide
+  - list:
+    - listitem:
+      - link "The short answer":
+        - /url: "#section-the-short-answer"
+    - listitem:
+      - link "The stages that shape the programme":
+        - /url: "#section-the-stages-that-shape-the-programme"
+    - listitem:
+      - link "Why do some renovations drag on for months?":
+        - /url: "#section-why-do-some-renovations-drag-on-for-months"
+    - listitem:
+      - link "What should be decided before demolition?":
+        - /url: "#section-what-should-be-decided-before-demolition"
+    - listitem:
+      - link "How to reduce avoidable delays":
+        - /url: "#section-how-to-reduce-avoidable-delays"
+    - listitem:
+      - link "What should your renovator give you?":
+        - /url: "#section-what-should-your-renovator-give-you"
+    - listitem:
+      - link "How should you plan around the bathroom being out of action?":
+        - /url: "#section-how-should-you-plan-around-the-bathroom-being-out-of-action"
+
+# Chromium AX list node
+{
+  "name": "",
+  "description": "",
+  "paragraphTexts": [
+    "In this guide"
+  ]
+}
