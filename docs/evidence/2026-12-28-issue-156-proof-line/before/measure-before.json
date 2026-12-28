@@ -1,0 +1,416 @@
+{
+  "phase": "before",
+  "base": "http://127.0.0.1:3440",
+  "measuredAt": "2026-12-28T12:53:29.548Z",
+  "records": [
+    {
+      "viewport": "390",
+      "route": "home",
+      "path": "/",
+      "status": 200,
+      "pageErrors": [],
+      "viewportSize": {
+        "w": 390,
+        "h": 844,
+        "dpr": 1
+      },
+      "send": {
+        "rect": {
+          "top": 13993.66,
+          "bottom": 14051.66,
+          "left": 52,
+          "right": 338,
+          "w": 286,
+          "h": 58
+        },
+        "viewportTop": 413.66,
+        "viewportBottom": 471.66,
+        "text": "Request my free measure",
+        "disabled": false,
+        "inViewport": true
+      },
+      "card": {
+        "rect": {
+          "top": 12780,
+          "bottom": 14180.44,
+          "left": 20,
+          "right": 370,
+          "w": 350,
+          "h": 1400.44
+        },
+        "padding": "32px"
+      },
+      "ratingCountInSection": 1,
+      "ratingCountInsideForm": 0,
+      "ratings": [
+        {
+          "text": "Elite Touch Renovations Google rating: 5.0out of 5 on Google20 Google reviewsReviews on Google",
+          "classNames": "et-google-rating et-google-rating-compact",
+          "compact": true,
+          "insideForm": false,
+          "inViewport": false,
+          "rect": {
+            "top": 13038.16,
+            "bottom": 13086.16,
+            "left": 52,
+            "right": 338,
+            "w": 286,
+            "h": 48
+          },
+          "viewportTop": -541.84,
+          "viewportBottom": -493.84,
+          "gapAboveSend": 907.5,
+          "display": "flex",
+          "fontSize": "16px",
+          "color": "rgb(42, 42, 42)"
+        }
+      ],
+      "proof": null,
+      "overflowX": 0,
+      "sectionHeight": 2368.44,
+      "screenshot": "D:\\tmp\\etr-issue156-work\\before\\before-390-home-send.png",
+      "sendTop": 13994
+    },
+    {
+      "viewport": "390",
+      "route": "service",
+      "path": "/services/bathroom-renovations/",
+      "status": 200,
+      "pageErrors": [],
+      "viewportSize": {
+        "w": 390,
+        "h": 844,
+        "dpr": 1
+      },
+      "send": {
+        "rect": {
+          "top": 9451.97,
+          "bottom": 9509.97,
+          "left": 52,
+          "right": 338,
+          "w": 286,
+          "h": 58
+        },
+        "viewportTop": 452.97,
+        "viewportBottom": 510.97,
+        "text": "Request my free measure",
+        "disabled": false,
+        "inViewport": true
+      },
+      "card": {
+        "rect": {
+          "top": 8238.31,
+          "bottom": 9638.75,
+          "left": 20,
+          "right": 370,
+          "w": 350,
+          "h": 1400.44
+        },
+        "padding": "32px"
+      },
+      "ratingCountInSection": 1,
+      "ratingCountInsideForm": 0,
+      "ratings": [
+        {
+          "text": "Elite Touch Renovations Google rating: 5.0out of 5 on Google20 Google reviewsReviews on Google",
+          "classNames": "et-google-rating et-google-rating-compact",
+          "compact": true,
+          "insideForm": false,
+          "inViewport": false,
+          "rect": {
+            "top": 8496.47,
+            "bottom": 8544.47,
+            "left": 52,
+            "right": 338,
+            "w": 286,
+            "h": 48
+          },
+          "viewportTop": -502.53,
+          "viewportBottom": -454.53,
+          "gapAboveSend": 907.5,
+          "display": "flex",
+          "fontSize": "16px",
+          "color": "rgb(42, 42, 42)"
+        }
+      ],
+      "proof": null,
+      "overflowX": 0,
+      "sectionHeight": 2368.44,
+      "screenshot": "D:\\tmp\\etr-issue156-work\\before\\before-390-service-send.png",
+      "sendTop": 9452
+    },
+    {
+      "viewport": "390",
+      "route": "contact",
+      "path": "/contact-us/",
+      "status": 200,
+      "pageErrors": [],
+      "viewportSize": {
+        "w": 390,
+        "h": 844,
+        "dpr": 1
+      },
+      "send": {
+        "rect": {
+          "top": 3577.61,
+          "bottom": 3635.61,
+          "left": 52,
+          "right": 338,
+          "w": 286,
+          "h": 58
+        },
+        "viewportTop": 437.61,
+        "viewportBottom": 495.61,
+        "text": "Request my free measure",
+        "disabled": false,
+        "inViewport": true
+      },
+      "card": {
+        "rect": {
+          "top": 2363.95,
+          "bottom": 3764.39,
+          "left": 20,
+          "right": 370,
+          "w": 350,
+          "h": 1400.44
+        },
+        "padding": "32px"
+      },
+      "ratingCountInSection": 1,
+      "ratingCountInsideForm": 0,
+      "ratings": [
+        {
+          "text": "Elite Touch Renovations Google rating: 5.0out of 5 on Google20 Google reviewsReviews on Google",
+          "classNames": "et-google-rating et-google-rating-compact",
+          "compact": true,
+          "insideForm": false,
+          "inViewport": false,
+          "rect": {
+            "top": 2622.11,
+            "bottom": 2670.11,
+            "left": 52,
+            "right": 338,
+            "w": 286,
+            "h": 48
+          },
+          "viewportTop": -517.89,
+          "viewportBottom": -469.89,
+          "gapAboveSend": 907.5,
+          "display": "flex",
+          "fontSize": "16px",
+          "color": "rgb(42, 42, 42)"
+        }
+      ],
+      "proof": null,
+      "overflowX": 0,
+      "sectionHeight": 2368.44,
+      "screenshot": "D:\\tmp\\etr-issue156-work\\before\\before-390-contact-send.png",
+      "sendTop": 3578
+    },
+    {
+      "viewport": "1440",
+      "route": "home",
+      "path": "/",
+      "status": 200,
+      "pageErrors": [],
+      "viewportSize": {
+        "w": 1440,
+        "h": 900,
+        "dpr": 1
+      },
+      "send": {
+        "rect": {
+          "top": 11194.48,
+          "bottom": 11252.48,
+          "left": 893.45,
+          "right": 1154.28,
+          "w": 260.83,
+          "h": 58
+        },
+        "viewportTop": 479.48,
+        "viewportBottom": 537.48,
+        "text": "Request my free measure",
+        "disabled": false,
+        "inViewport": true
+      },
+      "card": {
+        "rect": {
+          "top": 10160.09,
+          "bottom": 11363.67,
+          "left": 732,
+          "right": 1320,
+          "w": 588,
+          "h": 1203.58
+        },
+        "padding": "40px"
+      },
+      "ratingCountInSection": 1,
+      "ratingCountInsideForm": 0,
+      "ratings": [
+        {
+          "text": "Elite Touch Renovations Google rating: 5.0out of 5 on Google20 Google reviewsReviews on Google",
+          "classNames": "et-google-rating et-google-rating-compact",
+          "compact": true,
+          "insideForm": false,
+          "inViewport": false,
+          "rect": {
+            "top": 10356.23,
+            "bottom": 10380.23,
+            "left": 772,
+            "right": 1101.45,
+            "w": 329.45,
+            "h": 24
+          },
+          "viewportTop": -358.77,
+          "viewportBottom": -334.77,
+          "gapAboveSend": 814.25,
+          "display": "flex",
+          "fontSize": "16px",
+          "color": "rgb(42, 42, 42)"
+        }
+      ],
+      "proof": null,
+      "overflowX": 0,
+      "sectionHeight": 1395.58,
+      "screenshot": "D:\\tmp\\etr-issue156-work\\before\\before-1440-home-send.png",
+      "sendTop": 11194
+    },
+    {
+      "viewport": "1440",
+      "route": "service",
+      "path": "/services/bathroom-renovations/",
+      "status": 200,
+      "pageErrors": [],
+      "viewportSize": {
+        "w": 1440,
+        "h": 900,
+        "dpr": 1
+      },
+      "send": {
+        "rect": {
+          "top": 8970.8,
+          "bottom": 9028.8,
+          "left": 893.45,
+          "right": 1154.28,
+          "w": 260.83,
+          "h": 58
+        },
+        "viewportTop": 513.8,
+        "viewportBottom": 571.8,
+        "text": "Request my free measure",
+        "disabled": false,
+        "inViewport": true
+      },
+      "card": {
+        "rect": {
+          "top": 7936.41,
+          "bottom": 9139.98,
+          "left": 732,
+          "right": 1320,
+          "w": 588,
+          "h": 1203.58
+        },
+        "padding": "40px"
+      },
+      "ratingCountInSection": 1,
+      "ratingCountInsideForm": 0,
+      "ratings": [
+        {
+          "text": "Elite Touch Renovations Google rating: 5.0out of 5 on Google20 Google reviewsReviews on Google",
+          "classNames": "et-google-rating et-google-rating-compact",
+          "compact": true,
+          "insideForm": false,
+          "inViewport": false,
+          "rect": {
+            "top": 8132.55,
+            "bottom": 8156.55,
+            "left": 772,
+            "right": 1101.45,
+            "w": 329.45,
+            "h": 24
+          },
+          "viewportTop": -324.45,
+          "viewportBottom": -300.45,
+          "gapAboveSend": 814.25,
+          "display": "flex",
+          "fontSize": "16px",
+          "color": "rgb(42, 42, 42)"
+        }
+      ],
+      "proof": null,
+      "overflowX": 0,
+      "sectionHeight": 1395.58,
+      "screenshot": "D:\\tmp\\etr-issue156-work\\before\\before-1440-service-send.png",
+      "sendTop": 8971
+    },
+    {
+      "viewport": "1440",
+      "route": "contact",
+      "path": "/contact-us/",
+      "status": 200,
+      "pageErrors": [],
+      "viewportSize": {
+        "w": 1440,
+        "h": 900,
+        "dpr": 1
+      },
+      "send": {
+        "rect": {
+          "top": 2326.84,
+          "bottom": 2384.84,
+          "left": 893.45,
+          "right": 1154.28,
+          "w": 260.83,
+          "h": 58
+        },
+        "viewportTop": 466.84,
+        "viewportBottom": 524.84,
+        "text": "Request my free measure",
+        "disabled": false,
+        "inViewport": true
+      },
+      "card": {
+        "rect": {
+          "top": 1292.45,
+          "bottom": 2496.03,
+          "left": 732,
+          "right": 1320,
+          "w": 588,
+          "h": 1203.58
+        },
+        "padding": "40px"
+      },
+      "ratingCountInSection": 1,
+      "ratingCountInsideForm": 0,
+      "ratings": [
+        {
+          "text": "Elite Touch Renovations Google rating: 5.0out of 5 on Google20 Google reviewsReviews on Google",
+          "classNames": "et-google-rating et-google-rating-compact",
+          "compact": true,
+          "insideForm": false,
+          "inViewport": false,
+          "rect": {
+            "top": 1488.59,
+            "bottom": 1512.59,
+            "left": 772,
+            "right": 1101.45,
+            "w": 329.45,
+            "h": 24
+          },
+          "viewportTop": -371.41,
+          "viewportBottom": -347.41,
+          "gapAboveSend": 814.25,
+          "display": "flex",
+          "fontSize": "16px",
+          "color": "rgb(42, 42, 42)"
+        }
+      ],
+      "proof": null,
+      "overflowX": 0,
+      "sectionHeight": 1395.58,
+      "screenshot": "D:\\tmp\\etr-issue156-work\\before\\before-1440-contact-send.png",
+      "sendTop": 2327
+    }
+  ],
+  "errors": []
+}
