@@ -1,0 +1,22 @@
+<!-- session-checkpoint:v1 -->
+# Session checkpoint
+- Repository / issue: fardintolo123/elite-touch-revonations #156 (Batch: Conversion — leaks & baseline)
+- Observed at: 2026-12-28 17:30 +04:30
+- Session: DeepSeek Harness root session (lead), ETR assignment from central manager session-524c8f3d-e5cf-4789-8245-85c4905edca5
+- Mode requested / work performed: implement #156 proof placement — measured before-state and fit, then stopped at the issue's own stop condition; no source edited
+- Ownership: released for handoff; fresh worktree `D:\tmp\etr-issue156-2026-12-27`, branch `conversion/enquiry-proof-line-2026-12-27` from `origin/main` `1522dda`; shared checkout and PR #209 untouched. No overlapping writer.
+- GitHub state / closure reason / work status: #156 OPEN — blocked on the 390px fit; awaiting owner/manager decision on the recorded options; no code review requested
+- Code: branch `conversion/enquiry-proof-line-2026-12-27`; base `1522dda7f90be37283002c3446c4fed1747fc072`; evidence-only commit `ef5e66468d42bae1e7a9531dd6c36a4eb59d0d70` (+ this handoff commit). **No source file changed.**
+- Publication: evidence branch pushed to `origin/conversion/enquiry-proof-line-2026-12-27` = `ef5e664…` (+ handoff commit). No merge, deploy, PR or baseline change.
+- Recovery: `docs/evidence/2026-12-28-issue-156-proof-line/` (README, `before/measure-before.json`, 12 before screenshots, `proof-measure.cjs`, two near-fit prototypes) in that commit.
+- Completed / takeaways:
+  - Before state (fresh 131-page build, Playwright, 390×844 and 1440×900, `/`, `/services/bathroom-renovations/`, `/contact-us/`): one `GoogleRating compact` in `#enquire`, **0 inside the enquiry form**; with Send in view it is **907.5px above Send at 390** and **814.25px at 1440** and not visible; no proof line. All six: HTTP 200, Send in viewport, overflowX 0, no page errors.
+  - 390 `.et-card` is 350px with 32px padding → **286px content column**. 1440: 588/40 → 508px. Existing compact rating: 286×48 (2 lines) at 390, 329.45×24 (1 line) at 1440. Send: 286×58 at 390, 260.83×58 at 1440.
+  - Fit blocker: the facts text `NSW Builder Licence 475204C · 10-year workmanship warranty` is **352.94px** at the 13px caption token. Natural 13px flow = **3 lines** at 286/300/318px; 2 lines only at ≥330px (split “NSW Builder / Licence”). 12.5/12px at 286px still 3 lines; 2 lines only with 12px + negative tracking. Downsizing the compact rating to 13px (268px one line) + 13px facts still = 3 lines. Full 350px card width (outside 32px padding) is still 3px short for the facts at 13px → 3 lines. 334px + 12px facts gives 2 lines but text sits ~4px from the card edge and misaligns with fields/Send (prototype).
+  - Issue stop condition applies: “Stop and report if: the line can't fit under Send at 390 without wrapping into three or more lines.” Manager decision **D**: do not waive the stop condition; leave #156 open and source unmodified. Owner options recorded: allow 3–4 lines, widen the block and break the 32px padding role, approve shorter copy, or leave blocked. No deviation/copy change without owner approval.
+  - Sequencing note: PR #209 (#179–#181) is still draft and unmerged; `origin/main` `1522dda` contains none of that work. Not #156's own blocker, but merge order matters.
+- Verification: baseline `npm run build --ignore-scripts` exit 0 (131 pages); `npm run typecheck` pass. No source change, so no change gates were run (no before/after to gate). Before measurements and probe numbers are recorded in the evidence README and JSON; probe scripts were scratch-only (results quoted in README).
+- Remaining / blocker: 390px fit blocks the specified proof line; needs an owner/manager decision among the recorded options before any implementation. #156 remains open.
+- Next action: owner/manager picks one of the recorded options (or leaves blocked). If approved, resume in the same worktree; the before-state measurement script and 286px/350px width numbers are the starting point. Otherwise no work on #156.
+- Approval: manager decision D recorded in session-524c8f3d-e5cf-4789-8245-85c4905edca5 message 2026-12-28; owner approval needed for any deviation/copy change.
+- GitHub sync: #156 checkpoint https://github.com/fardintolo123/elite-touch-revonations/issues/156#issuecomment-8151059719 (posted 2026-12-28).
