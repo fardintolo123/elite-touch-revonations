@@ -158,10 +158,10 @@ export default async function BlogPostPage({
                   Scroll for more <span aria-hidden="true">→</span>
                 </p>
               </div>
-              <ul
-                className={styles.heroGuideLinks}
-                aria-describedby="hero-guide-scroll-hint"
-              >
+              {/* No aria-describedby: CSS hides the cue above 597px, so a reference
+                  would still compute "Scroll for more" from the display:none hint
+                  where the row wraps. The cue already precedes the list in reading order. */}
+              <ul className={styles.heroGuideLinks}>
                 {post.sections.map((section) => (
                   <li key={section.heading}>
                     <Link
