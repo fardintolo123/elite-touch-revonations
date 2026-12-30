@@ -1,0 +1,523 @@
+{
+  "base": "http://127.0.0.1:4337",
+  "checks": [
+    {
+      "name": "Pointer selection records the chosen room and advances once",
+      "pass": true,
+      "detail": {
+        "step": "2",
+        "service": "Bathroom Renovations",
+        "checkedService": "Bathroom Renovations",
+        "name": "",
+        "phone": "",
+        "email": "",
+        "suburb": "",
+        "message": "",
+        "startTiming": null,
+        "photos": [
+          ""
+        ],
+        "photoNotice": null
+      }
+    },
+    {
+      "name": "First pointer selection fires one start and one step-complete",
+      "pass": true,
+      "detail": {
+        "form_start": 1,
+        "form_step_complete": 1
+      }
+    },
+    {
+      "name": "Back lands on step 1 and keeps the chosen radio checked",
+      "pass": true,
+      "detail": {
+        "step": "1",
+        "service": "Bathroom Renovations",
+        "checkedService": "Bathroom Renovations",
+        "name": "",
+        "phone": "",
+        "email": "",
+        "suburb": "",
+        "message": "",
+        "startTiming": null,
+        "photos": [
+          ""
+        ],
+        "photoNotice": null
+      }
+    },
+    {
+      "name": "Back fires one back event and no extra complete",
+      "pass": true,
+      "detail": {
+        "form_start": 1,
+        "form_step_complete": 1,
+        "form_step_back": 1
+      }
+    },
+    {
+      "name": "Back then the same room advances once with that room",
+      "pass": true,
+      "detail": {
+        "step": "2",
+        "service": "Bathroom Renovations",
+        "checkedService": "Bathroom Renovations",
+        "name": "",
+        "phone": "",
+        "email": "",
+        "suburb": "",
+        "message": "",
+        "startTiming": null,
+        "photos": [
+          ""
+        ],
+        "photoNotice": null
+      }
+    },
+    {
+      "name": "Same-room re-activation fires exactly one new step-complete",
+      "pass": true,
+      "detail": {
+        "form_start": 1,
+        "form_step_complete": 2,
+        "form_step_back": 1
+      }
+    },
+    {
+      "name": "Back then a different room advances once with only the new value",
+      "pass": true,
+      "detail": {
+        "step": "2",
+        "service": "Ensuite Renovations",
+        "checkedService": "Ensuite Renovations",
+        "name": "",
+        "phone": "",
+        "email": "",
+        "suburb": "",
+        "message": "",
+        "startTiming": null,
+        "photos": [
+          ""
+        ],
+        "photoNotice": null
+      }
+    },
+    {
+      "name": "Different-room re-activation fires exactly one new step-complete",
+      "pass": true,
+      "detail": {
+        "form_start": 1,
+        "form_step_complete": 3,
+        "form_step_back": 2
+      }
+    },
+    {
+      "name": "Pointer path made no accidental POST",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "Back then Skip submits the existing unsure value",
+      "pass": true,
+      "detail": {
+        "step": "2",
+        "service": "",
+        "checkedService": "",
+        "name": "Test Visitor",
+        "phone": "0400000000",
+        "email": "test@example.com",
+        "suburb": "Artarmon",
+        "message": "Please keep the existing vanity.",
+        "startTiming": "within-3-months",
+        "photos": [
+          "C.jpg"
+        ],
+        "photoNotice": "1 photo ready to send."
+      }
+    },
+    {
+      "name": "Back then Skip retains contact answers, timing, notes and photos",
+      "pass": true,
+      "detail": {
+        "before": {
+          "step": "2",
+          "service": "Bathroom Renovations",
+          "checkedService": "Bathroom Renovations",
+          "name": "Test Visitor",
+          "phone": "0400000000",
+          "email": "test@example.com",
+          "suburb": "Artarmon",
+          "message": "Please keep the existing vanity.",
+          "startTiming": "within-3-months",
+          "photos": [
+            "C.jpg"
+          ],
+          "photoNotice": "1 photo ready to send."
+        },
+        "mid": {
+          "step": "1",
+          "service": "Bathroom Renovations",
+          "checkedService": "Bathroom Renovations",
+          "name": "Test Visitor",
+          "phone": "0400000000",
+          "email": "test@example.com",
+          "suburb": "Artarmon",
+          "message": "Please keep the existing vanity.",
+          "startTiming": "within-3-months",
+          "photos": [
+            "C.jpg"
+          ],
+          "photoNotice": "1 photo ready to send."
+        },
+        "after": {
+          "step": "2",
+          "service": "",
+          "checkedService": "",
+          "name": "Test Visitor",
+          "phone": "0400000000",
+          "email": "test@example.com",
+          "suburb": "Artarmon",
+          "message": "Please keep the existing vanity.",
+          "startTiming": "within-3-months",
+          "photos": [
+            "C.jpg"
+          ],
+          "photoNotice": "1 photo ready to send."
+        }
+      }
+    },
+    {
+      "name": "Back then Skip adds no step-complete or lead event",
+      "pass": true,
+      "detail": {
+        "form_start": 1,
+        "form_step_complete": 1,
+        "form_step_back": 1
+      }
+    },
+    {
+      "name": "Back then Skip makes no POST",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "Back then Skip matches a fresh Skip service value",
+      "pass": true,
+      "detail": {
+        "freshSkip": {
+          "step": "2",
+          "service": "",
+          "checkedService": "",
+          "name": "",
+          "phone": "",
+          "email": "",
+          "suburb": "",
+          "message": "",
+          "startTiming": null,
+          "photos": [
+            ""
+          ],
+          "photoNotice": null
+        },
+        "after": {
+          "step": "2",
+          "service": "",
+          "checkedService": "",
+          "name": "Test Visitor",
+          "phone": "0400000000",
+          "email": "test@example.com",
+          "suburb": "Artarmon",
+          "message": "Please keep the existing vanity.",
+          "startTiming": "within-3-months",
+          "photos": [
+            "C.jpg"
+          ],
+          "photoNotice": "1 photo ready to send."
+        }
+      }
+    },
+    {
+      "name": "Hero room starter exists",
+      "pass": true,
+      "detail": [
+        "Bathroom"
+      ]
+    },
+    {
+      "name": "Hero room choice lands on step 2 with the matching room",
+      "pass": true,
+      "detail": {
+        "step": "2",
+        "service": "Bathroom Renovations",
+        "checkedService": "Bathroom Renovations",
+        "name": "",
+        "phone": "",
+        "email": "",
+        "suburb": "",
+        "message": "",
+        "startTiming": null,
+        "photos": [
+          ""
+        ],
+        "photoNotice": null
+      }
+    },
+    {
+      "name": "Hero entry followed by Back then Skip has no stale room",
+      "pass": true,
+      "detail": {
+        "step": "2",
+        "service": "",
+        "checkedService": "",
+        "name": "",
+        "phone": "",
+        "email": "",
+        "suburb": "",
+        "message": "",
+        "startTiming": null,
+        "photos": [
+          ""
+        ],
+        "photoNotice": null
+      }
+    },
+    {
+      "name": "Hero entry path made no POST",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "Planner entry lands on step 2 with its room, timing and size note",
+      "pass": true,
+      "detail": {
+        "step": "2",
+        "service": "Ensuite Renovations",
+        "checkedService": "Ensuite Renovations",
+        "name": "",
+        "phone": "",
+        "email": "",
+        "suburb": "",
+        "message": "Rough size from the planner: about 1.8 × 2.4 m.",
+        "startTiming": "within-3-months",
+        "photos": [
+          ""
+        ],
+        "photoNotice": null
+      }
+    },
+    {
+      "name": "Planner entry Back retains its pre-filled answers",
+      "pass": true,
+      "detail": {
+        "step": "1",
+        "service": "Ensuite Renovations",
+        "checkedService": "Ensuite Renovations",
+        "name": "",
+        "phone": "",
+        "email": "",
+        "suburb": "",
+        "message": "Rough size from the planner: about 1.8 × 2.4 m.",
+        "startTiming": "within-3-months",
+        "photos": [
+          ""
+        ],
+        "photoNotice": null
+      }
+    },
+    {
+      "name": "Planner entry Back then Skip has the unsure value but keeps timing and notes",
+      "pass": true,
+      "detail": {
+        "step": "2",
+        "service": "",
+        "checkedService": "",
+        "name": "",
+        "phone": "",
+        "email": "",
+        "suburb": "",
+        "message": "Rough size from the planner: about 1.8 × 2.4 m.",
+        "startTiming": "within-3-months",
+        "photos": [
+          ""
+        ],
+        "photoNotice": null
+      }
+    },
+    {
+      "name": "Planner entry path made no POST",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "Tab from the form heading reaches a room radio",
+      "pass": true,
+      "detail": [
+        {
+          "tag": "A",
+          "name": null,
+          "value": null,
+          "id": "",
+          "text": "Elite Touch Renovations Google rating: 5.0out of 5",
+          "href": "https://share.google/PLJDhhWBCrWAq6GVH"
+        },
+        {
+          "tag": "INPUT",
+          "name": "service",
+          "value": "Bathroom Renovations",
+          "id": "service-bathroom-renovations",
+          "checked": false,
+          "text": "",
+          "href": null
+        }
+      ]
+    },
+    {
+      "name": "Space on the focused radio advances once with its value",
+      "pass": true,
+      "detail": {
+        "state": {
+          "step": "2",
+          "service": "Bathroom Renovations",
+          "checkedService": "Bathroom Renovations",
+          "name": "",
+          "phone": "",
+          "email": "",
+          "suburb": "",
+          "message": "",
+          "startTiming": null,
+          "photos": [
+            ""
+          ],
+          "photoNotice": null
+        },
+        "counts": {
+          "form_start": 1,
+          "form_step_complete": 1
+        }
+      }
+    },
+    {
+      "name": "After Back, Tab reaches the already-checked room radio",
+      "pass": true,
+      "detail": [
+        {
+          "tag": "A",
+          "name": null,
+          "value": null,
+          "id": "",
+          "text": "Elite Touch Renovations Google rating: 5.0out of 5",
+          "href": "https://share.google/PLJDhhWBCrWAq6GVH"
+        },
+        {
+          "tag": "INPUT",
+          "name": "service",
+          "value": "Bathroom Renovations",
+          "id": "service-bathroom-renovations",
+          "checked": true,
+          "text": "",
+          "href": null
+        }
+      ]
+    },
+    {
+      "name": "Space on the same previously checked radio advances exactly once",
+      "pass": true,
+      "detail": {
+        "state": {
+          "step": "2",
+          "service": "Bathroom Renovations",
+          "checkedService": "Bathroom Renovations",
+          "name": "",
+          "phone": "",
+          "email": "",
+          "suburb": "",
+          "message": "",
+          "startTiming": null,
+          "photos": [
+            ""
+          ],
+          "photoNotice": null
+        },
+        "counts": {
+          "form_start": 1,
+          "form_step_complete": 2,
+          "form_step_back": 1
+        }
+      }
+    },
+    {
+      "name": "Keyboard path made no POST",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "Tab reaches a room radio before the Enter check",
+      "pass": true,
+      "detail": [
+        {
+          "tag": "A",
+          "name": null,
+          "value": null,
+          "id": "",
+          "text": "Elite Touch Renovations Google rating: 5.0out of 5",
+          "href": "https://share.google/PLJDhhWBCrWAq6GVH"
+        },
+        {
+          "tag": "INPUT",
+          "name": "service",
+          "value": "Bathroom Renovations",
+          "id": "service-bathroom-renovations",
+          "checked": false,
+          "text": "",
+          "href": null
+        }
+      ]
+    },
+    {
+      "name": "Enter on a step-1 radio makes no POST and no lead event",
+      "pass": true,
+      "detail": {
+        "state": {
+          "step": "2",
+          "service": "Bathroom Renovations",
+          "checkedService": "Bathroom Renovations",
+          "name": "",
+          "phone": "",
+          "email": "",
+          "suburb": "",
+          "message": "",
+          "startTiming": null,
+          "photos": [
+            ""
+          ],
+          "photoNotice": null
+        },
+        "counts": {
+          "form_start": 1,
+          "form_step_complete": 1
+        },
+        "posts": []
+      }
+    },
+    {
+      "name": "Enter either stays on step 1 or advances only to step 2, never posts",
+      "pass": true,
+      "detail": {
+        "step": "2",
+        "service": "Bathroom Renovations",
+        "checkedService": "Bathroom Renovations",
+        "name": "",
+        "phone": "",
+        "email": "",
+        "suburb": "",
+        "message": "",
+        "startTiming": null,
+        "photos": [
+          ""
+        ],
+        "photoNotice": null
+      }
+    }
+  ]
+}

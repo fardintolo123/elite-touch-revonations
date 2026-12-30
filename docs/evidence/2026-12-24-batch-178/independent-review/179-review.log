@@ -1,0 +1,26 @@
+🎭 Playwright Skill - Universal Executor
+
+📄 Executing file: D:\tmp\etr-batch178-review\179-photo-race.review.js
+🚀 Starting automation...
+
+PASS B pending: submit disabled and labelled Preparing photos — {"files":["B.jpg"],"notice":null,"submitDisabled":true,"submitText":"Preparing photos…","inputValue":"C:\\fakepath\\B.jpg"}
+PASS Enter while latest photo pending makes no POST — {"enterPosts":0,"submitEvents":0}
+PASS Programmatic submit activation while pending makes no POST — {"posts":[]}
+PASS A finishing late cannot replace B — {"files":["B.jpg"],"notice":"1 photo ready to send.","submitDisabled":false,"submitText":"Request my free measure","inputValue":"C:\\fakepath\\B.jpg"}
+PASS Latest completion releases Send — {"files":["B.jpg"],"notice":"1 photo ready to send.","submitDisabled":false,"submitText":"Request my free measure","inputValue":"C:\\fakepath\\B.jpg"}
+PASS One final submit posts exactly B — {"newPosts":1,"captured":{"events":1,"files":["B.jpg"]}}
+PASS Fast earlier selection A alone is usable — {"files":["A.jpg"],"notice":"1 photo ready to send.","submitDisabled":false,"submitText":"Request my free measure","inputValue":"C:\\fakepath\\A.jpg"}
+PASS After replacing A with pending B, Send is held until B finishes — {"files":["B.jpg"],"notice":null,"submitDisabled":true,"submitText":"Preparing photos…","inputValue":"C:\\fakepath\\B.jpg"}
+PASS When B finishes last, final FormData holds only B — {"files":["B.jpg"],"notice":"1 photo ready to send.","submitDisabled":false,"submitText":"Request my free measure","inputValue":"C:\\fakepath\\B.jpg"}
+PASS A preparation shows busy state before clearing — {"files":["A.jpg"],"notice":null,"submitDisabled":true,"submitText":"Preparing photos…","inputValue":"C:\\fakepath\\A.jpg"}
+PASS Clearing during preparation releases Send immediately — {"files":[],"notice":null,"submitDisabled":false,"submitText":"Request my free measure","inputValue":""}
+PASS Clearing removes the pending photo notice — {"files":[],"notice":null,"submitDisabled":false,"submitText":"Request my free measure","inputValue":""}
+PASS Late A completion cannot bring back file or notice after clear — {"files":[],"notice":null,"submitDisabled":false,"submitText":"Request my free measure","inputValue":""}
+PASS A fresh selection still works after clearing — {"files":["C.jpg"],"notice":"1 photo ready to send.","submitDisabled":false,"submitText":"Request my free measure","inputValue":"C:\\fakepath\\C.jpg"}
+PASS DataTransfer failure exits busy state — {"files":[],"notice":"We could not prepare those photos. Please choose them again, or send the form without photos.","submitDisabled":false,"submitText":"Request my free measure","inputValue":""}
+PASS DataTransfer failure leaves no rejected original attached — {"files":[],"notice":"We could not prepare those photos. Please choose them again, or send the form without photos.","submitDisabled":false,"submitText":"Request my free measure","inputValue":""}
+PASS DataTransfer failure announces safe recovery — {"files":[],"notice":"We could not prepare those photos. Please choose them again, or send the form without photos.","submitDisabled":false,"submitText":"Request my free measure","inputValue":""}
+PASS After DataTransfer failure a new choice works — {"files":["C.jpg"],"notice":"1 photo ready to send.","submitDisabled":false,"submitText":"Request my free measure","inputValue":"C:\\fakepath\\C.jpg"}
+PASS After recovery one send attempt carries the new choice only — {"newPosts":1}
+
+19/19 passed; wrote D:/tmp/etr-batch178-review/results-179.json
