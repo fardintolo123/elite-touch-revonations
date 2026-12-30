@@ -1,0 +1,693 @@
+{
+  "route": "/blog/bathroom-renovation-timeline-sydney/",
+  "base": "http://127.0.0.1:3487",
+  "capturedAt": "2026-12-28T15:00:58.321Z",
+  "viewports": {
+    "360": {
+      "innerWidth": 360,
+      "innerHeight": 800,
+      "dpr": 2,
+      "header": {
+        "x": 16,
+        "y": 16,
+        "w": 328,
+        "h": 66,
+        "right": 344,
+        "bottom": 82
+      },
+      "hero": {
+        "x": 0,
+        "y": 82,
+        "w": 360,
+        "h": 720,
+        "right": 360,
+        "bottom": 802,
+        "minHeight": "720px"
+      },
+      "heroHeight": 720,
+      "heroBelowHeader": 720,
+      "nav": {
+        "x": 20,
+        "y": 557,
+        "w": 320,
+        "h": 78.2,
+        "right": 340,
+        "bottom": 635.2
+      },
+      "navHeight": 78.2,
+      "caption": {
+        "x": 20,
+        "y": 557,
+        "w": 72.5,
+        "h": 18.2,
+        "right": 92.5,
+        "bottom": 575.2
+      },
+      "cue": {
+        "x": 236.1,
+        "y": 557,
+        "w": 103.9,
+        "h": 18.2,
+        "right": 340,
+        "bottom": 575.2,
+        "display": "block",
+        "visibility": "visible",
+        "opacity": "1",
+        "color": "rgb(84, 92, 102)",
+        "fontSize": "13px",
+        "fontWeight": "500",
+        "lineHeight": "18.2px",
+        "text": "Scroll for more →",
+        "ariaHidden": null
+      },
+      "cueExists": true,
+      "ul": {
+        "x": 20,
+        "y": 587.2,
+        "w": 320,
+        "h": 48,
+        "right": 340,
+        "bottom": 635.2,
+        "scrollWidth": 2044,
+        "clientWidth": 320,
+        "scrollLeft": 0,
+        "maxScroll": 1724,
+        "tabIndex": -1,
+        "overflowX": "auto",
+        "flexWrap": "nowrap",
+        "gap": "24px",
+        "paddingBottom": "4px",
+        "scrollbarWidth": "auto",
+        "scrollbarGutter": "auto",
+        "ariaDescribedBy": "hero-guide-scroll-hint"
+      },
+      "links": [
+        {
+          "text": "The short answer",
+          "href": "#section-the-short-answer",
+          "x": 20,
+          "y": 587.2,
+          "w": 115.1,
+          "h": 44,
+          "right": 135.1,
+          "bottom": 631.2
+        },
+        {
+          "text": "The stages that shape the programme",
+          "href": "#section-the-stages-that-shape-the-programme",
+          "x": 159.1,
+          "y": 587.2,
+          "w": 254.4,
+          "h": 44,
+          "right": 413.5,
+          "bottom": 631.2
+        },
+        {
+          "text": "Why do some renovations drag on for months?",
+          "href": "#section-why-do-some-renovations-drag-on-for-months",
+          "x": 437.5,
+          "y": 587.2,
+          "w": 319.9,
+          "h": 44,
+          "right": 757.4,
+          "bottom": 631.2
+        },
+        {
+          "text": "What should be decided before demolition?",
+          "href": "#section-what-should-be-decided-before-demolition",
+          "x": 781.4,
+          "y": 587.2,
+          "w": 301.5,
+          "h": 44,
+          "right": 1082.9,
+          "bottom": 631.2
+        },
+        {
+          "text": "How to reduce avoidable delays",
+          "href": "#section-how-to-reduce-avoidable-delays",
+          "x": 1106.9,
+          "y": 587.2,
+          "w": 217.8,
+          "h": 44,
+          "right": 1324.7,
+          "bottom": 631.2
+        },
+        {
+          "text": "What should your renovator give you?",
+          "href": "#section-what-should-your-renovator-give-you",
+          "x": 1348.7,
+          "y": 587.2,
+          "w": 260.5,
+          "h": 44,
+          "right": 1609.2,
+          "bottom": 631.2
+        },
+        {
+          "text": "How should you plan around the bathroom being out of action?",
+          "href": "#section-how-should-you-plan-around-the-bathroom-being-out-of-action",
+          "x": 1633.2,
+          "y": 587.2,
+          "w": 431.1,
+          "h": 44,
+          "right": 2064.3,
+          "bottom": 631.2
+        }
+      ],
+      "linkCount": 7,
+      "visibleLinks": 2,
+      "fullyVisibleLinks": 1,
+      "pageOverflowX": 0,
+      "bodyOverflowX": 0,
+      "docScrollHeight": 9155,
+      "fonts": "loaded",
+      "cls": 0,
+      "shifts": [],
+      "ariaList": {
+        "name": "",
+        "description": "Scroll for more",
+        "paragraphTexts": [
+          "In this guide",
+          "Scroll for more"
+        ]
+      },
+      "files": {
+        "hero": "D:\\tmp\\etr-214-evidence\\after\\360-hero.png",
+        "guide": "D:\\tmp\\etr-214-evidence\\after\\360-guide.png"
+      }
+    },
+    "390": {
+      "innerWidth": 390,
+      "innerHeight": 844,
+      "dpr": 2,
+      "header": {
+        "x": 16,
+        "y": 16,
+        "w": 358,
+        "h": 66,
+        "right": 374,
+        "bottom": 82
+      },
+      "hero": {
+        "x": 0,
+        "y": 82,
+        "w": 390,
+        "h": 764,
+        "right": 390,
+        "bottom": 846,
+        "minHeight": "764px"
+      },
+      "heroHeight": 764,
+      "heroBelowHeader": 764,
+      "nav": {
+        "x": 20,
+        "y": 557,
+        "w": 350,
+        "h": 78.2,
+        "right": 370,
+        "bottom": 635.2
+      },
+      "navHeight": 78.2,
+      "caption": {
+        "x": 20,
+        "y": 557,
+        "w": 72.5,
+        "h": 18.2,
+        "right": 92.5,
+        "bottom": 575.2
+      },
+      "cue": {
+        "x": 266.1,
+        "y": 557,
+        "w": 103.9,
+        "h": 18.2,
+        "right": 370,
+        "bottom": 575.2,
+        "display": "block",
+        "visibility": "visible",
+        "opacity": "1",
+        "color": "rgb(84, 92, 102)",
+        "fontSize": "13px",
+        "fontWeight": "500",
+        "lineHeight": "18.2px",
+        "text": "Scroll for more →",
+        "ariaHidden": null
+      },
+      "cueExists": true,
+      "ul": {
+        "x": 20,
+        "y": 587.2,
+        "w": 350,
+        "h": 48,
+        "right": 370,
+        "bottom": 635.2,
+        "scrollWidth": 2044,
+        "clientWidth": 350,
+        "scrollLeft": 0,
+        "maxScroll": 1694,
+        "tabIndex": -1,
+        "overflowX": "auto",
+        "flexWrap": "nowrap",
+        "gap": "24px",
+        "paddingBottom": "4px",
+        "scrollbarWidth": "auto",
+        "scrollbarGutter": "auto",
+        "ariaDescribedBy": "hero-guide-scroll-hint"
+      },
+      "links": [
+        {
+          "text": "The short answer",
+          "href": "#section-the-short-answer",
+          "x": 20,
+          "y": 587.2,
+          "w": 115.1,
+          "h": 44,
+          "right": 135.1,
+          "bottom": 631.2
+        },
+        {
+          "text": "The stages that shape the programme",
+          "href": "#section-the-stages-that-shape-the-programme",
+          "x": 159.1,
+          "y": 587.2,
+          "w": 254.4,
+          "h": 44,
+          "right": 413.5,
+          "bottom": 631.2
+        },
+        {
+          "text": "Why do some renovations drag on for months?",
+          "href": "#section-why-do-some-renovations-drag-on-for-months",
+          "x": 437.5,
+          "y": 587.2,
+          "w": 319.9,
+          "h": 44,
+          "right": 757.4,
+          "bottom": 631.2
+        },
+        {
+          "text": "What should be decided before demolition?",
+          "href": "#section-what-should-be-decided-before-demolition",
+          "x": 781.4,
+          "y": 587.2,
+          "w": 301.5,
+          "h": 44,
+          "right": 1082.9,
+          "bottom": 631.2
+        },
+        {
+          "text": "How to reduce avoidable delays",
+          "href": "#section-how-to-reduce-avoidable-delays",
+          "x": 1106.9,
+          "y": 587.2,
+          "w": 217.8,
+          "h": 44,
+          "right": 1324.7,
+          "bottom": 631.2
+        },
+        {
+          "text": "What should your renovator give you?",
+          "href": "#section-what-should-your-renovator-give-you",
+          "x": 1348.7,
+          "y": 587.2,
+          "w": 260.5,
+          "h": 44,
+          "right": 1609.2,
+          "bottom": 631.2
+        },
+        {
+          "text": "How should you plan around the bathroom being out of action?",
+          "href": "#section-how-should-you-plan-around-the-bathroom-being-out-of-action",
+          "x": 1633.2,
+          "y": 587.2,
+          "w": 431.1,
+          "h": 44,
+          "right": 2064.3,
+          "bottom": 631.2
+        }
+      ],
+      "linkCount": 7,
+      "visibleLinks": 2,
+      "fullyVisibleLinks": 1,
+      "pageOverflowX": 0,
+      "bodyOverflowX": 0,
+      "docScrollHeight": 8804,
+      "fonts": "loaded",
+      "cls": 0,
+      "shifts": [],
+      "ariaList": {
+        "name": "",
+        "description": "Scroll for more",
+        "paragraphTexts": [
+          "In this guide",
+          "Scroll for more"
+        ]
+      },
+      "files": {
+        "hero": "D:\\tmp\\etr-214-evidence\\after\\390-hero.png",
+        "guide": "D:\\tmp\\etr-214-evidence\\after\\390-guide.png"
+      }
+    },
+    "768": {
+      "innerWidth": 768,
+      "innerHeight": 1024,
+      "dpr": 1,
+      "header": {
+        "x": 16,
+        "y": 16,
+        "w": 736,
+        "h": 66,
+        "right": 752,
+        "bottom": 82
+      },
+      "hero": {
+        "x": 0,
+        "y": 82,
+        "w": 768,
+        "h": 944,
+        "right": 768,
+        "bottom": 1026,
+        "minHeight": "944px"
+      },
+      "heroHeight": 944,
+      "heroBelowHeader": 944,
+      "nav": {
+        "x": 32,
+        "y": 406.2,
+        "w": 704,
+        "h": 234.2,
+        "right": 736,
+        "bottom": 640.4
+      },
+      "navHeight": 234.2,
+      "caption": {
+        "x": 32,
+        "y": 406.2,
+        "w": 72.5,
+        "h": 18.2,
+        "right": 104.5,
+        "bottom": 424.4
+      },
+      "cue": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0,
+        "right": 0,
+        "bottom": 0,
+        "display": "none",
+        "visibility": "visible",
+        "opacity": "1",
+        "color": "rgb(84, 92, 102)",
+        "fontSize": "13px",
+        "fontWeight": "500",
+        "lineHeight": "18.2px",
+        "text": "Scroll for more →",
+        "ariaHidden": null
+      },
+      "cueExists": true,
+      "ul": {
+        "x": 32,
+        "y": 436.4,
+        "w": 704,
+        "h": 204,
+        "right": 736,
+        "bottom": 640.4,
+        "scrollWidth": 704,
+        "clientWidth": 704,
+        "scrollLeft": 0,
+        "maxScroll": 0,
+        "tabIndex": -1,
+        "overflowX": "visible",
+        "flexWrap": "wrap",
+        "gap": "24px",
+        "paddingBottom": "4px",
+        "scrollbarWidth": "auto",
+        "scrollbarGutter": "auto",
+        "ariaDescribedBy": "hero-guide-scroll-hint"
+      },
+      "links": [
+        {
+          "text": "The short answer",
+          "href": "#section-the-short-answer",
+          "x": 32,
+          "y": 436.4,
+          "w": 115.1,
+          "h": 44,
+          "right": 147.1,
+          "bottom": 480.4
+        },
+        {
+          "text": "The stages that shape the programme",
+          "href": "#section-the-stages-that-shape-the-programme",
+          "x": 171.1,
+          "y": 436.4,
+          "w": 254.4,
+          "h": 44,
+          "right": 425.5,
+          "bottom": 480.4
+        },
+        {
+          "text": "Why do some renovations drag on for months?",
+          "href": "#section-why-do-some-renovations-drag-on-for-months",
+          "x": 32,
+          "y": 488.4,
+          "w": 319.9,
+          "h": 44,
+          "right": 351.9,
+          "bottom": 532.4
+        },
+        {
+          "text": "What should be decided before demolition?",
+          "href": "#section-what-should-be-decided-before-demolition",
+          "x": 375.9,
+          "y": 488.4,
+          "w": 301.5,
+          "h": 44,
+          "right": 677.4,
+          "bottom": 532.4
+        },
+        {
+          "text": "How to reduce avoidable delays",
+          "href": "#section-how-to-reduce-avoidable-delays",
+          "x": 32,
+          "y": 540.4,
+          "w": 217.8,
+          "h": 44,
+          "right": 249.8,
+          "bottom": 584.4
+        },
+        {
+          "text": "What should your renovator give you?",
+          "href": "#section-what-should-your-renovator-give-you",
+          "x": 273.8,
+          "y": 540.4,
+          "w": 260.5,
+          "h": 44,
+          "right": 534.3,
+          "bottom": 584.4
+        },
+        {
+          "text": "How should you plan around the bathroom being out of action?",
+          "href": "#section-how-should-you-plan-around-the-bathroom-being-out-of-action",
+          "x": 32,
+          "y": 592.4,
+          "w": 431.1,
+          "h": 44,
+          "right": 463.1,
+          "bottom": 636.4
+        }
+      ],
+      "linkCount": 7,
+      "visibleLinks": 7,
+      "fullyVisibleLinks": 7,
+      "pageOverflowX": 0,
+      "bodyOverflowX": 0,
+      "docScrollHeight": 7074,
+      "fonts": "loaded",
+      "cls": 0,
+      "shifts": [],
+      "ariaList": {
+        "name": "",
+        "description": "Scroll for more →",
+        "paragraphTexts": [
+          "In this guide"
+        ]
+      },
+      "files": {
+        "hero": "D:\\tmp\\etr-214-evidence\\after\\768-hero.png",
+        "guide": "D:\\tmp\\etr-214-evidence\\after\\768-guide.png"
+      }
+    },
+    "1440": {
+      "innerWidth": 1440,
+      "innerHeight": 900,
+      "dpr": 1,
+      "header": {
+        "x": 24,
+        "y": 24,
+        "w": 1392,
+        "h": 74,
+        "right": 1416,
+        "bottom": 98
+      },
+      "hero": {
+        "x": 0,
+        "y": 98,
+        "w": 1440,
+        "h": 804,
+        "right": 1440,
+        "bottom": 902,
+        "minHeight": "804px"
+      },
+      "heroHeight": 804,
+      "heroBelowHeader": 804,
+      "nav": {
+        "x": 120,
+        "y": 483.9,
+        "w": 1200,
+        "h": 130.2,
+        "right": 1320,
+        "bottom": 614
+      },
+      "navHeight": 130.2,
+      "caption": {
+        "x": 120,
+        "y": 483.9,
+        "w": 72.5,
+        "h": 18.2,
+        "right": 192.5,
+        "bottom": 502
+      },
+      "cue": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0,
+        "right": 0,
+        "bottom": 0,
+        "display": "none",
+        "visibility": "visible",
+        "opacity": "1",
+        "color": "rgb(84, 92, 102)",
+        "fontSize": "13px",
+        "fontWeight": "500",
+        "lineHeight": "18.2px",
+        "text": "Scroll for more →",
+        "ariaHidden": null
+      },
+      "cueExists": true,
+      "ul": {
+        "x": 120,
+        "y": 514,
+        "w": 1200,
+        "h": 100,
+        "right": 1320,
+        "bottom": 614,
+        "scrollWidth": 1200,
+        "clientWidth": 1200,
+        "scrollLeft": 0,
+        "maxScroll": 0,
+        "tabIndex": -1,
+        "overflowX": "visible",
+        "flexWrap": "wrap",
+        "gap": "24px",
+        "paddingBottom": "4px",
+        "scrollbarWidth": "auto",
+        "scrollbarGutter": "auto",
+        "ariaDescribedBy": "hero-guide-scroll-hint"
+      },
+      "links": [
+        {
+          "text": "The short answer",
+          "href": "#section-the-short-answer",
+          "x": 120,
+          "y": 514,
+          "w": 115.1,
+          "h": 44,
+          "right": 235.1,
+          "bottom": 558
+        },
+        {
+          "text": "The stages that shape the programme",
+          "href": "#section-the-stages-that-shape-the-programme",
+          "x": 259.1,
+          "y": 514,
+          "w": 254.4,
+          "h": 44,
+          "right": 513.5,
+          "bottom": 558
+        },
+        {
+          "text": "Why do some renovations drag on for months?",
+          "href": "#section-why-do-some-renovations-drag-on-for-months",
+          "x": 537.5,
+          "y": 514,
+          "w": 319.9,
+          "h": 44,
+          "right": 857.4,
+          "bottom": 558
+        },
+        {
+          "text": "What should be decided before demolition?",
+          "href": "#section-what-should-be-decided-before-demolition",
+          "x": 881.4,
+          "y": 514,
+          "w": 301.5,
+          "h": 44,
+          "right": 1182.9,
+          "bottom": 558
+        },
+        {
+          "text": "How to reduce avoidable delays",
+          "href": "#section-how-to-reduce-avoidable-delays",
+          "x": 120,
+          "y": 566,
+          "w": 217.8,
+          "h": 44,
+          "right": 337.8,
+          "bottom": 610
+        },
+        {
+          "text": "What should your renovator give you?",
+          "href": "#section-what-should-your-renovator-give-you",
+          "x": 361.8,
+          "y": 566,
+          "w": 260.5,
+          "h": 44,
+          "right": 622.3,
+          "bottom": 610
+        },
+        {
+          "text": "How should you plan around the bathroom being out of action?",
+          "href": "#section-how-should-you-plan-around-the-bathroom-being-out-of-action",
+          "x": 646.3,
+          "y": 566,
+          "w": 431.1,
+          "h": 44,
+          "right": 1077.4,
+          "bottom": 610
+        }
+      ],
+      "linkCount": 7,
+      "visibleLinks": 7,
+      "fullyVisibleLinks": 7,
+      "pageOverflowX": 0,
+      "bodyOverflowX": 0,
+      "docScrollHeight": 6699,
+      "fonts": "loaded",
+      "cls": 0,
+      "shifts": [],
+      "ariaList": {
+        "name": "",
+        "description": "Scroll for more →",
+        "paragraphTexts": [
+          "In this guide"
+        ]
+      },
+      "files": {
+        "hero": "D:\\tmp\\etr-214-evidence\\after\\1440-hero.png",
+        "guide": "D:\\tmp\\etr-214-evidence\\after\\1440-guide.png"
+      }
+    }
+  }
+}

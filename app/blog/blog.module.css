@@ -26,6 +26,29 @@
   flex: none;
 }
 
+.heroGuideHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--et-space-4);
+}
+
+/* #214: the guide row scrolls sideways below 768px. The shortest of the 83 rows is
+   558px wide (measured 28 December 2026), so every guide overflows below a 598px
+   viewport. Show the cue only there — short guides fit at 598–767px and must not
+   claim there is more to scroll. The wrapped desktop layout hides it. */
+.heroGuideCue {
+  display: none;
+  color: var(--et-text-secondary);
+  white-space: nowrap;
+}
+
+@media (max-width: 597px) {
+  .heroGuideCue {
+    display: block;
+  }
+}
+
 .heroGuideLink {
   display: inline-flex;
   min-height: 44px;
