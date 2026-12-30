@@ -1,0 +1,44 @@
+/ @1440: 12.83 screens · hero 0.97 · h1 125 · prose 15-16px · 1 over budget
+/ @768: 14.35 screens · hero 0.98 · h1 102 · prose 15-16px · 3 over budget
+/ @390: 17.74 screens · hero 0.98 · h1 99 · prose 15-16px · 3 over budget
+/services/ @1440: 6.21 screens · hero 0.97 · h1 146 · prose 16-16px · 1 over budget
+/services/ @768: 6.83 screens · hero 0.7 · h1 122 · prose 16-16px · 3 over budget
+/services/ @390: 8.54 screens · hero 0.98 · h1 122 · prose 16-16px · 1 over budget
+/services/bathroom-renovations/ @1440: 10.39 screens · hero 0.97 · h1 146 · prose 16-16px · 2 over budget
+/services/bathroom-renovations/ @768: 10.09 screens · hero 0.7 · h1 122 · prose 16-16px · 3 over budget
+/services/bathroom-renovations/ @390: 12.16 screens · hero 0.98 · h1 122 · prose 16-16px · 2 over budget
+/services/laundry-renovations/ @1440: 9.27 screens · hero 0.53 · h1 146 · prose 16-19.6px · ok
+/services/laundry-renovations/ @768: 9.3 screens · hero 0.42 · h1 122 · prose 16-17.92px · 3 over budget
+/services/laundry-renovations/ @390: 11.02 screens · hero 0.59 · h1 122 · prose 16-17px · ok
+/services/bathroom-renovations/inner-west/ @1440: 12.27 screens · hero 0.97 · h1 182 · prose 15-19.6px · 2 over budget
+/services/bathroom-renovations/inner-west/ @768: 10.21 screens · hero 0.98 · h1 158 · prose 15-17.92px · 1 over budget
+/services/bathroom-renovations/inner-west/ @390: 13.86 screens · hero 0.98 · h1 126 · prose 15-17px · 1 over budget
+/services/bathroom-renovations/castle-hill/ @1440: 5.73 screens · hero 0.97 · h1 182 · prose 15-19.6px · 1 over budget
+/services/bathroom-renovations/castle-hill/ @768: 5.58 screens · hero 0.98 · h1 158 · prose 15-17.92px · 1 over budget
+/services/bathroom-renovations/castle-hill/ @390: 8.22 screens · hero 0.98 · h1 126 · prose 15-17px · ok
+/gallery/ @1440: 8.94 screens · hero 0.75 · h1 146 · prose 16-16px · ok
+/gallery/ @768: 8.74 screens · hero 1.02 · h1 122 · prose 16-16px · ok
+/gallery/ @390: 10.33 screens · hero 1.06 · h1 122 · prose 16-16px · ok
+/gallery/randwick-bathroom/ @1440: 6.37 screens · hero 0.7 · h1 188 · prose 16-19.6px · 4 over budget
+/gallery/randwick-bathroom/ @768: 6.18 screens · hero 1 · h1 164 · prose 16-17.92px · 2 over budget
+/gallery/randwick-bathroom/ @390: 8.38 screens · hero 0.96 · h1 164 · prose 16-17px · 2 over budget
+/packages/ @1440: 8.91 screens · hero 0.87 · h1 146 · prose 16-19.6px · 1 over budget
+/packages/ @768: 10.04 screens · hero 1.26 · h1 122 · prose 16-17.92px · 4 over budget
+/packages/ @390: 11.04 screens · hero 1.27 · h1 122 · prose 16-17px · 1 over budget
+/about-us/ @1440: 10.36 screens · hero 0.76 · h1 146 · prose 16-16px · ok
+/about-us/ @768: 10.71 screens · hero 0.98 · h1 122 · prose 16-16px · 3 over budget
+/about-us/ @390: 12.33 screens · hero 1.01 · h1 122 · prose 16-16px · ok
+/contact-us/ @1440: 3.01 screens · hero 0.58 · h1 146 · prose 16-16px · ok
+/contact-us/ @768: 3.02 screens · hero 0.46 · h1 122 · prose 16-16px · ok
+/contact-us/ @390: 5.2 screens · hero 0.65 · h1 122 · prose 16-16px · ok
+/blog/ @1440: 12.32 screens · hero 0.89 · h1 162 · prose 16-16px · ok
+/blog/ @768: 12.87 screens · hero 0.92 · h1 106 · prose 16-16px · ok
+/blog/ @390: 14.84 screens · hero 0.91 · h1 106 · prose 16-16px · ok
+/blog/bathroom-renovation-cost-sydney/ @1440: 7.45 screens · hero 0.89 · h1 162 · prose 16-17px · ok
+/blog/bathroom-renovation-cost-sydney/ @768: 6.93 screens · hero 0.92 · h1 106 · prose 16-17px · ok
+/blog/bathroom-renovation-cost-sydney/ @390: 10.54 screens · hero 0.91 · h1 106 · prose 16-17px · ok
+
+Report: ..\etr-owner-review-visual\report.json
+Contact sheet: ../etr-owner-review-visual/contact-sheet.html
+
+All 39 route/viewport measurements within budget or in the recorded baseline.

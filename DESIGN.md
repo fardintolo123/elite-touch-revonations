@@ -203,7 +203,7 @@ The reference stops at 40; steps above are our extension for section rhythm. Bel
 | Token | Value | Use |
 |---|---|---|
 | `space-1` … `space-10` | 4 → 40px | Inside components |
-| `space-12` | 48px | Card padding (desktop), gap between cards |
+| `space-12` | 48px | Large section/block gap; paper cards use 40px desktop padding (§8.4) |
 | `space-16` | 64px | Gap between blocks within a section |
 | `space-20` | 80px | Section padding (mobile) |
 | `space-24` | 96px | Section padding (tablet) |
@@ -308,7 +308,7 @@ The reference exposed a set of hard offset shadows (`6px 6px 0`, `12px 12px 50px
 
 ## 6. Motion
 
-**#148 additions.** A button lifts `translateY(-2px)` with the `float` shadow on hover, a project image zooms to `1.04` inside its frame, and a row arrow nudges `4px` — all inside `@media (hover: hover) and (pointer: fine)` and off under reduced motion. The homepage process line draws itself top-to-bottom with a scroll-driven animation (`animation-timeline: view()`), is drawn statically where that is unsupported, and is static under reduced motion.
+**#148 additions.** A button lifts `translateY(-2px)` with the `float` shadow on hover, a project image zooms to `1.04` inside its frame, and a row arrow nudges `4px` — all inside `@media (hover: hover) and (pointer: fine)` and off under reduced motion. The homepage process line is a static ruled track (D-212 removed its scroll-driven draw).
 
 Base: `200ms ease` (from the reference), formalized:
 
@@ -323,7 +323,7 @@ Base: `200ms ease` (from the reference), formalized:
 | `ease-out` | `cubic-bezier(0.16, 1, 0.3, 1)` | Entrances |
 | `ease-in` | `cubic-bezier(0.7, 0, 0.84, 0)` | Exits |
 
-**#148 additions.** A button lifts `translateY(-2px)` with the `float` shadow on hover, a project image zooms to `1.04` inside its frame, and a row arrow nudges `4px` — all inside `@media (hover: hover) and (pointer: fine)` and off under reduced motion. The homepage process line draws itself top-to-bottom with a scroll-driven animation (`animation-timeline: view()`), is drawn statically where that is unsupported, and is static under reduced motion.
+**#148 additions.** A button lifts `translateY(-2px)` with the `float` shadow on hover, a project image zooms to `1.04` inside its frame, and a row arrow nudges `4px` — all inside `@media (hover: hover) and (pointer: fine)` and off under reduced motion. The homepage process line is a static ruled track (D-212 removed its scroll-driven draw).
 
 **Rules**
 - Animate `transform` and `opacity` only. Never animate `width`, `height`, `top`, or `box-shadow` in a hover state.
@@ -414,7 +414,11 @@ Labels sit above the field: `caption`, `ink-400`, 8px gap. Never rely on placeho
 
 ### 8.4 Card
 
-**One card look (#148):** white, one radius, no border, one soft shadow.
+**One paper look (#148, extended by #188):** white, `radius-md` (20px), no border, one soft
+shadow, 32px mobile / 40px desktop padding. `.et-card`, full-width `.et-media-card` cards
+(WorkStrip and location project cards), the homepage PackageSwitcher panel and the BathroomPlanner
+shell share this role. Compact `.et-tiles` gallery cards keep their denser 20px desktop / 12px
+mobile padding so the three-up photo grid is not squeezed.
 
 | Property | Value |
 |---|---|
@@ -426,10 +430,15 @@ Labels sit above the field: `caption`, `ink-400`, 8px gap. Never rely on placeho
 | Hover (interactive only) | `translateY(-2px)`, `duration-base` |
 
 Variants:
-- **Media card** — image at `radius-md` filling the top, `overflow: hidden`, content padded below. Image scales `1.04` on hover.
+- **Media card** — image at `radius-md` filling the top, `overflow: hidden`, content padded with the paper-card rhythm above. Compact gallery tiles are the denser exception. Image scales `1.04` on hover.
 - **Floating card** — the hero/band overhang. `surface`, `radius-xl`, `float` shadow, deliberately crossing the band edge by 40–80px.
 - **Tinted card** — `magenta-50` bg, `magenta-200` border, for testimonials and highlight callouts.
-- **Dark card** — `ink-800` on ink bands, white text, `1px rgba(255,255,255,0.08)` border.
+- **Dark proof card** — `.et-card-dark` uses `ink-800`, `radius-lg` (28px), no border and no
+  shadow. The closing photo card keeps the parent `ink-900` surface, `radius-lg` and its
+  photo-led composition (flush 0px outer padding on mobile). Both remain inside the three-role
+  budget on the home page without changing the closing card on any other route.
+- **Tabular surface** — `.et-table-wrap` stays a border-led comparison-table shell rather than
+  joining the rounded paper-card role.
 
 ### 8.5 Small uppercase label (the eyebrow chip is gone)
 
@@ -481,12 +490,15 @@ A transparent header over the homepage photo hero was attempted and withdrawn: t
   `magenta-400` is only 3.59:1 for the 15px logo word. The header wordmark therefore uses
   `magenta-300` (5.38:1 on the glass, and 5.3:1 when the glass sits over a white page), not `magenta-400`.
   `magenta-300` is not a text token on light surfaces.
-- On the full-bleed photo heroes (homepage, service backdrop, location) the first section is an inset
-  ink card pulled up under the bar, so the bar sits inside its top edge. The photo must reach the
-  card's bottom edge; a gap under it is a defect.
+- Photo heroes are inset ink cards pulled up under the bar. On desktop the homepage card stays
+  full-frame, while page-backdrop and location heroes are a centred card capped at 1280px and at
+  least 560px tall. Below 1024px the copy comes first and the photograph follows in normal flow
+  inside the same rounded card (3:2 for page backdrops, 16:10 for location heroes and 4:3 on the
+  homepage). The photo fills its frame and reaches the card's bottom edge; a short background band
+  with ink below it is a defect.
 - The closing card (`ContactSection`) is the same photo-card idea at the end of every page. Below
   1024px its photo keeps a 4:3 frame at the top of the card instead of stretching its full height.
-- Motion is CSS-only. The rotating word, the marquee and the planner pieces are static under
+- Motion is CSS-only. The marquee and the planner pieces are static under
   `prefers-reduced-motion`, and no section captures or pins scroll.
 
 ### 8.10 Footer
@@ -519,6 +531,8 @@ when it is the primary comparison aid.
 ## 9. Imagery
 
 - All imagery is rounded: `radius-xl` for feature images, `radius-md` inside cards, `radius-2xl` for hero/band blocks.
+- Rounded photo frames carry no placeholder fill (`#188`): the photograph is the content, so a
+  frame is not counted or styled as a card. The inline `.et-media-frame` is also fill-free.
 - Full-bleed images carrying text need a scrim: `linear-gradient(to top, rgba(20,20,22,0.75), rgba(20,20,22,0.15) 60%, transparent)`. Test the text against the *lightest* point of the image, not the average.
 - Aspect ratios: `16/9` band, `4/3` feature, `3/2` card, `1/1` avatar/thumb. Always set `aspect-ratio` to prevent layout shift.
 - Logos in trust strips: grayscale, `opacity: 0.6`, uniform optical height (~28px), never uniform bounding-box height.

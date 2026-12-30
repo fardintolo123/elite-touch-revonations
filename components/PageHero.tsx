@@ -121,12 +121,17 @@ export function PageHero({
 
   if (backdrop) {
     return (
-      <section className="et-hero et-hero-backdrop et-band-ink">
-        {/* LCP candidate. `fill` + `sizes="100vw"` is the truth here — unlike
-            the column layout, this photo really does span the viewport. Same
-            shape as `LocationHero`, which already does this. */}
+      <section className="et-hero et-hero-backdrop et-hero-backdrop--bounded et-band-ink">
+        {/* LCP candidate. The bounded hero is a 1280px card at desktop and a
+            full-width 3:2 frame below the copy on phone/tablet (#187 remediation). */}
         <div className="et-hero-backdrop-photo">
-          <Image src={photo.src} alt={photo.alt} fill sizes="100vw" priority />
+          <Image
+            src={photo.src}
+            alt={photo.alt}
+            fill
+            sizes="(min-width: 1280px) 1280px, 100vw"
+            priority
+          />
         </div>
         <div className="et-hero-backdrop-scrim" aria-hidden="true" />
         <div className="et-container et-hero-backdrop-content">

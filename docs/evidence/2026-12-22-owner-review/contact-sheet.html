@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Visual gate contact sheet — owner-review-2026-12-22</title>
+<style>
+  body { font: 14px/1.5 Jost, system-ui, sans-serif; margin: 0; padding: 24px; background: #FAFAFA; color: #2A2A2A; }
+  h1 { font-size: 24px; margin: 0 0 4px; } h2 { font-size: 18px; margin: 32px 0 8px; }
+  .meta { color: #69727D; font-size: 12px; }
+  table { border-collapse: collapse; width: 100%; background: #fff; }
+  th, td { border: 1px solid #D9D9D9; padding: 8px; text-align: left; vertical-align: top; }
+  th { background: #141416; color: #fff; font-size: 12px; text-transform: uppercase; letter-spacing: .08em; }
+  td img { width: 240px; display: block; margin-bottom: 6px; border: 1px solid #D9D9D9; background: #fff; }
+  tr.known td { background: #F1F1F2; } tr.new td { background: #FBEAEA; }
+  .note { max-width: 900px; }
+</style></head>
+<body>
+  <h1>Visual gate — owner-review-2026-12-22</h1>
+  <p class="meta">Measured against http://localhost:4330 on 2026-12-22T13:59:21.717Z · 21 route/viewport pairs · before = after</p>
+  <p class="note">Budgets: hero ≤ {&quot;390&quot;:1.15,&quot;768&quot;:1.15,&quot;1440&quot;:1} screens · H1 top ≤ {&quot;390&quot;:200,&quot;768&quot;:220,&quot;1440&quot;:220}px · image upscale ≤ 1.15× · no-image run ≤ {&quot;default&quot;:2.5,&quot;long&quot;:4} screens at 390 · footer ≤ {&quot;390&quot;:1.4,&quot;1440&quot;:0.8} screens · ≤ 4 button / 7 heading / 3 card styles · accent actions in the first screen ≤ 2 · no 3 same-background sections · no horizontal overflow.</p>
+
+  <h2>Budget failures (6; 0 new)</h2>
+  <table><thead><tr><th>Route</th><th>Viewport</th><th>Budget</th><th>Measured</th><th>Limit</th><th>Detail</th><th>State</th></tr></thead>
+  <tbody><tr class="known"><td>/</td><td>@1440</td><td>cardStyles</td><td>9</td><td>3</td><td>distinct card styles on the page</td><td>known</td></tr><tr class="known"><td>/</td><td>@768</td><td>imageUpscale</td><td>1.73</td><td>1.15</td><td>img ges%2Fprojects%2Fcastle-hill-bathroom%2Fdouble-vanity-led-mirror.webp&amp;w=384&amp;q=75 shown 664px from 384px</td><td>known</td></tr><tr class="known"><td>/</td><td>@768</td><td>imageUpscale</td><td>1.73</td><td>1.15</td><td>img ages%2Fprojects%2Fhornsby-bathroom%2Fvanity-marble-storage-tower.webp&amp;w=384&amp;q=75 shown 664px from 384px</td><td>known</td></tr><tr class="known"><td>/</td><td>@390</td><td>cropRatio</td><td>0.33</td><td>0.55–1.8</td><td>img Fimages%2Fprojects%2Fartarmon-bathroom%2Ffull-room-shower-toilet.webp&amp;w=640&amp;q=75</td><td>known</td></tr><tr class="known"><td>/</td><td>@390</td><td>noImageRun</td><td>2.82</td><td>2.5</td><td>longest run of screens without an image</td><td>known</td></tr><tr class="known"><td>/</td><td>@390</td><td>cardStyles</td><td>9</td><td>3</td><td>distinct card styles on the page</td><td>known</td></tr></tbody></table>
+
+  <h2>Before / after</h2>
+  <table><thead><tr><th>Route</th><th>Before (previous run)</th><th>After (owner-review-2026-12-22)</th></tr></thead>
+  <tbody>
+    <tr>
+      <td class="route"><code>/</code><br><span class="meta">@1440 · hero 0.97 · h1 125 · btn 4 · h 4 · card 9</span></td>
+      <td><a href="../2026-12-21-batch-183/after/home__1440__fold.jpg"><img src="../2026-12-21-batch-183/after/home__1440__fold.jpg" alt="before / fold @1440"></a><a href="../2026-12-21-batch-183/after/home__1440__full.jpg"><img src="../2026-12-21-batch-183/after/home__1440__full.jpg" alt="before / full @1440"></a></td>
+      <td><a href="shots/home__1440__fold.jpg"><img src="shots/home__1440__fold.jpg" alt="after / fold @1440"></a><a href="shots/home__1440__full.jpg"><img src="shots/home__1440__full.jpg" alt="after / full @1440"></a></td>
+    </tr>
+    <tr>
+      <td class="route"><code>/</code><br><span class="meta">@768 · hero 0.98 · h1 102 · btn 4 · h 4 · card 9</span></td>
+      <td><span class="meta">no before fold</span><span class="meta">no before full</span></td>
+      <td><a href="shots/home__768__fold.jpg"><img src="shots/home__768__fold.jpg" alt="after / fold @768"></a></td>
+    </tr>
+    <tr>
+      <td class="route"><code>/</code><br><span class="meta">@390 · hero 0.98 · h1 99 · btn 4 · h 4 · card 9</span></td>
+      <td><a href="../2026-12-21-batch-183/after/home__390__fold.jpg"><img src="../2026-12-21-batch-183/after/home__390__fold.jpg" alt="before / fold @390"></a><a href="../2026-12-21-batch-183/after/home__390__full.jpg"><img src="../2026-12-21-batch-183/after/home__390__full.jpg" alt="before / full @390"></a></td>
+      <td><a href="shots/home__390__fold.jpg"><img src="shots/home__390__fold.jpg" alt="after / fold @390"></a><a href="shots/home__390__full.jpg"><img src="shots/home__390__full.jpg" alt="after / full @390"></a></td>
+    </tr>
+    <tr>
+      <td class="route"><code>/blog/</code><br><span class="meta">@1440 · hero 0.89 · h1 162 · btn 4 · h 5 · card 2</span></td>
+      <td><a href="../2026-12-21-batch-183/after/blog__1440__fold.jpg"><img src="../2026-12-21-batch-183/after/blog__1440__fold.jpg" alt="before /blog/ fold @1440"></a><a href="../2026-12-21-batch-183/after/blog__1440__full.jpg"><img src="../2026-12-21-batch-183/after/blog__1440__full.jpg" alt="before /blog/ full @1440"></a></td>
+      <td><a href="shots/blog__1440__fold.jpg"><img src="shots/blog__1440__fold.jpg" alt="after /blog/ fold @1440"></a><a href="shots/blog__1440__full.jpg"><img src="shots/blog__1440__full.jpg" alt="after /blog/ full @1440"></a></td>
+    </tr>
+    <tr>
+      <td class="route"><code>/blog/</code><br><span class="meta">@768 · hero 0.92 · h1 106 · btn 4 · h 5 · card 2</span></td>
+      <td><span class="meta">no before fold</span><span class="meta">no before full</span></td>
+      <td><a href="shots/blog__768__fold.jpg"><img src="shots/blog__768__fold.jpg" alt="after /blog/ fold @768"></a></td>
+    </tr>
+    <tr>
+      <td class="route"><code>/blog/</code><br><span class="meta">@390 · hero 0.91 · h1 106 · btn 4 · h 5 · card 2</span></td>
+      <td><a href="../2026-12-21-batch-183/after/blog__390__fold.jpg"><img src="../2026-12-21-batch-183/after/blog__390__fold.jpg" alt="before /blog/ fold @390"></a><a href="../2026-12-21-batch-183/after/blog__390__full.jpg"><img src="../2026-12-21-batch-183/after/blog__390__full.jpg" alt="before /blog/ full @390"></a></td>
+      <td><a href="shots/blog__390__fold.jpg"><img src="shots/blog__390__fold.jpg" alt="after /blog/ fold @390"></a><a href="shots/blog__390__full.jpg"><img src="shots/blog__390__full.jpg" alt="after /blog/ full @390"></a></td>
+    </tr>
+    <tr>
+      <td class="route"><code>/blog/bathroom-lighting-ideas/</code><br><span class="meta">@1440 · hero 0.89 · h1 162 · btn 4 · h 4 · card 3</span></td>
+      <td><a href="../2026-12-21-batch-183/after/blog_bathroom_lighting_ideas__1440__fold.jpg"><img src="../2026-12-21-batch-183/after/blog_bathroom_lighting_ideas__1440__fold.jpg" alt="before /blog/bathroom-lighting-ideas/ fold @1440"></a><a href="../2026-12-21-batch-183/after/blog_bathroom_lighting_ideas__1440__full.jpg"><img src="../2026-12-21-batch-183/after/blog_bathroom_lighting_ideas__1440__full.jpg" alt="before /blog/bathroom-lighting-ideas/ full @1440"></a></td>
+      <td><a href="shots/blog_bathroom_lighting_ideas__1440__fold.jpg"><img src="shots/blog_bathroom_lighting_ideas__1440__fold.jpg" alt="after /blog/bathroom-lighting-ideas/ fold @1440"></a><a href="shots/blog_bathroom_lighting_ideas__1440__full.jpg"><img src="shots/blog_bathroom_lighting_ideas__1440__full.jpg" alt="after /blog/bathroom-lighting-ideas/ full @1440"></a></td>
+    </tr>
+    <tr>
+      <td class="route"><code>/blog/bathroom-lighting-ideas/</code><br><span class="meta">@768 · hero 1.08 · h1 106 · btn 4 · h 4 · card 3</span></td>
+      <td><span class="meta">no before fold</span><span class="meta">no before full</span></td>
+      <td><a href="shots/blog_bathroom_lighting_ideas__768__fold.jpg"><img src="shots/blog_bathroom_lighting_ideas__768__fold.jpg" alt="after /blog/bathroom-lighting-ideas/ fold @768"></a></td>
+    </tr>
+    <tr>
+      <td class="route"><code>/blog/bathroom-lighting-ideas/</code><br><span class="meta">@390 · hero 1.14 · h1 106 · btn 4 · h 4 · card 3</span></td>
+      <td><a href="../2026-12-21-batch-183/after/blog_bathroom_lighting_ideas__390__fold.jpg"><img src="../2026-12-21-batch-183/after/blog_bathroom_lighting_ideas__390__fold.jpg" alt="before /blog/bathroom-lighting-ideas/ fold @390"></a><a href="../2026-12-21-batch-183/after/blog_bathroom_lighting_ideas__390__full.jpg"><img src="../2026-12-21-batch-183/after/blog_bathroom_lighting_ideas__390__full.jpg" alt="before /blog/bathroom-lighting-ideas/ full @390"></a></td>
+      <td><a href="shots/blog_bathroom_lighting_ideas__390__fold.jpg"><img src="shots/blog_bathroom_lighting_ideas__390__fold.jpg" alt="after /blog/bathroom-lighting-ideas/ fold @390"></a><a href="shots/blog_bathroom_lighting_ideas__390__full.jpg"><img src="shots/blog_bathroom_lighting_ideas__390__full.jpg" alt="after /blog/bathroom-lighting-ideas/ full @390"></a></td>
+    </tr>
+    <tr>
+      <td class="route"><code>/blog/bathroom-renovation-checklist-sydney/</code><br><span class="meta">@1440 · hero 0.89 · h1 162 · btn 3 · h 4 · card 2</span></td>
+      <td><span class="meta">no before fold</span><span class="meta">no before full</span></td>
+      <td><a href="shots/blog_bathroom_renovation_checklist_sydney__1440__fold.jpg"><img src="shots/blog_bathroom_renovation_checklist_sydney__1440__fold.jpg" alt="after /blog/bathroom-renovation-checklist-sydney/ fold @1440"></a><a href="shots/blog_bathroom_renovation_checklist_sydney__1440__full.jpg"><img src="shots/blog_bathroom_renovation_checklist_sydney__1440__full.jpg" alt="after /blog/bathroom-renovation-checklist-sydney/ full @1440"></a></td>
+    </tr>
+    <tr>
+      <td class="route"><code>/blog/bathroom-renovation-checklist-sydney/</code><br><span class="meta">@768 · hero 0.92 · h1 106 · btn 3 · h 4 · card 2</span></td>
+      <td><span class="meta">no before fold</span><span class="meta">no before full</span></td>
+      <td><a href="shots/blog_bathroom_renovation_checklist_sydney__768__fold.jpg"><img src="shots/blog_bathroom_renovation_checklist_sydney__768__fold.jpg" alt="after /blog/bathroom-renovation-checklist-sydney/ fold @768"></a></td>
+    </tr>
+    <tr>
+      <td class="route"><code>/blog/bathroom-renovation-checklist-sydney/</code><br><span class="meta">@390 · hero 0.91 · h1 106 · btn 3 · h 4 · card 2</span></td>
+      <td><span class="meta">no before fold</span><span class="meta">no before full</span></td>
+      <td><a href="shots/blog_bathroom_renovation_checklist_sydney__390__fold.jpg"><img src="shots/blog_bathroom_renovation_checklist_sydney__390__fold.jpg" alt="after /blog/bathroom-renovation-checklist-sydney/ fold @390"></a><a href="shots/blog_bathroom_renovation_checklist_sydney__390__full.jpg"><img src="shots/blog_bathroom_renovation_checklist_sydney__390__full.jpg" alt="after /blog/bathroom-renovation-checklist-sydney/ full @390"></a></td>
+    </tr>
+    <tr>
+      <td class="route"><code>/blog/common-bathroom-problems-what-a-renovation-fixes/</code><br><span class="meta">@1440 · hero 0.89 · h1 162 · btn 4 · h 4 · card 3</span></td>
+      <td><span class="meta">no before fold</span><span class="meta">no before full</span></td>
+      <td><a href="shots/blog_common_bathroom_problems_what_a_renovation_fixes__1440__fold.jpg"><img src="shots/blog_common_bathroom_problems_what_a_renovation_fixes__1440__fold.jpg" alt="after /blog/common-bathroom-problems-what-a-renovation-fixes/ fold @1440"></a><a href="shots/blog_common_bathroom_problems_what_a_renovation_fixes__1440__full.jpg"><img src="shots/blog_common_bathroom_problems_what_a_renovation_fixes__1440__full.jpg" alt="after /blog/common-bathroom-problems-what-a-renovation-fixes/ full @1440"></a></td>
+    </tr>
+    <tr>
+      <td class="route"><code>/blog/common-bathroom-problems-what-a-renovation-fixes/</code><br><span class="meta">@768 · hero 0.92 · h1 106 · btn 4 · h 4 · card 3</span></td>
+      <td><span class="meta">no before fold</span><span class="meta">no before full</span></td>
+      <td><a href="shots/blog_common_bathroom_problems_what_a_renovation_fixes__768__fold.jpg"><img src="shots/blog_common_bathroom_problems_what_a_renovation_fixes__768__fold.jpg" alt="after /blog/common-bathroom-problems-what-a-renovation-fixes/ fold @768"></a></td>
+    </tr>
+    <tr>
+      <td class="route"><code>/blog/common-bathroom-problems-what-a-renovation-fixes/</code><br><span class="meta">@390 · hero 0.91 · h1 106 · btn 4 · h 4 · card 3</span></td>
+      <td><span class="meta">no before fold</span><span class="meta">no before full</span></td>
+      <td><a href="shots/blog_common_bathroom_problems_what_a_renovation_fixes__390__fold.jpg"><img src="shots/blog_common_bathroom_problems_what_a_renovation_fixes__390__fold.jpg" alt="after /blog/common-bathroom-problems-what-a-renovation-fixes/ fold @390"></a><a href="shots/blog_common_bathroom_problems_what_a_renovation_fixes__390__full.jpg"><img src="shots/blog_common_bathroom_problems_what_a_renovation_fixes__390__full.jpg" alt="after /blog/common-bathroom-problems-what-a-renovation-fixes/ full @390"></a></td>
+    </tr>
+    <tr>
+      <td class="route"><code>/blog/diy-or-professional-bathroom-renovation/</code><br><span class="meta">@1440 · hero 0.89 · h1 162 · btn 3 · h 4 · card 2</span></td>
+      <td><a href="../2026-12-21-batch-183/after/blog_diy_or_professional_bathroom_renovation__1440__fold.jpg"><img src="../2026-12-21-batch-183/after/blog_diy_or_professional_bathroom_renovation__1440__fold.jpg" alt="before /blog/diy-or-professional-bathroom-renovation/ fold @1440"></a><a href="../2026-12-21-batch-183/after/blog_diy_or_professional_bathroom_renovation__1440__full.jpg"><img src="../2026-12-21-batch-183/after/blog_diy_or_professional_bathroom_renovation__1440__full.jpg" alt="before /blog/diy-or-professional-bathroom-renovation/ full @1440"></a></td>
+      <td><a href="shots/blog_diy_or_professional_bathroom_renovation__1440__fold.jpg"><img src="shots/blog_diy_or_professional_bathroom_renovation__1440__fold.jpg" alt="after /blog/diy-or-professional-bathroom-renovation/ fold @1440"></a><a href="shots/blog_diy_or_professional_bathroom_renovation__1440__full.jpg"><img src="shots/blog_diy_or_professional_bathroom_renovation__1440__full.jpg" alt="after /blog/diy-or-professional-bathroom-renovation/ full @1440"></a></td>
+    </tr>
+    <tr>
+      <td class="route"><code>/blog/diy-or-professional-bathroom-renovation/</code><br><span class="meta">@768 · hero 0.92 · h1 106 · btn 3 · h 4 · card 2</span></td>
+      <td><span class="meta">no before fold</span><span class="meta">no before full</span></td>
+      <td><a href="shots/blog_diy_or_professional_bathroom_renovation__768__fold.jpg"><img src="shots/blog_diy_or_professional_bathroom_renovation__768__fold.jpg" alt="after /blog/diy-or-professional-bathroom-renovation/ fold @768"></a></td>
+    </tr>
+    <tr>
+      <td class="route"><code>/blog/diy-or-professional-bathroom-renovation/</code><br><span class="meta">@390 · hero 0.91 · h1 106 · btn 3 · h 4 · card 2</span></td>
+      <td><a href="../2026-12-21-batch-183/after/blog_diy_or_professional_bathroom_renovation__390__fold.jpg"><img src="../2026-12-21-batch-183/after/blog_diy_or_professional_bathroom_renovation__390__fold.jpg" alt="before /blog/diy-or-professional-bathroom-renovation/ fold @390"></a><a href="../2026-12-21-batch-183/after/blog_diy_or_professional_bathroom_renovation__390__full.jpg"><img src="../2026-12-21-batch-183/after/blog_diy_or_professional_bathroom_renovation__390__full.jpg" alt="before /blog/diy-or-professional-bathroom-renovation/ full @390"></a></td>
+      <td><a href="shots/blog_diy_or_professional_bathroom_renovation__390__fold.jpg"><img src="shots/blog_diy_or_professional_bathroom_renovation__390__fold.jpg" alt="after /blog/diy-or-professional-bathroom-renovation/ fold @390"></a><a href="shots/blog_diy_or_professional_bathroom_renovation__390__full.jpg"><img src="shots/blog_diy_or_professional_bathroom_renovation__390__full.jpg" alt="after /blog/diy-or-professional-bathroom-renovation/ full @390"></a></td>
+    </tr>
+    <tr>
+      <td class="route"><code>/blog/small-bathroom-renovation-without-feeling-cramped/</code><br><span class="meta">@1440 · hero 0.89 · h1 162 · btn 3 · h 4 · card 2</span></td>
+      <td><span class="meta">no before fold</span><span class="meta">no before full</span></td>
+      <td><a href="shots/blog_small_bathroom_renovation_without_feeling_cramped__1440__fold.jpg"><img src="shots/blog_small_bathroom_renovation_without_feeling_cramped__1440__fold.jpg" alt="after /blog/small-bathroom-renovation-without-feeling-cramped/ fold @1440"></a><a href="shots/blog_small_bathroom_renovation_without_feeling_cramped__1440__full.jpg"><img src="shots/blog_small_bathroom_renovation_without_feeling_cramped__1440__full.jpg" alt="after /blog/small-bathroom-renovation-without-feeling-cramped/ full @1440"></a></td>
+    </tr>
+    <tr>
+      <td class="route"><code>/blog/small-bathroom-renovation-without-feeling-cramped/</code><br><span class="meta">@768 · hero 0.92 · h1 106 · btn 3 · h 4 · card 2</span></td>
+      <td><span class="meta">no before fold</span><span class="meta">no before full</span></td>
+      <td><a href="shots/blog_small_bathroom_renovation_without_feeling_cramped__768__fold.jpg"><img src="shots/blog_small_bathroom_renovation_without_feeling_cramped__768__fold.jpg" alt="after /blog/small-bathroom-renovation-without-feeling-cramped/ fold @768"></a></td>
+    </tr>
+    <tr>
+      <td class="route"><code>/blog/small-bathroom-renovation-without-feeling-cramped/</code><br><span class="meta">@390 · hero 0.91 · h1 106 · btn 3 · h 4 · card 2</span></td>
+      <td><span class="meta">no before fold</span><span class="meta">no before full</span></td>
+      <td><a href="shots/blog_small_bathroom_renovation_without_feeling_cramped__390__fold.jpg"><img src="shots/blog_small_bathroom_renovation_without_feeling_cramped__390__fold.jpg" alt="after /blog/small-bathroom-renovation-without-feeling-cramped/ fold @390"></a><a href="shots/blog_small_bathroom_renovation_without_feeling_cramped__390__full.jpg"><img src="shots/blog_small_bathroom_renovation_without_feeling_cramped__390__full.jpg" alt="after /blog/small-bathroom-renovation-without-feeling-cramped/ full @390"></a></td>
+    </tr></tbody></table>
+  <p class="meta">Full-page and footer crops are in <code>docs/evidence/2026-12-22-owner-review/shots/</code>. Open any image in a new tab for the full size.</p>
+</body></html>

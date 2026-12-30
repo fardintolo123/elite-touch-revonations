@@ -1,0 +1,21 @@
+
+> elite-touch-renovations@0.1.0 check:design
+> node scripts/check-design.mjs
+
+Advisory eyebrow counts by route file (pattern 5; does not fail):
+  app/about-us/page.tsx: 0 (baseline 0)
+  app/ai/page.tsx: 0 (baseline 0)
+  app/blog/[slug]/page.tsx: 0 (baseline 0)
+  app/blog/page.tsx: 0 (baseline 0)
+  app/contact-us/page.tsx: 0 (baseline 0)
+  app/gallery/[slug]/page.tsx: 0 (baseline 0)
+  app/gallery/page.tsx: 0 (baseline 0)
+  app/packages/page.tsx: 0 (baseline 0)
+  app/page.tsx: 0 (baseline 0)
+  app/privacy/page.tsx: 0 (baseline 0)
+  app/services/[slug]/[location]/page.tsx: 0 (baseline 0)
+  app/services/[slug]/page.tsx: 0 (baseline 0)
+  app/services/page.tsx: 0 (baseline 0)
+  app/terms/page.tsx: 0 (baseline 0)
+
+PASS: no mechanical design pattern count exceeds the committed baseline.

@@ -1,0 +1,375 @@
+{
+  "revision": "e984a908cdf713603824661751101466cdc61f39",
+  "implementer": "DeepSeek implementer",
+  "reviewer": "reviewer-189 - independent DeepSeek design reviewer (did not implement this batch)",
+  "visualGate": {
+    "passed": true,
+    "evidence": "docs/evidence/2026-12-22-owner-review/report.json: scoped gate against localhost:4330, 21 measurements (7 routes x 390/768/1440), 6 recorded baseline flags, 0 unlisted failures; measured 2026-12-22T13:59:21Z, after e984a90. docs/evidence/2026-12-22-owner-review/full-visual-gate-report.json and full-visual-gate.log: 39 measurements, 45 recorded baseline flags, 0 unlisted failures; this earlier run is supplementary because the compliance commit changed only unused files. Independent Playwright at 390x844 and 1440x900: overflowX 0 on all 14 rows, no XRayLens or rotator, exactly two home hero CTA links, process-line animationName none."
+  },
+  "pages": [
+    {
+      "route": "/",
+      "width": 390,
+      "height": 844,
+      "blockers": [],
+      "scores": {
+        "impression": 9.5,
+        "type": 9.5,
+        "composition": 9.5,
+        "identity": 9.5,
+        "interaction": 9.5,
+        "responsive": 9.5,
+        "conversion": 9.5,
+        "performance": 9.5
+      },
+      "evidence": {
+        "impression": "Bathroom renovations near you in Sydney. starts at y=99px; hero is 0.98 screens; the first screen holds the H1, a 3-line lead, 5.0/20 Google proof and exactly two CTAs over the real Artarmon bathroom photo.",
+        "type": "Jost H1 wraps cleanly to 3 lines with no orphan; lead runs 3 lines; measured prose 15-16px; no clipped or half-hidden heading.",
+        "composition": "17.74 screens, 12 main sections and 20px gutters; the static The Rocks pair is two 350x263px frames followed by the 350px fact stack; header-to-footer bands share the container; footer 1.27 screens.",
+        "identity": "Real Artarmon bathroom hero and the genuine The Rocks pair, labelled Before and After and captioned as supplied B&W and taken from a different spot; 5.0/20 Google proof; no 4EP-only blocks.",
+        "interaction": "Exactly two .et-hero-cta links: Book a free on-site measure -> #enquiry-form and See our services -> /services/; room starter 0, XRayLens 0, rotator 0; process ::after animationName none; 3px solid focus; mobile menu Escape closes and returns focus; reduced motion has 0 animations.",
+        "responsive": "overflowX 0 at 390; header call visible; both CTAs stack inside the hero; The Rocks pair fits at 350px with a 20px gap. The recorded home hero cropRatio 0.33 and noImageRun 2.82 remain baseline under #140/#187 and are unchanged by #192.",
+        "conversion": "Primary CTA lands at #enquiry-form (independent click: formTop 160px, form visible); secondary goes to /services/; sticky header call is tel:+61411752334; form and planner both render; 5.0/20 proof sits above the CTAs.",
+        "performance": "Recomputed route-bundle-stats with gzip -9: / 164,673B (160.8kB, cap 230kB); shared baseline 147,864B (144.4kB, cap 150kB); 131 static pages in the build; XRayLens and HomeEnquiryStarter no longer load on home; no new dependency or route; 10 page images; scoped gate 0 unlisted failures."
+      }
+    },
+    {
+      "route": "/",
+      "width": 1440,
+      "height": 900,
+      "blockers": [],
+      "scores": {
+        "impression": 9.5,
+        "type": 9.5,
+        "composition": 9.5,
+        "identity": 9.5,
+        "interaction": 9.5,
+        "responsive": 9.5,
+        "conversion": 9.5,
+        "performance": 9.5
+      },
+      "evidence": {
+        "impression": "Bathroom renovations near you in Sydney. starts at y=125px; hero is 0.97 screens; the first screen holds the H1, a 2-line lead, 5.0/20 Google proof and exactly two CTAs at the left of the full-bleed Artarmon photo, with no competing overlay.",
+        "type": "Jost H1 wraps cleanly to 2 lines; measured prose 15-16px; gate counts 4 heading and 4 button styles; no cut line.",
+        "composition": "12.83 screens and 12 main sections with 40px gutters; hero 0.97 screens; The Rocks pair is 323px wide beside the 7fr/5fr copy and facts columns; proof photos 588px; footer 0.67 screens.",
+        "identity": "Same real Artarmon and The Rocks evidence, now static; live HTML keeps 475204C, AS 3740, Public Liability, Workers Compensation and the 10-year workmanship warranty; no invented effects.",
+        "interaction": "Same two links; room starter 0, XRayLens 0, rotator 0; static process line; no cursor effect; only the allowed marquee and fade-ins remain; immediate 3px focus ring; anchors resolve.",
+        "responsive": "overflowX 0 at 1440; hero 0.97 screens; header call and both CTAs fit; pair and 5fr facts column fit without clipping. The recorded cardStyles 9 value is unchanged #188 baseline.",
+        "conversion": "Same CTA paths; sticky header call and 5.0/20 proof; form and planner are present; the room choice is in the form/planner, not the hero.",
+        "performance": "Recomputed route-bundle-stats with gzip -9: / 164,673B (160.8kB, cap 230kB); shared baseline 147,864B (144.4kB, cap 150kB); 131 static pages in the build; XRayLens and HomeEnquiryStarter no longer load on home; no new dependency or route; 10 page images; scoped gate 0 unlisted failures."
+      }
+    },
+    {
+      "route": "/blog",
+      "width": 390,
+      "height": 844,
+      "blockers": [],
+      "scores": {
+        "impression": 9.5,
+        "type": 9.5,
+        "composition": 9.5,
+        "identity": 9.5,
+        "interaction": 9.5,
+        "responsive": 9.5,
+        "conversion": 9.5,
+        "performance": 9.5
+      },
+      "evidence": {
+        "impression": "Bathroom renovation guides for Sydney homeowners starts at y=106px; hero is 0.91 screens; the H1, two short lead paragraphs, Book and Call CTAs and the first topic-chip row are above the fold; no article image is above the fold.",
+        "type": "Jost H1 wraps to 3 clean lines; measured body 16px; five heading styles; category counts align; no clipped headings or labels.",
+        "composition": "14.84 screens; one-column category sections use five real project images; 83 guides are grouped under seven topic headings; footer 1.27 screens; no page-level horizontal overflow.",
+        "identity": "The 83-guide index counts 31/8/2/3/12/2/25 and uses real project images in the mobile category sections; no stock or generated cover art.",
+        "interaction": "Seven topic anchors and 83 guide links; the topic row is an internal horizontal scroller with 44px targets and 3px focus; hero uses an allowed fade-in only; no rotator; mobile menu Escape works; reduced-motion run has 0 animations.",
+        "responsive": "overflowX 0 at 390; topic chips scroll inside the viewport with no page overflow; 44px link height; header call visible; no content lost at the narrow width.",
+        "conversion": "Book a free on-site measure goes to /contact-us/ and Call 0411 752 334 is tel:+61411752334; the contact block carries 5.0/20 proof; the guide index routes into every topic.",
+        "performance": "Recomputed route-bundle-stats with gzip -9: blog template 159,042B (155.3kB, cap 230kB); shared baseline 147,864B (144.4kB, cap 150kB); 131 static pages in the build; no new dependency, route or client boundary; 5 page images; scoped gate 0 unlisted failures."
+      }
+    },
+    {
+      "route": "/blog",
+      "width": 1440,
+      "height": 900,
+      "blockers": [],
+      "scores": {
+        "impression": 9.5,
+        "type": 9.5,
+        "composition": 9.5,
+        "identity": 9.5,
+        "interaction": 9.5,
+        "responsive": 9.5,
+        "conversion": 9.5,
+        "performance": 9.5
+      },
+      "evidence": {
+        "impression": "Bathroom renovation guides for Sydney homeowners starts at y=162px; hero is 0.89 screens; the H1, two lead paragraphs, Book and Call CTAs and seven category rows are above the fold; the first project image is below the fold.",
+        "type": "Jost H1 wraps to 2 lines; measured body 16px; the dense two-column directory keeps aligned titles, descriptions and reading times; no cut line.",
+        "composition": "12.32 screens; seven category sections become a two-column 83-guide text directory with one project image; footer 0.67 screens; no card-style repetition beyond the index list.",
+        "identity": "The same data-driven 83-guide inventory and category counts remain; real project evidence is still present; no invented covers or 4EP-only sections.",
+        "interaction": "All seven category anchors and guide links are keyboard reachable; focus rings are 3px; hero fade-in only; no rotator or cursor effect; no broken target; reduced motion has 0 animations.",
+        "responsive": "overflowX 0 at 1440; two-column article lists and seven-topic grid fit inside the container; no clipped labels; header call visible.",
+        "conversion": "Same Book and Call paths; contact proof and enquiry form are present; category anchors keep the reading path one click from the index.",
+        "performance": "Recomputed route-bundle-stats with gzip -9: blog template 159,042B (155.3kB, cap 230kB); shared baseline 147,864B (144.4kB, cap 150kB); 131 static pages in the build; no new dependency, route or client boundary; 1 page images; scoped gate 0 unlisted failures."
+      }
+    },
+    {
+      "route": "/blog/bathroom-lighting-ideas",
+      "width": 390,
+      "height": 844,
+      "blockers": [],
+      "scores": {
+        "impression": 9.5,
+        "type": 9.5,
+        "composition": 9.5,
+        "identity": 9.5,
+        "interaction": 9.5,
+        "responsive": 9.5,
+        "conversion": 9.5,
+        "performance": 9.5
+      },
+      "evidence": {
+        "impression": "Bathroom lighting ideas that improve function and mood starts at y=106px; hero is 1.14 screens; the H1, four-line lead, Book and Call CTAs, dates, five guide links and the top of the Castle Hill photo are visible; hero is 1.14 screens, within the 1.15 budget.",
+        "type": "Jost H1 wraps to 3 clean lines; measured prose 16-17px; four heading styles; five guide links use 44px targets and 3px focus; no cut text.",
+        "composition": "10.46 screens; shared narrow article column alternates prose with a 4:3 project image and a tall detail image; dark contact panel and ink footer close the page; footer 1.27 screens.",
+        "identity": "Castle Hill double-vanity LED mirror and Drummoyne oak-vanity photos; the copy is about task, ambient and accent layers, with no stock lighting image or invented claim.",
+        "interaction": "Hero fade-in only; no rotator or cursor effect; five guide links are 44px targets with 3px focus; native FAQ details; reduced-motion run has 0 animations; guide anchors resolve.",
+        "responsive": "overflowX 0; hero 1.14 screens stays under the 1.15 limit; Castle Hill hero crop is 1.0, the two in-body images 0.86 and 0.98; no clip at 390.",
+        "conversion": "Book a free on-site measure goes to /contact-us/ and Call 0411 752 334 is tel:+61411752334; contact panel shows 5.0/20 proof; all five section links target existing headings.",
+        "performance": "Recomputed route-bundle-stats with gzip -9: blog template 159,042B (155.3kB, cap 230kB); shared baseline 147,864B (144.4kB, cap 150kB); 131 static pages in the build; no new dependency, route or client boundary; 3 page images; scoped gate 0 unlisted failures."
+      }
+    },
+    {
+      "route": "/blog/bathroom-lighting-ideas",
+      "width": 1440,
+      "height": 900,
+      "blockers": [],
+      "scores": {
+        "impression": 9.5,
+        "type": 9.5,
+        "composition": 9.5,
+        "identity": 9.5,
+        "interaction": 9.5,
+        "responsive": 9.5,
+        "conversion": 9.5,
+        "performance": 9.5
+      },
+      "evidence": {
+        "impression": "Bathroom lighting ideas that improve function and mood starts at y=162px; hero is 0.89 screens; the H1, two-line lead, Book and Call CTAs, dates, five guide links and the Castle Hill vanity photo are above the fold.",
+        "type": "Jost H1 wraps to 2 lines; measured prose 16-17px; four heading styles; the guide-link rows wrap without clipped labels.",
+        "composition": "7.28 screens; hero image sits at right of the copy; the article column, 576px project images and 588px contact image align on the same container; footer 0.67 screens.",
+        "identity": "The same two real project photographs and lighting-layer guidance; the byline names the Dawood family and keeps licence 475204C and the 10-year warranty.",
+        "interaction": "Same guide links and native FAQ; no motion beyond the allowed hero fade; 3px focus; reduced motion stops animations; no horizontal overflow.",
+        "responsive": "overflowX 0; hero 0.89 screens; hero crop 0.89 and in-body crops 0.86 and 0.64; no horizontal scroll.",
+        "conversion": "Same Book and Call paths; the contact form, 5.0/20 proof and enquiry CTA are present; the byline repeats licence and warranty facts before the contact panel.",
+        "performance": "Recomputed route-bundle-stats with gzip -9: blog template 159,042B (155.3kB, cap 230kB); shared baseline 147,864B (144.4kB, cap 150kB); 131 static pages in the build; no new dependency, route or client boundary; 3 page images; scoped gate 0 unlisted failures."
+      }
+    },
+    {
+      "route": "/blog/bathroom-renovation-checklist-sydney",
+      "width": 390,
+      "height": 844,
+      "blockers": [],
+      "scores": {
+        "impression": 9.5,
+        "type": 9.5,
+        "composition": 9.5,
+        "identity": 9.5,
+        "interaction": 9.5,
+        "responsive": 9.5,
+        "conversion": 9.5,
+        "performance": 9.5
+      },
+      "evidence": {
+        "impression": "Bathroom renovation checklist: what to check at every stage starts at y=106px; hero is 0.91 screens; the H1, four-line lead, Book and Call CTAs, dates and seven guide links are above the fold; the hero photo starts below the fold.",
+        "type": "Jost H1 wraps to 3 clean lines; measured prose 16-17px; four heading styles; guide links use 44px targets and 3px focus; no clipped heading.",
+        "composition": "11.97 screens; the shared article column alternates a 4:3 Artarmon photo with a tall Randwick detail image; the quick answer, stages and FAQ form distinct bands; footer 1.27 screens.",
+        "identity": "Artarmon double-vanity corner-window and Randwick black basin-detail photos; the guide is a staged five-point checklist with real NSW licensing and waterproofing facts.",
+        "interaction": "Only an allowed hero fade; no rotator or cursor effect; seven guide links are 44px targets with 3px focus; native FAQ details; reduced-motion run has 0 animations.",
+        "responsive": "overflowX 0; hero 0.91 screens; the hero and two in-body images crop at 0.86, 1.0 and 0.98; no clipping at 390.",
+        "conversion": "Book goes to /contact-us/ and Call 0411 752 334 is tel:+61411752334; contact panel shows 5.0/20 proof; all seven guide links resolve.",
+        "performance": "Recomputed route-bundle-stats with gzip -9: blog template 159,042B (155.3kB, cap 230kB); shared baseline 147,864B (144.4kB, cap 150kB); 131 static pages in the build; no new dependency, route or client boundary; 3 page images; scoped gate 0 unlisted failures."
+      }
+    },
+    {
+      "route": "/blog/bathroom-renovation-checklist-sydney",
+      "width": 1440,
+      "height": 900,
+      "blockers": [],
+      "scores": {
+        "impression": 9.5,
+        "type": 9.5,
+        "composition": 9.5,
+        "identity": 9.5,
+        "interaction": 9.5,
+        "responsive": 9.5,
+        "conversion": 9.5,
+        "performance": 9.5
+      },
+      "evidence": {
+        "impression": "Bathroom renovation checklist: what to check at every stage starts at y=162px; hero is 0.89 screens; the H1, three-line lead, Book and Call CTAs, dates and seven guide links are above the fold; the photo starts below the fold.",
+        "type": "Jost H1 wraps to 2 lines; measured prose 16-17px; four heading styles; the seven guide links fit in one row.",
+        "composition": "8.55 screens; a 576px Artarmon image and 360px Randwick detail image sit inside the article rhythm; the contact band and ink footer hold the same grid; footer 0.67 screens.",
+        "identity": "The same real project evidence and stage order; the footer keeps licence 475204C, AS 3740 and the 10-year workmanship warranty; no invented checklist claims.",
+        "interaction": "Seven guide links, native FAQ and 3px focus remain; no motion beyond the allowed fade; no cursor effect; reduced motion stops animations.",
+        "responsive": "overflowX 0; hero 0.89 screens; image crops 0.86, 1.0 and 0.64; no horizontal scroll.",
+        "conversion": "Same Book and Call paths; the contact form and 5.0/20 proof remain; the seven-stage outline leads directly to the enquiry block.",
+        "performance": "Recomputed route-bundle-stats with gzip -9: blog template 159,042B (155.3kB, cap 230kB); shared baseline 147,864B (144.4kB, cap 150kB); 131 static pages in the build; no new dependency, route or client boundary; 3 page images; scoped gate 0 unlisted failures."
+      }
+    },
+    {
+      "route": "/blog/common-bathroom-problems-what-a-renovation-fixes",
+      "width": 390,
+      "height": 844,
+      "blockers": [],
+      "scores": {
+        "impression": 9.5,
+        "type": 9.5,
+        "composition": 9.5,
+        "identity": 9.5,
+        "interaction": 9.5,
+        "responsive": 9.5,
+        "conversion": 9.5,
+        "performance": 9.5
+      },
+      "evidence": {
+        "impression": "Common bathroom problems and what a renovation actually fixes starts at y=106px; hero is 0.91 screens; the H1, three-line lead, Book and Call CTAs, date and six guide links are above the fold; the Hunters Hill photo starts below the fold.",
+        "type": "Jost H1 wraps to 3 clean lines; measured prose 16-17px; four heading styles; guide links use 44px targets and 3px focus; no clipped heading.",
+        "composition": "12.17 screens; a Hunters Hill B&W-before/colour-after pair and an Artarmon image punctuate the problem-and-fix prose; quick answer, FAQ and contact bands stay distinct; footer 1.27 screens.",
+        "identity": "The Hunters Hill genuine before/after pair and Artarmon bathroom photo; content names leaks, mould, grout and tile problems instead of generic renovation claims.",
+        "interaction": "Allowed hero fade only; no rotator or cursor effect; six guide links are 44px targets with 3px focus; native FAQ details; reduced-motion run has 0 animations.",
+        "responsive": "overflowX 0; hero 0.91 screens; Hunters Hill and Artarmon crops are 1.03, 0.86 and 0.98; no clipping at 390.",
+        "conversion": "Book goes to /contact-us/ and Call 0411 752 334 is tel:+61411752334; contact panel shows 5.0/20 proof; all six guide links resolve.",
+        "performance": "Recomputed route-bundle-stats with gzip -9: blog template 159,042B (155.3kB, cap 230kB); shared baseline 147,864B (144.4kB, cap 150kB); 131 static pages in the build; no new dependency, route or client boundary; 3 page images; scoped gate 0 unlisted failures."
+      }
+    },
+    {
+      "route": "/blog/common-bathroom-problems-what-a-renovation-fixes",
+      "width": 1440,
+      "height": 900,
+      "blockers": [],
+      "scores": {
+        "impression": 9.5,
+        "type": 9.5,
+        "composition": 9.5,
+        "identity": 9.5,
+        "interaction": 9.5,
+        "responsive": 9.5,
+        "conversion": 9.5,
+        "performance": 9.5
+      },
+      "evidence": {
+        "impression": "Common bathroom problems and what a renovation actually fixes starts at y=162px; hero is 0.89 screens; the H1, two-line lead, Book and Call CTAs, date and six guide links are above the fold; the photo starts below the fold.",
+        "type": "Jost H1 wraps to 2 lines; measured prose 16-17px; four heading styles; six guide links wrap cleanly across two rows.",
+        "composition": "8.9 screens; the paired 576px Hunters Hill images and 588px contact card anchor an otherwise text-led page; footer 0.67 screens.",
+        "identity": "Same real project evidence and problem-first structure; licence 475204C, AS 3740 and warranty remain in page-wide proof; no fabricated causes or effects.",
+        "interaction": "Same guide links and native FAQ; 3px focus; no motion beyond the fade; no cursor effect; reduced motion stops animations.",
+        "responsive": "overflowX 0; hero 0.89 screens; crops 1.03, 0.86 and 0.64; images stay inside the container.",
+        "conversion": "Same Book and Call paths; the contact form and 5.0/20 proof are present; the FAQ and contact band close the repair-versus-renovate decision.",
+        "performance": "Recomputed route-bundle-stats with gzip -9: blog template 159,042B (155.3kB, cap 230kB); shared baseline 147,864B (144.4kB, cap 150kB); 131 static pages in the build; no new dependency, route or client boundary; 3 page images; scoped gate 0 unlisted failures."
+      }
+    },
+    {
+      "route": "/blog/diy-or-professional-bathroom-renovation",
+      "width": 390,
+      "height": 844,
+      "blockers": [],
+      "scores": {
+        "impression": 9.5,
+        "type": 9.5,
+        "composition": 9.5,
+        "identity": 9.5,
+        "interaction": 9.5,
+        "responsive": 9.5,
+        "conversion": 9.5,
+        "performance": 9.5
+      },
+      "evidence": {
+        "impression": "Should I renovate my bathroom myself or hire a professional? starts at y=106px; hero is 0.91 screens; the H1, three-line lead, Book and Call CTAs, dates and seven guide links are above the fold; no article photo is above the fold.",
+        "type": "Jost H1 wraps to 3 clean lines; measured prose 16-17px; four heading styles; guide links use 44px targets and 3px focus; no clipped heading.",
+        "composition": "11.34 screens; two real project images (Castle Hill basin detail, Artarmon) set against the NSW licensing and owner-builder sections; contact band and ink footer close the page; footer 1.27 screens.",
+        "identity": "Castle Hill basin-detail and Artarmon photos; the copy separates licensed NSW trades from safe homeowner work, naming 475204C and the 10-year warranty.",
+        "interaction": "Allowed hero fade only; no rotator or cursor effect; seven guide links are 44px targets with 3px focus; native FAQ details; reduced-motion run has 0 animations.",
+        "responsive": "overflowX 0; hero 0.91 screens; Castle Hill and Artarmon crops are 1.0 and 0.98; no clipping at 390.",
+        "conversion": "Book goes to /contact-us/ and Call 0411 752 334 is tel:+61411752334; contact panel shows 5.0/20 proof; all seven guide links resolve.",
+        "performance": "Recomputed route-bundle-stats with gzip -9: blog template 159,042B (155.3kB, cap 230kB); shared baseline 147,864B (144.4kB, cap 150kB); 131 static pages in the build; no new dependency, route or client boundary; 2 page images; scoped gate 0 unlisted failures."
+      }
+    },
+    {
+      "route": "/blog/diy-or-professional-bathroom-renovation",
+      "width": 1440,
+      "height": 900,
+      "blockers": [],
+      "scores": {
+        "impression": 9.5,
+        "type": 9.5,
+        "composition": 9.5,
+        "identity": 9.5,
+        "interaction": 9.5,
+        "responsive": 9.5,
+        "conversion": 9.5,
+        "performance": 9.5
+      },
+      "evidence": {
+        "impression": "Should I renovate my bathroom myself or hire a professional? starts at y=162px; hero is 0.89 screens; the H1, two-line lead, Book and Call CTAs, dates and seven guide links are above the fold; the photo starts below the fold.",
+        "type": "Jost H1 wraps to 2 lines; measured prose 16-17px; four heading styles; seven guide links wrap cleanly.",
+        "composition": "7.88 screens; the Castle Hill portrait detail and 588px contact image are the visual anchors of the narrow article column; footer 0.67 screens.",
+        "identity": "Same real project imagery and plain-language NSW licensing detail; no invented owner-builder permission or 4EP-only section.",
+        "interaction": "Seven guide links, native FAQ and 3px focus remain; no motion beyond the fade; reduced motion stops animations.",
+        "responsive": "overflowX 0; hero 0.89 screens; crops 1.0 and 0.64; no horizontal scroll.",
+        "conversion": "Same Book and Call paths; the contact form, 5.0/20 proof and licence/warranty byline are present; no broken guide anchors.",
+        "performance": "Recomputed route-bundle-stats with gzip -9: blog template 159,042B (155.3kB, cap 230kB); shared baseline 147,864B (144.4kB, cap 150kB); 131 static pages in the build; no new dependency, route or client boundary; 2 page images; scoped gate 0 unlisted failures."
+      }
+    },
+    {
+      "route": "/blog/small-bathroom-renovation-without-feeling-cramped",
+      "width": 390,
+      "height": 844,
+      "blockers": [],
+      "scores": {
+        "impression": 9.5,
+        "type": 9.5,
+        "composition": 9.5,
+        "identity": 9.5,
+        "interaction": 9.5,
+        "responsive": 9.5,
+        "conversion": 9.5,
+        "performance": 9.5
+      },
+      "evidence": {
+        "impression": "How to renovate a small bathroom without it feeling cramped starts at y=106px; hero is 0.91 screens; the H1, four-line lead, Book and Call CTAs, dates and eight guide links are above the fold; no article photo is above the fold.",
+        "type": "Jost H1 wraps to 3 clean lines; measured prose 16-17px; four heading styles; guide links use 44px targets and 3px focus; no clipped heading.",
+        "composition": "10.55 screens; the Ryde small-ensuite image and Artarmon bath photo anchor movement, door, shower and storage sections; contact band and ink footer close; footer 1.27 screens.",
+        "identity": "Ryde small ensuite with corner shower and round mirror, plus Artarmon bathroom; the copy is specific to door swings, shower entry, vanity depth and storage.",
+        "interaction": "Allowed hero fade only; no rotator or cursor effect; eight guide links are 44px targets with 3px focus; native FAQ details; reduced-motion run has 0 animations.",
+        "responsive": "overflowX 0; hero 0.91 screens; Ryde and Artarmon crops are 1.12 and 0.98; no clipping at 390.",
+        "conversion": "Book goes to /contact-us/ and Call 0411 752 334 is tel:+61411752334; contact panel shows 5.0/20 proof; all eight guide links resolve.",
+        "performance": "Recomputed route-bundle-stats with gzip -9: blog template 159,042B (155.3kB, cap 230kB); shared baseline 147,864B (144.4kB, cap 150kB); 131 static pages in the build; no new dependency, route or client boundary; 2 page images; scoped gate 0 unlisted failures."
+      }
+    },
+    {
+      "route": "/blog/small-bathroom-renovation-without-feeling-cramped",
+      "width": 1440,
+      "height": 900,
+      "blockers": [],
+      "scores": {
+        "impression": 9.5,
+        "type": 9.5,
+        "composition": 9.5,
+        "identity": 9.5,
+        "interaction": 9.5,
+        "responsive": 9.5,
+        "conversion": 9.5,
+        "performance": 9.5
+      },
+      "evidence": {
+        "impression": "How to renovate a small bathroom without it feeling cramped starts at y=162px; hero is 0.89 screens; the H1, two-line lead, Book and Call CTAs, dates and eight guide links are above the fold; the photo starts below the fold.",
+        "type": "Jost H1 wraps to 2 lines; measured prose 16-17px; four heading styles; eight guide links wrap cleanly.",
+        "composition": "7.47 screens; the Ryde portrait-crop ensuite and 588px contact image break the narrow article column; footer 0.67 screens.",
+        "identity": "Same two real project photos and movement-first advice; footer and byline keep licence 475204C, AS 3740 and warranty facts; no invented dimensions.",
+        "interaction": "Eight guide links, native FAQ and 3px focus remain; no motion beyond the fade; reduced motion stops animations.",
+        "responsive": "overflowX 0; hero 0.89 screens; crops 1.12 and 0.64; no horizontal scroll.",
+        "conversion": "Same Book and Call paths; the contact form and 5.0/20 proof are present; the length-and-storage advice leads into the enquiry block.",
+        "performance": "Recomputed route-bundle-stats with gzip -9: blog template 159,042B (155.3kB, cap 230kB); shared baseline 147,864B (144.4kB, cap 150kB); 131 static pages in the build; no new dependency, route or client boundary; 2 page images; scoped gate 0 unlisted failures."
+      }
+    }
+  ]
+}

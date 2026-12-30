@@ -1,0 +1,1327 @@
+{
+  "baseUrl": "http://localhost:4330",
+  "label": "owner-review-2026-12-22",
+  "measuredAt": "2026-12-22T13:59:21.705Z",
+  "budgets": {
+    "note": "Rendered-page budgets for scripts/visual-gate.mjs (issue #137, ported from 4ElementsPainting#652). Two budgets are Elite Touch settings: the homepage hero is exactly one screen including the header (D-186), so its limit is 1.0 rather than 0.92; and the podcast/blog/legal-style routes in longRunRoutes are allowed a longer run without an image because they are prose by design.",
+    "heroScreens": {
+      "390": 1.15,
+      "768": 1.15,
+      "1440": 1
+    },
+    "heroNote": "D-186: header plus hero must not exceed one viewport at 1440x900. Measured as the first section inside <main>; the header height is recorded in report.json.",
+    "h1Top": {
+      "390": 200,
+      "768": 220,
+      "1440": 220
+    },
+    "imageUpscale": 1.15,
+    "cropRatio": [
+      0.55,
+      1.8
+    ],
+    "noImageRun": {
+      "default": 2.5,
+      "long": 4
+    },
+    "longRunRoutes": [
+      "/blog/",
+      "/blog/*",
+      "/packages/",
+      "/contact-us/"
+    ],
+    "footerScreens": {
+      "390": 1.4,
+      "1440": 0.8
+    },
+    "buttonStyles": 4,
+    "headingStyles": 7,
+    "cardStyles": 3,
+    "accentActionsFirstScreen": 2,
+    "proseMin": 16,
+    "proseFloor": 15,
+    "baselineIssueByBudget": {
+      "heroScreens": 139,
+      "imageUpscale": 140,
+      "accentActionsFirstScreen": 139,
+      "h1Top": 139,
+      "buttonStyles": 139,
+      "headingStyles": 139,
+      "cardStyles": 139,
+      "noImageRun": 140,
+      "footerScreens": 140,
+      "cropRatio": 140,
+      "overflowX": 140,
+      "proseMin": 139,
+      "offSetSurfaces": 143,
+      "surfaceStyles": 143,
+      "labelPills": 143
+    },
+    "baselineIssueByRoute": {
+      "/": {
+        "heroScreens": 138,
+        "imageUpscale": 138,
+        "accentActionsFirstScreen": 138,
+        "buttonStyles": 138,
+        "cardStyles": 138
+      }
+    },
+    "offSetSurfaces": 0,
+    "surfaceStyles": 3,
+    "labelPills": 0
+  },
+  "failures": [
+    {
+      "route": "/",
+      "viewport": "1440",
+      "budget": "cardStyles",
+      "value": 9,
+      "limit": 3,
+      "detail": "distinct card styles on the page"
+    },
+    {
+      "route": "/",
+      "viewport": "768",
+      "budget": "imageUpscale",
+      "value": 1.73,
+      "limit": 1.15,
+      "detail": "img ges%2Fprojects%2Fcastle-hill-bathroom%2Fdouble-vanity-led-mirror.webp&w=384&q=75 shown 664px from 384px"
+    },
+    {
+      "route": "/",
+      "viewport": "768",
+      "budget": "imageUpscale",
+      "value": 1.73,
+      "limit": 1.15,
+      "detail": "img ages%2Fprojects%2Fhornsby-bathroom%2Fvanity-marble-storage-tower.webp&w=384&q=75 shown 664px from 384px"
+    },
+    {
+      "route": "/",
+      "viewport": "390",
+      "budget": "cropRatio",
+      "value": 0.33,
+      "limit": "0.55–1.8",
+      "detail": "img Fimages%2Fprojects%2Fartarmon-bathroom%2Ffull-room-shower-toilet.webp&w=640&q=75"
+    },
+    {
+      "route": "/",
+      "viewport": "390",
+      "budget": "noImageRun",
+      "value": 2.82,
+      "limit": 2.5,
+      "detail": "longest run of screens without an image"
+    },
+    {
+      "route": "/",
+      "viewport": "390",
+      "budget": "cardStyles",
+      "value": 9,
+      "limit": 3,
+      "detail": "distinct card styles on the page"
+    }
+  ],
+  "unlistedFailures": [],
+  "results": [
+    {
+      "route": "/",
+      "viewport": "1440",
+      "heroScreens": 0.97,
+      "h1Top": 125,
+      "footerScreens": 0.67,
+      "longestNoImageRun": 2.22,
+      "buttonStyles": 4,
+      "headingStyles": 4,
+      "cardStyles": 9,
+      "accentActionsFirstScreen": [
+        "Call Call Elite Touch Renovations on 041",
+        "Book a free on-site measure"
+      ],
+      "longestSameBgRun": 5,
+      "overflowX": 0,
+      "pageScreens": 12.83,
+      "pageWords": 1407,
+      "images": [
+        {
+          "source": "img",
+          "src": "images%2Fprojects%2Fartarmon-bathroom%2Ffull-room-shower-toilet.webp&w=1920&q=75",
+          "naturalWidth": 1348,
+          "displayedWidth": 1416,
+          "upscale": 1.05,
+          "cropRatio": 1.19,
+          "objectFit": "cover",
+          "inFirstSection": true
+        },
+        {
+          "source": "img",
+          "src": "xt/image/?url=%2Fimages%2Fprojects%2Fthe-rocks-bathroom%2Fbefore.webp&w=384&q=75",
+          "naturalWidth": 384,
+          "displayedWidth": 323,
+          "upscale": 0.84,
+          "cropRatio": 0.79,
+          "objectFit": "cover",
+          "inFirstSection": false
+        },
+        {
+          "source": "img",
+          "src": "Fimages%2Fprojects%2Fthe-rocks-bathroom%2Fshower-window-tub-wide.webp&w=384&q=75",
+          "naturalWidth": 384,
+          "displayedWidth": 323,
+          "upscale": 0.84,
+          "cropRatio": 0.77,
+          "objectFit": "cover",
+          "inFirstSection": false
+        },
+        {
+          "source": "img",
+          "src": "=%2Fimages%2Fprojects%2Fhornsby-ensuite%2Fvanity-window-greenery.webp&w=640&q=75",
+          "naturalWidth": 640,
+          "displayedWidth": 473,
+          "upscale": 0.74,
+          "cropRatio": 1,
+          "objectFit": "cover",
+          "inFirstSection": false
+        },
+        {
+          "source": "img",
+          "src": "images%2Fprojects%2Fartarmon-bathroom%2Ffull-room-shower-toilet.webp&w=1920&q=75",
+          "naturalWidth": 1348,
+          "displayedWidth": 344,
+          "upscale": 0.26,
+          "cropRatio": 1.11,
+          "objectFit": "cover",
+          "inFirstSection": false
+        },
+        {
+          "source": "img",
+          "src": "ges%2Fprojects%2Fcastle-hill-bathroom%2Fdouble-vanity-led-mirror.webp&w=640&q=75",
+          "naturalWidth": 640,
+          "displayedWidth": 344,
+          "upscale": 0.54,
+          "cropRatio": 1,
+          "objectFit": "cover",
+          "inFirstSection": false
+        },
+        {
+          "source": "img",
+          "src": "ages%2Fprojects%2Fhornsby-bathroom%2Fvanity-marble-storage-tower.webp&w=640&q=75",
+          "naturalWidth": 640,
+          "displayedWidth": 344,
+          "upscale": 0.54,
+          "cropRatio": 0.99,
+          "objectFit": "cover",
+          "inFirstSection": false
+        },
+        {
+          "source": "img",
+          "src": "ages%2Fprojects%2Frandwick-bathroom%2Fshower-vanity-round-mirror.webp&w=640&q=75",
+          "naturalWidth": 640,
+          "displayedWidth": 588,
+          "upscale": 0.92,
+          "cropRatio": 1,
+          "objectFit": "cover",
+          "inFirstSection": false
+        },
+        {
+          "source": "img",
+          "src": "mages%2Fprojects%2Fartarmon-bathroom%2Ffreestanding-bath-window.webp&w=1200&q=75",
+          "naturalWidth": 1200,
+          "displayedWidth": 1200,
+          "upscale": 1,
+          "cropRatio": 1.31,
+          "objectFit": "cover",
+          "inFirstSection": false
+        },
+        {
+          "source": "img",
+          "src": "images%2Fprojects%2Fartarmon-bathroom%2Ffull-room-shower-toilet.webp&w=1920&q=75",
+          "naturalWidth": 1348,
+          "displayedWidth": 588,
+          "upscale": 0.44,
+          "cropRatio": 0.64,
+          "objectFit": "cover",
+          "inFirstSection": false
+        }
+      ]
+    },
+    {
+      "route": "/",
+      "viewport": "768",
+      "heroScreens": 0.98,
+      "h1Top": 102,
+      "footerScreens": 0.87,
+      "longestNoImageRun": 2.28,
+      "buttonStyles": 4,
+      "headingStyles": 4,
+      "cardStyles": 9,
+      "accentActionsFirstScreen": [
+        "Call Call Elite Touch Renovations on 041",
+        "Book a free on-site measure"
+      ],
+      "longestSameBgRun": 5,
+      "overflowX": 0,
+      "pageScreens": 14.35,
+      "pageWords": 1401,
+      "images": [
+        {
+          "source": "img",
+          "src": "Fimages%2Fprojects%2Fartarmon-bathroom%2Ffull-room-shower-toilet.webp&w=828&q=75",
+          "naturalWidth": 828,
+          "displayedWidth": 752,
+          "upscale": 0.91,
+          "cropRatio": 0.55,
+          "objectFit": "cover",
+          "inFirstSection": true
+        },
+        {
+          "source": "img",
+          "src": "xt/image/?url=%2Fimages%2Fprojects%2Fthe-rocks-bathroom%2Fbefore.webp&w=384&q=75",
+          "naturalWidth": 384,
+          "displayedWidth": 344,
+          "upscale": 0.9,
+          "cropRatio": 0.79,
+          "objectFit": "cover",
+          "inFirstSection": false
+        },
+        {
+          "source": "img",
+          "src": "Fimages%2Fprojects%2Fthe-rocks-bathroom%2Fshower-window-tub-wide.webp&w=384&q=75",
+          "naturalWidth": 384,
+          "displayedWidth": 344,
+          "upscale": 0.9,
+          "cropRatio": 0.77,
+          "objectFit": "cover",
+          "inFirstSection": false
+        },
+        {
+          "source": "img",
+          "src": "=%2Fimages%2Fprojects%2Fhornsby-ensuite%2Fvanity-window-greenery.webp&w=828&q=75",
+          "naturalWidth": 828,
+          "displayedWidth": 704,
+          "upscale": 0.85,
+          "cropRatio": 1,
+          "objectFit": "cover",
+          "inFirstSection": false
+        },
+        {
+          "source": "img",
+          "src": "Fimages%2Fprojects%2Fartarmon-bathroom%2Ffull-room-shower-toilet.webp&w=828&q=75",
+          "naturalWidth": 828,
+          "displayedWidth": 664,
+          "upscale": 0.8,
+          "cropRatio": 1.11,
+          "objectFit": "cover",
+          "inFirstSection": false
+        },
+        {
+          "source": "img",
+          "src": "ges%2Fprojects%2Fcastle-hill-bathroom%2Fdouble-vanity-led-mirror.webp&w=384&q=75",
+          "naturalWidth": 384,
+          "displayedWidth": 664,
+          "upscale": 1.73,
+          "cropRatio": 1,
+          "objectFit": "cover",
+          "inFirstSection": false
+        },
+        {
+          "source": "img",
+          "src": "ages%2Fprojects%2Fhornsby-bathroom%2Fvanity-marble-storage-tower.webp&w=384&q=75",
+          "naturalWidth": 384,
+          "displayedWidth": 664,
+          "upscale": 1.73,
+          "cropRatio": 1,
+          "objectFit": "cover",
+          "inFirstSection": false
+        },
+        {
+          "source": "img",
+          "src": "ages%2Fprojects%2Frandwick-bathroom%2Fshower-vanity-round-mirror.webp&w=828&q=75",
+          "naturalWidth": 828,
+          "displayedWidth": 340,
+          "upscale": 0.41,
+          "cropRatio": 1,
+          "objectFit": "cover",
+          "inFirstSection": false
+        },
+        {
+          "source": "img",
+          "src": "images%2Fprojects%2Fartarmon-bathroom%2Ffreestanding-bath-window.webp&w=828&q=75",
+          "naturalWidth": 828,
+          "displayedWidth": 704,
+          "upscale": 0.85,
+          "cropRatio": 1.31,
+          "objectFit": "cover",
+          "inFirstSection": false
+        },
+        {
+          "source": "img",
+          "src": "Fimages%2Fprojects%2Fartarmon-bathroom%2Ffull-room-shower-toilet.webp&w=828&q=75",
+          "naturalWidth": 828,
+          "displayedWidth": 340,
+          "upscale": 0.41,
+          "cropRatio": 0.98,
+          "objectFit": "cover",
+          "inFirstSection": false
+        }
+      ]
+    },
+    {
+      "route": "/",
+      "viewport": "390",
+      "heroScreens": 0.98,
+      "h1Top": 99,
+      "footerScreens": 1.27,
+      "longestNoImageRun": 2.82,
+      "buttonStyles": 4,
+      "headingStyles": 4,
+      "cardStyles": 9,
+      "accentActionsFirstScreen": [
+        "Call Call Elite Touch Renovations on 041",
+        "Book a free on-site measure"
+      ],
+      "longestSameBgRun": 5,
+      "overflowX": 0,
+      "pageScreens": 17.74,
+      "pageWords": 1401,
+      "images": [
+        {
+          "source": "img",
+          "src": "Fimages%2Fprojects%2Fartarmon-bathroom%2Ffull-room-shower-toilet.webp&w=640&q=75",
+          "naturalWidth": 640,
+          "displayedWidth": 374,
+          "upscale": 0.58,
+          "cropRatio": 0.33,
+          "objectFit": "cover",
+          "inFirstSection": true
+        },
+        {
+          "source": "img",
+          "src": "xt/image/?url=%2Fimages%2Fprojects%2Fthe-rocks-bathroom%2Fbefore.webp&w=640&q=75",
+          "naturalWidth": 640,
+          "displayedWidth": 350,
+          "upscale": 0.55,
+          "cropRatio": 0.79,
+          "objectFit": "cover",
+          "inFirstSection": false
+        },
+        {
+          "source": "img",
+          "src": "Fimages%2Fprojects%2Fthe-rocks-bathroom%2Fshower-window-tub-wide.webp&w=640&q=75",
+          "naturalWidth": 640,
+          "displayedWidth": 350,
+          "upscale": 0.55,
+          "cropRatio": 0.77,
+          "objectFit": "cover",
+          "inFirstSection": false
+        },
+        {
+          "source": "img",
+          "src": "=%2Fimages%2Fprojects%2Fhornsby-ensuite%2Fvanity-window-greenery.webp&w=640&q=75",
+          "naturalWidth": 640,
+          "displayedWidth": 350,
+          "upscale": 0.55,
+          "cropRatio": 1,
+          "objectFit": "cover",
+          "inFirstSection": false
+        },
+        {
+          "source": "img",
+          "src": "Fimages%2Fprojects%2Fartarmon-bathroom%2Ffull-room-shower-toilet.webp&w=640&q=75",
+          "naturalWidth": 640,
+          "displayedWidth": 247,
+          "upscale": 0.39,
+          "cropRatio": 1.1,
+          "objectFit": "cover",
+          "inFirstSection": false
+        },
+        {
+          "source": "img",
+          "src": "ges%2Fprojects%2Fcastle-hill-bathroom%2Fdouble-vanity-led-mirror.webp&w=640&q=75",
+          "naturalWidth": 640,
+          "displayedWidth": 247,
+          "upscale": 0.39,
+          "cropRatio": 1,
+          "objectFit": "cover",
+          "inFirstSection": false
+        },
+        {
+          "source": "img",
+          "src": "ages%2Fprojects%2Fhornsby-bathroom%2Fvanity-marble-storage-tower.webp&w=640&q=75",
+          "naturalWidth": 640,
+          "displayedWidth": 247,
+          "upscale": 0.39,
+          "cropRatio": 0.99,
+          "objectFit": "cover",
+          "inFirstSection": false
+        },
+        {
+          "source": "img",
+          "src": "ages%2Fprojects%2Frandwick-bathroom%2Fshower-vanity-round-mirror.webp&w=640&q=75",
+          "naturalWidth": 640,
+          "displayedWidth": 350,
+          "upscale": 0.55,
+          "cropRatio": 1,
+          "objectFit": "cover",
+          "inFirstSection": false
+        },
+        {
+          "source": "img",
+          "src": "images%2Fprojects%2Fartarmon-bathroom%2Ffreestanding-bath-window.webp&w=640&q=75",
+          "naturalWidth": 640,
+          "displayedWidth": 350,
+          "upscale": 0.55,
+          "cropRatio": 1.31,
+          "objectFit": "cover",
+          "inFirstSection": false
+        },
+        {
+          "source": "img",
+          "src": "Fimages%2Fprojects%2Fartarmon-bathroom%2Ffull-room-shower-toilet.webp&w=640&q=75",
+          "naturalWidth": 640,
+          "displayedWidth": 350,
+          "upscale": 0.55,
+          "cropRatio": 0.98,
+          "objectFit": "cover",
+          "inFirstSection": false
+        }
+      ]
+    },
+    {
+      "route": "/blog/",
+      "viewport": "1440",
+      "heroScreens": 0.89,
+      "h1Top": 162,
+      "footerScreens": 0.67,
+      "longestNoImageRun": 10.54,
+      "buttonStyles": 4,
+      "headingStyles": 5,
+      "cardStyles": 2,
+      "accentActionsFirstScreen": [
+        "Call Call Elite Touch Renovations on 041",
+        "Book a free on-site measure"
+      ],
+      "longestSameBgRun": 3,
+      "overflowX": 0,
+      "pageScreens": 12.32,
+      "pageWords": 2653,
+      "images": [
+        {
+          "source": "img",
+          "src": "Fimages%2Fprojects%2Fartarmon-bathroom%2Ffull-room-shower-toilet.webp&w=640&q=75",
+          "naturalWidth": 640,
+          "displayedWidth": 588,
+          "upscale": 0.92,
+          "cropRatio": 0.64,
+          "objectFit": "cover",
+          "inFirstSection": false
+        }
+      ]
+    },
+    {
+      "route": "/blog/",
+      "viewport": "768",
+      "heroScreens": 0.92,
+      "h1Top": 106,
+      "footerScreens": 0.87,
+      "longestNoImageRun": 10.86,
+      "buttonStyles": 4,
+      "headingStyles": 5,
+      "cardStyles": 2,
+      "accentActionsFirstScreen": [
+        "Call Call Elite Touch Renovations on 041",
+        "Book a free on-site measure"
+      ],
+      "longestSameBgRun": 3,
+      "overflowX": 0,
+      "pageScreens": 12.87,
+      "pageWords": 2647,
+      "images": [
+        {
+          "source": "img",
+          "src": "Fimages%2Fprojects%2Fartarmon-bathroom%2Ffull-room-shower-toilet.webp&w=828&q=75",
+          "naturalWidth": 828,
+          "displayedWidth": 340,
+          "upscale": 0.41,
+          "cropRatio": 0.98,
+          "objectFit": "cover",
+          "inFirstSection": false
+        }
+      ]
+    },
+    {
+      "route": "/blog/",
+      "viewport": "390",
+      "heroScreens": 0.91,
+      "h1Top": 106,
+      "footerScreens": 1.27,
+      "longestNoImageRun": 0.91,
+      "buttonStyles": 4,
+      "headingStyles": 5,
+      "cardStyles": 2,
+      "accentActionsFirstScreen": [
+        "Call Call Elite Touch Renovations on 041",
+        "Book a free on-site measure"
+      ],
+      "longestSameBgRun": 3,
+      "overflowX": 0,
+      "pageScreens": 14.84,
+      "pageWords": 1496,
+      "images": [
+        {
+          "source": "img",
+          "src": "%2Fprojects%2Fhunters-hill-bathroom%2Ffreestanding-bath-shutters.webp&w=640&q=75",
+          "naturalWidth": 640,
+          "displayedWidth": 350,
+          "upscale": 0.55,
+          "cropRatio": 1.02,
+          "objectFit": "cover",
+          "inFirstSection": false
+        },
+        {
+          "source": "img",
+          "src": "/?url=%2Fimages%2Fprojects%2Fbathroom-ryde%2Fbath-walk-in-shower.webp&w=640&q=75",
+          "naturalWidth": 640,
+          "displayedWidth": 350,
+          "upscale": 0.55,
+          "cropRatio": 1.33,
+          "objectFit": "cover",
+          "inFirstSection": false
+        },
+        {
+          "source": "img",
+          "src": "rojects%2Fdrummoyne-bathroom-ensuite%2Fmain-bathroom-marble-wall.webp&w=640&q=75",
+          "naturalWidth": 640,
+          "displayedWidth": 350,
+          "upscale": 0.55,
+          "cropRatio": 1.02,
+          "objectFit": "cover",
+          "inFirstSection": false
+        },
+        {
+          "source": "img",
+          "src": "Fimages%2Fprojects%2Flittle-bay-bathroom%2Fblue-basin-tap-detail.webp&w=640&q=75",
+          "naturalWidth": 640,
+          "displayedWidth": 350,
+          "upscale": 0.55,
+          "cropRatio": 1.02,
+          "objectFit": "cover",
+          "inFirstSection": false
+        },
+        {
+          "source": "img",
+          "src": "Fimages%2Fprojects%2Fartarmon-bathroom%2Ffull-room-shower-toilet.webp&w=640&q=75",
+          "naturalWidth": 640,
+          "displayedWidth": 350,
+          "upscale": 0.55,
+          "cropRatio": 0.98,
+          "objectFit": "cover",
+          "inFirstSection": false
+        }
+      ]
+    },
+    {
+      "route": "/blog/bathroom-lighting-ideas/",
+      "viewport": "1440",
+      "heroScreens": 0.89,
+      "h1Top": 162,
+      "footerScreens": 0.67,
+      "longestNoImageRun": 0,
+      "buttonStyles": 4,
+      "headingStyles": 4,
+      "cardStyles": 3,
+      "accentActionsFirstScreen": [
+        "Call Call Elite Touch Renovations on 041",
+        "Book a free on-site measure"
+      ],
+      "longestSameBgRun": 3,
+      "overflowX": 0,
+      "pageScreens": 7.28,
+      "pageWords": 1130,
+      "images": [
+        {
+          "source": "img",
+          "src": "ges%2Fprojects%2Fcastle-hill-bathroom%2Fdouble-vanity-led-mirror.webp&w=640&q=75",
+          "naturalWidth": 640,
+          "displayedWidth": 483,
+          "upscale": 0.75,
+          "cropRatio": 0.89,
+          "objectFit": "cover",
+          "inFirstSection": true
+        },
+        {
+          "source": "img",
+          "src": "projects%2Fdrummoyne-bathroom-ensuite%2Fmain-bathroom-oak-vanity.webp&w=640&q=75",
+          "naturalWidth": 640,
+          "displayedWidth": 576,
+          "upscale": 0.9,
+          "cropRatio": 0.86,
+          "objectFit": "cover",
+          "inFirstSection": false
+        },
+        {
+          "source": "img",
+          "src": "Fimages%2Fprojects%2Fartarmon-bathroom%2Ffull-room-shower-toilet.webp&w=640&q=75",
+          "naturalWidth": 640,
+          "displayedWidth": 588,
+          "upscale": 0.92,
+          "cropRatio": 0.64,
+          "objectFit": "cover",
+          "inFirstSection": false
+        }
+      ]
+    },
+    {
+      "route": "/blog/bathroom-lighting-ideas/",
+      "viewport": "768",
+      "heroScreens": 1.08,
+      "h1Top": 106,
+      "footerScreens": 0.87,
+      "longestNoImageRun": 0,
+      "buttonStyles": 4,
+      "headingStyles": 4,
+      "cardStyles": 3,
+      "accentActionsFirstScreen": [
+        "Call Call Elite Touch Renovations on 041",
+        "Book a free on-site measure"
+      ],
+      "longestSameBgRun": 3,
+      "overflowX": 0,
+      "pageScreens": 7.03,
+      "pageWords": 1124,
+      "images": [
+        {
+          "source": "img",
+          "src": "ges%2Fprojects%2Fcastle-hill-bathroom%2Fdouble-vanity-led-mirror.webp&w=828&q=75",
+          "naturalWidth": 828,
+          "displayedWidth": 704,
+          "upscale": 0.85,
+          "cropRatio": 0.89,
+          "objectFit": "cover",
+          "inFirstSection": true
+        },
+        {
+          "source": "img",
+          "src": "projects%2Fdrummoyne-bathroom-ensuite%2Fmain-bathroom-oak-vanity.webp&w=828&q=75",
+          "naturalWidth": 828,
+          "displayedWidth": 576,
+          "upscale": 0.7,
+          "cropRatio": 0.86,
+          "objectFit": "cover",
+          "inFirstSection": false
+        },
+        {
+          "source": "img",
+          "src": "Fimages%2Fprojects%2Fartarmon-bathroom%2Ffull-room-shower-toilet.webp&w=828&q=75",
+          "naturalWidth": 828,
+          "displayedWidth": 340,
+          "upscale": 0.41,
+          "cropRatio": 0.98,
+          "objectFit": "cover",
+          "inFirstSection": false
+        }
+      ]
+    },
+    {
+      "route": "/blog/bathroom-lighting-ideas/",
+      "viewport": "390",
+      "heroScreens": 1.14,
+      "h1Top": 106,
+      "footerScreens": 1.27,
+      "longestNoImageRun": 0,
+      "buttonStyles": 4,
+      "headingStyles": 4,
+      "cardStyles": 3,
+      "accentActionsFirstScreen": [
+        "Call Call Elite Touch Renovations on 041",
+        "Book a free on-site measure"
+      ],
+      "longestSameBgRun": 3,
+      "overflowX": 0,
+      "pageScreens": 10.46,
+      "pageWords": 1124,
+      "images": [
+        {
+          "source": "img",
+          "src": "ges%2Fprojects%2Fcastle-hill-bathroom%2Fdouble-vanity-led-mirror.webp&w=640&q=75",
+          "naturalWidth": 640,
+          "displayedWidth": 350,
+          "upscale": 0.55,
+          "cropRatio": 1,
+          "objectFit": "cover",
+          "inFirstSection": true
+        },
+        {
+          "source": "img",
+          "src": "projects%2Fdrummoyne-bathroom-ensuite%2Fmain-bathroom-oak-vanity.webp&w=640&q=75",
+          "naturalWidth": 640,
+          "displayedWidth": 350,
+          "upscale": 0.55,
+          "cropRatio": 0.86,
+          "objectFit": "cover",
+          "inFirstSection": false
+        },
+        {
+          "source": "img",
+          "src": "Fimages%2Fprojects%2Fartarmon-bathroom%2Ffull-room-shower-toilet.webp&w=640&q=75",
+          "naturalWidth": 640,
+          "displayedWidth": 350,
+          "upscale": 0.55,
+          "cropRatio": 0.98,
+          "objectFit": "cover",
+          "inFirstSection": false
+        }
+      ]
+    },
+    {
+      "route": "/blog/bathroom-renovation-checklist-sydney/",
+      "viewport": "1440",
+      "heroScreens": 0.89,
+      "h1Top": 162,
+      "footerScreens": 0.67,
+      "longestNoImageRun": 0.89,
+      "buttonStyles": 3,
+      "headingStyles": 4,
+      "cardStyles": 2,
+      "accentActionsFirstScreen": [
+        "Call Call Elite Touch Renovations on 041",
+        "Book a free on-site measure"
+      ],
+      "longestSameBgRun": 3,
+      "overflowX": 0,
+      "pageScreens": 8.55,
+      "pageWords": 1417,
+      "images": [
+        {
+          "source": "img",
+          "src": "ojects%2Fartarmon-bathroom-ensuite%2Fdouble-vanity-corner-window.webp&w=640&q=75",
+          "naturalWidth": 640,
+          "displayedWidth": 576,
+          "upscale": 0.9,
+          "cropRatio": 0.86,
+          "objectFit": "cover",
+          "inFirstSection": false
+        },
+        {
+          "source": "img",
+          "src": "2Fimages%2Fprojects%2Frandwick-bathroom%2Fbasin-black-tap-detail.webp&w=640&q=75",
+          "naturalWidth": 496,
+          "displayedWidth": 360,
+          "upscale": 0.73,
+          "cropRatio": 1,
+          "objectFit": "cover",
+          "inFirstSection": false
+        },
+        {
+          "source": "img",
+          "src": "Fimages%2Fprojects%2Fartarmon-bathroom%2Ffull-room-shower-toilet.webp&w=640&q=75",
+          "naturalWidth": 640,
+          "displayedWidth": 588,
+          "upscale": 0.92,
+          "cropRatio": 0.64,
+          "objectFit": "cover",
+          "inFirstSection": false
+        }
+      ]
+    },
+    {
+      "route": "/blog/bathroom-renovation-checklist-sydney/",
+      "viewport": "768",
+      "heroScreens": 0.92,
+      "h1Top": 106,
+      "footerScreens": 0.87,
+      "longestNoImageRun": 0.92,
+      "buttonStyles": 3,
+      "headingStyles": 4,
+      "cardStyles": 2,
+      "accentActionsFirstScreen": [
+        "Call Call Elite Touch Renovations on 041",
+        "Book a free on-site measure"
+      ],
+      "longestSameBgRun": 3,
+      "overflowX": 0,
+      "pageScreens": 8.01,
+      "pageWords": 1411,
+      "images": [
+        {
+          "source": "img",
+          "src": "ojects%2Fartarmon-bathroom-ensuite%2Fdouble-vanity-corner-window.webp&w=828&q=75",
+          "naturalWidth": 828,
+          "displayedWidth": 576,
+          "upscale": 0.7,
+          "cropRatio": 0.86,
+          "objectFit": "cover",
+          "inFirstSection": false
+        },
+        {
+          "source": "img",
+          "src": "2Fimages%2Fprojects%2Frandwick-bathroom%2Fbasin-black-tap-detail.webp&w=828&q=75",
+          "naturalWidth": 496,
+          "displayedWidth": 360,
+          "upscale": 0.73,
+          "cropRatio": 1,
+          "objectFit": "cover",
+          "inFirstSection": false
+        },
+        {
+          "source": "img",
+          "src": "Fimages%2Fprojects%2Fartarmon-bathroom%2Ffull-room-shower-toilet.webp&w=828&q=75",
+          "naturalWidth": 828,
+          "displayedWidth": 340,
+          "upscale": 0.41,
+          "cropRatio": 0.98,
+          "objectFit": "cover",
+          "inFirstSection": false
+        }
+      ]
+    },
+    {
+      "route": "/blog/bathroom-renovation-checklist-sydney/",
+      "viewport": "390",
+      "heroScreens": 0.91,
+      "h1Top": 106,
+      "footerScreens": 1.27,
+      "longestNoImageRun": 0.91,
+      "buttonStyles": 3,
+      "headingStyles": 4,
+      "cardStyles": 2,
+      "accentActionsFirstScreen": [
+        "Call Call Elite Touch Renovations on 041",
+        "Book a free on-site measure"
+      ],
+      "longestSameBgRun": 3,
+      "overflowX": 0,
+      "pageScreens": 11.97,
+      "pageWords": 1411,
+      "images": [
+        {
+          "source": "img",
+          "src": "ojects%2Fartarmon-bathroom-ensuite%2Fdouble-vanity-corner-window.webp&w=640&q=75",
+          "naturalWidth": 640,
+          "displayedWidth": 350,
+          "upscale": 0.55,
+          "cropRatio": 0.86,
+          "objectFit": "cover",
+          "inFirstSection": false
+        },
+        {
+          "source": "img",
+          "src": "2Fimages%2Fprojects%2Frandwick-bathroom%2Fbasin-black-tap-detail.webp&w=640&q=75",
+          "naturalWidth": 496,
+          "displayedWidth": 350,
+          "upscale": 0.71,
+          "cropRatio": 1,
+          "objectFit": "cover",
+          "inFirstSection": false
+        },
+        {
+          "source": "img",
+          "src": "Fimages%2Fprojects%2Fartarmon-bathroom%2Ffull-room-shower-toilet.webp&w=640&q=75",
+          "naturalWidth": 640,
+          "displayedWidth": 350,
+          "upscale": 0.55,
+          "cropRatio": 0.98,
+          "objectFit": "cover",
+          "inFirstSection": false
+        }
+      ]
+    },
+    {
+      "route": "/blog/common-bathroom-problems-what-a-renovation-fixes/",
+      "viewport": "1440",
+      "heroScreens": 0.89,
+      "h1Top": 162,
+      "footerScreens": 0.67,
+      "longestNoImageRun": 0.89,
+      "buttonStyles": 4,
+      "headingStyles": 4,
+      "cardStyles": 3,
+      "accentActionsFirstScreen": [
+        "Call Call Elite Touch Renovations on 041",
+        "Book a free on-site measure"
+      ],
+      "longestSameBgRun": 3,
+      "overflowX": 0,
+      "pageScreens": 8.9,
+      "pageWords": 1401,
+      "images": [
+        {
+          "source": "img",
+          "src": "image/?url=%2Fimages%2Fprojects%2Fhunters-hill-bathroom%2Fbefore.webp&w=640&q=75",
+          "naturalWidth": 640,
+          "displayedWidth": 576,
+          "upscale": 0.9,
+          "cropRatio": 1.03,
+          "objectFit": "cover",
+          "inFirstSection": false
+        },
+        {
+          "source": "img",
+          "src": "%2Fprojects%2Fhunters-hill-bathroom%2Ffreestanding-bath-shutters.webp&w=640&q=75",
+          "naturalWidth": 640,
+          "displayedWidth": 576,
+          "upscale": 0.9,
+          "cropRatio": 0.86,
+          "objectFit": "cover",
+          "inFirstSection": false
+        },
+        {
+          "source": "img",
+          "src": "Fimages%2Fprojects%2Fartarmon-bathroom%2Ffull-room-shower-toilet.webp&w=640&q=75",
+          "naturalWidth": 640,
+          "displayedWidth": 588,
+          "upscale": 0.92,
+          "cropRatio": 0.64,
+          "objectFit": "cover",
+          "inFirstSection": false
+        }
+      ]
+    },
+    {
+      "route": "/blog/common-bathroom-problems-what-a-renovation-fixes/",
+      "viewport": "768",
+      "heroScreens": 0.92,
+      "h1Top": 106,
+      "footerScreens": 0.87,
+      "longestNoImageRun": 0.92,
+      "buttonStyles": 4,
+      "headingStyles": 4,
+      "cardStyles": 3,
+      "accentActionsFirstScreen": [
+        "Call Call Elite Touch Renovations on 041",
+        "Book a free on-site measure"
+      ],
+      "longestSameBgRun": 3,
+      "overflowX": 0,
+      "pageScreens": 8.17,
+      "pageWords": 1395,
+      "images": [
+        {
+          "source": "img",
+          "src": "image/?url=%2Fimages%2Fprojects%2Fhunters-hill-bathroom%2Fbefore.webp&w=828&q=75",
+          "naturalWidth": 828,
+          "displayedWidth": 576,
+          "upscale": 0.7,
+          "cropRatio": 1.03,
+          "objectFit": "cover",
+          "inFirstSection": false
+        },
+        {
+          "source": "img",
+          "src": "%2Fprojects%2Fhunters-hill-bathroom%2Ffreestanding-bath-shutters.webp&w=828&q=75",
+          "naturalWidth": 828,
+          "displayedWidth": 576,
+          "upscale": 0.7,
+          "cropRatio": 0.86,
+          "objectFit": "cover",
+          "inFirstSection": false
+        },
+        {
+          "source": "img",
+          "src": "Fimages%2Fprojects%2Fartarmon-bathroom%2Ffull-room-shower-toilet.webp&w=828&q=75",
+          "naturalWidth": 828,
+          "displayedWidth": 340,
+          "upscale": 0.41,
+          "cropRatio": 0.98,
+          "objectFit": "cover",
+          "inFirstSection": false
+        }
+      ]
+    },
+    {
+      "route": "/blog/common-bathroom-problems-what-a-renovation-fixes/",
+      "viewport": "390",
+      "heroScreens": 0.91,
+      "h1Top": 106,
+      "footerScreens": 1.27,
+      "longestNoImageRun": 0.91,
+      "buttonStyles": 4,
+      "headingStyles": 4,
+      "cardStyles": 3,
+      "accentActionsFirstScreen": [
+        "Call Call Elite Touch Renovations on 041",
+        "Book a free on-site measure"
+      ],
+      "longestSameBgRun": 3,
+      "overflowX": 0,
+      "pageScreens": 12.17,
+      "pageWords": 1395,
+      "images": [
+        {
+          "source": "img",
+          "src": "image/?url=%2Fimages%2Fprojects%2Fhunters-hill-bathroom%2Fbefore.webp&w=640&q=75",
+          "naturalWidth": 640,
+          "displayedWidth": 350,
+          "upscale": 0.55,
+          "cropRatio": 1.03,
+          "objectFit": "cover",
+          "inFirstSection": false
+        },
+        {
+          "source": "img",
+          "src": "%2Fprojects%2Fhunters-hill-bathroom%2Ffreestanding-bath-shutters.webp&w=640&q=75",
+          "naturalWidth": 640,
+          "displayedWidth": 350,
+          "upscale": 0.55,
+          "cropRatio": 0.86,
+          "objectFit": "cover",
+          "inFirstSection": false
+        },
+        {
+          "source": "img",
+          "src": "Fimages%2Fprojects%2Fartarmon-bathroom%2Ffull-room-shower-toilet.webp&w=640&q=75",
+          "naturalWidth": 640,
+          "displayedWidth": 350,
+          "upscale": 0.55,
+          "cropRatio": 0.98,
+          "objectFit": "cover",
+          "inFirstSection": false
+        }
+      ]
+    },
+    {
+      "route": "/blog/diy-or-professional-bathroom-renovation/",
+      "viewport": "1440",
+      "heroScreens": 0.89,
+      "h1Top": 162,
+      "footerScreens": 0.67,
+      "longestNoImageRun": 0.89,
+      "buttonStyles": 3,
+      "headingStyles": 4,
+      "cardStyles": 2,
+      "accentActionsFirstScreen": [
+        "Call Call Elite Touch Renovations on 041",
+        "Book a free on-site measure"
+      ],
+      "longestSameBgRun": 3,
+      "overflowX": 0,
+      "pageScreens": 7.88,
+      "pageWords": 1368,
+      "images": [
+        {
+          "source": "img",
+          "src": "/?url=%2Fimages%2Fprojects%2Fcastle-hill-bathroom%2Fbasin-detail.webp&w=640&q=75",
+          "naturalWidth": 493,
+          "displayedWidth": 360,
+          "upscale": 0.73,
+          "cropRatio": 1,
+          "objectFit": "cover",
+          "inFirstSection": false
+        },
+        {
+          "source": "img",
+          "src": "Fimages%2Fprojects%2Fartarmon-bathroom%2Ffull-room-shower-toilet.webp&w=640&q=75",
+          "naturalWidth": 640,
+          "displayedWidth": 588,
+          "upscale": 0.92,
+          "cropRatio": 0.64,
+          "objectFit": "cover",
+          "inFirstSection": false
+        }
+      ]
+    },
+    {
+      "route": "/blog/diy-or-professional-bathroom-renovation/",
+      "viewport": "768",
+      "heroScreens": 0.92,
+      "h1Top": 106,
+      "footerScreens": 0.87,
+      "longestNoImageRun": 0.92,
+      "buttonStyles": 3,
+      "headingStyles": 4,
+      "cardStyles": 2,
+      "accentActionsFirstScreen": [
+        "Call Call Elite Touch Renovations on 041",
+        "Book a free on-site measure"
+      ],
+      "longestSameBgRun": 3,
+      "overflowX": 0,
+      "pageScreens": 7.4,
+      "pageWords": 1362,
+      "images": [
+        {
+          "source": "img",
+          "src": "/?url=%2Fimages%2Fprojects%2Fcastle-hill-bathroom%2Fbasin-detail.webp&w=828&q=75",
+          "naturalWidth": 493,
+          "displayedWidth": 360,
+          "upscale": 0.73,
+          "cropRatio": 1,
+          "objectFit": "cover",
+          "inFirstSection": false
+        },
+        {
+          "source": "img",
+          "src": "Fimages%2Fprojects%2Fartarmon-bathroom%2Ffull-room-shower-toilet.webp&w=828&q=75",
+          "naturalWidth": 828,
+          "displayedWidth": 340,
+          "upscale": 0.41,
+          "cropRatio": 0.98,
+          "objectFit": "cover",
+          "inFirstSection": false
+        }
+      ]
+    },
+    {
+      "route": "/blog/diy-or-professional-bathroom-renovation/",
+      "viewport": "390",
+      "heroScreens": 0.91,
+      "h1Top": 106,
+      "footerScreens": 1.27,
+      "longestNoImageRun": 0.91,
+      "buttonStyles": 3,
+      "headingStyles": 4,
+      "cardStyles": 2,
+      "accentActionsFirstScreen": [
+        "Call Call Elite Touch Renovations on 041",
+        "Book a free on-site measure"
+      ],
+      "longestSameBgRun": 3,
+      "overflowX": 0,
+      "pageScreens": 11.34,
+      "pageWords": 1362,
+      "images": [
+        {
+          "source": "img",
+          "src": "/?url=%2Fimages%2Fprojects%2Fcastle-hill-bathroom%2Fbasin-detail.webp&w=640&q=75",
+          "naturalWidth": 493,
+          "displayedWidth": 350,
+          "upscale": 0.71,
+          "cropRatio": 1,
+          "objectFit": "cover",
+          "inFirstSection": false
+        },
+        {
+          "source": "img",
+          "src": "Fimages%2Fprojects%2Fartarmon-bathroom%2Ffull-room-shower-toilet.webp&w=640&q=75",
+          "naturalWidth": 640,
+          "displayedWidth": 350,
+          "upscale": 0.55,
+          "cropRatio": 0.98,
+          "objectFit": "cover",
+          "inFirstSection": false
+        }
+      ]
+    },
+    {
+      "route": "/blog/small-bathroom-renovation-without-feeling-cramped/",
+      "viewport": "1440",
+      "heroScreens": 0.89,
+      "h1Top": 162,
+      "footerScreens": 0.67,
+      "longestNoImageRun": 0.89,
+      "buttonStyles": 3,
+      "headingStyles": 4,
+      "cardStyles": 2,
+      "accentActionsFirstScreen": [
+        "Call Call Elite Touch Renovations on 041",
+        "Book a free on-site measure"
+      ],
+      "longestSameBgRun": 3,
+      "overflowX": 0,
+      "pageScreens": 7.47,
+      "pageWords": 1297,
+      "images": [
+        {
+          "source": "img",
+          "src": "e/?url=%2Fimages%2Fprojects%2Fensuite-ryde%2Fshower-round-mirror.webp&w=640&q=75",
+          "naturalWidth": 640,
+          "displayedWidth": 576,
+          "upscale": 0.9,
+          "cropRatio": 1.12,
+          "objectFit": "cover",
+          "inFirstSection": false
+        },
+        {
+          "source": "img",
+          "src": "Fimages%2Fprojects%2Fartarmon-bathroom%2Ffull-room-shower-toilet.webp&w=640&q=75",
+          "naturalWidth": 640,
+          "displayedWidth": 588,
+          "upscale": 0.92,
+          "cropRatio": 0.64,
+          "objectFit": "cover",
+          "inFirstSection": false
+        }
+      ]
+    },
+    {
+      "route": "/blog/small-bathroom-renovation-without-feeling-cramped/",
+      "viewport": "768",
+      "heroScreens": 0.92,
+      "h1Top": 106,
+      "footerScreens": 0.87,
+      "longestNoImageRun": 0.92,
+      "buttonStyles": 3,
+      "headingStyles": 4,
+      "cardStyles": 2,
+      "accentActionsFirstScreen": [
+        "Call Call Elite Touch Renovations on 041",
+        "Book a free on-site measure"
+      ],
+      "longestSameBgRun": 3,
+      "overflowX": 0,
+      "pageScreens": 7,
+      "pageWords": 1291,
+      "images": [
+        {
+          "source": "img",
+          "src": "e/?url=%2Fimages%2Fprojects%2Fensuite-ryde%2Fshower-round-mirror.webp&w=828&q=75",
+          "naturalWidth": 828,
+          "displayedWidth": 576,
+          "upscale": 0.7,
+          "cropRatio": 1.13,
+          "objectFit": "cover",
+          "inFirstSection": false
+        },
+        {
+          "source": "img",
+          "src": "Fimages%2Fprojects%2Fartarmon-bathroom%2Ffull-room-shower-toilet.webp&w=828&q=75",
+          "naturalWidth": 828,
+          "displayedWidth": 340,
+          "upscale": 0.41,
+          "cropRatio": 0.98,
+          "objectFit": "cover",
+          "inFirstSection": false
+        }
+      ]
+    },
+    {
+      "route": "/blog/small-bathroom-renovation-without-feeling-cramped/",
+      "viewport": "390",
+      "heroScreens": 0.91,
+      "h1Top": 106,
+      "footerScreens": 1.27,
+      "longestNoImageRun": 0.91,
+      "buttonStyles": 3,
+      "headingStyles": 4,
+      "cardStyles": 2,
+      "accentActionsFirstScreen": [
+        "Call Call Elite Touch Renovations on 041",
+        "Book a free on-site measure"
+      ],
+      "longestSameBgRun": 3,
+      "overflowX": 0,
+      "pageScreens": 10.55,
+      "pageWords": 1291,
+      "images": [
+        {
+          "source": "img",
+          "src": "e/?url=%2Fimages%2Fprojects%2Fensuite-ryde%2Fshower-round-mirror.webp&w=640&q=75",
+          "naturalWidth": 640,
+          "displayedWidth": 350,
+          "upscale": 0.55,
+          "cropRatio": 1.12,
+          "objectFit": "cover",
+          "inFirstSection": false
+        },
+        {
+          "source": "img",
+          "src": "Fimages%2Fprojects%2Fartarmon-bathroom%2Ffull-room-shower-toilet.webp&w=640&q=75",
+          "naturalWidth": 640,
+          "displayedWidth": 350,
+          "upscale": 0.55,
+          "cropRatio": 0.98,
+          "objectFit": "cover",
+          "inFirstSection": false
+        }
+      ]
+    }
+  ]
+}

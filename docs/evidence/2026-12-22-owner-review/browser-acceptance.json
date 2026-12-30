@@ -1,0 +1,954 @@
+{
+  "results": [
+    {
+      "viewport": 390,
+      "route": "/",
+      "emdash": 0,
+      "metaEmdash": 0,
+      "rotator": 0,
+      "roomStarter": 0,
+      "heroBtns": [
+        {
+          "text": "Book a free on-site measure",
+          "href": "#enquiry-form"
+        },
+        {
+          "text": "See our services",
+          "href": "/services/"
+        }
+      ],
+      "animations": [
+        "et-marquee"
+      ],
+      "processAfter": "none",
+      "thenImgs": [
+        {
+          "alt": "Black-and-white photograph of the bathroom before renovation, showing a chrome-framed shower screen and the same leadlight window with a floral motif above a pedestal vanity.",
+          "loaded": false,
+          "w": 350,
+          "h": 263
+        },
+        {
+          "alt": "Bathroom with frameless glass shower, patterned floor tiles, original leadlight window, colourful portrait artwork and white freestanding bath with black spout.",
+          "loaded": false,
+          "w": 350,
+          "h": 263
+        },
+        {
+          "alt": "Ensuite with white marble-look tiles, black gloss wall-hung vanity, two white vessel basins, matte black tapware, LED mirror, black towel rails and corner window.",
+          "loaded": false,
+          "w": 350,
+          "h": 233
+        },
+        {
+          "alt": "Warm grey bathroom with an angled black-framed corner shower, black rain head, timber-look wall-hung vanity, white basin and round LED mirror.",
+          "loaded": false,
+          "w": 350,
+          "h": 232
+        },
+        {
+          "alt": "White freestanding oval bath beneath a long horizontal window, with a gold wall-mounted bath spout, beige stone-look floor and wall tiles, and a wall-hung toilet with timber shelves to the right.",
+          "loaded": false,
+          "w": 350,
+          "h": 197
+        }
+      ],
+      "h1": "Bathroom renovations near you in Sydney.",
+      "overflowX": 0,
+      "aboveFoldControls": [
+        "Elite Touch Renovations",
+        "Call Call Elite Touch Renovations on 0411 752 334",
+        "See this project",
+        "Elite Touch Renovations Google rating: 5.0 out of 5 on Googl",
+        "Book a free on-site measure",
+        "See our services",
+        "Pause the scrolling facts"
+      ],
+      "planner": true,
+      "form": true
+    },
+    {
+      "viewport": 390,
+      "route": "/blog/",
+      "emdash": 0,
+      "metaEmdash": 0,
+      "rotator": 0,
+      "roomStarter": 0,
+      "heroBtns": [
+        {
+          "text": "Book a free on-site measure",
+          "href": "/contact-us/"
+        },
+        {
+          "text": "Call 0411 752 334",
+          "href": "tel:+61411752334"
+        }
+      ],
+      "animations": [
+        "et-hero-copy-arrive"
+      ],
+      "processAfter": null,
+      "thenImgs": [
+        {
+          "alt": "White freestanding bath beneath timber plantation shutters, with marble-look wall tiles, matte black ladder towel rail and frameless glass shower edge.",
+          "loaded": true,
+          "w": 350,
+          "h": 197
+        },
+        {
+          "alt": "Freestanding fluted white bath with a timber tray resting on it, beside a frameless glass walk-in shower with a matte black shower head, in a bathroom tiled in grey marble-look tiles.",
+          "loaded": false,
+          "w": 350,
+          "h": 197
+        },
+        {
+          "alt": "Recessed shower niche set into white marble-look wall tiles, with a brass wall mixer below it and the edge of a brass shower hose at the left.",
+          "loaded": false,
+          "w": 350,
+          "h": 197
+        },
+        {
+          "alt": "Close-up of a turquoise glass vessel basin with a chrome wall-mounted spout, a white orchid and a shell-shaped dish on the vanity beside it.",
+          "loaded": false,
+          "w": 350,
+          "h": 197
+        }
+      ],
+      "h1": "Bathroom renovation guides for Sydney homeowners",
+      "overflowX": 0,
+      "aboveFoldControls": [
+        "Elite Touch Renovations",
+        "Call Call Elite Touch Renovations on 0411 752 334",
+        "Book a free on-site measure",
+        "Call 0411 752 334",
+        "Planning and cost 31 guides",
+        "Planning and process 8 guides",
+        "Quotes and decisions 2 guides",
+        "Choosing a renovator 3 guides",
+        "Compare your options 12 guides",
+        "Small bathrooms 2 guides",
+        "Design and finishes 25 guides"
+      ],
+      "planner": false,
+      "form": true
+    },
+    {
+      "viewport": 390,
+      "route": "/blog/bathroom-lighting-ideas/",
+      "emdash": 0,
+      "metaEmdash": 0,
+      "rotator": 0,
+      "roomStarter": 0,
+      "heroBtns": [
+        {
+          "text": "Book a free on-site measure",
+          "href": "/contact-us/"
+        },
+        {
+          "text": "Call 0411 752 334",
+          "href": "tel:+61411752334"
+        }
+      ],
+      "animations": [
+        "et-hero-copy-arrive",
+        "et-hero-media-arrive"
+      ],
+      "processAfter": null,
+      "thenImgs": [
+        {
+          "alt": "Floating natural oak vanity with a white countertop and a mirrored cabinet above, a brass picture light over the mirror, a brass heated towel ladder to the left and a tall oak cabinet beside it, against full-height white marble-look tiles.",
+          "loaded": true,
+          "w": 350,
+          "h": 233
+        }
+      ],
+      "h1": "Bathroom lighting ideas that improve function and mood",
+      "overflowX": 0,
+      "aboveFoldControls": [
+        "Elite Touch Renovations",
+        "Call Call Elite Touch Renovations on 0411 752 334",
+        "Book a free on-site measure",
+        "Call 0411 752 334",
+        "Start with the task",
+        "Layer the light instead of relying on one fixture",
+        "Get the colour temperature right",
+        "Match fixtures to wet areas",
+        "Plan lighting early, not last"
+      ],
+      "planner": false,
+      "form": true
+    },
+    {
+      "viewport": 390,
+      "route": "/blog/bathroom-renovation-checklist-sydney/",
+      "emdash": 0,
+      "metaEmdash": 0,
+      "rotator": 0,
+      "roomStarter": 0,
+      "heroBtns": [
+        {
+          "text": "Book a free on-site measure",
+          "href": "/contact-us/"
+        },
+        {
+          "text": "Call 0411 752 334",
+          "href": "tel:+61411752334"
+        }
+      ],
+      "animations": [
+        "et-hero-copy-arrive"
+      ],
+      "processAfter": null,
+      "thenImgs": [
+        {
+          "alt": "Grey stone-look bathroom with double vanity, two basins, matte black tapware, wall-hung toilet in a corner window nook, terracotta towel and frameless shower.",
+          "loaded": true,
+          "w": 350,
+          "h": 233
+        },
+        {
+          "alt": "Close-up of a matte black basin mixer on a white rectangular basin, with a lit white candle beside it and the lower edge of a round mirror above.",
+          "loaded": false,
+          "w": 350,
+          "h": 529
+        }
+      ],
+      "h1": "Bathroom renovation checklist: what to check at every stage",
+      "overflowX": 0,
+      "aboveFoldControls": [
+        "Elite Touch Renovations",
+        "Call Call Elite Touch Renovations on 0411 752 334",
+        "Book a free on-site measure",
+        "Call 0411 752 334",
+        "Why a staged checklist matters",
+        "Before requesting quotes",
+        "Before accepting a quote",
+        "Before work starts",
+        "During the build",
+        "At handover",
+        "How ETR runs this process"
+      ],
+      "planner": false,
+      "form": true
+    },
+    {
+      "viewport": 390,
+      "route": "/blog/common-bathroom-problems-what-a-renovation-fixes/",
+      "emdash": 0,
+      "metaEmdash": 0,
+      "rotator": 0,
+      "roomStarter": 0,
+      "heroBtns": [
+        {
+          "text": "Book a free on-site measure",
+          "href": "/contact-us/"
+        },
+        {
+          "text": "Call 0411 752 334",
+          "href": "tel:+61411752334"
+        }
+      ],
+      "animations": [
+        "et-hero-copy-arrive"
+      ],
+      "processAfter": null,
+      "thenImgs": [
+        {
+          "alt": "Black-and-white photograph of the bathroom before renovation, showing a dated built-in bath with two chrome taps and a tiled surround, viewed through a window with venetian blinds.",
+          "loaded": true,
+          "w": 350,
+          "h": 233
+        },
+        {
+          "alt": "White freestanding bath beneath timber plantation shutters, with marble-look wall tiles, matte black ladder towel rail and frameless glass shower edge.",
+          "loaded": true,
+          "w": 350,
+          "h": 233
+        }
+      ],
+      "h1": "Common bathroom problems and what a renovation actually fixes",
+      "overflowX": 0,
+      "aboveFoldControls": [
+        "Elite Touch Renovations",
+        "Call Call Elite Touch Renovations on 0411 752 334",
+        "Book a free on-site measure",
+        "Call 0411 752 334",
+        "Why does my shower keep leaking?",
+        "Why does mould keep coming back?",
+        "Why does my grout keep cracking or going black?",
+        "Why are my tiles lifting or sounding hollow?",
+        "When is a renovation the right answer instead of another rep",
+        "What a renovation changes versus what it cannot guarantee"
+      ],
+      "planner": false,
+      "form": true
+    },
+    {
+      "viewport": 390,
+      "route": "/blog/diy-or-professional-bathroom-renovation/",
+      "emdash": 0,
+      "metaEmdash": 0,
+      "rotator": 0,
+      "roomStarter": 0,
+      "heroBtns": [
+        {
+          "text": "Book a free on-site measure",
+          "href": "/contact-us/"
+        },
+        {
+          "text": "Call 0411 752 334",
+          "href": "tel:+61411752334"
+        }
+      ],
+      "animations": [
+        "et-hero-copy-arrive"
+      ],
+      "processAfter": null,
+      "thenImgs": [
+        {
+          "alt": "Close-up of a round white vessel basin on a white benchtop with a brushed nickel wall-mounted spout and mixer against speckled stone-look tiles.",
+          "loaded": true,
+          "w": 350,
+          "h": 530
+        }
+      ],
+      "h1": "Should I renovate my bathroom myself or hire a professional?",
+      "overflowX": 0,
+      "aboveFoldControls": [
+        "Elite Touch Renovations",
+        "Call Call Elite Touch Renovations on 0411 752 334",
+        "Book a free on-site measure",
+        "Call 0411 752 334",
+        "The short answer",
+        "What requires a licensed professional in NSW",
+        "What a homeowner can safely do",
+        "The coordination problem",
+        "Cost, time and rework risk",
+        "The owner-builder option",
+        "How to decide",
+        "How ETR works"
+      ],
+      "planner": false,
+      "form": true
+    },
+    {
+      "viewport": 390,
+      "route": "/blog/small-bathroom-renovation-without-feeling-cramped/",
+      "emdash": 0,
+      "metaEmdash": 0,
+      "rotator": 0,
+      "roomStarter": 0,
+      "heroBtns": [
+        {
+          "text": "Book a free on-site measure",
+          "href": "/contact-us/"
+        },
+        {
+          "text": "Call 0411 752 334",
+          "href": "tel:+61411752334"
+        }
+      ],
+      "animations": [
+        "et-hero-copy-arrive"
+      ],
+      "processAfter": null,
+      "thenImgs": [
+        {
+          "alt": "Small ensuite in grey marble-look wall and floor tiles, with a black-framed corner shower and rain shower head, a round backlit mirror above a curved timber vanity, and a black towel rail.",
+          "loaded": true,
+          "w": 350,
+          "h": 233
+        }
+      ],
+      "h1": "How to renovate a small bathroom without it feeling cramped",
+      "overflowX": 0,
+      "aboveFoldControls": [
+        "Elite Touch Renovations",
+        "Call Call Elite Touch Renovations on 0411 752 334",
+        "Book a free on-site measure",
+        "Call 0411 752 334",
+        "Start with movement, not finishes",
+        "Door swings and entry",
+        "Shower entry and screen",
+        "Vanity and storage depth",
+        "Keeping or moving fixtures",
+        "Tile and finish choices that help",
+        "Small ensuites",
+        "How ETR approaches small bathrooms"
+      ],
+      "planner": false,
+      "form": true
+    },
+    {
+      "viewport": 390,
+      "route": "/contact-us/",
+      "emdash": 0,
+      "metaEmdash": 0,
+      "rotator": 0,
+      "roomStarter": 0,
+      "heroBtns": [
+        {
+          "text": "Call 0411 752 334",
+          "href": "tel:+61411752334"
+        }
+      ],
+      "animations": [
+        "et-section-enter",
+        "et-child-enter"
+      ],
+      "processAfter": null,
+      "thenImgs": [],
+      "h1": "Book a free bathroom renovation measure in Sydney.",
+      "overflowX": 0,
+      "aboveFoldControls": [
+        "Elite Touch Renovations",
+        "Call Call Elite Touch Renovations on 0411 752 334",
+        "Call 0411 752 334",
+        "Elite Touch Renovations Google rating: 5.0 out of 5 on Googl",
+        "Or send us your details"
+      ],
+      "planner": false,
+      "form": true
+    },
+    {
+      "viewport": 1440,
+      "route": "/",
+      "emdash": 0,
+      "metaEmdash": 0,
+      "rotator": 0,
+      "roomStarter": 0,
+      "heroBtns": [
+        {
+          "text": "Book a free on-site measure",
+          "href": "#enquiry-form"
+        },
+        {
+          "text": "See our services",
+          "href": "/services/"
+        }
+      ],
+      "animations": [
+        "et-marquee"
+      ],
+      "processAfter": "none",
+      "thenImgs": [
+        {
+          "alt": "Black-and-white photograph of the bathroom before renovation, showing a chrome-framed shower screen and the same leadlight window with a floral motif above a pedestal vanity.",
+          "loaded": true,
+          "w": 323,
+          "h": 242
+        },
+        {
+          "alt": "Bathroom with frameless glass shower, patterned floor tiles, original leadlight window, colourful portrait artwork and white freestanding bath with black spout.",
+          "loaded": true,
+          "w": 323,
+          "h": 242
+        },
+        {
+          "alt": "Ensuite with white marble-look tiles, black gloss wall-hung vanity, two white vessel basins, matte black tapware, LED mirror, black towel rails and corner window.",
+          "loaded": true,
+          "w": 473,
+          "h": 316
+        },
+        {
+          "alt": "Warm grey bathroom with an angled black-framed corner shower, black rain head, timber-look wall-hung vanity, white basin and round LED mirror.",
+          "loaded": false,
+          "w": 588,
+          "h": 390
+        },
+        {
+          "alt": "White freestanding oval bath beneath a long horizontal window, with a gold wall-mounted bath spout, beige stone-look floor and wall tiles, and a wall-hung toilet with timber shelves to the right.",
+          "loaded": false,
+          "w": 1200,
+          "h": 675
+        }
+      ],
+      "h1": "Bathroom renovations near you in Sydney.",
+      "overflowX": 0,
+      "aboveFoldControls": [
+        "Elite Touch Renovations",
+        "Home",
+        "Services",
+        "Packages",
+        "Blogs",
+        "Gallery",
+        "About",
+        "Contact",
+        "Call Call Elite Touch Renovations on 0411 752 334",
+        "See this project",
+        "Elite Touch Renovations Google rating: 5.0 out of 5 on Googl",
+        "Book a free on-site measure",
+        "See our services",
+        "Pause the scrolling facts"
+      ],
+      "planner": true,
+      "form": true
+    },
+    {
+      "viewport": 1440,
+      "route": "/blog/",
+      "emdash": 0,
+      "metaEmdash": 0,
+      "rotator": 0,
+      "roomStarter": 0,
+      "heroBtns": [
+        {
+          "text": "Book a free on-site measure",
+          "href": "/contact-us/"
+        },
+        {
+          "text": "Call 0411 752 334",
+          "href": "tel:+61411752334"
+        }
+      ],
+      "animations": [
+        "et-hero-copy-arrive"
+      ],
+      "processAfter": null,
+      "thenImgs": [],
+      "h1": "Bathroom renovation guides for Sydney homeowners",
+      "overflowX": 0,
+      "aboveFoldControls": [
+        "Elite Touch Renovations",
+        "Home",
+        "Services",
+        "Packages",
+        "Blogs",
+        "Gallery",
+        "About",
+        "Contact",
+        "Call Call Elite Touch Renovations on 0411 752 334",
+        "Book a free on-site measure",
+        "Call 0411 752 334",
+        "Planning and cost 31 guides",
+        "Planning and process 8 guides",
+        "Quotes and decisions 2 guides",
+        "Choosing a renovator 3 guides",
+        "Compare your options 12 guides",
+        "Small bathrooms 2 guides",
+        "Design and finishes 25 guides"
+      ],
+      "planner": false,
+      "form": true
+    },
+    {
+      "viewport": 1440,
+      "route": "/blog/bathroom-lighting-ideas/",
+      "emdash": 0,
+      "metaEmdash": 0,
+      "rotator": 0,
+      "roomStarter": 0,
+      "heroBtns": [
+        {
+          "text": "Book a free on-site measure",
+          "href": "/contact-us/"
+        },
+        {
+          "text": "Call 0411 752 334",
+          "href": "tel:+61411752334"
+        }
+      ],
+      "animations": [
+        "et-hero-copy-arrive",
+        "et-hero-media-arrive"
+      ],
+      "processAfter": null,
+      "thenImgs": [
+        {
+          "alt": "Floating natural oak vanity with a white countertop and a mirrored cabinet above, a brass picture light over the mirror, a brass heated towel ladder to the left and a tall oak cabinet beside it, against full-height white marble-look tiles.",
+          "loaded": true,
+          "w": 576,
+          "h": 384
+        }
+      ],
+      "h1": "Bathroom lighting ideas that improve function and mood",
+      "overflowX": 0,
+      "aboveFoldControls": [
+        "Elite Touch Renovations",
+        "Home",
+        "Services",
+        "Packages",
+        "Blogs",
+        "Gallery",
+        "About",
+        "Contact",
+        "Call Call Elite Touch Renovations on 0411 752 334",
+        "Book a free on-site measure",
+        "Call 0411 752 334",
+        "Start with the task",
+        "Layer the light instead of relying on one fixture",
+        "Get the colour temperature right",
+        "Match fixtures to wet areas",
+        "Plan lighting early, not last",
+        "See the Castle Hill bathroom renovation"
+      ],
+      "planner": false,
+      "form": true
+    },
+    {
+      "viewport": 1440,
+      "route": "/blog/bathroom-renovation-checklist-sydney/",
+      "emdash": 0,
+      "metaEmdash": 0,
+      "rotator": 0,
+      "roomStarter": 0,
+      "heroBtns": [
+        {
+          "text": "Book a free on-site measure",
+          "href": "/contact-us/"
+        },
+        {
+          "text": "Call 0411 752 334",
+          "href": "tel:+61411752334"
+        }
+      ],
+      "animations": [
+        "et-hero-copy-arrive"
+      ],
+      "processAfter": null,
+      "thenImgs": [
+        {
+          "alt": "Grey stone-look bathroom with double vanity, two basins, matte black tapware, wall-hung toilet in a corner window nook, terracotta towel and frameless shower.",
+          "loaded": true,
+          "w": 576,
+          "h": 384
+        },
+        {
+          "alt": "Close-up of a matte black basin mixer on a white rectangular basin, with a lit white candle beside it and the lower edge of a round mirror above.",
+          "loaded": true,
+          "w": 360,
+          "h": 544
+        }
+      ],
+      "h1": "Bathroom renovation checklist: what to check at every stage",
+      "overflowX": 0,
+      "aboveFoldControls": [
+        "Elite Touch Renovations",
+        "Home",
+        "Services",
+        "Packages",
+        "Blogs",
+        "Gallery",
+        "About",
+        "Contact",
+        "Call Call Elite Touch Renovations on 0411 752 334",
+        "Book a free on-site measure",
+        "Call 0411 752 334",
+        "Why a staged checklist matters",
+        "Before requesting quotes",
+        "Before accepting a quote",
+        "Before work starts",
+        "During the build",
+        "At handover",
+        "How ETR runs this process"
+      ],
+      "planner": false,
+      "form": true
+    },
+    {
+      "viewport": 1440,
+      "route": "/blog/common-bathroom-problems-what-a-renovation-fixes/",
+      "emdash": 0,
+      "metaEmdash": 0,
+      "rotator": 0,
+      "roomStarter": 0,
+      "heroBtns": [
+        {
+          "text": "Book a free on-site measure",
+          "href": "/contact-us/"
+        },
+        {
+          "text": "Call 0411 752 334",
+          "href": "tel:+61411752334"
+        }
+      ],
+      "animations": [
+        "et-hero-copy-arrive"
+      ],
+      "processAfter": null,
+      "thenImgs": [
+        {
+          "alt": "Black-and-white photograph of the bathroom before renovation, showing a dated built-in bath with two chrome taps and a tiled surround, viewed through a window with venetian blinds.",
+          "loaded": true,
+          "w": 576,
+          "h": 384
+        },
+        {
+          "alt": "White freestanding bath beneath timber plantation shutters, with marble-look wall tiles, matte black ladder towel rail and frameless glass shower edge.",
+          "loaded": false,
+          "w": 576,
+          "h": 384
+        }
+      ],
+      "h1": "Common bathroom problems and what a renovation actually fixes",
+      "overflowX": 0,
+      "aboveFoldControls": [
+        "Elite Touch Renovations",
+        "Home",
+        "Services",
+        "Packages",
+        "Blogs",
+        "Gallery",
+        "About",
+        "Contact",
+        "Call Call Elite Touch Renovations on 0411 752 334",
+        "Book a free on-site measure",
+        "Call 0411 752 334",
+        "Why does my shower keep leaking?",
+        "Why does mould keep coming back?",
+        "Why does my grout keep cracking or going black?",
+        "Why are my tiles lifting or sounding hollow?",
+        "When is a renovation the right answer instead of another rep",
+        "What a renovation changes versus what it cannot guarantee"
+      ],
+      "planner": false,
+      "form": true
+    },
+    {
+      "viewport": 1440,
+      "route": "/blog/diy-or-professional-bathroom-renovation/",
+      "emdash": 0,
+      "metaEmdash": 0,
+      "rotator": 0,
+      "roomStarter": 0,
+      "heroBtns": [
+        {
+          "text": "Book a free on-site measure",
+          "href": "/contact-us/"
+        },
+        {
+          "text": "Call 0411 752 334",
+          "href": "tel:+61411752334"
+        }
+      ],
+      "animations": [
+        "et-hero-copy-arrive"
+      ],
+      "processAfter": null,
+      "thenImgs": [
+        {
+          "alt": "Close-up of a round white vessel basin on a white benchtop with a brushed nickel wall-mounted spout and mixer against speckled stone-look tiles.",
+          "loaded": true,
+          "w": 360,
+          "h": 545
+        }
+      ],
+      "h1": "Should I renovate my bathroom myself or hire a professional?",
+      "overflowX": 0,
+      "aboveFoldControls": [
+        "Elite Touch Renovations",
+        "Home",
+        "Services",
+        "Packages",
+        "Blogs",
+        "Gallery",
+        "About",
+        "Contact",
+        "Call Call Elite Touch Renovations on 0411 752 334",
+        "Book a free on-site measure",
+        "Call 0411 752 334",
+        "The short answer",
+        "What requires a licensed professional in NSW",
+        "What a homeowner can safely do",
+        "The coordination problem",
+        "Cost, time and rework risk",
+        "The owner-builder option",
+        "How to decide",
+        "How ETR works"
+      ],
+      "planner": false,
+      "form": true
+    },
+    {
+      "viewport": 1440,
+      "route": "/blog/small-bathroom-renovation-without-feeling-cramped/",
+      "emdash": 0,
+      "metaEmdash": 0,
+      "rotator": 0,
+      "roomStarter": 0,
+      "heroBtns": [
+        {
+          "text": "Book a free on-site measure",
+          "href": "/contact-us/"
+        },
+        {
+          "text": "Call 0411 752 334",
+          "href": "tel:+61411752334"
+        }
+      ],
+      "animations": [
+        "et-hero-copy-arrive"
+      ],
+      "processAfter": null,
+      "thenImgs": [
+        {
+          "alt": "Small ensuite in grey marble-look wall and floor tiles, with a black-framed corner shower and rain shower head, a round backlit mirror above a curved timber vanity, and a black towel rail.",
+          "loaded": true,
+          "w": 576,
+          "h": 384
+        }
+      ],
+      "h1": "How to renovate a small bathroom without it feeling cramped",
+      "overflowX": 0,
+      "aboveFoldControls": [
+        "Elite Touch Renovations",
+        "Home",
+        "Services",
+        "Packages",
+        "Blogs",
+        "Gallery",
+        "About",
+        "Contact",
+        "Call Call Elite Touch Renovations on 0411 752 334",
+        "Book a free on-site measure",
+        "Call 0411 752 334",
+        "Start with movement, not finishes",
+        "Door swings and entry",
+        "Shower entry and screen",
+        "Vanity and storage depth",
+        "Keeping or moving fixtures",
+        "Tile and finish choices that help",
+        "Small ensuites",
+        "How ETR approaches small bathrooms"
+      ],
+      "planner": false,
+      "form": true
+    },
+    {
+      "viewport": 1440,
+      "route": "/contact-us/",
+      "emdash": 0,
+      "metaEmdash": 0,
+      "rotator": 0,
+      "roomStarter": 0,
+      "heroBtns": [
+        {
+          "text": "Call 0411 752 334",
+          "href": "tel:+61411752334"
+        }
+      ],
+      "animations": [
+        "et-section-enter",
+        "et-child-enter"
+      ],
+      "processAfter": null,
+      "thenImgs": [],
+      "h1": "Book a free bathroom renovation measure in Sydney.",
+      "overflowX": 0,
+      "aboveFoldControls": [
+        "Elite Touch Renovations",
+        "Home",
+        "Services",
+        "Packages",
+        "Blogs",
+        "Gallery",
+        "About",
+        "Contact",
+        "Call Call Elite Touch Renovations on 0411 752 334",
+        "Call 0411 752 334",
+        "Elite Touch Renovations Google rating: 5.0 out of 5 on Googl",
+        "Or send us your details"
+      ],
+      "planner": false,
+      "form": true
+    }
+  ],
+  "reducedMotion": {
+    "animations": [],
+    "heroText": true,
+    "thenImgs": [
+      true,
+      true,
+      true,
+      false,
+      false
+    ]
+  },
+  "primaryClick": {
+    "hash": "#enquiry-form",
+    "formTop": 159.578125,
+    "scrollY": 12820
+  },
+  "over": [
+    {
+      "width": 320,
+      "route": "/",
+      "overflowX": 16
+    },
+    {
+      "width": 320,
+      "route": "/blog/",
+      "overflowX": 0
+    },
+    {
+      "width": 320,
+      "route": "/blog/bathroom-lighting-ideas/",
+      "overflowX": 0
+    },
+    {
+      "width": 320,
+      "route": "/blog/bathroom-renovation-checklist-sydney/",
+      "overflowX": 0
+    },
+    {
+      "width": 320,
+      "route": "/blog/common-bathroom-problems-what-a-renovation-fixes/",
+      "overflowX": 0
+    },
+    {
+      "width": 320,
+      "route": "/blog/diy-or-professional-bathroom-renovation/",
+      "overflowX": 0
+    },
+    {
+      "width": 320,
+      "route": "/blog/small-bathroom-renovation-without-feeling-cramped/",
+      "overflowX": 0
+    },
+    {
+      "width": 320,
+      "route": "/contact-us/",
+      "overflowX": 0
+    },
+    {
+      "width": 720,
+      "route": "/",
+      "overflowX": 0
+    },
+    {
+      "width": 720,
+      "route": "/blog/",
+      "overflowX": 0
+    },
+    {
+      "width": 720,
+      "route": "/blog/bathroom-lighting-ideas/",
+      "overflowX": 0
+    },
+    {
+      "width": 720,
+      "route": "/blog/bathroom-renovation-checklist-sydney/",
+      "overflowX": 0
+    },
+    {
+      "width": 720,
+      "route": "/blog/common-bathroom-problems-what-a-renovation-fixes/",
+      "overflowX": 0
+    },
+    {
+      "width": 720,
+      "route": "/blog/diy-or-professional-bathroom-renovation/",
+      "overflowX": 0
+    },
+    {
+      "width": 720,
+      "route": "/blog/small-bathroom-renovation-without-feeling-cramped/",
+      "overflowX": 0
+    },
+    {
+      "width": 720,
+      "route": "/contact-us/",
+      "overflowX": 0
+    }
+  ]
+}

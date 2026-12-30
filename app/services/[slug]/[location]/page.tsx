@@ -159,7 +159,7 @@ function SuburbLocationPage({
                         alt={proofPhoto.alt}
                         width={proofPhoto.width}
                         height={proofPhoto.height}
-                        sizes="(min-width: 1280px) 608px, (min-width: 768px) calc(50vw - 32px), calc(100vw - 40px)"
+                        sizes="(min-width: 1024px) 720px, 420px"
                         loading="lazy"
                       />
                     </div>
@@ -483,7 +483,7 @@ export default async function LocationHubPage({
                       alt={featurePhoto.alt}
                       width={featurePhoto.width}
                       height={featurePhoto.height}
-                      sizes="(min-width: 1280px) 608px, (min-width: 768px) calc(50vw - 32px), calc(100vw - 40px)"
+                      sizes="(min-width: 1024px) 720px, 420px"
                       loading="lazy"
                     />
                   </div>

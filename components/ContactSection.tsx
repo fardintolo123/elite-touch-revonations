@@ -47,7 +47,7 @@ export function ContactSection() {
                 src={contactProject.images[0].src}
                 alt={contactProject.images[0].alt}
                 fill
-                sizes="(min-width: 1280px) 600px, (min-width: 1024px) 46vw, 100vw"
+                sizes="(min-width: 1024px) 800px, 100vw"
                 loading="lazy"
               />
             </div>

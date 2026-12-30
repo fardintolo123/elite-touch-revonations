@@ -1,0 +1,230 @@
+{
+  "file": "D:\\tmp\\etr-b188b-final-audit-dpr1\\measurements__final187__dpr1.json",
+  "measuredAt": "2026-12-25T13:25:10.269Z",
+  "base": "http://127.0.0.1:3412",
+  "dpr": 1,
+  "records": 48,
+  "images": 393,
+  "violations": 0,
+  "violationRows": [],
+  "violationsDetail": [],
+  "perRouteMaxFit": [
+    {
+      "route": "/gallery/the-rocks-bathroom/",
+      "viewport": "768",
+      "images": 11,
+      "maxFit": 1.15,
+      "overflowX": 0,
+      "hero": {
+        "section": {
+          "x": 0,
+          "y": 82,
+          "width": 768,
+          "height": 942.7
+        },
+        "media": null
+      }
+    },
+    {
+      "route": "/services/",
+      "viewport": "1440",
+      "images": 6,
+      "maxFit": 1.14,
+      "overflowX": 0,
+      "hero": {
+        "section": {
+          "x": 80,
+          "y": 14,
+          "width": 1280,
+          "height": 575.31
+        },
+        "media": {
+          "x": 80,
+          "y": 14,
+          "width": 1280,
+          "height": 575.31
+        }
+      }
+    },
+    {
+      "route": "/services/ensuite-bathroom-renovations/",
+      "viewport": "1440",
+      "images": 8,
+      "maxFit": 1.14,
+      "overflowX": 0,
+      "hero": {
+        "section": {
+          "x": 80,
+          "y": 14,
+          "width": 1280,
+          "height": 560
+        },
+        "media": {
+          "x": 80,
+          "y": 14,
+          "width": 1280,
+          "height": 560
+        }
+      }
+    },
+    {
+      "route": "/services/bathroom-renovations/castle-hill/",
+      "viewport": "1440",
+      "images": 3,
+      "maxFit": 1.14,
+      "overflowX": 0,
+      "hero": {
+        "section": {
+          "x": 80,
+          "y": 14,
+          "width": 1280,
+          "height": 560
+        },
+        "media": {
+          "x": 80,
+          "y": 14,
+          "width": 1280,
+          "height": 560
+        }
+      }
+    },
+    {
+      "route": "/services/bathroom-renovations/",
+      "viewport": "1440",
+      "images": 8,
+      "maxFit": 1.13,
+      "overflowX": 0,
+      "hero": {
+        "section": {
+          "x": 80,
+          "y": 14,
+          "width": 1280,
+          "height": 575.31
+        },
+        "media": {
+          "x": 80,
+          "y": 14,
+          "width": 1280,
+          "height": 575.31
+        }
+      }
+    },
+    {
+      "route": "/gallery/randwick-bathroom/",
+      "viewport": "1440",
+      "images": 11,
+      "maxFit": 1.13,
+      "overflowX": 0,
+      "hero": {
+        "section": {
+          "x": 0,
+          "y": 98,
+          "width": 1440,
+          "height": 633.89
+        },
+        "media": null
+      }
+    },
+    {
+      "route": "/gallery/castle-hill-bathroom/",
+      "viewport": "768",
+      "images": 13,
+      "maxFit": 1.11,
+      "overflowX": 0,
+      "hero": {
+        "section": {
+          "x": 0,
+          "y": 82,
+          "width": 768,
+          "height": 991.47
+        },
+        "media": null
+      }
+    },
+    {
+      "route": "/services/bathroom-renovations/inner-west/",
+      "viewport": "1440",
+      "images": 8,
+      "maxFit": 1.11,
+      "overflowX": 0,
+      "hero": {
+        "section": {
+          "x": 80,
+          "y": 14,
+          "width": 1280,
+          "height": 588.95
+        },
+        "media": {
+          "x": 80,
+          "y": 14,
+          "width": 1280,
+          "height": 588.95
+        }
+      }
+    },
+    {
+      "route": "/gallery/",
+      "viewport": "1440",
+      "images": 20,
+      "maxFit": 1.11,
+      "overflowX": 0,
+      "hero": {
+        "section": {
+          "x": 0,
+          "y": 98,
+          "width": 1440,
+          "height": 678.83
+        },
+        "media": null
+      }
+    },
+    {
+      "route": "/gallery/castle-hill-bathroom/",
+      "viewport": "1440",
+      "images": 13,
+      "maxFit": 1.11,
+      "overflowX": 0,
+      "hero": {
+        "section": {
+          "x": 0,
+          "y": 98,
+          "width": 1440,
+          "height": 633.89
+        },
+        "media": null
+      }
+    },
+    {
+      "route": "/gallery/artarmon-bathroom/",
+      "viewport": "1440",
+      "images": 13,
+      "maxFit": 1.11,
+      "overflowX": 0,
+      "hero": {
+        "section": {
+          "x": 0,
+          "y": 98,
+          "width": 1440,
+          "height": 633.89
+        },
+        "media": null
+      }
+    },
+    {
+      "route": "/gallery/the-rocks-bathroom/",
+      "viewport": "1440",
+      "images": 11,
+      "maxFit": 1.11,
+      "overflowX": 0,
+      "hero": {
+        "section": {
+          "x": 0,
+          "y": 98,
+          "width": 1440,
+          "height": 686.31
+        },
+        "media": null
+      }
+    }
+  ]
+}

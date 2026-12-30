@@ -1,15 +1,19 @@
-/* Bathroom planner (#160, D-207). One white card: the drawing stage and the question panel. */
+/* Bathroom planner (#160, D-207). One paper card (#188): the drawing stage and question panel
+   share the page's single card treatment; the drawing itself is not another card. */
 
 .planner {
   display: grid;
+  gap: var(--et-space-6);
   overflow: hidden;
-  border-radius: var(--et-radius-lg);
+  padding: var(--et-space-8);
+  border-radius: var(--et-radius-md);
   background: var(--et-surface);
   box-shadow: var(--et-shadow-card);
 }
 @media (min-width: 1024px) {
   .planner {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    padding: var(--et-space-10);
   }
 }
 
@@ -17,10 +21,6 @@
   position: relative;
   display: grid;
   place-items: center;
-  margin: var(--et-space-3);
-  padding: var(--et-space-4);
-  border-radius: var(--et-radius-md);
-  background: var(--et-canvas);
 }
 .model {
   display: block;
@@ -132,12 +132,6 @@
   display: grid;
   align-content: start;
   gap: var(--et-space-5);
-  padding: var(--et-space-5) var(--et-space-5) var(--et-space-6);
-}
-@media (min-width: 1024px) {
-  .panel {
-    padding: var(--et-space-10) var(--et-space-10) var(--et-space-8) var(--et-space-6);
-  }
 }
 
 .progress {

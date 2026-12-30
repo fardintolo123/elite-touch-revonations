@@ -1,0 +1,65 @@
+
+> elite-touch-renovations@0.1.0 build
+> next build
+
+▲ Next.js 16.5.1 (Turbopack)
+✓ Running next.config.ts took 108ms
+- Experiments (use with caution):
+  · serverActions
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 1145ms
+  Running TypeScript ...
+  Finished TypeScript in 5.6s ...
+  Collecting page data using 11 workers ...
+  Generating static pages using 11 workers (0/131) ...
+  Generating static pages using 11 workers (32/131) 
+  Generating static pages using 11 workers (65/131) 
+  Generating static pages using 11 workers (98/131) 
+✓ Generating static pages using 11 workers (131/131) in 4.3s
+  Finalizing page optimization ...
+
+Route (app)
+┌ ○ /
+├ ○ /_not-found
+├ ○ /about-us
+├ ○ /ai
+├ ○ /blog
+├   /blog/[slug]
+│ ├ ● /blog/bathroom-renovation-cost-sydney
+│ ├ ● /blog/bathroom-renovation-timeline-sydney
+│ ├ ● /blog/how-to-compare-bathroom-renovation-quotes
+│ └ ● [+80 more paths]
+├ ○ /contact-us
+├ ○ /gallery
+├   /gallery/[slug]
+│ ├ ● /gallery/artarmon-bathroom
+│ ├ ● /gallery/castle-hill-bathroom
+│ ├ ● /gallery/hornsby-bathroom
+│ └ ● [+14 more paths]
+├ ○ /icon.png
+├ ƒ /llms.txt
+├ ○ /packages
+├ ○ /privacy
+├ ○ /robots.txt
+├ ○ /services
+├   /services/[slug]
+│ ├ ● /services/bathroom-renovations
+│ ├ ● /services/ensuite-bathroom-renovations
+│ ├ ● /services/laundry-renovations
+│ └ ● /services/powder-room-renovations
+├   /services/[slug]/[location]
+│ ├ ● /services/bathroom-renovations/hills-district
+│ ├ ● /services/bathroom-renovations/inner-west
+│ ├ ● /services/bathroom-renovations/north-western-sydney
+│ └ ● [+8 more paths]
+├ ○ /sitemap.xml
+└ ○ /terms
+
+
+ƒ Proxy (Middleware)
+
+○  (Static)   prerendered as static content
+●  (SSG)      prerendered as static HTML (uses generateStaticParams)
+ƒ  (Dynamic)  server-rendered on demand
+

@@ -15,7 +15,6 @@ import styles from './EnquiryForm.module.css'
 
 // Both homepage entry and form use this existing client boundary. A separate
 // entry makes Turbopack duplicate the shared form chunk on the homepage.
-export { HomeEnquiryStarter } from './HomeEnquiryStarter'
 
 /**
  * Photo attachments (D-150). MUST stay in sync with the server-side caps in

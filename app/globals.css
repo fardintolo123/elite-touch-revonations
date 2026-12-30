@@ -721,7 +721,9 @@ textarea:disabled {
 .et-card-dark {
   background: var(--et-ink-800);
   color: var(--et-text-inverse);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 0;
+  border-radius: var(--et-radius-lg);
+  box-shadow: none;
 }
 .et-card-link {
   display: block;
@@ -1868,8 +1870,9 @@ textarea:disabled {
 .et-hero {
   background: var(--et-canvas);
   /* #139: the H1 has to start high enough to be the first thing read (§7 of the checklist), so the
-     hero's top padding is a block gap, not a section gap. */
-  padding-block: var(--et-space-10) var(--et-space-20);
+     hero's top padding is a block gap, not a section gap. #187: the mobile bottom gap drops from
+     80px to 48px so the before/after gallery hero (The Rocks) fits within 1.15 screens at 390. */
+  padding-block: var(--et-space-10) var(--et-space-12);
 }
 @media (min-width: 1024px) {
   .et-hero {
@@ -1993,26 +1996,6 @@ textarea:disabled {
   scroll-margin-top: var(--et-space-40);
 }
 
-.et-room-starter {
-  display: grid;
-  gap: var(--et-space-3);
-  /* #138: one solid panel, so the room choice reads as a group with a single
-     primary action instead of six equal outlined pills. */
-  padding: var(--et-space-4);
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  border-radius: var(--et-radius-lg);
-  background: rgba(20, 20, 22, 0.6);
-}
-.et-room-choices {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--et-space-2);
-}
-.et-room-choices .et-btn {
-  white-space: normal;
-  line-height: 1.4;
-  padding: var(--et-space-3) var(--et-space-4);
-}
 #enquiry-form,
 form [role='status'] {
   scroll-margin-top: var(--et-space-40);
@@ -2362,6 +2345,18 @@ form [role='status'] {
   .et-packages-hero-photo {
     order: 2;
   }
+  /* #188: this pricing hero carries the price row and two CTAs, so its copy and photo use the
+     tighter 20px rhythm and a 24px section inset. The complete first section fits the 1.15-screen
+     mobile budget without hiding the photo or dropping the proof row. */
+  .et-hero--packages {
+    padding-block: var(--et-space-6);
+  }
+  .et-hero--packages .et-hero-grid {
+    gap: var(--et-space-5);
+  }
+  .et-hero--packages .et-hero-copy > * + * {
+    margin-top: var(--et-space-5);
+  }
 }
 @media (min-width: 640px) {
   .et-tier-cards {
@@ -2394,8 +2389,7 @@ form [role='status'] {
 }
 
 /* Numbered process row */
-/* #148: the process line. A thin track behind the step numbers, filled by a scroll-driven animation
-   where the browser supports it and drawn statically everywhere else (and always under reduced motion). */
+/* #148 / D-212: the process line is a static ruled track behind the step numbers. */
 .et-process-track {
   position: relative;
 }
@@ -2416,30 +2410,6 @@ form [role='status'] {
 .et-process-track::after {
   height: calc(100% - 20px);
   background: var(--et-text-accent);
-  transform-origin: top;
-  animation: et-process-draw linear both;
-  animation-timeline: view();
-  animation-range: entry 10% cover 55%;
-}
-@keyframes et-process-draw {
-  from {
-    transform: scaleY(0);
-  }
-  to {
-    transform: scaleY(1);
-  }
-}
-@supports not (animation-timeline: view()) {
-  .et-process-track::after {
-    animation: none;
-    transform: scaleY(1);
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .et-process-track::after {
-    animation: none;
-    transform: scaleY(1);
-  }
 }
 
 .et-step {
@@ -2494,8 +2464,13 @@ form [role='status'] {
    ========================================================================== */
 
 .et-media-card {
-  --et-media-card-padding: var(--et-space-5);
+  --et-media-card-padding: var(--et-space-8);
   padding: var(--et-media-card-padding);
+}
+@media (min-width: 1024px) {
+  .et-media-card {
+    --et-media-card-padding: var(--et-space-10);
+  }
 }
 
 .et-photo-frame {
@@ -2517,7 +2492,6 @@ form [role='status'] {
     0px,
     calc(var(--et-radius-md) - var(--et-media-card-padding, var(--et-space-5)))
   );
-  background: var(--et-ink-50);
   aspect-ratio: 3 / 2;
   margin-bottom: var(--et-space-5);
 }
@@ -2561,6 +2535,12 @@ form [role='status'] {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: var(--et-space-6);
   }
+}
+/* Gallery tiles are the compact exception to the paper-card rhythm: their denser padding keeps
+   more of each photograph visible in a three-up grid. */
+.et-tiles .et-media-card {
+  --et-media-card-padding: var(--et-space-5);
+  padding: var(--et-media-card-padding);
 }
 @media (max-width: 767px) {
   .et-tiles .et-media-card {
@@ -2628,7 +2608,6 @@ form [role='status'] {
   margin: 0;
   overflow: hidden;
   border-radius: var(--et-radius-xl);
-  background: var(--et-ink-50);
   aspect-ratio: 3 / 2;
 }
 
@@ -2636,6 +2615,45 @@ form [role='status'] {
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+
+/* #187: portrait detail photos (497x749, 493x747, 656x1002) used to sit in the
+   same 3:2 landscape frame as the wide room shots, which cropped them to a
+   narrow strip and enlarged some of them. A portrait frame keeps the whole
+   detail visible; the max-width keeps the displayed width under 1.15x of the
+   smallest portrait source (493px). */
+.et-photo--portrait {
+  aspect-ratio: 3 / 4;
+  align-self: start;
+}
+@media (min-width: 1024px) {
+  .et-photo--portrait {
+    max-width: 545px;
+    margin-inline: auto;
+  }
+}
+/* #187 remediation: a pair of portrait details becomes a balanced diptych under any wide
+   landscape frames. Grid tracks stay shared (not centred per item), so the columns line up. */
+@media (min-width: 768px) {
+  .et-photo-grid--portrait-pair > .et-photo:not(.et-photo--portrait) {
+    grid-column: 1 / -1;
+  }
+  .et-photo-grid--portrait-pair > .et-photo--portrait {
+    width: 100%;
+    max-width: none;
+    margin-inline: 0;
+  }
+  .et-photo-grid:not(.et-photo-grid--portrait-pair) > .et-photo--portrait:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: 100%;
+    max-width: 545px;
+  }
+}
+@media (min-width: 1024px) {
+  .et-photo-grid--portrait-pair {
+    column-gap: 80px;
+  }
 }
 
 @media (min-width: 768px) {
@@ -2940,7 +2958,7 @@ form [role='status'] {
 
 /* ==========================================================================
    Reel look (#160, D-207): a floating dark header bar, an inset hero card the
-   header sits inside, a trust marquee, a rotating room word, numbered FAQ cards,
+   header sits inside, a trust marquee, numbered FAQ cards,
    a closing photo card and an inset footer. Magenta stays the only accent; no
    scroll is ever captured, and motion stops under prefers-reduced-motion.
    ========================================================================== */
@@ -3058,6 +3076,68 @@ main > section.et-location-hero:first-of-type {
   }
 }
 
+/* ---------- #187 remediation: bounded, composed photo heroes ----------
+   The original files stop around 1126-1180px wide. Below 1024px the photo now sits in flow below
+   the copy inside the same rounded ink card, so there is no short background band followed by an
+   ink void. At desktop the page-backdrop and location heroes become a centred 1280px card, at
+   least 560px tall and otherwise at their natural content height: the photo fills the card instead
+   of leaving dark side gutters, and the displayed pixels stay inside the 1.15x fitted budget. */
+@media (max-width: 1023px) {
+  main > section.et-hero-backdrop--bounded:first-of-type,
+  main > section.et-location-hero:first-of-type {
+    min-height: 0;
+  }
+  .et-hero-backdrop--bounded,
+  .et-location-hero {
+    display: flex;
+    flex-direction: column;
+    gap: var(--et-space-6);
+    min-height: 0;
+    padding-bottom: 0;
+  }
+  .et-hero-backdrop--bounded .et-hero-backdrop-photo,
+  .et-location-hero-media {
+    position: relative;
+    inset: auto;
+    order: 2;
+    z-index: auto;
+    width: 100%;
+    height: auto;
+  }
+  .et-hero-backdrop--bounded .et-hero-backdrop-photo {
+    aspect-ratio: 3 / 2;
+  }
+  .et-location-hero-media {
+    aspect-ratio: 16 / 10;
+  }
+  .et-hero-backdrop--bounded .et-hero-backdrop-content,
+  .et-location-hero-content {
+    order: 1;
+  }
+  .et-hero-backdrop--bounded .et-hero-backdrop-scrim,
+  .et-location-hero-media::after {
+    display: none;
+  }
+  .et-hero-backdrop--bounded .et-hero-backdrop-photo img,
+  .et-location-hero-media img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+@media (min-width: 1024px) {
+  main > section.et-hero-backdrop--bounded:first-of-type,
+  main > section.et-location-hero:first-of-type {
+    width: min(var(--et-container-max), 100%);
+    min-height: 560px;
+    margin-inline: auto;
+  }
+  .et-location-hero-content {
+    margin-inline: var(--et-gutter);
+  }
+}
+
 /* ---------- Trust marquee ----------
    Plain text with line icons, never pills (D-202). The list is in the HTML twice so the loop is
    seamless; the copy is aria-hidden. Hover or focus pauses it; the shell carries a real pause button
@@ -3149,37 +3229,6 @@ main > section.et-location-hero:first-of-type {
   }
   .et-marquee-toggle {
     display: none;
-  }
-}
-
-/* ---------- Rotating room word ----------
-   Every word is in the HTML; they share one grid cell so the line never changes width. Screen
-   readers get the full phrase from a visually hidden span. */
-.et-rotator {
-  display: inline-grid;
-  vertical-align: bottom;
-}
-.et-rotator > span {
-  grid-area: 1 / 1;
-  font-weight: 600;
-  color: var(--et-magenta-400);
-  opacity: 0;
-  animation: et-rotate 12s var(--et-ease-standard) infinite;
-}
-.et-rotator > span:nth-child(2) { animation-delay: 3s; }
-.et-rotator > span:nth-child(3) { animation-delay: 6s; }
-.et-rotator > span:nth-child(4) { animation-delay: 9s; }
-@keyframes et-rotate {
-  0% { opacity: 0; transform: translateY(0.35em); filter: blur(6px); }
-  4%, 22% { opacity: 1; transform: none; filter: blur(0); }
-  26%, 100% { opacity: 0; transform: translateY(-0.35em); filter: blur(6px); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .et-rotator > span {
-    animation: none;
-  }
-  .et-rotator > span:first-child {
-    opacity: 1;
   }
 }
 

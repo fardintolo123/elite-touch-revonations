@@ -1,0 +1,26 @@
+/ @1440: 12.83 screens · hero 0.97 · h1 125 · prose 15-16px · 1 over budget
+/ @768: 14.35 screens · hero 0.98 · h1 102 · prose 15-16px · 2 over budget
+/ @390: 17.74 screens · hero 0.98 · h1 99 · prose 15-16px · 3 over budget
+/blog/ @1440: 12.32 screens · hero 0.89 · h1 162 · prose 16-16px · ok
+/blog/ @768: 12.87 screens · hero 0.92 · h1 106 · prose 16-16px · ok
+/blog/ @390: 14.84 screens · hero 0.91 · h1 106 · prose 16-16px · ok
+/blog/bathroom-lighting-ideas/ @1440: 7.28 screens · hero 0.89 · h1 162 · prose 16-17px · ok
+/blog/bathroom-lighting-ideas/ @768: 7.03 screens · hero 1.08 · h1 106 · prose 16-17px · ok
+/blog/bathroom-lighting-ideas/ @390: 10.46 screens · hero 1.14 · h1 106 · prose 16-17px · ok
+/blog/bathroom-renovation-checklist-sydney/ @1440: 8.55 screens · hero 0.89 · h1 162 · prose 16-17px · ok
+/blog/bathroom-renovation-checklist-sydney/ @768: 8.01 screens · hero 0.92 · h1 106 · prose 16-17px · ok
+/blog/bathroom-renovation-checklist-sydney/ @390: 11.97 screens · hero 0.91 · h1 106 · prose 16-17px · ok
+/blog/common-bathroom-problems-what-a-renovation-fixes/ @1440: 8.9 screens · hero 0.89 · h1 162 · prose 16-17px · ok
+/blog/common-bathroom-problems-what-a-renovation-fixes/ @768: 8.17 screens · hero 0.92 · h1 106 · prose 16-17px · ok
+/blog/common-bathroom-problems-what-a-renovation-fixes/ @390: 12.17 screens · hero 0.91 · h1 106 · prose 16-17px · ok
+/blog/diy-or-professional-bathroom-renovation/ @1440: 7.88 screens · hero 0.89 · h1 162 · prose 16-17px · ok
+/blog/diy-or-professional-bathroom-renovation/ @768: 7.4 screens · hero 0.92 · h1 106 · prose 16-17px · ok
+/blog/diy-or-professional-bathroom-renovation/ @390: 11.34 screens · hero 0.91 · h1 106 · prose 16-17px · ok
+/blog/small-bathroom-renovation-without-feeling-cramped/ @1440: 7.47 screens · hero 0.89 · h1 162 · prose 16-17px · ok
+/blog/small-bathroom-renovation-without-feeling-cramped/ @768: 7 screens · hero 0.92 · h1 106 · prose 16-17px · ok
+/blog/small-bathroom-renovation-without-feeling-cramped/ @390: 10.55 screens · hero 0.91 · h1 106 · prose 16-17px · ok
+
+Report: docs\evidence\2026-12-22-owner-review\report.json
+Contact sheet: docs/evidence/2026-12-22-owner-review/contact-sheet.html
+
+All 21 route/viewport measurements within budget or in the recorded baseline.

@@ -1,0 +1,148 @@
+{
+  "base": "http://127.0.0.1:3412",
+  "measuredAt": "2026-12-25T14:26:52.915Z",
+  "checks": {
+    "390": {
+      "home": {
+        "planner": {
+          "width": 350,
+          "height": 758,
+          "top": 11205
+        },
+        "visibleTelCount": 3,
+        "visibleTelMinHeight": 24,
+        "visibleTelMaxHeight": 58,
+        "heroPrimaryHref": "#enquiry-form",
+        "heroSecondaryHref": "/services/",
+        "ctaClick": {
+          "hash": "#enquiry-form",
+          "targetTop": 187,
+          "targetVisible": true
+        }
+      },
+      "phoneEvent": {
+        "before": 0,
+        "after": 1,
+        "delta": 1
+      },
+      "planner": {
+        "focusRing": null,
+        "afterRoom": "Roughly how big is it?",
+        "backFromSize": "Which room is it?",
+        "summary": "Your plan: Ensuite · about 1.8 × 2.4 m · Within 3 months",
+        "handoff": {
+          "parked": false,
+          "service": "Ensuite Renovations",
+          "startTiming": "within-3-months",
+          "message": "Rough size from the planner: about 1.8 × 2.4 m.",
+          "activeId": "enquiry-form",
+          "targetTop": 160
+        },
+        "eventCountAfterHandoff": {
+          "gtm.js": 1,
+          "phone_call_click": 1,
+          "gtm.dom": 1,
+          "gtm.load": 1
+        }
+      },
+      "packagesTab": {
+        "selected": "Standard",
+        "panelVisible": true,
+        "panelText": true
+      },
+      "packages": {
+        "visibleTierCards": 3,
+        "tierTableVisible": false,
+        "tableCaption": null,
+        "tableBodyRows": 0,
+        "tableHasAllPrices": true,
+        "primaryHref": "/contact-us/",
+        "quote": true,
+        "ctaClickUrl": "/contact-us/",
+        "browserBackUrl": "/packages/"
+      }
+    },
+    "1440": {
+      "home": {
+        "planner": {
+          "width": 1200,
+          "height": 489,
+          "top": 9473
+        },
+        "visibleTelCount": 3,
+        "visibleTelMinHeight": 22,
+        "visibleTelMaxHeight": 58,
+        "heroPrimaryHref": "#enquiry-form",
+        "heroSecondaryHref": "/services/",
+        "ctaClick": {
+          "hash": "#enquiry-form",
+          "targetTop": 182,
+          "targetVisible": true
+        }
+      },
+      "phoneEvent": {
+        "before": 0,
+        "after": 1,
+        "delta": 1
+      },
+      "planner": {
+        "focusRing": {
+          "outlineStyle": "solid",
+          "outlineWidth": "3px",
+          "outlineColor": "color(srgb 0.866667 0.0313726 0.501961 / 0.55)"
+        },
+        "afterRoom": "Roughly how big is it?",
+        "backFromSize": "Which room is it?",
+        "summary": "Your plan: Ensuite · about 1.8 × 2.4 m · Within 3 months",
+        "handoff": {
+          "parked": false,
+          "service": "Ensuite Renovations",
+          "startTiming": "within-3-months",
+          "message": "Rough size from the planner: about 1.8 × 2.4 m.",
+          "activeId": "enquiry-form",
+          "targetTop": 160
+        },
+        "eventCountAfterHandoff": {
+          "gtm.js": 1,
+          "gtm.dom": 1,
+          "gtm.load": 1,
+          "phone_call_click": 1
+        }
+      },
+      "packagesTab": {
+        "arrowRight": {
+          "active": "package-tab-1",
+          "selected": "Standard",
+          "visible": true
+        },
+        "end": {
+          "active": "package-tab-2",
+          "selected": "Premium",
+          "visible": true
+        },
+        "home": {
+          "active": "package-tab-0",
+          "selected": "Basic",
+          "visible": true
+        }
+      },
+      "packages": {
+        "visibleTierCards": 0,
+        "tierTableVisible": true,
+        "tableCaption": "Elite Touch bathroom renovation package comparison. All prices are starting prices and are fixed in writing after a free on-site measure.",
+        "tableBodyRows": 4,
+        "tableHasAllPrices": true,
+        "primaryHref": "/contact-us/",
+        "quote": true,
+        "ctaClickUrl": "/contact-us/",
+        "browserBackUrl": "/packages/"
+      }
+    }
+  },
+  "reducedMotion": {
+    "prefersReduce": true,
+    "animationName": "none",
+    "stepAfterRoom": "Roughly how big is it?",
+    "completed": true
+  }
+}

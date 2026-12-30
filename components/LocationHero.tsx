@@ -48,7 +48,7 @@ export function LocationHero({
             src={photo.src}
             alt={photo.alt}
             fill
-            sizes="100vw"
+            sizes="(min-width: 1280px) 1280px, 100vw"
             preload
             fetchPriority="high"
           />

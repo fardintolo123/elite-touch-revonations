@@ -1,0 +1,146 @@
+﻿CORRECTION 2026-12-26: the effectiveLabelPx values printed below were width/viewBox-based and WRONG at f9630fe. The 360/340 .plan box height-limited the square SVG (286x270.11 at 390), so getScreenCTM() gave 12.09px Basic and 9.88px Standard/Premium at 390 (18.61 / 15.20 / 15.20 at 1440). Corrected fields are in recheck-188.json; fixed-build evidence is in ../2026-12-26-batch-183-188-plan-labels/.
+--- original log follows ---
+{
+  "base": "http://127.0.0.1:3412",
+  "measuredAt": "2026-12-25T14:19:23.846Z",
+  "tabs": {
+    "390": [
+      {
+        "name": "Basic",
+        "planWidth": 286,
+        "viewBoxWidth": 268,
+        "labelFontSize": 12,
+        "effectiveLabelPx": 12.81,
+        "drawingBackground": "rgba(0, 0, 0, 0)",
+        "drawingPadding": "0px",
+        "drawingRadius": "0px",
+        "captionHeight": 39,
+        "captionText": "Drawn to the Basic size basis. Fixture positions are illustrative; your room is measured on site.",
+        "panelRadius": "20px",
+        "panelPadding": "32px",
+        "panelBg": "rgb(255, 255, 255)",
+        "cardShadow": true,
+        "panelChecks": {
+          "closingBg": "rgb(20, 20, 22)",
+          "ink900": "#141416",
+          "darkBg": "rgb(28, 28, 32)",
+          "cardDarkRadius": "28px",
+          "cardDarkBorder": "0px"
+        }
+      },
+      {
+        "name": "Standard",
+        "planWidth": 286,
+        "viewBoxWidth": 328,
+        "labelFontSize": 12,
+        "effectiveLabelPx": 10.46,
+        "drawingBackground": "rgba(0, 0, 0, 0)",
+        "drawingPadding": "0px",
+        "drawingRadius": "0px",
+        "captionHeight": 39,
+        "captionText": "Drawn to the Standard size basis. Fixture positions are illustrative; your room is measured on site.",
+        "panelRadius": "20px",
+        "panelPadding": "32px",
+        "panelBg": "rgb(255, 255, 255)",
+        "cardShadow": true
+      },
+      {
+        "name": "Premium",
+        "planWidth": 286,
+        "viewBoxWidth": 328,
+        "labelFontSize": 12,
+        "effectiveLabelPx": 10.46,
+        "drawingBackground": "rgba(0, 0, 0, 0)",
+        "drawingPadding": "0px",
+        "drawingRadius": "0px",
+        "captionHeight": 39,
+        "captionText": "Drawn to the Premium size basis. Fixture positions are illustrative; your room is measured on site.",
+        "panelRadius": "20px",
+        "panelPadding": "32px",
+        "panelBg": "rgb(255, 255, 255)",
+        "cardShadow": true
+      }
+    ],
+    "1440": [
+      {
+        "name": "Basic",
+        "planWidth": 440,
+        "viewBoxWidth": 268,
+        "labelFontSize": 12,
+        "effectiveLabelPx": 19.7,
+        "drawingBackground": "rgba(0, 0, 0, 0)",
+        "drawingPadding": "0px",
+        "drawingRadius": "0px",
+        "captionHeight": 19.5,
+        "captionText": "Drawn to the Basic size basis. Fixture positions are illustrative; your room is measured on site.",
+        "panelRadius": "20px",
+        "panelPadding": "40px",
+        "panelBg": "rgb(255, 255, 255)",
+        "cardShadow": true,
+        "panelChecks": {
+          "closingBg": "rgb(20, 20, 22)",
+          "ink900": "#141416",
+          "darkBg": "rgb(28, 28, 32)",
+          "cardDarkRadius": "28px",
+          "cardDarkBorder": "0px"
+        }
+      },
+      {
+        "name": "Standard",
+        "planWidth": 440,
+        "viewBoxWidth": 328,
+        "labelFontSize": 12,
+        "effectiveLabelPx": 16.1,
+        "drawingBackground": "rgba(0, 0, 0, 0)",
+        "drawingPadding": "0px",
+        "drawingRadius": "0px",
+        "captionHeight": 19.5,
+        "captionText": "Drawn to the Standard size basis. Fixture positions are illustrative; your room is measured on site.",
+        "panelRadius": "20px",
+        "panelPadding": "40px",
+        "panelBg": "rgb(255, 255, 255)",
+        "cardShadow": true
+      },
+      {
+        "name": "Premium",
+        "planWidth": 440,
+        "viewBoxWidth": 328,
+        "labelFontSize": 12,
+        "effectiveLabelPx": 16.1,
+        "drawingBackground": "rgba(0, 0, 0, 0)",
+        "drawingPadding": "0px",
+        "drawingRadius": "0px",
+        "captionHeight": 19.5,
+        "captionText": "Drawn to the Premium size basis. Fixture positions are illustrative; your room is measured on site.",
+        "panelRadius": "20px",
+        "panelPadding": "40px",
+        "panelBg": "rgb(255, 255, 255)",
+        "cardShadow": true
+      }
+    ]
+  },
+  "negativeControls": [
+    {
+      "path": "/privacy/",
+      "missing": true
+    },
+    {
+      "path": "/terms/",
+      "missing": true
+    },
+    {
+      "path": "/blog/bathroom-renovation-cost-sydney/",
+      "closingBg": "rgb(20, 20, 22)",
+      "token": "#141416",
+      "overflowX": 0,
+      "boundedHero": false
+    },
+    {
+      "path": "/blog/underfloor-heating-bathroom-renovation/",
+      "closingBg": "rgb(20, 20, 22)",
+      "token": "#141416",
+      "overflowX": 0,
+      "boundedHero": false
+    }
+  ]
+}

@@ -275,7 +275,7 @@ Built 2026-08-17. Decisions and their reasoning are D-40 … D-48 in
 | `scripts/landmark_regions_audit.mjs` | `npm run audit:landmarks -- http://localhost:<port>` — source + rendered landmark/banner/contentinfo/nav/h1 checks for the route list at 390 and 1440 (#167) |
 | `scripts/navigation_smoke_audit.mjs` | `npm run audit:navigation -- http://localhost:<port>` — header nav source checks + rendered menu Escape/close, header accessible names and link-target status for the route list at 390 and 1440 (#167) |
 
-### Homepage room-to-enquiry entry (D-155)
+### Homepage room-to-enquiry entry (D-155, D-212)
 
 Owner workflow update, 20 October 2026: review one owner-supplied reel link at a
 time. The canonical cross-site learning/status register is
@@ -285,15 +285,17 @@ site's local test, push, live verification and measured outcome separately. The
 old whole-profile inventory is history, not a review queue. Elite Touch remains
 local until its publication is separately authorised.
 
-`HomeEnquiryStarter` is exported through the existing `EnquiryForm.tsx` client
-boundary; the homepage and `ContactSection` stay server-rendered. A separate client
-entry was measured to duplicate the form chunk, so do not reintroduce it casually.
-The homepage passes only the four canonical service titles. Native links target
-`#enquiry-form`; with JavaScript, `lib/enquiryStarter.ts` parks and consumes a
-validated one-shot choice, then the existing form selects the service and focuses
-its heading. The existing select remains editable. Not sure preserves an entered
+The home hero's room starter is no longer mounted by the 2026-12-22 owner review (D-212):
+the hero now has two CTA links and the header call, and the room decision lives in
+the enquiry form and the BathroomPlanner. `lib/enquiryStarter.ts` still parks a
+validated one-shot choice (the planner's "Add my details" uses it); the existing
+form selects the service, start timing and optional size note, then focuses its
+heading. The existing select remains editable. Not sure preserves an entered
 service. Pending/sent states ignore replacement choices and a sent status prevents
-another submit until reload.
+another submit until reload. The unused `HomeEnquiryStarter.tsx` file is retained on
+disk for the manager's pre-session-file compliance decision; do not mount it again
+or add a separate hero client entry. The homepage and `ContactSection` stay
+server-rendered.
 
 The form cancels automatic resets so uncontrolled inputs and the FileList survive
 returned validation/delivery errors. Optional notes/photos remain native disclosure;
@@ -313,7 +315,7 @@ weight lands on the homepage's route chunk rather than the shared bundle.
 - **`BathroomPlanner`** — "Plan your bathroom as you answer". Three taps (room, rough size, start
   timing), and each one adds a piece to the drawing. "Add my details" calls
   `startEnquiry(room.title, { startTiming, note })` from `lib/enquiryStarter.ts`, which is the same
-  one-shot hand-off the room starter uses (D-155), then the page moves to `#enquiry-form`. The form
+  one-shot hand-off the enquiry form listens for (D-155), then the page moves to `#enquiry-form`. The form
   arrives with the service selected, the matching start-timing radio checked, and the optional message
   prefilled with one editable "Rough size from the planner: …" line. It reuses the existing server
   action and events; it does **not** add a submit path or a new GTM tag.
@@ -345,34 +347,21 @@ before/after inventory. The conversion effect remains an untested hypothesis.
 Local evidence/rollback: `docs/reel-proof-placement-2026-10-22.md`. Elite Touch
 remains unpushed; the earlier performance gate is still open.
 
-### Homepage before/after X-ray lens (D-160)
+### Homepage before/after pair (D-160, D-212)
 
-- **What it is:** `components/XRayLens.tsx` (client island) + `components/XRayLens.module.css`, fed by
-  `lib/beforeAfterPairs.ts` (`THE_ROCKS_WINDOW`). The homepage then / now section in `app/page.tsx`
-  is server HTML (heading, blurb, ruled facts from `lib/projects.ts`); only the lens hydrates.
-- **Two photos, one plane.** The before photo (872×515) and after photo (1180×680) differ in size and
-  camera position. `homography` maps before-photo pixels to after-photo pixels for points on the
-  window wall only. The browser applies it as `matrix3d()` (S·H·S⁻¹ for the display scale), and
-  `wall` clips the reveal to that wall. Off-plane things (vanity, bath, tap, the burned-in "BEFORE"
-  label) can never line up, so they must stay outside `wall`.
-- **The frame shows a crop** (`crop`: x, y, w, h in after pixels). Both photos sit on a "stage" sized
-  in container units (`cqw`, the frame is the container), so the crop is correct in the server HTML
-  before any script runs. JS only sets the lens radius, the counter-layer size and the matrix.
-- **Moves by `transform` only.** A round window slides while the layer inside it counter-slides.
-  Do not "simplify" it to a moving mask, `clip-path` or custom property: 4EP measured ~30 fps on a
-  throttled phone with that approach.
-- **Loading:** the before `<img>` renders only once the frame is within one screen
-  (IntersectionObserver, `rootMargin: 100%`). At 1440 that is on load, because the section sits
-  right under the hero. The lens appears only after the photo has loaded.
-- **Inputs:** mouse/pen hover, touch tap or drag handle, and a toggle button (`aria-pressed`) that
-  shows the whole before view for keyboard and screen-reader users. `prefers-reduced-motion` makes
-  the lens jump instead of ease.
-- **Adding a pair:** list matched points on one flat surface in a JSON file like
-  `scripts/before-after-pairs/the-rocks.json`, run `python scripts/fit_before_after_pair.py <json>
-  <out-prefix>` (needs numpy + Pillow), and check the blend and composite images by eye before
-  trusting the numbers. Read points off zoomed crops with a pixel grid; leadlight details, pane
-  corners and fixtures fixed to the wall make good points. Keep `wall` inside the before photo's
-  coverage: map its edges through the homography first.
+- **What it is:** the homepage then / now section in `app/page.tsx` is a server-rendered pair of
+  approved `lib/projects.ts` photographs from The Rocks: `before.webp` and the finished
+  `shower-window-tub-wide.webp`, inside the existing `thenNow` grid. The heading, blurb, ruled
+  facts, budget and gallery link stay as before.
+- **Labels are evidence.** The before photo was supplied in black and white and taken from a
+  different spot, so its caption says so; the pair is clearly labelled Before and After. Do not
+  call it a matched-angle wipe or a lens.
+- **No pointer effect.** The XRayLens cursor component, its homography data and its CSS are
+  retained on disk for the manager's pre-session-file compliance decision, but they are no
+  longer imported or rendered (D-212). Do not mount a cursor lens, drag wipe, canvas or
+  pointer-following reveal. Keep the two-image pair static and server-rendered.
+- **Images:** both use the approved original files and their alt text; the frame is 4:3 at the
+  shared project-photo radius. Lazy by default; no new priority image.
 
 ### Things that will bite you
 

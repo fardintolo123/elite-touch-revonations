@@ -1,0 +1,1119 @@
+{
+  "base": "http://127.0.0.1:3413",
+  "measuredAt": "2026-12-26T08:07:58.178Z",
+  "method": "getScreenCTM() after real click/tap activation of each role=tab",
+  "records": [
+    {
+      "viewport": "390",
+      "tier": "Basic",
+      "viewportSize": {
+        "w": 390,
+        "h": 844,
+        "dpr": 1
+      },
+      "activeTab": "package-tab-0",
+      "selected": [
+        "Basic"
+      ],
+      "visiblePanels": 1,
+      "panel": {
+        "rect": {
+          "x": 20,
+          "y": 2564.72,
+          "w": 350,
+          "h": 807.89
+        },
+        "padding": "32px 32px 32px 32px",
+        "radius": "20px",
+        "background": "rgb(255, 255, 255)",
+        "boxShadow": "rgba(20, 20, 22, 0.04) 0px 1px 2px 0px, rgba(20, 20, 22, 0.07) 0px 12px 32px 0px",
+        "borderWidth": "0px"
+      },
+      "drawing": {
+        "rect": {
+          "x": 52,
+          "y": 2596.72,
+          "w": 286,
+          "h": 333
+        },
+        "padding": "0px 0px 0px 0px",
+        "radius": "0px",
+        "background": "rgba(0, 0, 0, 0)",
+        "boxShadow": "none"
+      },
+      "svg": {
+        "rect": {
+          "w": 286,
+          "h": 286
+        },
+        "viewBox": "0 0 268 268",
+        "viewBoxWidth": 268,
+        "viewBoxHeight": 268,
+        "aspectRatio": "1 / 1",
+        "ctmScaleX": 1.067164,
+        "ctmScaleY": 1.067164,
+        "uniformScale": 1.067164
+      },
+      "labels": [
+        {
+          "text": "Shower",
+          "kind": "fixture",
+          "cssFontPx": 12,
+          "ctmScaleX": 1.067164,
+          "ctmScaleY": 1.067164,
+          "uniformScale": 1.067164,
+          "effectiveFontPx": 12.81,
+          "renderedTextW": 42.17,
+          "renderedTextH": 19,
+          "bbox": {
+            "x": 25.36,
+            "y": 53.88,
+            "w": 39.52,
+            "h": 17.8
+          }
+        },
+        {
+          "text": "600 mm vanity",
+          "kind": "fixture",
+          "cssFontPx": 12,
+          "ctmScaleX": 1.067164,
+          "ctmScaleY": 1.067164,
+          "uniformScale": 1.067164,
+          "effectiveFontPx": 12.81,
+          "renderedTextW": 85.3,
+          "renderedTextH": 19,
+          "bbox": {
+            "x": 94.96,
+            "y": 50.88,
+            "w": 79.93,
+            "h": 17.8
+          }
+        },
+        {
+          "text": "1.8 m",
+          "kind": "dimension",
+          "cssFontPx": 13,
+          "ctmScaleX": 1.067164,
+          "ctmScaleY": 1.067164,
+          "uniformScale": 1.067164,
+          "effectiveFontPx": 13.87,
+          "renderedTextW": 34.91,
+          "renderedTextH": 20,
+          "bbox": {
+            "x": 73.65,
+            "y": -40.06,
+            "w": 32.71,
+            "h": 18.74
+          }
+        },
+        {
+          "text": "1.5 m",
+          "kind": "dimension",
+          "cssFontPx": 13,
+          "ctmScaleX": 0,
+          "ctmScaleY": 0,
+          "uniformScale": 1.067164,
+          "effectiveFontPx": 13.87,
+          "renderedTextW": 20,
+          "renderedTextH": 35.16,
+          "bbox": {
+            "x": -42.47,
+            "y": 60.94,
+            "w": 32.94,
+            "h": 18.74
+          }
+        }
+      ],
+      "minLabelEffectivePx": 12.81,
+      "minAllTextEffectivePx": 12.81,
+      "caption": {
+        "text": "Drawn to the Basic size basis. Fixture positions are illustrative; your room is measured on site.",
+        "height": 39,
+        "fontPx": "13px",
+        "lineHeight": "19.5px",
+        "lineCount": 2
+      },
+      "overflowX": 0,
+      "screenshots": {
+        "panel": "panels/home-390-basic-panel.png",
+        "figure": "panels/home-390-basic-figure.png",
+        "section": "panels/home-390-basic-section.jpg"
+      }
+    },
+    {
+      "viewport": "390",
+      "tier": "Standard",
+      "viewportSize": {
+        "w": 390,
+        "h": 844,
+        "dpr": 1
+      },
+      "activeTab": "package-tab-1",
+      "selected": [
+        "Standard"
+      ],
+      "visiblePanels": 1,
+      "panel": {
+        "rect": {
+          "x": 20,
+          "y": 2564.72,
+          "w": 350,
+          "h": 807.89
+        },
+        "padding": "32px 32px 32px 32px",
+        "radius": "20px",
+        "background": "rgb(255, 255, 255)",
+        "boxShadow": "rgba(20, 20, 22, 0.04) 0px 1px 2px 0px, rgba(20, 20, 22, 0.07) 0px 12px 32px 0px",
+        "borderWidth": "0px"
+      },
+      "drawing": {
+        "rect": {
+          "x": 52,
+          "y": 2596.72,
+          "w": 286,
+          "h": 333
+        },
+        "padding": "0px 0px 0px 0px",
+        "radius": "0px",
+        "background": "rgba(0, 0, 0, 0)",
+        "boxShadow": "none"
+      },
+      "svg": {
+        "rect": {
+          "w": 286,
+          "h": 286
+        },
+        "viewBox": "0 0 328 328",
+        "viewBoxWidth": 328,
+        "viewBoxHeight": 328,
+        "aspectRatio": "1 / 1",
+        "ctmScaleX": 0.871951,
+        "ctmScaleY": 0.871951,
+        "uniformScale": 0.871951
+      },
+      "labels": [
+        {
+          "text": "Shower",
+          "kind": "fixture",
+          "cssFontPx": 14,
+          "ctmScaleX": 0.871951,
+          "ctmScaleY": 0.871951,
+          "uniformScale": 0.871951,
+          "effectiveFontPx": 12.21,
+          "renderedTextW": 40.43,
+          "renderedTextH": 18,
+          "bbox": {
+            "x": 27.09,
+            "y": 52.09,
+            "w": 46.37,
+            "h": 20.64
+          }
+        },
+        {
+          "text": "900 mm vanity",
+          "kind": "fixture",
+          "cssFontPx": 14,
+          "ctmScaleX": 0.871951,
+          "ctmScaleY": 0.871951,
+          "uniformScale": 0.871951,
+          "effectiveFontPx": 12.21,
+          "renderedTextW": 81.62,
+          "renderedTextH": 18,
+          "bbox": {
+            "x": 141.8,
+            "y": 49.09,
+            "w": 93.61,
+            "h": 20.64
+          }
+        },
+        {
+          "text": "2.4 m",
+          "kind": "dimension",
+          "cssFontPx": 15,
+          "ctmScaleX": 0.871951,
+          "ctmScaleY": 0.871951,
+          "uniformScale": 0.871951,
+          "effectiveFontPx": 13.08,
+          "renderedTextW": 35.48,
+          "renderedTextH": 19,
+          "bbox": {
+            "x": 99.65,
+            "y": -42.06,
+            "w": 40.7,
+            "h": 21.79
+          }
+        },
+        {
+          "text": "1.8 m",
+          "kind": "dimension",
+          "cssFontPx": 15,
+          "ctmScaleX": 0,
+          "ctmScaleY": 0,
+          "uniformScale": 0.871951,
+          "effectiveFontPx": 13.08,
+          "renderedTextW": 19,
+          "renderedTextH": 32.89,
+          "bbox": {
+            "x": -44.86,
+            "y": 73.94,
+            "w": 37.72,
+            "h": 21.79
+          }
+        }
+      ],
+      "minLabelEffectivePx": 12.21,
+      "minAllTextEffectivePx": 12.21,
+      "caption": {
+        "text": "Drawn to the Standard size basis. Fixture positions are illustrative; your room is measured on site.",
+        "height": 39,
+        "fontPx": "13px",
+        "lineHeight": "19.5px",
+        "lineCount": 2
+      },
+      "overflowX": 0,
+      "screenshots": {
+        "panel": "panels/home-390-standard-panel.png",
+        "figure": "panels/home-390-standard-figure.png",
+        "section": "panels/home-390-standard-section.jpg"
+      }
+    },
+    {
+      "viewport": "390",
+      "tier": "Premium",
+      "viewportSize": {
+        "w": 390,
+        "h": 844,
+        "dpr": 1
+      },
+      "activeTab": "package-tab-2",
+      "selected": [
+        "Premium"
+      ],
+      "visiblePanels": 1,
+      "panel": {
+        "rect": {
+          "x": 20,
+          "y": 2564.72,
+          "w": 350,
+          "h": 783.89
+        },
+        "padding": "32px 32px 32px 32px",
+        "radius": "20px",
+        "background": "rgb(255, 255, 255)",
+        "boxShadow": "rgba(20, 20, 22, 0.04) 0px 1px 2px 0px, rgba(20, 20, 22, 0.07) 0px 12px 32px 0px",
+        "borderWidth": "0px"
+      },
+      "drawing": {
+        "rect": {
+          "x": 52,
+          "y": 2596.72,
+          "w": 286,
+          "h": 333
+        },
+        "padding": "0px 0px 0px 0px",
+        "radius": "0px",
+        "background": "rgba(0, 0, 0, 0)",
+        "boxShadow": "none"
+      },
+      "svg": {
+        "rect": {
+          "w": 286,
+          "h": 286
+        },
+        "viewBox": "0 0 328 328",
+        "viewBoxWidth": 328,
+        "viewBoxHeight": 328,
+        "aspectRatio": "1 / 1",
+        "ctmScaleX": 0.871951,
+        "ctmScaleY": 0.871951,
+        "uniformScale": 0.871951
+      },
+      "labels": [
+        {
+          "text": "Shower",
+          "kind": "fixture",
+          "cssFontPx": 14,
+          "ctmScaleX": 0.871951,
+          "ctmScaleY": 0.871951,
+          "uniformScale": 0.871951,
+          "effectiveFontPx": 12.21,
+          "renderedTextW": 40.43,
+          "renderedTextH": 18,
+          "bbox": {
+            "x": 27.09,
+            "y": 57.09,
+            "w": 46.37,
+            "h": 20.64
+          }
+        },
+        {
+          "text": "900 mm vanity",
+          "kind": "fixture",
+          "cssFontPx": 14,
+          "ctmScaleX": 0.871951,
+          "ctmScaleY": 0.871951,
+          "uniformScale": 0.871951,
+          "effectiveFontPx": 12.21,
+          "renderedTextW": 81.62,
+          "renderedTextH": 18,
+          "bbox": {
+            "x": 141.8,
+            "y": 49.09,
+            "w": 93.61,
+            "h": 20.64
+          }
+        },
+        {
+          "text": "Freestanding bath",
+          "kind": "fixture",
+          "cssFontPx": 14,
+          "ctmScaleX": 0.871951,
+          "ctmScaleY": 0.871951,
+          "uniformScale": 0.871951,
+          "effectiveFontPx": 12.21,
+          "renderedTextW": 96.38,
+          "renderedTextH": 18,
+          "bbox": {
+            "x": 34.95,
+            "y": 172.59,
+            "w": 110.53,
+            "h": 20.64
+          }
+        },
+        {
+          "text": "2.4 m",
+          "kind": "dimension",
+          "cssFontPx": 15,
+          "ctmScaleX": 0.871951,
+          "ctmScaleY": 0.871951,
+          "uniformScale": 0.871951,
+          "effectiveFontPx": 13.08,
+          "renderedTextW": 35.48,
+          "renderedTextH": 19,
+          "bbox": {
+            "x": 99.65,
+            "y": -42.06,
+            "w": 40.7,
+            "h": 21.79
+          }
+        },
+        {
+          "text": "2.4 m",
+          "kind": "dimension",
+          "cssFontPx": 15,
+          "ctmScaleX": 0,
+          "ctmScaleY": 0,
+          "uniformScale": 0.871951,
+          "effectiveFontPx": 13.08,
+          "renderedTextW": 19,
+          "renderedTextH": 35.48,
+          "bbox": {
+            "x": -46.35,
+            "y": 103.94,
+            "w": 40.7,
+            "h": 21.79
+          }
+        }
+      ],
+      "minLabelEffectivePx": 12.21,
+      "minAllTextEffectivePx": 12.21,
+      "caption": {
+        "text": "Drawn to the Premium size basis. Fixture positions are illustrative; your room is measured on site.",
+        "height": 39,
+        "fontPx": "13px",
+        "lineHeight": "19.5px",
+        "lineCount": 2
+      },
+      "overflowX": 0,
+      "screenshots": {
+        "panel": "panels/home-390-premium-panel.png",
+        "figure": "panels/home-390-premium-figure.png",
+        "section": "panels/home-390-premium-section.jpg"
+      }
+    },
+    {
+      "viewport": "390",
+      "status": 200,
+      "pageErrors": [],
+      "errors": []
+    },
+    {
+      "viewport": "1440",
+      "tier": "Basic",
+      "viewportSize": {
+        "w": 1440,
+        "h": 900,
+        "dpr": 1
+      },
+      "activeTab": "package-tab-0",
+      "selected": [
+        "Basic"
+      ],
+      "visiblePanels": 1,
+      "panel": {
+        "rect": {
+          "x": 120,
+          "y": 2094.73,
+          "w": 1200,
+          "h": 547.5
+        },
+        "padding": "40px 40px 40px 40px",
+        "radius": "20px",
+        "background": "rgb(255, 255, 255)",
+        "boxShadow": "rgba(20, 20, 22, 0.04) 0px 1px 2px 0px, rgba(20, 20, 22, 0.07) 0px 12px 32px 0px",
+        "borderWidth": "0px"
+      },
+      "drawing": {
+        "rect": {
+          "x": 160,
+          "y": 2134.73,
+          "w": 589.59,
+          "h": 467.5
+        },
+        "padding": "0px 0px 0px 0px",
+        "radius": "0px",
+        "background": "rgba(0, 0, 0, 0)",
+        "boxShadow": "none"
+      },
+      "svg": {
+        "rect": {
+          "w": 440,
+          "h": 440
+        },
+        "viewBox": "0 0 268 268",
+        "viewBoxWidth": 268,
+        "viewBoxHeight": 268,
+        "aspectRatio": "1 / 1",
+        "ctmScaleX": 1.641791,
+        "ctmScaleY": 1.641791,
+        "uniformScale": 1.641791
+      },
+      "labels": [
+        {
+          "text": "Shower",
+          "kind": "fixture",
+          "cssFontPx": 12,
+          "ctmScaleX": 1.641791,
+          "ctmScaleY": 1.641791,
+          "uniformScale": 1.641791,
+          "effectiveFontPx": 19.7,
+          "renderedTextW": 65.21,
+          "renderedTextH": 28,
+          "bbox": {
+            "x": 25.36,
+            "y": 54.21,
+            "w": 39.72,
+            "h": 17.05
+          }
+        },
+        {
+          "text": "600 mm vanity",
+          "kind": "fixture",
+          "cssFontPx": 12,
+          "ctmScaleX": 1.641791,
+          "ctmScaleY": 1.641791,
+          "uniformScale": 1.641791,
+          "effectiveFontPx": 19.7,
+          "renderedTextW": 130.49,
+          "renderedTextH": 28,
+          "bbox": {
+            "x": 94.94,
+            "y": 51.21,
+            "w": 79.48,
+            "h": 17.05
+          }
+        },
+        {
+          "text": "1.8 m",
+          "kind": "dimension",
+          "cssFontPx": 13,
+          "ctmScaleX": 1.641791,
+          "ctmScaleY": 1.641791,
+          "uniformScale": 1.641791,
+          "effectiveFontPx": 21.34,
+          "renderedTextW": 53.7,
+          "renderedTextH": 31,
+          "bbox": {
+            "x": 73.64,
+            "y": -40.01,
+            "w": 32.71,
+            "h": 18.88
+          }
+        },
+        {
+          "text": "1.5 m",
+          "kind": "dimension",
+          "cssFontPx": 13,
+          "ctmScaleX": 0,
+          "ctmScaleY": 0,
+          "uniformScale": 1.641791,
+          "effectiveFontPx": 21.34,
+          "renderedTextW": 31,
+          "renderedTextH": 54.09,
+          "bbox": {
+            "x": -42.47,
+            "y": 60.99,
+            "w": 32.95,
+            "h": 18.88
+          }
+        }
+      ],
+      "minLabelEffectivePx": 19.7,
+      "minAllTextEffectivePx": 19.7,
+      "caption": {
+        "text": "Drawn to the Basic size basis. Fixture positions are illustrative; your room is measured on site.",
+        "height": 19.5,
+        "fontPx": "13px",
+        "lineHeight": "19.5px",
+        "lineCount": 1
+      },
+      "overflowX": 0,
+      "screenshots": {
+        "panel": "panels/home-1440-basic-panel.png",
+        "figure": "panels/home-1440-basic-figure.png",
+        "section": "panels/home-1440-basic-section.jpg"
+      }
+    },
+    {
+      "viewport": "1440",
+      "tier": "Standard",
+      "viewportSize": {
+        "w": 1440,
+        "h": 900,
+        "dpr": 1
+      },
+      "activeTab": "package-tab-1",
+      "selected": [
+        "Standard"
+      ],
+      "visiblePanels": 1,
+      "panel": {
+        "rect": {
+          "x": 120,
+          "y": 2094.73,
+          "w": 1200,
+          "h": 547.5
+        },
+        "padding": "40px 40px 40px 40px",
+        "radius": "20px",
+        "background": "rgb(255, 255, 255)",
+        "boxShadow": "rgba(20, 20, 22, 0.04) 0px 1px 2px 0px, rgba(20, 20, 22, 0.07) 0px 12px 32px 0px",
+        "borderWidth": "0px"
+      },
+      "drawing": {
+        "rect": {
+          "x": 160,
+          "y": 2134.73,
+          "w": 589.59,
+          "h": 467.5
+        },
+        "padding": "0px 0px 0px 0px",
+        "radius": "0px",
+        "background": "rgba(0, 0, 0, 0)",
+        "boxShadow": "none"
+      },
+      "svg": {
+        "rect": {
+          "w": 440,
+          "h": 440
+        },
+        "viewBox": "0 0 328 328",
+        "viewBoxWidth": 328,
+        "viewBoxHeight": 328,
+        "aspectRatio": "1 / 1",
+        "ctmScaleX": 1.341463,
+        "ctmScaleY": 1.341463,
+        "uniformScale": 1.341463
+      },
+      "labels": [
+        {
+          "text": "Shower",
+          "kind": "fixture",
+          "cssFontPx": 14,
+          "ctmScaleX": 1.341463,
+          "ctmScaleY": 1.341463,
+          "uniformScale": 1.341463,
+          "effectiveFontPx": 18.78,
+          "renderedTextW": 62.54,
+          "renderedTextH": 27,
+          "bbox": {
+            "x": 27.08,
+            "y": 52.09,
+            "w": 46.62,
+            "h": 20.13
+          }
+        },
+        {
+          "text": "900 mm vanity",
+          "kind": "fixture",
+          "cssFontPx": 14,
+          "ctmScaleX": 1.341463,
+          "ctmScaleY": 1.341463,
+          "uniformScale": 1.341463,
+          "effectiveFontPx": 18.78,
+          "renderedTextW": 124.87,
+          "renderedTextH": 27,
+          "bbox": {
+            "x": 141.75,
+            "y": 49.09,
+            "w": 93.09,
+            "h": 20.13
+          }
+        },
+        {
+          "text": "2.4 m",
+          "kind": "dimension",
+          "cssFontPx": 15,
+          "ctmScaleX": 1.341463,
+          "ctmScaleY": 1.341463,
+          "uniformScale": 1.341463,
+          "effectiveFontPx": 20.12,
+          "renderedTextW": 54.63,
+          "renderedTextH": 30,
+          "bbox": {
+            "x": 99.64,
+            "y": -42.4,
+            "w": 40.72,
+            "h": 22.36
+          }
+        },
+        {
+          "text": "1.8 m",
+          "kind": "dimension",
+          "cssFontPx": 15,
+          "ctmScaleX": 0,
+          "ctmScaleY": 0,
+          "uniformScale": 1.341463,
+          "effectiveFontPx": 20.12,
+          "renderedTextW": 30,
+          "renderedTextH": 50.64,
+          "bbox": {
+            "x": -44.88,
+            "y": 73.6,
+            "w": 37.75,
+            "h": 22.36
+          }
+        }
+      ],
+      "minLabelEffectivePx": 18.78,
+      "minAllTextEffectivePx": 18.78,
+      "caption": {
+        "text": "Drawn to the Standard size basis. Fixture positions are illustrative; your room is measured on site.",
+        "height": 19.5,
+        "fontPx": "13px",
+        "lineHeight": "19.5px",
+        "lineCount": 1
+      },
+      "overflowX": 0,
+      "screenshots": {
+        "panel": "panels/home-1440-standard-panel.png",
+        "figure": "panels/home-1440-standard-figure.png",
+        "section": "panels/home-1440-standard-section.jpg"
+      }
+    },
+    {
+      "viewport": "1440",
+      "tier": "Premium",
+      "viewportSize": {
+        "w": 1440,
+        "h": 900,
+        "dpr": 1
+      },
+      "activeTab": "package-tab-2",
+      "selected": [
+        "Premium"
+      ],
+      "visiblePanels": 1,
+      "panel": {
+        "rect": {
+          "x": 120,
+          "y": 2094.73,
+          "w": 1200,
+          "h": 547.5
+        },
+        "padding": "40px 40px 40px 40px",
+        "radius": "20px",
+        "background": "rgb(255, 255, 255)",
+        "boxShadow": "rgba(20, 20, 22, 0.04) 0px 1px 2px 0px, rgba(20, 20, 22, 0.07) 0px 12px 32px 0px",
+        "borderWidth": "0px"
+      },
+      "drawing": {
+        "rect": {
+          "x": 160,
+          "y": 2134.73,
+          "w": 589.59,
+          "h": 467.5
+        },
+        "padding": "0px 0px 0px 0px",
+        "radius": "0px",
+        "background": "rgba(0, 0, 0, 0)",
+        "boxShadow": "none"
+      },
+      "svg": {
+        "rect": {
+          "w": 440,
+          "h": 440
+        },
+        "viewBox": "0 0 328 328",
+        "viewBoxWidth": 328,
+        "viewBoxHeight": 328,
+        "aspectRatio": "1 / 1",
+        "ctmScaleX": 1.341463,
+        "ctmScaleY": 1.341463,
+        "uniformScale": 1.341463
+      },
+      "labels": [
+        {
+          "text": "Shower",
+          "kind": "fixture",
+          "cssFontPx": 14,
+          "ctmScaleX": 1.341463,
+          "ctmScaleY": 1.341463,
+          "uniformScale": 1.341463,
+          "effectiveFontPx": 18.78,
+          "renderedTextW": 62.54,
+          "renderedTextH": 27,
+          "bbox": {
+            "x": 27.08,
+            "y": 57.09,
+            "w": 46.62,
+            "h": 20.13
+          }
+        },
+        {
+          "text": "900 mm vanity",
+          "kind": "fixture",
+          "cssFontPx": 14,
+          "ctmScaleX": 1.341463,
+          "ctmScaleY": 1.341463,
+          "uniformScale": 1.341463,
+          "effectiveFontPx": 18.78,
+          "renderedTextW": 124.87,
+          "renderedTextH": 27,
+          "bbox": {
+            "x": 141.75,
+            "y": 49.09,
+            "w": 93.09,
+            "h": 20.13
+          }
+        },
+        {
+          "text": "Freestanding bath",
+          "kind": "fixture",
+          "cssFontPx": 14,
+          "ctmScaleX": 1.341463,
+          "ctmScaleY": 1.341463,
+          "uniformScale": 1.341463,
+          "effectiveFontPx": 18.78,
+          "renderedTextW": 147.77,
+          "renderedTextH": 27,
+          "bbox": {
+            "x": 34.92,
+            "y": 172.59,
+            "w": 110.15,
+            "h": 20.13
+          }
+        },
+        {
+          "text": "2.4 m",
+          "kind": "dimension",
+          "cssFontPx": 15,
+          "ctmScaleX": 1.341463,
+          "ctmScaleY": 1.341463,
+          "uniformScale": 1.341463,
+          "effectiveFontPx": 20.12,
+          "renderedTextW": 54.63,
+          "renderedTextH": 30,
+          "bbox": {
+            "x": 99.64,
+            "y": -42.4,
+            "w": 40.72,
+            "h": 22.36
+          }
+        },
+        {
+          "text": "2.4 m",
+          "kind": "dimension",
+          "cssFontPx": 15,
+          "ctmScaleX": 0,
+          "ctmScaleY": 0,
+          "uniformScale": 1.341463,
+          "effectiveFontPx": 20.12,
+          "renderedTextW": 30,
+          "renderedTextH": 54.63,
+          "bbox": {
+            "x": -46.36,
+            "y": 103.6,
+            "w": 40.72,
+            "h": 22.36
+          }
+        }
+      ],
+      "minLabelEffectivePx": 18.78,
+      "minAllTextEffectivePx": 18.78,
+      "caption": {
+        "text": "Drawn to the Premium size basis. Fixture positions are illustrative; your room is measured on site.",
+        "height": 19.5,
+        "fontPx": "13px",
+        "lineHeight": "19.5px",
+        "lineCount": 1
+      },
+      "overflowX": 0,
+      "screenshots": {
+        "panel": "panels/home-1440-premium-panel.png",
+        "figure": "panels/home-1440-premium-figure.png",
+        "section": "panels/home-1440-premium-section.jpg"
+      }
+    },
+    {
+      "viewport": "1440",
+      "status": 200,
+      "pageErrors": [],
+      "errors": []
+    }
+  ],
+  "assertions": [
+    {
+      "name": "390 Basic labels >= 12px effective (getScreenCTM)",
+      "pass": true,
+      "detail": "12.81px (min all text 12.81px)"
+    },
+    {
+      "name": "390 Basic all SVG text >= 12px effective",
+      "pass": true,
+      "detail": "12.81px"
+    },
+    {
+      "name": "390 Basic drawing box is square (not height-limited)",
+      "pass": true,
+      "detail": "286×286"
+    },
+    {
+      "name": "390 Basic CTM scale equals width ratio",
+      "pass": true,
+      "detail": "1.067164 vs 1.067164"
+    },
+    {
+      "name": "390 Basic single visible panel & selected tab",
+      "pass": true,
+      "detail": "selected [\"Basic\"], visible 1"
+    },
+    {
+      "name": "390 Basic no horizontal overflow",
+      "pass": true,
+      "detail": "overflowX 0"
+    },
+    {
+      "name": "390 Basic paper-card role intact",
+      "pass": true,
+      "detail": "radius 20px, padding 32px 32px 32px 32px, bg rgb(255, 255, 255), shadow rgba(20, 20, 22, 0.04) 0px 1px 2px 0px, rgba(20, 20, 22, 0.07) 0px 12px 32px 0px"
+    },
+    {
+      "name": "390 Basic drawing has no inner card field",
+      "pass": true,
+      "detail": "padding 0px 0px 0px 0px, radius 0px, background rgba(0, 0, 0, 0)"
+    },
+    {
+      "name": "390 Standard labels >= 12px effective (getScreenCTM)",
+      "pass": true,
+      "detail": "12.21px (min all text 12.21px)"
+    },
+    {
+      "name": "390 Standard all SVG text >= 12px effective",
+      "pass": true,
+      "detail": "12.21px"
+    },
+    {
+      "name": "390 Standard drawing box is square (not height-limited)",
+      "pass": true,
+      "detail": "286×286"
+    },
+    {
+      "name": "390 Standard CTM scale equals width ratio",
+      "pass": true,
+      "detail": "0.871951 vs 0.871951"
+    },
+    {
+      "name": "390 Standard single visible panel & selected tab",
+      "pass": true,
+      "detail": "selected [\"Standard\"], visible 1"
+    },
+    {
+      "name": "390 Standard no horizontal overflow",
+      "pass": true,
+      "detail": "overflowX 0"
+    },
+    {
+      "name": "390 Standard paper-card role intact",
+      "pass": true,
+      "detail": "radius 20px, padding 32px 32px 32px 32px, bg rgb(255, 255, 255), shadow rgba(20, 20, 22, 0.04) 0px 1px 2px 0px, rgba(20, 20, 22, 0.07) 0px 12px 32px 0px"
+    },
+    {
+      "name": "390 Standard drawing has no inner card field",
+      "pass": true,
+      "detail": "padding 0px 0px 0px 0px, radius 0px, background rgba(0, 0, 0, 0)"
+    },
+    {
+      "name": "390 Premium labels >= 12px effective (getScreenCTM)",
+      "pass": true,
+      "detail": "12.21px (min all text 12.21px)"
+    },
+    {
+      "name": "390 Premium all SVG text >= 12px effective",
+      "pass": true,
+      "detail": "12.21px"
+    },
+    {
+      "name": "390 Premium drawing box is square (not height-limited)",
+      "pass": true,
+      "detail": "286×286"
+    },
+    {
+      "name": "390 Premium CTM scale equals width ratio",
+      "pass": true,
+      "detail": "0.871951 vs 0.871951"
+    },
+    {
+      "name": "390 Premium single visible panel & selected tab",
+      "pass": true,
+      "detail": "selected [\"Premium\"], visible 1"
+    },
+    {
+      "name": "390 Premium no horizontal overflow",
+      "pass": true,
+      "detail": "overflowX 0"
+    },
+    {
+      "name": "390 Premium paper-card role intact",
+      "pass": true,
+      "detail": "radius 20px, padding 32px 32px 32px 32px, bg rgb(255, 255, 255), shadow rgba(20, 20, 22, 0.04) 0px 1px 2px 0px, rgba(20, 20, 22, 0.07) 0px 12px 32px 0px"
+    },
+    {
+      "name": "390 Premium drawing has no inner card field",
+      "pass": true,
+      "detail": "padding 0px 0px 0px 0px, radius 0px, background rgba(0, 0, 0, 0)"
+    },
+    {
+      "name": "1440 Basic labels >= 12px effective (getScreenCTM)",
+      "pass": true,
+      "detail": "19.7px (min all text 19.7px)"
+    },
+    {
+      "name": "1440 Basic all SVG text >= 12px effective",
+      "pass": true,
+      "detail": "19.7px"
+    },
+    {
+      "name": "1440 Basic drawing box is square (not height-limited)",
+      "pass": true,
+      "detail": "440×440"
+    },
+    {
+      "name": "1440 Basic CTM scale equals width ratio",
+      "pass": true,
+      "detail": "1.641791 vs 1.641791"
+    },
+    {
+      "name": "1440 Basic single visible panel & selected tab",
+      "pass": true,
+      "detail": "selected [\"Basic\"], visible 1"
+    },
+    {
+      "name": "1440 Basic no horizontal overflow",
+      "pass": true,
+      "detail": "overflowX 0"
+    },
+    {
+      "name": "1440 Basic paper-card role intact",
+      "pass": true,
+      "detail": "radius 20px, padding 40px 40px 40px 40px, bg rgb(255, 255, 255), shadow rgba(20, 20, 22, 0.04) 0px 1px 2px 0px, rgba(20, 20, 22, 0.07) 0px 12px 32px 0px"
+    },
+    {
+      "name": "1440 Basic drawing has no inner card field",
+      "pass": true,
+      "detail": "padding 0px 0px 0px 0px, radius 0px, background rgba(0, 0, 0, 0)"
+    },
+    {
+      "name": "1440 Standard labels >= 12px effective (getScreenCTM)",
+      "pass": true,
+      "detail": "18.78px (min all text 18.78px)"
+    },
+    {
+      "name": "1440 Standard all SVG text >= 12px effective",
+      "pass": true,
+      "detail": "18.78px"
+    },
+    {
+      "name": "1440 Standard drawing box is square (not height-limited)",
+      "pass": true,
+      "detail": "440×440"
+    },
+    {
+      "name": "1440 Standard CTM scale equals width ratio",
+      "pass": true,
+      "detail": "1.341463 vs 1.341463"
+    },
+    {
+      "name": "1440 Standard single visible panel & selected tab",
+      "pass": true,
+      "detail": "selected [\"Standard\"], visible 1"
+    },
+    {
+      "name": "1440 Standard no horizontal overflow",
+      "pass": true,
+      "detail": "overflowX 0"
+    },
+    {
+      "name": "1440 Standard paper-card role intact",
+      "pass": true,
+      "detail": "radius 20px, padding 40px 40px 40px 40px, bg rgb(255, 255, 255), shadow rgba(20, 20, 22, 0.04) 0px 1px 2px 0px, rgba(20, 20, 22, 0.07) 0px 12px 32px 0px"
+    },
+    {
+      "name": "1440 Standard drawing has no inner card field",
+      "pass": true,
+      "detail": "padding 0px 0px 0px 0px, radius 0px, background rgba(0, 0, 0, 0)"
+    },
+    {
+      "name": "1440 Premium labels >= 12px effective (getScreenCTM)",
+      "pass": true,
+      "detail": "18.78px (min all text 18.78px)"
+    },
+    {
+      "name": "1440 Premium all SVG text >= 12px effective",
+      "pass": true,
+      "detail": "18.78px"
+    },
+    {
+      "name": "1440 Premium drawing box is square (not height-limited)",
+      "pass": true,
+      "detail": "440×440"
+    },
+    {
+      "name": "1440 Premium CTM scale equals width ratio",
+      "pass": true,
+      "detail": "1.341463 vs 1.341463"
+    },
+    {
+      "name": "1440 Premium single visible panel & selected tab",
+      "pass": true,
+      "detail": "selected [\"Premium\"], visible 1"
+    },
+    {
+      "name": "1440 Premium no horizontal overflow",
+      "pass": true,
+      "detail": "overflowX 0"
+    },
+    {
+      "name": "1440 Premium paper-card role intact",
+      "pass": true,
+      "detail": "radius 20px, padding 40px 40px 40px 40px, bg rgb(255, 255, 255), shadow rgba(20, 20, 22, 0.04) 0px 1px 2px 0px, rgba(20, 20, 22, 0.07) 0px 12px 32px 0px"
+    },
+    {
+      "name": "1440 Premium drawing has no inner card field",
+      "pass": true,
+      "detail": "padding 0px 0px 0px 0px, radius 0px, background rgba(0, 0, 0, 0)"
+    }
+  ],
+  "errors": [],
+  "passed": true
+}
