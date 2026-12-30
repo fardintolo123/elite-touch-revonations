@@ -158,6 +158,7 @@ export function PackageSwitcher({ views }: { views: PackageView[] }) {
             className={styles.tab}
             onClick={() => setActive(index)}
             onKeyDown={(event) => onKeyDown(event, index)}
+            data-heatmap-label={`Package - ${view.name}`}
           >
             {view.name}
           </button>

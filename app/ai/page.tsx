@@ -301,11 +301,19 @@ export default function AiFrontDoorPage() {
               <p>{businessInfo.offer.quotes}.</p>
               <p>
                 Call{' '}
-                <a className="et-link" href={businessInfo.phone.href}>
+                <a
+                  className="et-link"
+                  href={businessInfo.phone.href}
+                  data-heatmap-label="Call - AI fact page"
+                >
                   {businessInfo.phone.display}
                 </a>{' '}
                 or use the{' '}
-                <Link className="et-link" href="/contact-us/">
+                <Link
+                  className="et-link"
+                  href="/contact-us/"
+                  data-heatmap-label="Get a quote - AI fact page"
+                >
                   enquiry form
                 </Link>
                 .

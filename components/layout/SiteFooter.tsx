@@ -1,6 +1,7 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { businessInfo, services } from '@/lib/businessInfo'
+import { ConsentSettingsLink } from '@/components/analytics/ConsentSettingsLink'
 
 /**
  * Footer.
@@ -51,6 +52,7 @@ export function SiteFooter() {
                 href={businessInfo.sustainability.partnerUrl}
                 rel="noopener noreferrer"
                 target="_blank"
+                data-heatmap-label="Sustainability partner - footer"
               >
                 {businessInfo.sustainability.partner}
               </a>
@@ -63,7 +65,10 @@ export function SiteFooter() {
             <ul>
               {services.map((service) => (
                 <li key={service.slug}>
-                  <Link href={`/services/${service.slug}/`}>
+                  <Link
+                    href={`/services/${service.slug}/`}
+                    data-heatmap-label={`Service - ${service.title} - footer`}
+                  >
                     {service.title}
                   </Link>
                 </li>
@@ -75,25 +80,28 @@ export function SiteFooter() {
             <p className="et-footer-heading">Company</p>
             <ul>
               <li>
-                <Link href="/about-us/">About us</Link>
+                <Link href="/about-us/" data-heatmap-label="About us - footer">About us</Link>
               </li>
               <li>
-                <Link href="/ai/">Business facts</Link>
+                <Link href="/ai/" data-heatmap-label="Business facts - footer">Business facts</Link>
               </li>
               <li>
-                <Link href="/gallery/">Gallery</Link>
+                <Link href="/gallery/" data-heatmap-label="Gallery - footer">Gallery</Link>
               </li>
               <li>
-                <Link href="/packages/">Packages</Link>
+                <Link href="/packages/" data-heatmap-label="Packages - footer">Packages</Link>
               </li>
               <li>
-                <Link href="/contact-us/">Contact us</Link>
+                <Link href="/contact-us/" data-heatmap-label="Contact - footer">Contact us</Link>
               </li>
               <li>
-                <Link href="/privacy/">Privacy policy</Link>
+                <Link href="/privacy/" data-heatmap-label="Privacy - footer">Privacy policy</Link>
               </li>
               <li>
-                <Link href="/terms/">Terms of use</Link>
+                <Link href="/terms/" data-heatmap-label="Terms - footer">Terms of use</Link>
+              </li>
+              <li>
+                <ConsentSettingsLink />
               </li>
             </ul>
           </div>
@@ -103,17 +111,25 @@ export function SiteFooter() {
             <ul>
               <li>
                 {/* Real tel: anchor — D-33 */}
-                <a href={businessInfo.phone.href}>
+                <a href={businessInfo.phone.href} data-heatmap-label="Call - footer">
                   {businessInfo.phone.display}
                 </a>
               </li>
               <li>
-                <a href={`mailto:${businessInfo.email.primary}`}>
+                <a
+                  href={`mailto:${businessInfo.email.primary}`}
+                  data-heatmap-label="Email - footer"
+                >
                   {businessInfo.email.primary}
                 </a>
               </li>
               <li>
-                <Link href="/contact-us/">Book a free on-site measure</Link>
+                <Link
+                  href="/contact-us/"
+                  data-heatmap-label="Get a quote - footer"
+                >
+                  Book a free on-site measure
+                </Link>
               </li>
             </ul>
 

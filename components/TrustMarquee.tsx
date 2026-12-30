@@ -57,6 +57,7 @@ export function TrustMarquee({ className }: { className?: string }) {
         aria-pressed={paused}
         aria-label={paused ? 'Resume the scrolling facts' : 'Pause the scrolling facts'}
         onClick={() => setPaused((value) => !value)}
+        data-heatmap-label="Trust facts - pause or resume"
       >
         <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
           {paused ? (

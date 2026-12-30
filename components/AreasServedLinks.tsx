@@ -98,6 +98,7 @@ function FeaturedSuburbList({ region }: { region: Region }) {
                 href={`${published.url}/`}
                 className="et-link"
                 aria-label={`Bathroom renovations in ${suburb.name}`}
+                data-heatmap-label={`Suburb - ${suburb.name}`}
               >
                 {suburb.name}
               </Link>
@@ -144,6 +145,7 @@ export function AreasServedLinks({
               <Link
                 href={`${region.hubUrl}/`}
                 className="et-area-list-region"
+                data-heatmap-label={`Service area - ${region.name}`}
               >
                 {region.name}
               </Link>

@@ -83,6 +83,7 @@ export function HoverNavMenu({ href, label, children }: HoverNavMenuProps) {
         className="et-nav-menu-label"
         aria-haspopup="true"
         aria-expanded={open}
+        data-heatmap-label={`Menu - ${label} - header`}
       >
         {label}
       </Link>

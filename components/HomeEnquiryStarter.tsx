@@ -33,6 +33,7 @@ export function HomeEnquiryStarter({ services }: { services: string[] }) {
             href="#enquiry-form"
             className={`et-btn et-btn-md ${index === 0 ? 'et-btn-primary' : 'et-btn-secondary'}`}
             onClick={(event) => choose(event, service)}
+            data-heatmap-label={`Room - ${service.replace(/ Renovations$/, '')} - home hero`}
           >
             {service.replace(/ Renovations$/, '')}
           </a>

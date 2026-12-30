@@ -70,6 +70,7 @@ export default function AboutPage() {
                 href={`/gallery/${heroProject.slug}/`}
                 className="et-body-sm et-link"
                 style={{ display: 'inline-flex', width: 'fit-content' }}
+                data-heatmap-label={`Project - ${heroProject.name} - about`}
               >
                 See the {heroProject.name}
               </Link>
@@ -87,12 +88,14 @@ export default function AboutPage() {
                 <Link
                   href="/contact-us/"
                   className="et-btn et-btn-lg et-btn-primary et-btn-block-mobile"
+                  data-heatmap-label="Get a quote - about"
                 >
                   {businessInfo.offer.primaryCta}
                 </Link>
                 <a
                   href={businessInfo.phone.href}
                   className="et-btn et-btn-lg et-btn-secondary et-btn-block-mobile"
+                  data-heatmap-label="Call - about"
                 >
                   Call {businessInfo.phone.display}
                 </a>

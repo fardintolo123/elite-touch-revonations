@@ -216,16 +216,23 @@ async function checkAnalyticsCsp({ base }) {
   const origins = connectSrc(csp)
   const required = ['https://analytics.google.com', 'https://www.google.com']
   const missingOrigins = required.filter((origin) => !origins.includes(origin))
-  const loader = page.body.includes('googletagmanager.com/gtm.js')
-  const container = /GTM-[A-Z0-9]+/.test(page.body)
+  // D-213: GTM is fetched only after a consent grant, so unconsented HTML must
+  // NOT carry the loader or container. The default-denied Consent Mode script
+  // is the positive marker that the gate is present.
+  const gtmInHtml =
+    page.body.includes('googletagmanager.com/gtm.js') || /GTM-[A-Z0-9]+/.test(page.body)
+  const consentDefault = page.body.includes("analytics_storage: 'denied'")
 
   const problems = []
   if (missingOrigins.length > 0) problems.push(`connect-src missing ${missingOrigins.join(' and ')}`)
-  if (!loader) problems.push('GTM loader (googletagmanager.com/gtm.js) not in the homepage HTML')
-  if (!container) problems.push('no GTM- container id in the homepage HTML')
+  if (gtmInHtml) problems.push('GTM loader/container appeared in the unconsented homepage HTML')
+  if (!consentDefault) problems.push('default-denied consent script not in the homepage HTML')
 
   if (problems.length > 0) return { ok: false, evidence: problems.join('; ') }
-  return { ok: true, evidence: 'connect-src allows GA4 and Google, and GTM loads' }
+  return {
+    ok: true,
+    evidence: 'connect-src allows GA4 and Google; unconsented HTML has default-denied consent and no GTM loader',
+  }
 }
 
 async function checkEmailObfuscation({ base }) {

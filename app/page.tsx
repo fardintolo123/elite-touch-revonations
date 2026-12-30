@@ -312,7 +312,11 @@ export default function HomePage() {
 
         <p className={`et-hero-backdrop-credit ${styles.heroCaption}`}>
           {heroProject.name} ·{' '}
-          <Link href={`/gallery/${heroProject.slug}/`} className="et-link">
+          <Link
+            href={`/gallery/${heroProject.slug}/`}
+            className="et-link"
+            data-heatmap-label={`Project - ${heroProject.name} - home hero`}
+          >
             See this project
           </Link>
         </p>
@@ -336,12 +340,14 @@ export default function HomePage() {
                 <Link
                   href="#enquiry-form"
                   className="et-btn et-btn-lg et-btn-primary et-btn-block-mobile"
+                  data-heatmap-label="Book a free on-site measure - home hero"
                 >
                   Book a free on-site measure
                 </Link>
                 <Link
                   href="/services/"
                   className="et-btn et-btn-lg et-btn-secondary et-btn-block-mobile"
+                  data-heatmap-label="See our services - home hero"
                 >
                   See our services
                 </Link>
@@ -440,7 +446,11 @@ export default function HomePage() {
                 </p>
               )}
               <p className="et-body">
-                <Link href={`/gallery/${theRocks.slug}/`} className="et-link">
+                <Link
+                  href={`/gallery/${theRocks.slug}/`}
+                  className="et-link"
+                  data-heatmap-label={`Project - ${theRocks.name} - home`}
+                >
                   See all photos of this bathroom
                 </Link>
               </p>
@@ -487,7 +497,11 @@ export default function HomePage() {
               </div>
               <figcaption className={styles.caption}>
                 {servicesProject.name} ·{' '}
-                <Link href={`/gallery/${servicesProject.slug}/`} className="et-link">
+                <Link
+                  href={`/gallery/${servicesProject.slug}/`}
+                  className="et-link"
+                  data-heatmap-label={`Project - ${servicesProject.name} - home`}
+                >
                   See this project
                 </Link>
               </figcaption>
@@ -507,7 +521,11 @@ export default function HomePage() {
               <ul className={styles.serviceList}>
                 {services.map((service) => (
                   <li key={service.slug}>
-                    <Link href={`/services/${service.slug}/`} className={styles.serviceRow}>
+                    <Link
+                      href={`/services/${service.slug}/`}
+                      className={styles.serviceRow}
+                      data-heatmap-label={`Service - ${service.title} - home`}
+                    >
                       <h3 className="et-h4">{service.title}</h3>
                       <p className="et-body">{service.summary}</p>
                       <span className={styles.serviceArrow} aria-hidden="true">
@@ -614,7 +632,11 @@ export default function HomePage() {
               </div>
               <figcaption className="et-caption">
                 {proofProject.name} ·{" "}
-                <Link href={`/gallery/${proofProject.slug}/`} className="et-link">
+                <Link
+                  href={`/gallery/${proofProject.slug}/`}
+                  className="et-link"
+                  data-heatmap-label={`Project - ${proofProject.name} - home`}
+                >
                   See this project
                 </Link>
               </figcaption>

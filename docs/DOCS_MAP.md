@@ -54,5 +54,9 @@ it starts: the instruction file has a hard 65,536-byte cap and the tail is trunc
   page (Tier 1) vs. a regional hub (Tier 2), the agreed URL/route structure and internal-linking rule,
   the competitive landscape, and GKP-confirmed keyword volumes. Read before creating any suburb or
   location page.
+- [docs/heatmap-setup.md](heatmap-setup.md) — owner activation for the first-party heatmap:
+  Supabase migrations, Auth user, `OWNER_EMAILS`, environment names, consent/GTM behavior and the
+  access/retention checks. Read before changing the `/api/heatmap/` route, collector, auth client or
+  dashboard.
 
 ---

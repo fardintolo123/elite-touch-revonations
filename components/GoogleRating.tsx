@@ -24,6 +24,7 @@ export function GoogleRating({ className, compact = false }: GoogleRatingProps) 
       href={profile.url}
       rel="noopener noreferrer"
       target="_blank"
+      data-heatmap-label="Read Google reviews"
     >
       {/* The visible rating text is the accessible name. The old aria-label
           paraphrased it (missing "on" and the "Reviews on Google" wording),

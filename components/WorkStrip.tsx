@@ -50,6 +50,7 @@ export function WorkStrip({
               key={project.slug}
               href={`/gallery/${project.slug}/`}
               className="et-card et-card-link et-media-card"
+              data-heatmap-label={`Project - ${project.name} - work strip`}
             >
               <span className="et-media-frame">
                 <Image
@@ -70,7 +71,11 @@ export function WorkStrip({
         </div>
 
         <p className="et-body" style={{ marginTop: 'var(--et-space-6)' }}>
-          <Link href="/gallery/" className="et-link">
+          <Link
+            href="/gallery/"
+            className="et-link"
+            data-heatmap-label="All projects - work strip"
+          >
             See all our projects
           </Link>
         </p>

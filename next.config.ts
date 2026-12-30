@@ -90,6 +90,20 @@ const REDIRECTS_301 = [
 const isDevelopment = process.env.NODE_ENV === 'development'
 
 /**
+ * Browser Supabase Auth (owner sign-in) talks to this origin. Keep the policy
+ * narrow: the configured project origin, or ETR's existing project default.
+ */
+const supabaseConnectOrigin = (() => {
+  const raw =
+    process.env.NEXT_PUBLIC_SUPABASE_URL || 'https://isrrvsezqwhhjmfzmujw.supabase.co'
+  try {
+    return new URL(raw).origin
+  } catch {
+    return 'https://isrrvsezqwhhjmfzmujw.supabase.co'
+  }
+})()
+
+/**
  * Keep the current enforcing policy while applying the low-risk hardening
  * that does not change GTM/GA4 endpoints. React's development tooling needs
  * `unsafe-eval`; production does not. Inline event-handler attributes are not
@@ -109,7 +123,7 @@ const cspHeader = [
   // GTM CSP guide lists both; nothing broader is allowed.
   // A wildcard never matches the bare host: gtag also posts to `analytics.google.com` and falls back to
   // `www.google.com`, and both were refused live on 2026-11-26 (issue #113, D-162 amendment).
-  "connect-src 'self' https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://analytics.google.com https://*.analytics.google.com https://www.google.com https://*.g.doubleclick.net https://*.googletagmanager.com",
+  `connect-src 'self' ${supabaseConnectOrigin} https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://analytics.google.com https://*.analytics.google.com https://www.google.com https://*.g.doubleclick.net https://*.googletagmanager.com`,
   "img-src 'self' data: blob: https:",
   "style-src 'self' 'unsafe-inline'",
   "font-src 'self'",

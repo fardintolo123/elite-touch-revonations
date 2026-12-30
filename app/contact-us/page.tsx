@@ -50,13 +50,14 @@ export default function ContactPage() {
             <a
               href={businessInfo.phone.href}
               className="et-btn et-btn-lg et-btn-primary et-btn-block-mobile"
+              data-heatmap-label="Call - contact page"
             >
               Call {businessInfo.phone.display}
             </a>
           </div>
           <GoogleRating compact />
           <p className="et-body">
-            <a href="#enquire" className="et-link">
+            <a href="#enquire" className="et-link" data-heatmap-label="Get a quote - contact page">
               Or send us your details
             </a>
           </p>
@@ -87,7 +88,11 @@ export default function ContactPage() {
                 >
                   <li className="et-body-sm">
                     <strong>Phone ({businessInfo.phone.contact}):</strong>{' '}
-                    <a href={businessInfo.phone.href} className="et-link">
+                    <a
+                      href={businessInfo.phone.href}
+                      className="et-link"
+                      data-heatmap-label="Call - contact details"
+                    >
                       {businessInfo.phone.display}
                     </a>
                   </li>
@@ -96,6 +101,7 @@ export default function ContactPage() {
                     <a
                       href={`mailto:${businessInfo.email.primary}`}
                       className="et-link"
+                      data-heatmap-label="Email - contact details"
                     >
                       {businessInfo.email.primary}
                     </a>

@@ -125,19 +125,24 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   /**
    * Privacy + terms (issue #37). Low priority, rarely change. Their own real
-   * content date — `businessInfo.legalPagesUpdated` — not `LAST_CONTENT_PASS`,
-   * because they did not exist at the last site-wide pass and their wording
-   * moves independently of the marketing pages.
+   * content dates — `privacyUpdated` and `legalPagesUpdated` — not
+   * `LAST_CONTENT_PASS`, because their wording moves independently of the
+   * marketing pages.
    */
-  const legalRoutes: MetadataRoute.Sitemap = (
-    [
-      { url: `${base}/privacy/`, changeFrequency: 'yearly', priority: 0.3 },
-      { url: `${base}/terms/`, changeFrequency: 'yearly', priority: 0.3 },
-    ] satisfies MetadataRoute.Sitemap
-  ).map((entry) => ({
-    ...entry,
-    lastModified: businessInfo.legalPagesUpdated,
-  }))
+  const legalRoutes: MetadataRoute.Sitemap = [
+    {
+      url: `${base}/privacy/`,
+      lastModified: businessInfo.privacyUpdated,
+      changeFrequency: 'yearly',
+      priority: 0.3,
+    },
+    {
+      url: `${base}/terms/`,
+      lastModified: businessInfo.legalPagesUpdated,
+      changeFrequency: 'yearly',
+      priority: 0.3,
+    },
+  ]
 
   const serviceRoutes: MetadataRoute.Sitemap = services.map((service) => {
     const heroImage = serviceHeroImageFor(service.slug)
