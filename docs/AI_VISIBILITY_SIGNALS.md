@@ -37,7 +37,7 @@ Twelve of the 25 are on-site and ours. Thirteen are off-site reputation: they ar
 | 12 | Owner replies | ❌ **Owner-side.** Replying to Google reviews happens in the Google Business Profile. |
 | 13 | What reviews say | ✅ All 19 reviews are rendered verbatim and eagerly on `/about-us/`, with the reviewer's name as written. Hub pages carry a named testimonial each. The reviews repeatedly praise communication, punctuality and cleanliness, and the site leads with those because they are evidenced. | `app/about-us/page.tsx`, `lib/hubContent.ts` |
 | 14 | Same name, address, phone everywhere | ✅ On-site: one source of truth. Name, phone `0411 752 334`, email, Granville NSW, ABN and ACN all come from `lib/businessInfo.ts` and appear in the footer, the contact page and `LocalBusiness` schema. ⚠️ Off-site consistency across directories is owner-side and still deferred (D-142). | `lib/businessInfo.ts` |
-| 15 | Matching hours | ✅ Mon–Fri 07:00–17:30 and Sat 08:00–15:30 are published on the site and in `openingHoursSpecification`. ⚠️ They must match the Google Business Profile — owner to confirm. | `lib/schema.ts` |
+| 15 | Matching hours | Owner confirmed the GBP schedule on 2026-12-29: Mon–Fri 07:00–19:00, Sat 07:00–17:00, Sun 09:00–17:00. Displayed hours and `openingHoursSpecification` now derive from the same business record. | `lib/businessInfo.ts`, `lib/schema.ts`; D-51 update |
 | 24 | Topic depth | ✅ 78 guides across planning, cost, process, materials, fittings, compliance and aftercare, plus 4 service pages, 3 regional hubs, 6 suburb pages and 11 photographed projects. **Closed 2026-11-02:** `/llms.txt` listed none of the guides, so an answer engine reading the AI-facing index saw a 15-page site. All guides are now listed. | `app/llms.txt/route.ts` |
 | — | Schema markup | ✅ `HomeAndConstructionBusiness`/`Organization` with licence, ABN, ACN, geo, hours, `aggregateRating` and a service `OfferCatalog` carrying the 10-year `WarrantyPromise`; `WebSite`; per-page `WebPage`/`CollectionPage`; `BreadcrumbList`; `FAQPage`; `Service` per service, hub and suburb; `CreativeWork` + `ImageObject` on projects. **Closed 2026-11-02:** `BlogPosting` on all 78 guides and `CollectionPage` on the blog index, which previously had no structured data at all. | `lib/schema.ts` |
 
@@ -117,7 +117,7 @@ In rough order of leverage:
    and three of them are purely owner-side.
 2. **Get listed.** Directory and trade-association listings with identical name, phone and address are
    signals 14, 18, 21 and 25 at once. This is the deferred citation work in D-142.
-3. **Confirm the Google Business Profile hours match the site** — Mon–Fri 07:00–17:30, Sat
-   08:00–15:30. Signal 15.
+3. **Keep the site and Google Business Profile hours aligned when availability changes.** The owner
+   confirmed the current GBP schedule on 2026-12-29; see signal 15 and `lib/businessInfo.ts`.
 4. **Supply original numbers** — completed jobs, how often a hidden problem appears after demolition,
    typical variation causes. Signals 4 and 5. Nothing may be estimated on the owner's behalf.

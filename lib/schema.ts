@@ -3,6 +3,15 @@ import type { Region, Suburb } from '@/lib/locations'
 import type { Project } from '@/lib/projects'
 
 export type SchemaNode = Record<string, unknown>
+
+/** Use the same authored hours as the footer, contact page and AI facts page. */
+function schemaTime(time: string): string {
+  const match = /^(1[0-2]|[1-9]):([0-5]\d)(am|pm)$/.exec(time)
+  if (!match) throw new Error(`Invalid business time: ${time}`)
+  const hour = Number(match[1]) % 12 + (match[3] === 'pm' ? 12 : 0)
+  return `${String(hour).padStart(2, '0')}:${match[2]}`
+}
+
 export type PageSchemaType =
   | 'WebPage'
   | 'AboutPage'
@@ -182,20 +191,12 @@ export function buildBusinessNode(): SchemaNode {
       areaServed: businessInfo.serviceArea.country,
       availableLanguage: 'English',
     },
-    openingHoursSpecification: [
-      {
-        '@type': 'OpeningHoursSpecification',
-        dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
-        opens: '07:00',
-        closes: '17:30',
-      },
-      {
-        '@type': 'OpeningHoursSpecification',
-        dayOfWeek: ['Saturday'],
-        opens: '08:00',
-        closes: '15:30',
-      },
-    ],
+    openingHoursSpecification: businessInfo.hours.map((slot) => ({
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: slot.dayOfWeek,
+      opens: schemaTime(slot.open),
+      closes: schemaTime(slot.close),
+    })),
     founder: {
       '@type': 'Person',
       name: 'Omar Dawood',

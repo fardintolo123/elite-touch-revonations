@@ -125,10 +125,16 @@ export const businessInfo = {
     postcode: null,
   },
 
-  /** (issue #2) */
+  /** Owner confirmed the existing GBP hours on 2026-12-29; supersedes issue #2's hours. */
   hours: [
-    { days: 'Monday – Friday', open: '7:00am', close: '5:30pm' },
-    { days: 'Saturday', open: '8:00am', close: '3:30pm' },
+    {
+      days: 'Monday – Friday',
+      dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
+      open: '7:00am',
+      close: '7:00pm',
+    },
+    { days: 'Saturday', dayOfWeek: ['Saturday'], open: '7:00am', close: '5:00pm' },
+    { days: 'Sunday', dayOfWeek: ['Sunday'], open: '9:00am', close: '5:00pm' },
   ],
 
   serviceArea: {
