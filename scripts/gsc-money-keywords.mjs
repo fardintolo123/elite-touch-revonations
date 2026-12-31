@@ -348,7 +348,7 @@ function renderReport({ analysis, alerts, month, sources, genai, previousLabel }
   lines.push('- A location row under 60% is a link and content job, not a build defect (#130).')
   lines.push('- Context only: the property average mixes guides and national searches and does not move with a single money page.')
   lines.push('')
-  return `${lines.join('\n')}\n`
+  return `${lines.join('\n').trimEnd()}\n`
 }
 
 function renderJson({ analysis, alerts, month, sources }) {
