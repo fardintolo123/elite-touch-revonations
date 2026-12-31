@@ -1728,7 +1728,7 @@ export const blogPosts: BlogPost[] = [
   {
     slug: 'bathroom-tapware-finishes-guide',
     title: 'How to choose bathroom tapware finishes that last',
-    metaTitle: 'Bathroom Tapware Finishes Guide',
+    metaTitle: 'Should Tapware Finishes Match?',
     description: 'Compare finish care, wear and style before you choose bathroom taps.',
     published: '2026-10-03',
     readTime: '4 min read',
@@ -3028,7 +3028,7 @@ export const blogPosts: BlogPost[] = [
   {
     slug: 'heated-towel-rail-bathroom-guide',
     title: 'Heated towel rails: types, costs and what to know during a renovation',
-    metaTitle: 'Heated Towel Rail Guide',
+    metaTitle: 'Heated Towel Rail Installation',
     description: 'Compare electric and hydronic heated rails, running costs and fit before choosing one.',
     published: '2026-10-03',
     readTime: '4 min read',
@@ -3623,7 +3623,7 @@ export const blogPosts: BlogPost[] = [
   {
     slug: 'bathroom-ceiling-renovation-guide',
     title: 'Bathroom ceiling renovation: what most people overlook',
-    metaTitle: 'Bathroom Ceiling Renovation Guide',
+    metaTitle: 'Bathroom Ceiling Renovation',
     description: 'Check moisture damage, fan placement, lighting and paint before finishing the ceiling.',
     published: '2026-10-03',
     readTime: '4 min read',
@@ -3960,7 +3960,7 @@ export const blogPosts: BlogPost[] = [
   {
     slug: 'bathroom-renovation-contract-guide',
     title: 'What to look for in a bathroom renovation contract',
-    metaTitle: 'Bathroom Renovation Contract',
+    metaTitle: 'Bathroom Renovation Contracts NSW',
     description: 'Check scope, price, payment dates, changes, warranty and insurance before you sign.',
     published: '2026-10-03',
     readTime: '4 min read',
@@ -5079,7 +5079,7 @@ export const blogPosts: BlogPost[] = [
   {
     slug: 'powder-room-renovation-guide',
     title: 'Powder room renovation: making a small space shine',
-    metaTitle: 'Powder Room Renovation Ideas',
+    metaTitle: 'Small Powder Room Renovation',
     description: 'Plan a compact vanity, basin, door swing and lighting for a powder room.',
     published: '2026-10-03',
     readTime: '4 min read',
