@@ -1,0 +1,232 @@
+{
+  "month": "2026-12",
+  "generatedAt": "2026-12-31T16:42:58.095Z",
+  "sources": [
+    "etr-money-keywords-2026-11-28_2026-12-25.tsv"
+  ],
+  "rows": [
+    {
+      "path": "/",
+      "term": "bathroom renovations Sydney",
+      "head": true,
+      "share": 0.0126,
+      "ownerImpressions": 3,
+      "clusterImpressions": 238,
+      "position": 20.5,
+      "positionSource": "mobile AU",
+      "splits": [
+        {
+          "page": "/blog/accessible-bathroom-renovation-sydney",
+          "share": 0.5462
+        },
+        {
+          "page": "/services/bathroom-renovations/north-shore",
+          "share": 0.2101
+        }
+      ]
+    },
+    {
+      "path": "/services/",
+      "term": "renovation services",
+      "head": false,
+      "share": 0,
+      "ownerImpressions": 0,
+      "clusterImpressions": 42,
+      "position": null,
+      "positionSource": "all devices (no mobile rows for this page)",
+      "splits": [
+        {
+          "page": "/services/bathroom-renovations/kellyville",
+          "share": 0.5714
+        },
+        {
+          "page": "/services/laundry-renovations",
+          "share": 0.3333
+        }
+      ]
+    },
+    {
+      "path": "/services/bathroom-renovations/",
+      "term": "full bathroom renovations",
+      "head": true,
+      "share": 0,
+      "ownerImpressions": 0,
+      "clusterImpressions": 0,
+      "position": null,
+      "positionSource": "all devices (no mobile rows for this page)",
+      "splits": []
+    },
+    {
+      "path": "/services/ensuite-bathroom-renovations/",
+      "term": "ensuite renovations Sydney",
+      "head": true,
+      "share": 0.9859,
+      "ownerImpressions": 70,
+      "clusterImpressions": 71,
+      "position": 23.04,
+      "positionSource": "mobile AU",
+      "splits": []
+    },
+    {
+      "path": "/services/laundry-renovations/",
+      "term": "laundry renovations Sydney",
+      "head": true,
+      "share": 0,
+      "ownerImpressions": 0,
+      "clusterImpressions": 0,
+      "position": null,
+      "positionSource": "all devices (no mobile rows for this page)",
+      "splits": []
+    },
+    {
+      "path": "/services/powder-room-renovations/",
+      "term": "powder room renovations Sydney",
+      "head": true,
+      "share": 0,
+      "ownerImpressions": 0,
+      "clusterImpressions": 0,
+      "position": null,
+      "positionSource": "all devices (no mobile rows for this page)",
+      "splits": []
+    },
+    {
+      "path": "/services/bathroom-renovations/hills-district/",
+      "term": "bathroom renovations Hills District",
+      "head": false,
+      "share": 1,
+      "ownerImpressions": 351,
+      "clusterImpressions": 351,
+      "position": 14.85,
+      "positionSource": "mobile AU",
+      "splits": []
+    },
+    {
+      "path": "/services/bathroom-renovations/baulkham-hills/",
+      "term": "bathroom renovations Baulkham Hills",
+      "head": false,
+      "share": 0,
+      "ownerImpressions": 0,
+      "clusterImpressions": 0,
+      "position": null,
+      "positionSource": "all devices (no mobile rows for this page)",
+      "splits": []
+    },
+    {
+      "path": "/services/bathroom-renovations/castle-hill/",
+      "term": "bathroom renovations Castle Hill",
+      "head": false,
+      "share": 0.6366,
+      "ownerImpressions": 445,
+      "clusterImpressions": 699,
+      "position": 18.91,
+      "positionSource": "mobile AU",
+      "splits": [
+        {
+          "page": "/gallery/castle-hill-bathroom",
+          "share": 0.3634
+        }
+      ]
+    },
+    {
+      "path": "/services/bathroom-renovations/kellyville/",
+      "term": "bathroom renovations Kellyville",
+      "head": false,
+      "share": 0.8816,
+      "ownerImpressions": 134,
+      "clusterImpressions": 152,
+      "position": 11.6,
+      "positionSource": "mobile AU",
+      "splits": []
+    },
+    {
+      "path": "/services/bathroom-renovations/inner-west/",
+      "term": "bathroom renovations Inner West",
+      "head": false,
+      "share": 1,
+      "ownerImpressions": 412,
+      "clusterImpressions": 412,
+      "position": 15.23,
+      "positionSource": "mobile AU",
+      "splits": []
+    },
+    {
+      "path": "/services/bathroom-renovations/marrickville/",
+      "term": "bathroom renovations Marrickville",
+      "head": false,
+      "share": 1,
+      "ownerImpressions": 191,
+      "clusterImpressions": 191,
+      "position": 17.75,
+      "positionSource": "mobile AU",
+      "splits": []
+    },
+    {
+      "path": "/services/bathroom-renovations/north-western-sydney/",
+      "term": "bathroom renovations North-Western Sydney",
+      "head": false,
+      "share": 0,
+      "ownerImpressions": 0,
+      "clusterImpressions": 0,
+      "position": null,
+      "positionSource": "all devices (no mobile rows for this page)",
+      "splits": []
+    },
+    {
+      "path": "/services/bathroom-renovations/ryde/",
+      "term": "bathroom renovations Ryde",
+      "head": false,
+      "share": 0.7791,
+      "ownerImpressions": 127,
+      "clusterImpressions": 163,
+      "position": 19.71,
+      "positionSource": "mobile AU",
+      "splits": []
+    },
+    {
+      "path": "/services/bathroom-renovations/eastern-suburbs/",
+      "term": "bathroom renovations Eastern Suburbs",
+      "head": false,
+      "share": 1,
+      "ownerImpressions": 449,
+      "clusterImpressions": 449,
+      "position": 20.27,
+      "positionSource": "mobile AU",
+      "splits": []
+    },
+    {
+      "path": "/services/bathroom-renovations/randwick/",
+      "term": "bathroom renovations Randwick",
+      "head": false,
+      "share": 0.6513,
+      "ownerImpressions": 99,
+      "clusterImpressions": 152,
+      "position": 10.59,
+      "positionSource": "mobile AU",
+      "splits": [
+        {
+          "page": "/gallery/randwick-bathroom",
+          "share": 0.3158
+        }
+      ]
+    },
+    {
+      "path": "/services/bathroom-renovations/north-shore/",
+      "term": "bathroom renovations North Shore",
+      "head": false,
+      "share": 1,
+      "ownerImpressions": 210,
+      "clusterImpressions": 210,
+      "position": 16.76,
+      "positionSource": "mobile AU",
+      "splits": []
+    }
+  ],
+  "alerts": {
+    "failures": [
+      "/ holds 1% of \"bathroom renovations Sydney\" (floor 60%)."
+    ],
+    "warnings": [
+      "/services/ holds 0% of \"renovation services\" (floor 60%)."
+    ]
+  }
+}
