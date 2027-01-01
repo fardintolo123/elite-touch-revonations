@@ -75,6 +75,11 @@ main > section.heroSection:global(.et-hero-backdrop):first-of-type {
 .heroAct {
   min-width: 0;
 }
+.heroAct :global(.et-label) {
+  color: rgba(255, 255, 255, 0.92);
+  font-size: var(--et-text-sm);
+  font-weight: 600;
+}
 .heroCaption {
   position: absolute;
   z-index: 1;
@@ -92,6 +97,31 @@ main > section.heroSection:global(.et-hero-backdrop):first-of-type {
 .heroCaption :global(.et-link) {
   color: var(--et-on-photo);
   text-decoration-color: rgba(255, 255, 255, 0.65);
+}
+.heroAct :global(.et-room-choices .et-btn-secondary) {
+  border-width: 1.5px;
+  border-color: rgba(255, 255, 255, 0.72);
+  color: var(--et-on-photo);
+  font-weight: 600;
+}
+/* The services link stays a quiet text link so the room group is the one
+   primary action. White on the scrim, 44px target (DESIGN.md §10), underlined. */
+.heroServices {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--et-space-2);
+  min-height: 44px;
+  color: var(--et-on-photo);
+  font-size: var(--et-text-sm);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: rgba(255, 255, 255, 0.5);
+  text-underline-offset: 4px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .heroServices:hover {
+    text-decoration-color: var(--et-on-photo);
+  }
 }
 @media (max-width: 1023px) {
   .heroContainer {

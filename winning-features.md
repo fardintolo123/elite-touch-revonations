@@ -55,7 +55,7 @@ claimed from this architecture alone.
 
 ## One-screen full-bleed homepage hero
 
-**What it does:** `app/page.tsx` and `app/page.module.css` use the existing attributed Hornsby bathroom photo as a static, high-priority full-bleed image. The hero height subtracts the sticky header from the viewport and keeps the H1, inline Google rating, two clear CTAs (Book a free on-site measure and See our services), the project credit and the factual trust marquee in the first screen. The header keeps tap-to-call visible. The four-button room starter and separate hero call link were removed by D-212 (owner review, 2026-12-22); do not describe the old room-chip hero as current.
+**What it does:** `app/page.tsx` and `app/page.module.css` use the existing attributed Hornsby bathroom photo as a static, high-priority full-bleed image. The hero height subtracts the sticky header from the viewport and keeps the H1, inline Google rating, the four-button room starter as the primary quote path and one quiet See our services link, the project credit and the factual trust marquee in the first screen. The header keeps tap-to-call visible. The room starter was removed by D-212 (2026-12-22) and restored as the primary hero quote path by D-214 (2027-01-01); the separate hero call link stays removed and the header keeps call.
 
 **Why useful:** an actual Elite Touch project supplies the visual proof, and the hero gives visitors the real service choices and contact route without extending past the first viewport. The static image avoids hiding the LCP image during an entrance animation. This is a design rationale, not a measured conversion benefit.
 
@@ -65,7 +65,7 @@ claimed from this architecture alone.
 
 ## One inset hero card that carries the floating header
 
-**What it does:** the header is a dark glass bar inset from the viewport edge, and the first full-bleed photo section on the homepage, service and location pages is an inset ink card pulled up beneath it, so the bar sits inside the card's top edge. The home hero card holds the H1, one static supporting line, two CTAs, the rating and a trust marquee of site-stated facts; the header keeps tap-to-call. The rotating room word and four hero room buttons were removed by D-212 (2026-12-22). The project photo fills the card and its credit names the real suburb.
+**What it does:** the header is a dark glass bar inset from the viewport edge, and the first full-bleed photo section on the homepage, service and location pages is an inset ink card pulled up beneath it, so the bar sits inside the card's top edge. The home hero card holds the H1, one static supporting line, the four-button room starter as its primary quote path, a quiet See our services link, the rating and a trust marquee of site-stated facts; the header keeps tap-to-call. The rotating room word was removed by D-212 (2026-12-22); the four hero room buttons were removed then restored by D-214 (2027-01-01). The project photo fills the card and its credit names the real suburb.
 
 **Why useful:** it gives every hero one object instead of a transparent header over a photo, which was the D-203/#148 contrast stop (white header text on a bright ceiling). The bar's own 0.86 ink means the header text measures against the bar (about 15:1), not the photograph, so the photo can stay bright. The header, hero and closing card read as the same material, and the real project photo still does the selling.
 

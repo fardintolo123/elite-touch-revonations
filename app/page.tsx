@@ -11,6 +11,7 @@ import { AreasServedLinks } from '@/components/AreasServedLinks'
 import { ProjectPhotoBand } from '@/components/ProjectPhotoBand'
 import { SchemaGraph } from '@/components/SchemaGraph'
 import { GoogleRating } from '@/components/GoogleRating'
+import { HomeEnquiryStarter } from '@/components/EnquiryForm'
 import { serviceIcon } from '@/components/layout/NavIcon'
 import { BathroomPlanner, type PlannerRoom } from '@/components/BathroomPlanner'
 import { FaqList } from '@/components/FaqList'
@@ -289,8 +290,9 @@ export default function HomePage() {
 
       {/* ---------------- Hero ----------------
           Full-bleed proof photo, held to the viewport below the sticky header.
-          Two clear actions: the measure CTA and the services link. The room
-          choice now lives in the form and planner; the header keeps the call. */}
+          The room choice is the primary quote path (D-155 restored 2027-01-01):
+          it hands the selected service to the enquiry form and opens step 2.
+          A quiet services link stays secondary; the header keeps the call. */}
       <section className={`et-hero et-hero-backdrop ${styles.heroSection}`}>
         <div className={styles.heroMedia}>
           {/* LCP candidate: eager + high priority. This is our own, attributed
@@ -336,17 +338,13 @@ export default function HomePage() {
 
             <div className={`et-stack ${styles.heroAct}`}>
               <GoogleRating compact />
+
+              <HomeEnquiryStarter services={services.map((service) => service.title)} />
+
               <div className="et-hero-cta">
                 <Link
-                  href="#enquiry-form"
-                  className="et-btn et-btn-lg et-btn-primary et-btn-block-mobile"
-                  data-heatmap-label="Book a free on-site measure - home hero"
-                >
-                  Book a free on-site measure
-                </Link>
-                <Link
                   href="/services/"
-                  className="et-btn et-btn-lg et-btn-secondary et-btn-block-mobile"
+                  className={styles.heroServices}
                   data-heatmap-label="See our services - home hero"
                 >
                   See our services

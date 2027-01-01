@@ -275,7 +275,7 @@ Built 2026-08-17. Decisions and their reasoning are D-40 … D-48 in
 | `scripts/landmark_regions_audit.mjs` | `npm run audit:landmarks -- http://localhost:<port>` — source + rendered landmark/banner/contentinfo/nav/h1 checks for the route list at 390 and 1440 (#167) |
 | `scripts/navigation_smoke_audit.mjs` | `npm run audit:navigation -- http://localhost:<port>` — header nav source checks + rendered menu Escape/close, header accessible names and link-target status for the route list at 390 and 1440 (#167) |
 
-### Homepage room-to-enquiry entry (D-155, D-212)
+### Homepage room-to-enquiry entry (D-155, D-214)
 
 Owner workflow update, 20 October 2026: review one owner-supplied reel link at a
 time. The canonical cross-site learning/status register is
@@ -285,17 +285,7 @@ site's local test, push, live verification and measured outcome separately. The
 old whole-profile inventory is history, not a review queue. Elite Touch remains
 local until its publication is separately authorised.
 
-The home hero's room starter is no longer mounted by the 2026-12-22 owner review (D-212):
-the hero now has two CTA links and the header call, and the room decision lives in
-the enquiry form and the BathroomPlanner. `lib/enquiryStarter.ts` still parks a
-validated one-shot choice (the planner's "Add my details" uses it); the existing
-form selects the service, start timing and optional size note, then focuses its
-heading. The existing select remains editable. Not sure preserves an entered
-service. Pending/sent states ignore replacement choices and a sent status prevents
-another submit until reload. The unused `HomeEnquiryStarter.tsx` file is retained on
-disk for the manager's pre-session-file compliance decision; do not mount it again
-or add a separate hero client entry. The homepage and `ContactSection` stay
-server-rendered.
+The home hero's room starter is mounted again by the 2027-01-01 owner request (D-214, which supersedes the hero-action part of D-212): the four room links under "Choose a room to get started" are the hero's primary quote path. They use the existing one-shot `startEnquiry` handoff: the selected canonical service is selected in the enquiry form, which advances to step 2 and focuses the form heading. `HomeEnquiryStarter` is re-exported through `components/EnquiryForm.tsx`, the existing homepage client boundary; do not add a separate hero client entry. The generic "Book a free on-site measure" CTA is removed from the hero; the quiet "See our services" text link is the only secondary hero link, and the header keeps the call. The later hero/mobile and accessibility fixes remain.
 
 The form cancels automatic resets so uncontrolled inputs and the FileList survive
 returned validation/delivery errors. Optional notes/photos remain native disclosure;
