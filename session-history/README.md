@@ -40,6 +40,21 @@ consolidation had already removed — the pointers had outlived their targets. T
 "consolidated" instead of naming a file that is not there. If you consolidate again, `git grep
 "session-history/"` first and repair every link in the same change.
 
+## What the 2027-01-01 consolidation (#122) did
+
+The monthly check found **65 checkpoint files** against the 20 limit (README, template and `evidence/`
+excluded). It kept 19 existing records: the two cited by permanent docs, the latest resume record for
+each open issue that has one (including the latest record touching open batches and the open
+analytics/GBP/design threads), and the most recent closed-work records whose code or docs are still
+active context. It deleted **46** older records. None of them was the latest record for an open
+issue or the source cited by a permanent doc; their outcomes are already in the code, `DECISIONS.md`,
+`docs/` or the issue, and git history retains all of them. The exact deleted list and kept list are
+in [evidence/2027-01-01-consolidation.md](evidence/2027-01-01-consolidation.md). With this cycle's
+checkpoint the count is **20**.
+
+Deleted records are recoverable from git history: `git log --diff-filter=D --name-only -- 'session-history/*.md'`
+shows the names, and `git show <commit>^:<path>` restores one.
+
 ## Naming
 
 `YYYY-MM-DD-HHMM-issue-N-short-id.md`, per [session-management.md](../.agents/workflows/session-management.md).
