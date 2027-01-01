@@ -373,11 +373,11 @@ export const businessInfo = {
      */
     reviewPromptUrl: 'https://share.google/PLJDhhWBCrWAq6GVH',
     ratingAtLastCheck: 5.0,
-    reviewCountAtLastCheck: 20,
+    reviewCountAtLastCheck: 21,
     verifiedLive: true,
-    verifiedAt: '2026-12-07',
+    verifiedAt: '2027-01-01',
     verificationSource:
-      'Public HomeDone "Top 100 Bathroom Renovators In NSW" listing (updated November 2026) showed 5.0 from 20 reviews, read 2026-12-07. Previous check (2026-09-04) read 5.0 from 19 on the ProvenExpert mirror.',
+      'Owner-confirmed Google listing on 2027-01-01: 21 reviews. Previous snapshot: 5.0 from 20 reviews, read 2026-12-07.',
   },
 
   /**
